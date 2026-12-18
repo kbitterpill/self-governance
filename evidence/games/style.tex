@@ -1,0 +1,64 @@
+\usepackage[letterpaper,margin=1.1in,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={Anonymous}}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{slate}{gray}{0}
+\definecolor{teal}{gray}{0}
+\definecolor{muted}{gray}{0}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{plain}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}}
+\newcommand{\Fig}[3]{\begin{figure}[!htb]\centering\includegraphics[width=.96\linewidth]{figures/#1.pdf}\caption{#3}\end{figure}}
+\newcommand{\plus}[1]{\left[#1\right]_+}
+\newcommand{\cav}{\operatorname{cav}}
+\newcommand{\entry}[1]{\par\smallskip\noindent\hangindent=1.5em\hangafter=1 #1\par}
+\newcommand{\meta}[2]{\par\medskip\noindent\emph{Keywords:} #1.\par\noindent\emph{#2}\par}
+\title{\PaperTitle}
+\author{Anonymous}
+\date{December 2026}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\Max}{\overline W}
+\newcommand{\gate}{\mathsf{g}}
+\newcommand{\Haus}{d_{\rm H}}
+\newcommand{\prices}{z_n}
+\newcommand{\setO}{\mathcal O}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\Prob}{\operatorname{Pr}}
+\newcommand{\Gain}{\operatorname{gain}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\profile}{\mathcal A}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\One}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pay}{\mathcal V}
+\newcommand{\odds}{\operatorname{odds}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Kcal}{\mathcal K}
+
+\newcommand{\midtitle}[1]{\paragraph{#1.}}
+\newcommand{\thm}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\sm}[1]{\par\smallskip #1\par}
+\newcommand{\eop}{\unskip\nobreak\hfill\(\square\)}

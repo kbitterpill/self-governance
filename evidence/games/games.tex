@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Computing Optimal Equilibrium Payoffs in Two-Player Repeated Games}
+\input{style}
+\title{Computing Optimal Equilibrium Payoffs\\in Two-Player Repeated Games}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the best payoff a player can attain in an exact subgame-perfect equilibrium of a discounted repeated game. Two players move simultaneously, may randomize independently, and observe every realized action. No algorithm can approximate this payoff uniformly to a fixed positive accuracy, even with a fixed discount factor, fixed finite action sets, rational payoffs, and a known common punishment. Only two entries of one player's payoff matrix vary. In a second family, the unrestricted maximum is known, but deciding whether finite public strategies can approach it is undecidable. Both results hold with or without public randomization.
+\meta{repeated games, perfect monitoring, mixed strategies, computability}{JEL classification: C72, C73}
+\end{abstract}
+
+\section{Introduction}\label{part1}
+Observing every action makes deviations easy to describe. It need not make the best sustainable agreement easy to compute. An observer who knows the stage payoffs, the discount factor and the worst equilibrium for both players might try to search for progressively better agreements. Can such a search be equipped with a stopping rule that certifies its answer to any prescribed accuracy?
+
+We give a negative answer. In the first family, a program that never halts permits an equilibrium payoff of $13/20$ for the first player. If the program halts, even a Nash equilibrium gives that player at most $3/5$. Thus an algorithm that could always estimate the optimal exact equilibrium payoff within $1/50$ would decide the halting problem. The action sets can be large but are fixed across the inputs.
+
+The construction uses a distinction between the actions players observe and the probabilities with which their opponents choose those actions. A potential deviation earns a return that depends on the opponent's mixing probabilities. At the boundary of feasible payoffs, several such deviations jointly determine which continuation promises must follow. Those promises encode the next step of a computation. The target is the value of an equilibrium with exact incentives.
+
+\section{Model and equilibrium notions}\label{part2}
+
+Fix a finite two-person normal-form game with rational flows $g_{ij}$. Repeat that game unchanged with common discount $0<d<1$. Normalize payoffs by $1-d$. Players choose simultaneously. Afterward the entire pure action pair is observed. They may use independent private randomization. The strategies can be known. A change in the current mixing distribution is not observed separately from the realized action.
+
+First allow a fresh public uniform draw before each date's actions, including at entry. Also consider the ordinary game with no such draw. No other state, chance move or signal is needed.
+
+\midtitle{The benchmark}
+With pure actions after public draws, \source{https://www.princeton.edu/~dabreu/index_files/algorithm24Apr2012-2.pdf\#page=1}{Abreu and Sannikov} give a finite extreme-point bound in two-player repeated games with perfect monitoring. In the mixed setting without external correlation, \source{https://www.mdpi.com/2073-4336/8/4/47}{Berg and Schoenmakers, sections 1 and 6}, discuss the problem of computing all equilibria and the role of knowing optimal punishments. \source{https://acris.aalto.fi/ws/portalfiles/portal/30566868/SCI_Berg_Set_valued_games_preprint_compmixed.pdf\#page=27}{Berg's two-by-two analysis} uses an outer approach and discusses its stopping problem.
+
+Here a certified estimate for even one maximum would be too much to ask across all finite bilateral tables. The action alphabets in our result are larger than two. It leaves the two-by-two case open.
+
+\midtitle{A separate finite benchmark}
+A finite public agreement has finitely many instructions, one independent mixed prescription at each, and an update after each observed action pair. Without public lotteries both the initial instruction and the update are deterministic. With them use arbitrary real lotteries on the instructions. No bound on the precision of action probabilities is imposed.
+
+We will distinguish the best subgame-perfect payoff $M$ from the supremum $M_f$ over finite public agreements. The obstruction for $M$ allows unlimited memory. A second obstruction concerns $M_f$ even when the unrestricted answer is known. Section~\ref{part22} goes further. In one fixed game even a procedure with unlimited running time per move, provided it finishes almost surely, cannot generate play near the known optimum under exact equilibrium.
+
+
+\subsection{Two payoff separations}\label{part3}
+
+\thm{Theorem 1.}
+There is a fixed finite format of repeated two-person games at $d=1/16$ with two payments of player 1 varying affinely in a common rational parameter. On an effectively specified sequence of inputs $n$, a fixed interpreter either runs forever or halts. In the first case $M=13/20$. In the second case even Nash payoffs of player 1 are at most $3/5$.
+
+\thm{Theorem 2.}
+In a second fixed format $M=13/20$ on every encoded input. If the interpreter halts, a finite public agreement attains that value. If it runs forever, $M_f\le3/5$.
+
+Both statements hold with and without public lotteries. The high cases use no lotteries beyond the two independent action choices. Every game comes with the two worst equilibrium payoffs and one stationary equilibrium giving both. A change of scale makes the same distinction possible for a sum of the players' payoffs.
+
+\midtitle{The main mechanism}
+A promise is a pair of discounted values. A label in the table can require several successor promises, each depending affinely on the first coordinate of the current one. Here is a typical instruction. Each arrow corresponds to a different realized action of player 1.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.97\linewidth]{branches.pdf}\caption{The continuation instructions required by a program step.}\end{figure}
+
+At the desired pair, both players mix. Today's prescribed actions must therefore tie. Additional unused actions impose inequalities on the two mixing distributions. On an upper boundary of payoffs these inequalities force the exact probabilities, including positive probability of every required successor. The second player is essential even though the intended update uses only the realized row.
+
+
+\section{An upper bound for equilibrium payoffs}\label{part4}
+
+Use the box $[0,1]\times[0,64]$ in our units. The table below bounds normalized payoffs from above by these coordinates. Each player can guarantee zero from any history by choosing Safe forever. The pair Safe, Safe is already a stage Nash equilibrium with payoff zero.
+
+At a post-draw instruction, write $(x,y)$ for the expected values and assign each action pair a continuation in a candidate set. Compare each pure row and column with the prescription using
+\[
+                (1-d)g_{ij}+d w_{ij}
+\]
+as the vector in the corresponding cell. All used actions must tie at their player's value. For an unused unilateral action it suffices to charge zero future value, since Safe guarantees that much. In our upper envelope choose the zero continuation at all unused cells.
+
+\midtitle{Compactness and public draws}
+Start from the box. Keep the values of these decompositions using the previous set as children, retain nonnegative values, then take the convex hull. Each step is compact. Use continuations at every cell and closed best-response inequalities, since zero is always available. Three terms per public lottery suffice. The sets are nested. By subsequences the intersection decomposes using its own points, and recursive play implements it in a subgame-perfect equilibrium with public draws. Discounting and bounded flows justify every continuation and the one-period tests.
+
+\midtitle{Why a Nash equilibrium lies in the envelope}
+At a reached history a player can change one action and return to the rule, or change one action and play Safe forever. A profitable switch on a positive-probability set would improve the initial payoff. Each used action therefore ties, and continuation values of reached cells are nonnegative.
+
+Full observation matters here. A fixed public action history restricts the two players' private random records separately, so conditioning preserves independence. A deviator can use the private record appropriate to any own action of positive conditional probability. Equivalently use the induced behavioral strategies. With public draws condition on the finite draw history, excluding null sets for the countably many dates, action strings and moves, including their later conditional sections. Induction puts all reached values in every iterate. Thus the compact envelope bounds even Nash payoffs in both versions.
+
+
+\section{Continuation promises}\label{part5}
+
+Our construction will imply
+\[
+                 y\le f(x)=2-x-(x-1/4)_+^2 .                       \tag{1}
+\]
+Write $Z(x)=(x,f(x))$ and $m(x)=1+2(x-1/4)_+$. On $[0,1]$ slope magnitude lies between one and $5/2$. Each $Z(x)$ with $x>1/4$ has a tangent touching only there. A public lottery giving such a point cannot replace it by a mixture of different promises.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.97\linewidth]{boundary.pdf}\caption{The linear and curved parts of the payoff boundary.}\end{figure}
+
+\midtitle{Locations and labels}
+Use $N$ disjoint computational intervals, one per location. With $w=1/(10000N)$ the encoding of a local fraction $s$ at location $k$ is
+\[
+             U_k(s)=0.48+2kw+ws,\qquad k=0,\ldots,N-1 .
+\]
+A label at this location has a closed subinterval as its domain and up to two requests $U_j(l s+h)$ in specified locations. Require rational coefficients, $|l|\le7$, and a valid fraction on the whole domain. A singleton domain is allowed. A location may have multiple labels or none.
+
+Add one opening label, domain $\{13/20\}$, requesting the starting point. Add two auxiliary intervals $Q=[0.400,0.401]$, $L=[0.120,0.130]$. Give each two labels, one per closed half. A final anchor gives $Z(0)$.
+
+The picture indicates regions in which contact is possible. The construction does not require all the points on the upper curve to be attainable. It will force contact at the opening to depend on whether every subsequent request can be honored.
+
+
+\subsection{Affine requests and payoff curvature}\label{part6}
+
+For each nonanchor label choose a rational reference $c$ in its domain $[\ell,H]$. Midpoints suffice. Use the midpoint for each $L$ half. There is a regular row for each requested child
+\[
+                    x_i(x)=a_i+s_i(x-c).
+\]
+In addition row zero requests $x$ itself. The other rows have positive weights $\theta_i$ summing to one. These weights are used to set prices. They are not yet the mixing probabilities.
+
+\midtitle{At an opening or a computational label}
+Give each specified request weight $1/1024$. Add a row requesting $0.4005+2(x-c)$ in $Q$. Give it weight
+\[
+                    \theta_Q=(1-\sum_j\theta_j s_j^2)/4
+\]
+where $j$ ranges over just the specified requests. Add one more row into $L$ with remaining mass $\theta_L$, $a_L=0.125$, and slope
+\[
+                 s_L=\frac{m(c)-\sum_{i\ne0,L}\theta_i m(a_i)s_i}
+                                 {\theta_L}.
+\]
+\midtitle{At the two auxiliary intervals}
+In a half of either interval, doubling means sending its local fraction $s$ to $2s-j$ in the same interval for half $j=0,1$. At $Q$ use the preceding formulas with no specified requests and the actual doubling request for the $Q$ row. At $L$ use just two positive rows, doubling and the constant zero, each with weight one half.
+
+The bounds give $\theta_L>0.74$ at curved labels and $|s_L|<4$. The two computational terms in the numerator have combined magnitude below $0.021$, the $Q$ term below $0.66$. All requests remain in their indicated intervals. Every label has radius at most $1/400$ about $c$. On its entire domain
+\[
+              \sum_{i>0}\theta_i[f(x_i(x))-f(a_i)]=f(x)-f(c).       \tag{2}
+\]
+The quadratic coefficients and first derivatives agree by construction. At $L$ the two sides are both linear with slope minus one.
+
+
+\subsection{The stage game}\label{part7}
+
+Specify payments in current contributions $(1-d)g$. Divide by $1-d$ to obtain the actual input table. Put
+\[
+    d=1/16,\qquad D=1/20,\qquad \pi=1/2,\qquad M_0=10000,\qquad J=200 .
+\]
+Each player has Safe, always paying its chooser zero. Every other action is regular or a test at one label. The anchor has one regular action per player, giving $(1-d)(0,2)$ when paired.
+
+Each nonanchor label has the regular rows of Section~\ref{part6} and two regular columns, indexed by $j=0,1$. Put $r_*(x)=1/2+20(x-c)$ and set
+\[
+\begin{aligned}
+ b_i&=(1-d s_i)/20,\qquad A_i(r)=c-d a_i+b_i(r-1/2),\\
+ B_0&=(1-d)f(c)-\pi D,\qquad
+ B_i=B_0+D+d[f(c)-f(a_i)]\quad(i>0).
+\end{aligned}
+\]
+The regular cell $(i,j)$ gives $(A_i(j),B_i)$. The second player's payment is independent of the regular column.
+
+\midtitle{Test actions}
+Against regular columns of the label, the row player can take any one of three tests, paying the chosen expression evaluated at the realized bit $r=j$:
+\[
+               \ell,\qquad c+(r-1/2)/20,\qquad H+(r-r_*(H))/4 .      \tag{3}
+\]
+At the opening the first test is special. Two extra tests at distinct labels are specified in Section~\ref{part13}. For every $i>0$ the column player has a test paying
+\[
+                    f(c)+\frac{D}{1-d}\left(\frac{p_i}{\theta_i}-\pi\right)   \tag{4}
+\]
+on the regular rows. In each cell $p_i$ is the indicator that the actual row is $i$. The opening also has a special column test paying $f(13/20)$.
+
+\midtitle{All other cells}
+Against anything other than a regular opponent action of its own label, each nonsafe action pays its chooser $-M_0$, except that a special test pays $-M_0+J$. Use this separately for each person. Thus even a regular action loses when facing a test. A pair of tests makes both lose.
+
+
+\subsection{Equilibrium construction}\label{part8}
+
+At each nonanchor label and first amount $x$ in its domain put
+\[
+ F_i(x)=B_i+d f(x_i(x)),\qquad
+ \rho(y)=\pi+\frac{1-d}{D}(y-f(c)).
+\]
+Then $0.45\le r_*(x)\le0.55$ and $0<\rho(f(x))<1$, using $|x-c|\le1/400$ and $|f'|\le5/2$. Direct substitution and (2) give
+\[
+ \begin{aligned}
+ A_i(r_*(x))+d x_i(x)&=x,\\
+ \sum_{i>0}\theta_i[F_i(x)-F_0(x)]&=D,\\
+ F_0(x)+D\rho(y)&=d f(x)+(1-d)y .
+ \end{aligned}                                                       \tag{5}
+\]
+Every difference in the second line is positive. It equals $D$ at $c$ and moves by at most $d(5/2)(7+1)/400<D$.
+
+\midtitle{Use any collection closed under the requests}
+The two players mix independently. Use column one with probability $r_*(x)$. Play regular row $i>0$ with probability $\theta_i\rho(f(x))$ and row zero with all remaining probability. At every pair in this product support, use tomorrow's instruction giving $Z(x_i(x))$ for today's realized row, regardless of the column. After any other cell play Safe forever.
+
+By (5), every regular row gives $x$ and both regular columns give $f(x)$. The tests (3) pay at most $x$. Assume the additional tests in Section~\ref{part13} pass. The tests (4) bind, as do both special opening tests. Changes to other labels lose. Repeat the anchor forever when requested. These are subgame-perfect instructions. The bounded values solve the true discounted equations, even at self-requests. No future self has to draw an external signal to supply a child.
+
+\midtitle{Auxiliary intervals}
+All $Q,L$ amounts are available. Doubled fractions remain in their interval. At $L$ the additional row asks for the anchor. At $Q$ it asks for an $L$ amount. Rational starts require only finitely many instructions since doubling has an eventually periodic rational orbit with any fixed tie rule.
+
+
+\section{Excluding unintended equilibria}\label{part9}
+
+Consider an arbitrary instruction of the upper envelope in Section~\ref{part4}. The stage contributions in the first coordinate are bounded above by $15/16$, including the extra tests in Section~\ref{part13}. In the second coordinate they are bounded by 60, since every $\theta_i\ge1/1024$. The resulting upper bounds on normalized values are $1,64$. Both values are nonnegative by Safe.
+
+Each nonsafe action used with positive probability must face regular actions of its own label with probability exceeding $1/2$. Otherwise its return is at most
+\[
+                    60/2+(-M_0+J)/2+d\,64 <0 .
+\]
+This applies to tests too. Thus either both players are Safe, or a unique label is used on both sides, possibly together with its test actions and Safe.
+
+\midtitle{Do not discard the test actions}
+Let $\alpha<1/2$ and $\gamma<1/2$ be the nonregular probabilities of the row and column players. Conditional on regular choices use $p_i,r$ for the row probabilities and probability of column one. Put
+\[
+                X=\frac{x+M_0\gamma}{1-\gamma},\qquad
+                Y=\frac{y+M_0\alpha}{1-\alpha}.                    \tag{6}
+\]
+These are auxiliary quantities. We have $X-x\ge M_0\gamma$ and $Y-y\ge M_0\alpha$.
+
+At any supported regular row $i$ of a nonanchor label let $u_i,v_i$ be the two continuation means conditional on regular columns. Each supported row must give $x$. Each supported column must give $y$. Hence
+\[
+ \begin{aligned}
+       X&=A_i(r)+d u_i+d e_i,&0\le e_i&\le\gamma/(1-\gamma),\\
+       Y&=\sum_i p_i(B_i+d v_i)+d e,&0\le e&\le64\alpha/(1-\alpha).
+ \end{aligned}                                                       \tag{7}
+\]
+The errors come from continuations facing nonregular actions. Unused regular rows contribute zero. In particular $X\le0.65+23/640+2d<1$. At the anchor use zero in place of $A_i(r)$.
+
+
+\subsection{Deviation bounds}\label{part10}
+
+Using a test and then Safe gives a deviation lower bound. After removing the current mismatch losses as in (6), all three tests in (3) must pay at most $X$ and all the tests in (4) at most $Y$. Put $\bar x=\min(X,H)$ and $\Delta=X-\bar x$. Then $\ell\le\bar x\le H$ and
+\[
+       r\le r_*(\bar x)+4\Delta,\qquad
+       p_i\le \theta_i\rho(Y)\quad(i>0).                             \tag{8}
+\]
+At the opening, the two special tests also require
+\[
+ X\ge13/20+J\frac{\gamma}{1-\gamma},\qquad
+ Y\ge f(13/20)+J\frac{\alpha}{1-\alpha}.                             \tag{9}
+\]
+
+\midtitle{Take the greatest possible excess}
+Let $E$ be the maximum of zero and $y-f(x)$ over the compact set of post-draw decompositions. By concavity $v_i\le f(u_i)+E$ at every supported regular row. Equations (5), (7), (8) and $0<b_i\le23/320$ imply
+\[
+ d(u_i-x_i(\bar x))=\Delta-b_i(r-r_*(\bar x))-d e_i
+                           \ge\tfrac7{10}\Delta-d e_i .
+\]
+Since the graph is decreasing with slope magnitude in $[1,5/2]$,
+\[
+          B_i+d v_i\le F_i(\bar x)+dE-\tfrac7{10}\Delta+
+                                                 \tfrac52 d e_i .
+\]
+For $\Delta=0$ and $r<r_*(\bar x)$ this is strict. Every positive-row increment over $F_0$ is strictly positive. Thus by (5) and (8)
+\[
+        \sum_i p_i F_i(\bar x)\le F_0(\bar x)+D\rho(Y)
+                                  =d f(\bar x)+(1-d)Y .
+\]
+Equality requires every positive-row cap in (8) to bind. Combine these estimates in (7), divide by $d$ and bound $f(\bar x)-f(X)$:
+\[
+ Y-f(X)\le E-\left(\frac7{10d}-\frac52\right)\Delta
+         +\frac{5\gamma}{2(1-\gamma)}+\frac{64\alpha}{1-\alpha}.       \tag{10}
+\]
+The coefficient subtracted is strictly positive. Formula (10) alone does not yet prove the result.
+
+
+\subsection{The maximum excess argument}\label{part11}
+
+By (6) and the lower slope magnitude of one, returning to actual values subtracts at least $M_0(\alpha+\gamma)$ from $Y-f(X)$. This strictly absorbs the last two terms in (10) if any nonregular action is used. At the anchor, concavity at zero gives $Y-f(X)\le dE+(5/2)d e_0+d e$. With both players Safe the bound is $dE-(1-d)f(0)$.
+
+Suppose $E>0$. A maximizing instruction is regular. It has $\Delta=0$, $x$ in the domain, $r=r_*(x)$ and $p_i=\theta_i\rho(y)$ for all $i>0$. Since $y>f(x)$, these rows have positive mass. Their child means must satisfy $u_i=x_i(x)$ and $v_i=f(u_i)+E$. Every positive component of each child has that same excess, with equality in concavity.
+
+At a curved label follow the row into $L$. Its child mean is on the linear part plus $E$, so every reached term must have first coordinate in $[0,1/4]$ and excess $E$. The only possible maximizers there are $L$ labels. At such a label follow the positive row requesting zero. Nonnegativity forces first coordinate zero at every term. None can have excess $E$. This proves (1).\eop
+
+\midtitle{What exact contact forces}
+At $Z(x)$ in a computational interval, a public lottery must give the same pair almost surely. Safe and the anchor are impossible, the latter since $X\le2d$. Equality again gives only regular play, the prescribed mixing probabilities and all requested graph points. The tangent forces every computational successor exactly. At a location with several labels, only a label whose additional tests pass is available.
+
+At any attempt to use the opening, (9) gives
+\[
+              Y-f(X)\ge J\left(\frac{\gamma}{1-\gamma}
+                                    +\frac{\alpha}{1-\alpha}\right).
+\]
+Comparing with (10) at $E=0$ excludes every nonregular action and requires exactly $Z(13/20)$. At any other instruction a supported regular row, the anchor or Safe gives $x\le 0.481+23/640+1/16<3/5$. A lottery cannot replace the opening by other terms.
+
+
+\section{Encoding counter instructions}\label{part12}
+
+Use three nonnegative integer counters and finitely many control locations. Commands are jump, increment, conditional decrement with a zero branch, and halt. At each location use the local fraction
+\[
+                      s=2^{-n_1}3^{-n_2}5^{-n_3}7^{-t},            \tag{11}
+\]
+where $t$ is the number of steps. Each request below goes to the indicated location's own interval in Section~\ref{part5}. Clock advancement prevents the same location and number from recurring along an infinite computation.
+
+A jump requests $s/7$. An increment of the counter with prime $p$ requests $s/(7p)$. For a conditional with prime $p$, give two possible labels.
+
+\begin{enumerate}
+\item The zero label requests $s/7$ at its next location, and $s$ in a checking interval that excludes $p$.
+\item The positive label requires $ps\le1$. It requests $ps/7$ in its next location, and $ps$ in the checking interval that admits all four primes.
+\end{enumerate}
+
+\midtitle{Checking intervals}
+For a subset $S$ of the four primes give a completion label at $s=1$ without computational requests. Also give a label for each $p\in S$, with domain $0\le s\le1/p$ and request $ps$ in this same location. From $s>0$ these obligations can be met forever exactly if
+\[
+                s=\prod_{p\in S}p^{-k_p},\qquad k_p\in\mathbb N_0 .
+\]
+Each multiplication increases the number at least twofold. One must therefore reach one, and this is possible precisely by removing its denominator factors. Completion still has the return and auxiliary requests in Section~\ref{part6}.
+
+Unique factorization now permits exactly the correct conditional. A false zero retains a forbidden factor. A false positive introduces an uncanceled numerator. The interval guard alone would not exclude the latter. Every required branch has positive probability even if the test is unlikely. The largest affine slope in these requests is seven, as required.
+
+
+\subsection{Encoding the input}\label{part13}
+
+Add a loading location with the full unit interval in local fractions. Opening requests that location at $s=1$. The two possible labels have the same reference point $c$. One increments the first counter and returns to loading at $s/14$. The other enters the interpreter at $s/7$, advancing the clock once more.
+
+Put
+\[
+ H_n=U_{\rm load}(2\cdot14^{-n}),\quad z_n=1/r_*(H_n),\quad
+                              B_*=c-1/40 .
+\]
+Give one extra row test at each loading label with contribution
+\[
+                 B_*+r/20\ \pm\ (1-z_n r)/100 .                     \tag{12}
+\]
+Only the payment against column one of its own label varies. Use plus for increment and minus for exit. As always the opponent's entry there is fixed. On the prescribed distribution $r_*(x)$ the first two terms add to $x$. Therefore the increment test passes if and only if $x\ge H_n$, the exit test if and only if $x\le H_n$.
+
+After $j$ increments the fraction is $14^{-j}$. For $j<n$ this is at least $14$ times $14^{-n}$. For $j\ge n$ it is at most $14^{-n}$. Thus the comparisons force precisely $n$ increments with no tie. For $n=0$ the guard uses the affine extension of the encoding at 2, strictly above the starting fraction. It appears only in the price. Throughout, $0.49<r_*(H_n)<0.51$, and the contribution bound of Section~\ref{part9} holds.
+
+\midtitle{Why the menus can remain fixed}
+Fix a universal tape interpreter for a coded program and its input on a unary word of length $n$. The tape is simulated by \source{https://jeffe.cs.illinois.edu/teaching/algorithms/models/08-universal.pdf\#page=4}{two stacks}. Store each stack as one counter in a fixed base, with nonzero symbol digits and the top least significant. Multiplication by the base and division with finite-control remainder use transfers to a third counter and back. To initialize, empty the first counter into a unary word on the second stack, using the third as scratch. The first then serves as the other stack.
+
+All of these are finite programs of the stated type. The price is computable from $n$, with no efficiency requirement on the encoding.
+
+
+\subsection{Proof of Theorems 1 and 2}\label{part14}
+
+\thm{Proof of Theorem 1.}
+Reserve the halt interval but give it no label. If the interpreter never stops, the loading and program path, all correct verifications and their auxiliary requests are closed under the required transitions. Section~\ref{part8} gives an equilibrium with no external lotteries, starting at the opening. Its value pair is
+\[
+                          (13/20,119/100).
+\]
+Conversely, any occurrence of the opening forces the exact start, all loading steps and every subsequent required contact. Section~\ref{part12} excludes the false branch at every conditional. At a halt no label could deliver that contact. A computation that halts therefore makes the opening impossible, even with unrestricted memory and public lotteries. The Nash upper bound of Section~\ref{part11} gives at most $3/5$. This proves the first theorem.\eop
+
+\thm{Proof of Theorem 2.}
+Now put one completion label on the whole halt interval. There is always an unrestricted high equilibrium. If the interpreter stops, only finitely many rational fractions occur on its correct path and on its checks. Every rational auxiliary request admits a finite implementation. Add Safe as a common absorbing instruction after any deviation. The resulting agreement is finite and subgame perfect.
+
+If the interpreter runs forever, every successive correct pair must be supplied. Along that branch the fraction is positive and decreases by a factor at most $5/7$ per step. Different intervals are disjoint. Thus no two of these required amounts can coincide. A finite list cannot supply them all. Every finite prefix occurs with positive probability. Public lotteries cannot repair the failure by averaging, since every required computational point has a unique supporting contact. Hence even the finite supremum is at most $3/5$.\eop
+
+\midtitle{Payoff units and the objective}
+An estimate within $1/50$ distinguishes the cases at $5/8$. The positive objective $20x+y$ is $14.19$ at the opening and at most 14 in the low cases, since $y\le2$. This becomes the unweighted sum after rescaling one utility.
+
+Replacing $g$ by $[(1-d)g+10000]/10060$ puts all flows in $[0,1]$. The high-low gap is then at least $(1-d)/(20\cdot10060)$, enough to rule out uniform accuracy $1/600000$ in those units.
+
+
+\section{Computational consequences}\label{part15}
+
+Fix either public-randomization convention. For rational tables and discounts, the existence of a subgame-perfect equilibrium weakly above given rational floors has a procedure recognizing negative answers. Start with the entire stage-payoff box. At each action pair use a continuation in the preceding set and impose the current mixed best-response tests. Convexify only if public lotteries are available.
+
+Nested compactness gives the true payoff set at the intersection as in Section~\ref{part4}. Each finite problem is a first-order sentence over the reals, decidable by \source{https://projects.csail.mit.edu/jacm/References/basupr1996\%3A1002.html}{real quantifier elimination}. If the intersection misses a closed target then a finite iterate does. Thus the problem is co-recursively enumerable and, by Theorem 1, complete for this class.
+
+For any specified number of public instructions one can test existence by finite polynomial equations and comparisons. In the game without public draws, enumerate deterministic transitions. In the other game allow stochastic matrices. Enumerating the sizes recognizes positive answers for existence of a finite implementation meeting the closed floors. Theorem 2 makes this problem recursively enumerable complete. Existence at equality differs in general from a supremum reaching that level.
+
+\midtitle{What if only the requested payoff changes?}
+Remove the opening and loading labels. Give the fixed interpreter a fresh location with one jump into its first instruction, and give halt no label. For this one fixed table ask whether both players can attain the rational floors
+\[
+                             Z(U_{\rm fresh}(2^{-n})).
+\]
+By strict decrease of $f$ both inequalities must be equalities. The unique tangent forces the fresh instruction with its encoded counters. Thus the answer is yes exactly on nonhalting inputs. Giving halt its completion instead makes the corresponding finite question recognize halting.
+
+This fixed-table result concerns exact targets. The intervals of exclusion may shrink with the input. It does not by itself show that the maximum of a single fixed bilateral game is a noncomputable real.
+
+\sm{Even on Theorem 2's restricted family no computable instruction bound depending on the table length can guarantee an approximation to the finite supremum within $1/50$. A decision at that bound and threshold $5/8$ would decide halting.}
+
+
+\section{A finite example}\label{part16}
+
+This program tests whether the first counter is zero. If so it halts. Otherwise it decrements the counter and jumps to a location that loops forever. Give halt the completion from Theorem 2. The two outcomes below concern input zero and input one.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.97\linewidth]{inputs.pdf}\caption{The two parameter values in the finite example.}\end{figure}
+
+The supplied example has 193 rows and 136 columns. These are the dimensions for this toy interpreter, not the universal one. The eight intervals in order are loading, the two program locations, halt, then the checks allowing all primes or excluding 2, 3 and 5 respectively.
+
+Use reference fraction one at both loading labels. Use $1/7$ at the zero branch and at multiplication by seven in the check excluding two. At halt use $1/49$. On the $Q$ halves use their left endpoints. Use midpoints elsewhere. These centers make the zero input's auxiliary paths short and remain fixed for both inputs.
+
+\midtitle{The two prices}
+The parameter is $4000/2001$ at input zero and $14000/6997$ at input one. The zero-based indices of the two changing player 1 payments are $(16,9)$ and $(24,14)$. At zero the agreement exits loading immediately. At one the correct branch requires one increment first.
+
+The example includes a twelve-instruction rule for input zero. None of its supported action pairs exercises either variable cell. Repricing to input one does not change its prescribed path payoffs. Yet row 24 at the exit instruction now gains exactly
+\[
+                                  3/699700.
+\]
+This detects a violation by that particular rule. The theorem that \emph{every} finite agreement loses the opening at input one uses the unending sequence of distinct promises, not the size of this single deviation.
+
+
+\subsection{Independent verification of the example}\label{part17}
+
+At the opening both regular columns have probability one half. Conditional on either column, the row determines the new instruction. With zero input the transition probabilities and successor values are as follows.
+\begin{center}
+\begin{tabular}{llrc}
+\toprule
+Row & Meaning & Probability & Next first amount \\
+\midrule
+2 & Same opening & $1/2$ & $13/20$\\
+3 & Load & $1/2048$ & $38401/80000$\\
+4 & Curved helper & $1/8$ & $801/2000$\\
+5 & Linear helper & $767/2048$ & $1/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The public update uses the realized action pair. Any pair outside the indicated product support leads to Safe forever. The same convention applies to every other instruction. The row probabilities are independent of the column choice.
+
+\midtitle{An independent payoff check}
+The file \textsf{checks/two-people.json} contains both full stage-payment coordinates at every cell and the complete rule. Let $P$ be the instruction transition matrix computed by multiplying the two action probabilities, and $g$ the expected stage table at each instruction. The separate verifier solves
+\[
+                       (I-dP)V=(1-d)g
+\]
+for both columns of $V$. It checks each promised amount by equality, then prices every unilateral move with the successor instructed after the actual action pair. No arithmetic from the compiler or assumption about how the interpreter runs is used in this check.
+
+The verified opening pair is $(13/20,119/100)$. The package can regenerate the complete table and the twelve instructions and check the price switch in Section~\ref{part16}. The sample is small enough for rational elimination.
+
+\sm{The exact test is important. An algorithm permitted to produce a rule with a small profitable deviation can have very different properties. The numerical separation in player 1's attainable payoff supplies no uniform slack in the incentive constraints.}
+
+
+\section{Arbitrary rational discount factors}\label{part18}
+
+\thm{Theorem 3.}
+For every fixed rational $0<d<1$ there are two fixed finite formats giving the same impossibilities as Theorems 1 and 2. In these units the high value is $3/4$ and the low bound is $31/100$. Only two payments vary. Both the menus and a fixed positive tolerance after normalizing the stage table may depend on $d$.
+
+The key restriction in (5) is that $1-ds_i$ must be positive. Before placing the intervals, replace each request with positive slope $l>1$ by a request at fraction $1-(ls+h)$ to its own new location. There ask for fraction $1-z$ at the intended location when the new location has fraction $z$. These two negative slopes give precisely the original request after two transitions. This preserves feasibility and finite implementation. All computational slopes are now in $[-7,1]$.
+
+\midtitle{A flatter curve}
+Write $\eta=1-d$ and choose
+\[
+\begin{gathered}
+ A=1/4,\qquad h=\eta/100,\qquad T=A+h,\\
+ K=\lceil200/\eta\rceil,\quad m_0=\lceil 10/\eta\rceil,\quad
+ \lambda=1000(K+1)/\eta,\quad \omega=1/(100\lambda),\\
+ D=\eta/100,\qquad \theta=\eta/10000,\\
+ f(x)=2-x-h[(x-T)_+^2-(x-1)_+^2].
+\end{gathered}
+\]
+On nonnegative amounts the graph is concave with slope magnitude between one and $m_*=1+\eta/50$. It is linear through $T$, strictly concave from $T$ to one, and affine again beyond one. Use $m(x)=-f'(x)$ in the slope formulas. The anchor now pays $\eta Z(A)$ in current contributions. Safe is unchanged.
+
+Use the new location count $N$ and equal widths $\omega/(100KN)$ with gaps of that size starting at $A+4h$. All computational amounts are below $A+5h$. Use reference midpoints. The opening is the singleton $3/4$.
+
+
+\subsection{Finite representations of continuation values}\label{part19}
+
+Place $Q$ at $A+2h$ with width $\omega/16$. Split it into $K$ equal closed pieces. On piece $j$ send the local fraction $s$ to $1-(Ks-j)$ in $Q$. Each slope is $-K$. At the opening and the computational labels, the auxiliary request in $Q$ is the midpoint minus $K(x-c)$. This fits by the choice of widths.
+
+Give each computational request weight $\theta$. For the additional rows use
+\[
+        \theta_Q=(1-\sum_j\theta s_j^2)/K^2,\qquad
+        \theta_L=1-\sum_j\theta-\theta_Q .
+\]
+The sums are empty at a $Q$ label, which uses its own reverse expansion. Apply the slope formula of Section~\ref{part6} for $s_L$. The weights are positive and
+\[
+          0<s_L\le\frac{m_*(1+14\theta+1/K)}{1-2\theta-1/K^2}
+                                  <1+\eta/10 .
+\]
+Use $1/K\le\eta/200$ and $0<\eta<1$. The possible positive computational terms have combined magnitude at most $14\theta m_*$. As in Section~\ref{part6} the mean curvature and derivative agree exactly, giving (2).
+
+\midtitle{A cycle on the linear part}
+Use $m_0$ intervals $J_i$ with common left endpoint $A+h/2$ and widths $\omega(m_0+i)/(4m_0)$ for $0\le i<m_0$. The midpoint of $J_0$ supplies $a_L$. Every request into $J_0$ from a curved label fits, since the half-width of each $Q$ piece is $\omega/(32K)$ and the computational radii are smaller.
+
+For $i<m_0-1$ send $J_i$ affinely onto $J_{i+1}$. Send each half of the last interval in increasing order onto $J_0$. Each slope is $s=(m_0+i+1)/(m_0+i)\le1+\eta/10$. Give that request weight $1/s$ and the anchor at $A$ the remaining weight. This gives (2) on the line.
+
+The local fraction doubles after one full cycle. Its length $m_0$ is independent of the encoded input $n$. The $Q$ path uses an integer reverse expansion. With fixed endpoint choices both admit finite rational orbits.
+
+
+\subsection{The upper bound for general discounts}\label{part20}
+
+Use $b_i=(1-ds_i)/\lambda$, $r_*(x)=1/2+\lambda(x-c)$ and the row tests
+\[
+       \ell,\qquad c+(r-1/2)/\lambda,\qquad H+(r-r_*(H))/250 .
+\]
+Adjust the affine part of (12) to $c+(r-1/2)/\lambda$. Keep its last term, recomputing $z_n$ with the new $r_*$. Use (4) and (5) with the new $d,D$. Every label radius is at most $\omega$. The two mixing shares remain strictly interior, and the increments in (5) are at least $D-dm_*(K+1)\omega>0$. All $b_i$ are positive and at most $\eta/1000$.
+
+Choose a common rational upper bound $R>1$ on total payoffs from the nonnegative table contributions divided by $\eta$, checking price endpoints 1 and 3. Set $M_0=100R,J=10R$. Label isolation still follows. In (7) use $R$ as both continuation caps. The upper-domain test gives $r\le r_*(\bar x)+250\Delta$. Repeating sections~\ref{part9}--\ref{part10} gives
+\[
+ Y-f(X)\le E-\left(\frac{1-\eta/4}{d}-m_*\right)\Delta
+              +m_*R\frac{\gamma}{1-\gamma}+R\frac{\alpha}{1-\alpha}.
+\]
+Here $dm_*<1-\eta/4$. Both penalties still strictly absorb the errors. At positive maximum excess the curved labels require a contact with the same excess on the affine region. Every possible maximizing label there lies strictly above $A$. But it requires a child of mean $A$ entirely among such maximizers. This again proves the upper bound.
+
+At exact contact, the earlier small-discount bound on the anchor no longer suffices. A regular anchor gives $(1-d)Z(A)+d(u,v)$ where $v\le f(u)$. Every tangent strictly inside the curved part strictly exceeds $f(A)$ at $A$. The positive weight of the anchor therefore precludes contact there.
+
+All nonopening regular rows contribute at most $(A+5h)-d A+\eta/2000<0.31\eta$. Safe and the anchor do too. Thus a supremum argument gives at most $0.31$ without the opening and $3/4$ in general. The remaining proof is unchanged.\eop
+
+
+\section{Scope and related work}\label{part21}
+
+The players know the entire stage game. They can use strategies of arbitrary computational complexity. At the moment of choice each knows only the distribution of the opponent's move. Once chosen, both actions are revealed. The large table and exact indifferences do real work. Public lotteries are harmless for the impossibility and unnecessary for the high outcome.
+
+\midtitle{Which parts deserve the closest review?}
+The probability of a test in an unintended equilibrium cannot just be set to zero. Sections~\ref{part9}--\ref{part11} bound its effect, including the case of simultaneous tests. The upper estimate has unit coefficient on the maximum excess. The positive mass on the auxiliary requests, including the anchor reached through the linear part, eliminates that excess. At the opening, two special claims then reject even an arbitrarily close substitute for exact contact.
+
+An internal check identified a loading cutoff one step off in an earlier draft. The formula in Section~\ref{part13} now selects exactly $n$ increments, including immediate exit at zero. A separate reader flagged the need for the supporting-line exclusion at high discounts in Section~\ref{part20}.
+
+\midtitle{Related questions}
+The earlier perfect-monitoring paper in this program uses many players with binary actions. The earlier two-player construction uses hidden actions and controlled public signal distributions. Here just two players' ordinary mixed actions supply all the required links. The counter representation in Section~\ref{part12} is adapted from the hidden-action proof.
+
+\source{https://arxiv.org/pdf/1109.4017\#page=32}{Ummels and Wojtczak} give undecidability results in stochastic multiplayer games with winning objectives. \source{https://arxiv.org/pdf/1002.1718\#page=15}{Burkov and Chaib-draa} allow approximate equilibrium incentives. The target here is numerical payoff accuracy at exact equilibrium in one repeated game. No reduction to pure paths on a turn-based graph is claimed.
+
+
+
+
+\section{Computability of strategies at high payoffs}\label{part22}
+
+\thm{Theorem 4.}
+One fixed rational table has maximum first payoff $13/20$. In every exact Nash equilibrium giving player 1 more than $3/5$, even with public draws, the set of finite \emph{row strings alone} of strictly positive probability is not computably enumerable. One high equilibrium nevertheless has rational action probabilities at each finite history and uses no public lottery.
+
+Here is the distinction. An algorithm predicting every prefix probability to arbitrary accuracy could list the positive ones. A pair of procedures reading common or independent fair bits and terminating almost surely at each move would also give an enumerable support. Enumerate all finite terminating computations with their finite bit witnesses. A positive-probability prefix has such a witness, and each witness has positive probability.
+
+\midtitle{Proof}
+Number all programs. Accept a binary string of length $k$ if for each $i<k$ its bit $i$ differs from the bit output of program $i$ on input $i$ whenever that program gives a bit within $k$ steps. This is a decidable prefix-closed tree. An infinite path exists by opposing every eventual bit. No computable path exists, by considering the index of a program computing its own path's bits.
+
+Make a machine choose a bit, check the entire prefix by this bounded test and repeat until rejection. Use two distinct jump labels for a choice. Omit the halt label. Fix the input at zero. Any infinite accepted branch gives a closed collection of requests, so the rational probabilities in Section~\ref{part8} supply the high equilibrium.
+
+Any equilibrium above $3/5$ must start with positive probability on the opening. Its row requesting loading then has positive probability. After this row, every possible label at the required contact uses a next-step row with positive probability. The row name identifies that label and request. Given an enumeration of positive row strings, wait for any extension by a permitted next-step row and take it. Repeat, omitting returns, checks and auxiliary branches. Each search ends. The recovered computation must pass every test and emits infinitely many bits, a contradiction.\eop
+
+\sm{\source{https://researchprofiles.ku.dk/en/publications/discounted-repeated-games-having-computable-strategies-with-no-co/}{Dargaj and Simonsen} study a computable strategy without a computable best response. Here a payoff threshold excludes computably enumerable observations under every equilibrium clearing it.}
+
+\section*{Verification and contributions}
+OpenAI Codex developed the construction, proofs and code. The accompanying program generates a rational game and an agreement with twelve instructions. A separate verifier recomputes the payoffs and tests every unilateral action after each instruction. Lean verifies selected inequalities and identities used in the construction. The reduction from computation to equilibrium payoffs is a written proof.
+
+\section*{References}
+\entry{Abreu, Dilip, and Yuliy Sannikov (2014). \href{https://doi.org/10.3982/TE1302}{An algorithm for two-player repeated games with perfect monitoring}. \emph{Theoretical Economics} 9, 313--338.}
+\entry{Basu, Saugata, Richard Pollack, and Marie-Fran\c{c}oise Roy (1996). \href{https://projects.csail.mit.edu/jacm/References/basupr1996\%3A1002.html}{On the combinatorial and algebraic complexity of quantifier elimination}. \emph{Journal of the ACM} 43(6), 1002--1045.}
+\entry{Berg, Kimmo (2019). \href{https://doi.org/10.1016/j.dam.2018.11.009}{Set-valued games and mixed-strategy equilibria in discounted supergames}. \emph{Discrete Applied Mathematics} 255, 1--14.}
+\entry{Berg, Kimmo, and Gijs Schoenmakers (2017). \href{https://doi.org/10.3390/g8040047}{Construction of subgame-perfect mixed-strategy equilibria in repeated games}. \emph{Games} 8(4), 47.}
+\entry{Burkov, Andriy, and Brahim Chaib-draa (2010). \href{https://arxiv.org/abs/1002.1718}{An approximate subgame-perfect equilibrium computation technique for repeated games}. arXiv:1002.1718.}
+\entry{Dargaj, J., and J. G. Simonsen (2022). \href{https://doi.org/10.1145/3505585}{Discounted repeated games having computable strategies with no computable best response under subgame-perfect equilibria}. \emph{ACM Transactions on Economics and Computation} 10(1), article 3.}
+\entry{Erickson, Jeff. \href{https://jeffe.cs.illinois.edu/teaching/algorithms/models/08-universal.pdf}{Universal models}. \emph{Models of Computation}, Lecture 8.}
+\entry{Ummels, Michael, and Dominik Wojtczak (2011). \href{https://arxiv.org/abs/1109.4017}{The complexity of Nash equilibria in stochastic multiplayer games}. \emph{Logical Methods in Computer Science} 7(3).}
+\end{document}

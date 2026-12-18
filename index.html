@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Four research preprints on saving, online selection, partial commitment and coding theory, with worked examples and proof files.">
+<meta name="description" content="Six research preprints on self-government, repeated games, online selection and coding theory, with worked examples and proof files.">
 <title>The Economics of Self-Governance</title>
 <link rel="stylesheet" href="web/style.css">
 <script defer src="web/examples.js"></script>
@@ -14,8 +14,8 @@
 <section class="opening">
 <div><span class="kicker">Research preprints · December 2026</span>
 <h1>The Economics of <em>Self-Governance</em></h1>
-<p>How much would you save today if you couldn’t tell tomorrow’s self what to do? What would you pay to take a choice away from yourself? Two papers study these questions. Two others address problems in mathematics that grew out of the same research program.</p>
-<a class="primary" href="#papers">Read the four papers ↓</a>
+<p>How much would you save today if you couldn’t tell tomorrow’s self what to do? What would you pay to take a choice away from yourself? Three papers study how people make agreements with themselves. Three more explore the mathematics of choosing, cooperating and correcting errors.</p>
+<a class="primary" href="#papers">Read the six papers ↓</a>
 </div>
 <div class="illustration">
 <span class="kicker">A saving decision</span><h2>What difference does $1 make?</h2>
@@ -26,7 +26,7 @@
 <p id="difference">Leaving $100 wins. Giving up $2.25 hurts less as your budget grows, and the future benefit stays the same.</p>
 <a href="#saving">Why this changes the argument →</a>
 </div></section>
-<section id="papers"><div class="bar"><h2>Four papers</h2><span class="kicker">Theory · Proofs · Worked examples</span></div>
+<section id="papers"><div class="bar"><h2>Six papers</h2><span class="kicker">Theory · Proofs · Worked examples</span></div>
 <article id="saving">
 <a class="cover" href="papers/saving.pdf"><img src="preview/saving.png" width="949" height="1228" alt="First page of the saving preprint"></a>
 <div><span class="kicker">01 · Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
@@ -58,9 +58,27 @@
 <p>With eleven positions and five letters the minimum is <strong>28,800 words</strong> across both lists. The general lower bound matches the <a href="https://arxiv.org/abs/1912.09089">known construction</a> and addresses <a href="https://arxiv.org/pdf/2102.11142#page=17">Problem 4 in the survey preprint</a>.</p>
 <p class="scope"><strong>Proof scope.</strong> Lean checks admissible lengths, the lower bound and the construction. The argument classifying all minimizers is written separately.</p>
 <div class="actions"><a class="paper" href="papers/bitrades.pdf">Read paper · 9 pp.</a><a href="evidence/bitrades/README.md" data-source>Proof files ↗</a></div></div>
+</article>
+<article id="vice">
+<a class="cover" href="papers/vice.pdf"><img src="preview/vice.png" width="949" height="1228" alt="First page of The Last Vice"></a>
+<div><span class="kicker">05 · The divided self</span><h3>The Last Vice</h3>
+<p>You promise yourself Monday morning off if you delete the games on your phone this Sunday. Come Monday, what makes you keep that promise?</p>
+<p>Keeping a costly way to reinstall the games can give you a reason to honor the deal. If the restriction is impossible to undo, you may never agree to it in the first place.</p>
+<div class="mini"><label for="help">A friend can guarantee one reward</label><select id="help"><option value="0">No outside help</option><option value="1">Guarantee the first reward</option><option value="2" selected>Guarantee the last reward</option></select>
+<div class="row"><span>Games left by week</span><b id="gamesLeft">8 → 4 → 2 → 1 → 0</b></div><p id="how">The final reward makes the earlier promises worth keeping.</p></div>
+<p class="scope"><strong>Evidence.</strong> The eight-game example is checked with exact arithmetic. The general payment condition and reopening bounds have written proofs.</p>
+<div class="actions"><a class="paper" href="papers/vice.pdf">Read paper · 8 pp.</a><a href="papers/vice.pdf#page=4">Eight games</a><a href="evidence/vice/README.md" data-source>Calculations ↗</a></div></div>
+</article>
+<article id="games">
+<a class="cover" href="papers/games.pdf"><img src="preview/games.png" width="949" height="1228" alt="First page of the repeated-games paper"></a>
+<div><span class="kicker">06 · Game theory</span><h3>Computing Optimal Equilibrium Payoffs in Two-Player Repeated Games</h3>
+<p>Two partners can see every move once it happens. They even know how badly each could be punished. Can an algorithm tell them how much the best agreement is worth?</p>
+<p>In the paper’s construction, a payoff of 0.65 is possible if a program runs forever. If it stops, the best payoff is at most 0.60. A reliable estimate within 0.02 would decide the halting problem.</p>
+<p class="scope"><strong>Evidence.</strong> The result uses large action sets and exact incentives. Lean checks parts of the argument. The numerical verifier checks a 12-instruction agreement directly from a rational payoff table.</p>
+<div class="actions"><a class="paper" href="papers/games.pdf">Read paper · 18 pp.</a><a href="papers/games.pdf#page=2">Theorems 1–2</a><a href="evidence/games/README.md" data-source>Verifier ↗</a></div></div>
 </article></section>
 <section id="evidence"><span class="kicker">About the research</span><h2>What was checked?</h2>
-<p>The examples use constructed values. Each paper states its assumptions, proof and remaining limits. Formal proofs certify specific mathematical claims. The match to prior literature, originality and relevance to human behavior require separate judgment.</p>
+<p>Each paper links to its proof files or worked examples. The reproduction guide identifies the precise mathematical claims checked in Lean and the calculations you can run locally.</p>
 <p><a href="https://x.com/kbitterpill">@kbitterpill</a> directed the research. GPT‑6.3 Astra, Claude and Gemini contributed across the program, including model development, proof writing, code and internal criticism. The anonymous preprints document paper-specific contributions. They have not undergone external peer review.</p>
 <div class="actions"><a href="EVIDENCE.md" data-source>Reproduction guide ↗</a><a href="README.md" data-source>Research repository ↗</a><a href="#top">Back to top ↑</a></div></section>
 </main>

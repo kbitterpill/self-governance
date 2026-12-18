@@ -6,6 +6,7 @@ from urllib.parse import unquote
 import re
 import sys
 import subprocess
+import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -57,4 +58,12 @@ if __name__=='__main__':
     run('evidence/restrictions/safe_deletions.py',expected='net forecast 6/5 net actual -21/5')
     run('evidence/restrictions/sale_certificate.py',expected='13/28')
     run('evidence/bitrades/bitrade_checks.py','--full',expected='5 2 closed words per side 14400')
+    run('evidence/vice/certificate.py',expected='29.744')
+    run('evidence/games/checks/verify_game.py',expected='gain 3/699700')
+    run('evidence/games/checks/any_discount.py')
+    with tempfile.TemporaryDirectory() as directory:
+        rebuilt=Path(directory)/'table.json'
+        run('evidence/games/checks/compile_game.py','--export',str(rebuilt))
+        if rebuilt.read_bytes() != (ROOT/'evidence/games/checks/two-people.json').read_bytes():
+            raise ValueError('Regenerated game differs from the included table')
     print('Release files and examples agree. Lean replay is separate. See EVIDENCE.md.')

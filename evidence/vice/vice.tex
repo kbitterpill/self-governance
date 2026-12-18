@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{The Last Vice}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+A person may want to surrender a temptation in return for a future reward. Once the temptation is gone, the reward can lose its enforcement mechanism. We model self-control as a repeated exchange between a planner who controls rewards and a doer who controls consumption. We characterize the sequences of concessions that can be sustained when the two sides discount the future differently. With finitely many irreversible concessions, a guarantee on the last payment can induce cooperation from the start. With a reversible restriction, permanent abstinence is sustainable over an explicit interval of reopening costs. Above the upper endpoint no agreement induces the doer to adopt the restriction. We also characterize when a divisible habit is reduced gradually and when consumption stops immediately.
+\meta{self-control, commitment, relational contracts, renegotiation}{JEL classification: D91, C73, D86}
+\end{abstract}
+
+\section{Introduction}
+
+Consider a person deciding whether to delete a game from a phone. The decision takes place on Sunday evening. In return for deleting the game the person plans to take Monday morning off. By Monday the lost progress is gone, irrespective of how the morning is spent. Why honor the promised break?
+
+If the game can be reinstalled, breaking the promise can have a consequence. The person may be able to make an agreement that would fail under permanent deletion. In equilibrium the game stays off the phone. The option to reinstall it matters precisely because it would be used after a broken promise.
+
+The mechanism differs from the familiar benefit of retaining flexibility in case circumstances change. The example has no uncertainty about future tastes. What matters is the order in which the parties act. The party surrendering a valuable option must move before the party delivering compensation. A fully effective restriction can remove the only reason to compensate.
+
+We study three ways to sustain the exchange. The first is to leave an additional concession for a later date. The second is to guarantee a final reward externally. The third is to permit costly reversal. We obtain an exact interval of viable reversal costs for an indivisible habit. Making reversal progressively harder first reduces the cost of cooperation, then leaves that cost unchanged, and eventually destroys the agreement.
+
+\paragraph{Related work.}
+Lockwood and Thomas (2002) show how irreversibility limits cooperation and how reversal can restore punishment. Pitchford and Snyder (2004) and Martin and Schlag (2020) study the incentives created by dividing a project into steps. Koch et al.\ (2014) study self-rewards, and Laibson (2015) asks why demand for commitment can be low. Our contribution is to price the remaining exchange when control alternates between parties with different discount factors. This yields a condition on the entire schedule of concessions, a comparison of where to guarantee payment, and bounds on the cost of recovering a surrendered option.
+
+\section{The exchange}
+
+Time is discrete. The planner discounts next week by $D$ and the doer by $d$, with $0<d<D<1$. Utilities are unnormalized discounted sums. Each week the planner first chooses a nonnegative reward. A unit of reward costs the planner one and is worth one to the doer. The doer then acts. All actions and public randomizations are observed. We ask which plans occur in subgame-perfect equilibrium. We permit indifference, bounded flow payoffs and a reward capacity large enough to cover the transfers constructed below.
+
+The two players can represent competing interests of one person if control alternates as specified. A reward is an activity, such as taking time off, whose allocation the planner controls. There is no outside enforcer except in the explicitly guaranteed comparisons.
+
+\begin{proposition}[The last concession]\label{prop:last}
+Suppose that after a particular concession no subsequent action of the doer affects the planner's payoff. Suppose the doer can secure strictly more by refusing the concession than it can receive under any optimal continuation of the planner following it. The concession is never made in equilibrium.
+\end{proposition}
+\begin{proof}
+The planner can attain its preferred continuation without the doer's cooperation. The doer therefore strictly prefers its refusal guarantee to the outcome following the concession.
+\end{proof}
+
+If compensation is strictly costly and there is no other business between the two sides, the optimal compensation after the last concession is zero. The conclusion does not require the doer to foresee a particular deviation. It only requires a strict comparison with the best continuation available after it gives up its influence.
+
+\subsection{Pricing the remaining exchange}
+
+A concession at date $t$ has price $p_t\ge0$ and value $h_t\ge0$, both expressed in next-morning units. Its cost to the doer is $d p_t$ today and its benefit to the planner is $D h_t$. Permanent changes are valued at the discounted value of the future flow they remove. This accounting assigns the effect of a permanent change to the date it occurs, so that the same change is never booked twice.
+
+At every history the doer can refuse all remaining concessions. The planner can refuse all remaining payments. Taking the continuation without concessions or payments as the baseline, each player can guarantee zero. Deviations are publicly observed. Among the doer's current actions, refusing concessions maximizes its payoff in the absence of further cooperation. The future menu can depend on past actions. For the following result the prescribed concessions satisfy $h_t\ge p_t$. Write $\mathbb E_t$ for expectation conditional on the information available at the time the concession is to be made, including its realized size.
+
+\begin{theorem}[Continuation surplus]\label{thm:exchange}
+A bounded plan of concessions can be implemented if and only if at every prescribed history
+\begin{equation}\label{eq:surplus}
+ p_t\ \le\ \mathbb E_t\sum_{j=1}^{\infty}D^j(h_{t+j}-p_{t+j}).
+\end{equation}
+The planner can receive all the surplus at entry. The necessity argument also holds for plans containing concessions with $h_t<p_t$.
+\end{theorem}
+\begin{proof}
+Let $W_t$ and $P_t$ be the two continuation gains at the start of the week, before payment, for the doer and planner respectively. Write $G_t=W_t+P_t$. Both gains are nonnegative. An evening concession requires $\mathbb E_t W_{t+1}\ge p_t$. Otherwise refusal and no further exchange is better.
+
+Let $\mathbb E_t^0$ denote expectation at the preceding morning. Since the reward cancels in the sum, the accounting identity and the incentive condition give
+\begin{align*}
+G_t&=\mathbb E_t^0\left[D h_t-d p_t+D G_{t+1}-(D-d)W_{t+1}\right]\\
+   &\le \mathbb E_t^0\left[D(h_t-p_t)+D G_{t+1}\right].
+\end{align*}
+Iterate from tomorrow, using boundedness to discard the discounted remainder. Since $W_{t+1}\le G_{t+1}$, this proves necessity.
+
+For sufficiency, let $S_{t+1}$ be the conditional value at the next morning of the remaining net concessions, including that week's action, in planner units. Explicitly,
+\[
+ S_{t+1}=\mathbb E_{t+1}^0\sum_{j=1}^{\infty}D^j(h_{t+j}-p_{t+j}).
+\]
+It is nonnegative. Choose the next payment to be $p_t S_{t+1}/\mathbb E_t S_{t+1}$ when the denominator is positive, and zero otherwise. Its conditional expectation is $p_t$ and it never exceeds $S_{t+1}$. This permits payment to depend on news received overnight.
+
+After any deviation, revert to refusal and zero rewards. By construction every evening's expected compensation exactly covers the doer's cost. Conditional on the morning information, following the plan is worth $S_{t+1}$ to the planner before subtracting the payment due. Neither player gains by deviating. No initial payment is required.
+\end{proof}
+
+For a finite stock of strictly costly concessions and no other exchange, take the least positive stock from which a concession can ever be made. After it is made no further concession is possible in equilibrium. Equation~\eqref{eq:surplus} rules it out. This argument permits arbitrary waiting between concessions.
+
+\section{Where a guarantee matters}
+
+Consider identical concessions of price $p$ and value $h>p$. If one unit is due each week, a binding guarantee for the last payment supports the entire sequence whenever $p\le D(h-p)$. The penultimate unit is the hardest one to support. After a guarantee for the first payment alone the remaining finite exchange unravels.
+
+Now let a concession be followed by another one with independent probability $\lambda$. Otherwise the opportunity ends. Conditional on a current concession, the future surplus from taking every opportunity is
+\[
+ (h-p)\frac{D\lambda}{1-D\lambda}.
+\]
+Thus every concession is feasible if and only if $\lambda\ge p/(Dh)$. Below this threshold even the full potential stream supplies too little surplus for one concession. The uncertainty must be resolved after the current concession; the next payment may depend on whether another opportunity arrives.
+
+\subsection{Eight games}
+
+Each game left on the phone gives the doer one point per week and costs the planner $\chi=1.25$. Let $D=0.8$ and $d=0.6$. Deletion takes effect next week, so each game has price $\beta=1/(1-d)=2.5$ and value $B=\chi/(1-D)=6.25$. These units measure the two people's respective discounted payoffs.
+
+If the last reward is guaranteed, four games can be deleted at the end of the first week, followed by two, one and one. The first payment of ten is credible because
+\[
+ (B-\beta)(2D+D^2+D^3)=10.32.
+\]
+The next two comparisons are $5.40\ge5$ and $3\ge2.5$. The guaranteed last payment is funded by the planner. Table~\ref{tab:eight} compares the resulting plans.
+\begin{table}[htb]
+\centering
+\caption{Payment guarantees and the cost of eight games}\label{tab:eight}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Arrangement & Games remaining by week & Planner's cost\\
+\midrule
+No guarantee, irreversible deletion & $8,8,8,8,8$ & 50\\
+First reward guaranteed & $8,7,7,7,7$ & 47\\
+Last reward guaranteed & $8,4,2,1,0$ & 29.744\\
+Reinstallation at cost 1.5 per game & $8,0,0,0,0$ & 26\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize
+The cost is the sum of discounted rewards and lost time. The first column of counts is the initial stock. The last row treats reinstallation of the entire bundle as one decision. The next section derives its cost.
+\end{minipage}
+\end{table}
+
+\section{A reversible restriction}
+
+There are two states. In state $H$ the doer may consume one unit this evening and then decide whether to retain the option for next week. Consumption yields one and costs the planner $\chi$. In state $N$ the option is absent. The doer can pay effort $c\ge0$ this evening to recover it next week. Reopening gives no current consumption. The planner controls rewards in both states as before.
+
+Write $\beta=1/(1-d)$ and $B=\chi/(1-D)$. Assume $1<\chi\le D/d$ and $\beta<DB$. Define
+\[
+ c_L=\max\left\{0,\frac{d(1-D\chi)}{D-d}\right\},\qquad
+ c_H=d\bigl[\beta+D(B-\beta)\bigr].
+\]
+\begin{theorem}[Reopening costs]\label{thm:lock}
+An equilibrium in which the option is surrendered in the first week and never recovered exists exactly for $c_L\le c\le c_H$. The smallest planner cost starting in state $H$ among these agreements is
+\begin{equation}\label{eq:cost}
+ \chi +D\beta+\frac{D(D-d)}{d(1-D)}\max\{0,d\beta-c\}.
+\end{equation}
+Outside this interval every equilibrium starting in $H$ has full consumption every week and zero rewards.
+\end{theorem}
+\begin{proof}
+Use absolute payoffs. Let $W$ be the doer's value and $C$ the planner's cost at a morning history. In state $H$ the doer can ensure $\beta$ by consuming forever, and the planner can bound its cost by $B$ by paying nothing. In state $N$, $W\ge v=\max\{0,d\beta-c\}$ and $C\le DB$.
+
+A morning transfer leaves $C-W$ unchanged. This difference is nonnegative since $D>d$, all rewards are nonnegative, the consumption cost exceeds one and any reopening effort is borne by the doer. If the doer consumes tonight, next week's promise $W'$ must be at least $\beta$ in conditional expectation. The current contribution to $C-W$, including $(D-d)W'$ but excluding $D(C'-W')$, is at least $\chi-1+(D-d)\beta$. With abstention the required continuation is at least $\beta/d$. The resulting lower bound $(D-d)\beta/d$ is weakly larger because $\chi\le D/d$. Hence
+\[
+ W\le B-\chi+1-(D-d)\beta=\beta+D(B-\beta)
+ \quad\text{in state }H.
+\]
+If $c>c_H$, reopening can never be worthwhile. Without reopening the planner has no reason to compensate a final surrender.
+
+In $N$ a decision to remain inactive requires a continuation value at least $v/d$. The contribution to $C-W$ is then at least $(D-d)v/d$. The same bound holds during reopening and in $H$, since $v/d\le\beta$. Iteration gives
+\[
+ C-W\ge K=\frac{(D-d)v}{d(1-D)}.
+\]
+Surrender requires $\mathbb E W'\ge\beta$, while the planner can guarantee $C'\le DB$ in $N$. Thus $\beta+K\le DB$, equivalent to $c\ge c_L$ for $c\ge0$. The same bounds give a minimum current cost of $\chi+D(\beta+K)$ after consumption. Giving up consumption too would require $W'\ge\beta/d$ and cost at least $D(\beta/d+K)$, no less under $\chi\le D/d$.
+
+To attain the bound, consume once and surrender. Pay $\beta-v$ the following morning, then $v(1-d)/d$ each week starting one morning later. This gives the doer $\beta$ at the first morning in $N$ and continuation value $v$ after each payment there. The planner's total cost that first morning is $\beta+K$. A deviation by the doer ends all payments.
+
+If the planner withholds a reward in $N$, the doer reopens. For $c\le d\beta$ it can simply consume forever. For $c>d\beta$, promise it a premium $D(B-\beta)$ at the first morning back in $H$, followed by the original surrender plan. The premium makes the planner's cost in $H$ exactly $B$, and gives the doer $\beta+D(B-\beta)$. Reopening is therefore credible up to $c_H$. If the planner refuses the premium, the doer consumes forever. If the doer declines to reopen after nonpayment, all future rewards cease. Refusing payment costs the planner $DB$ in $N$, which covers the largest prescribed payment stream. These continuation choices establish the incentive conditions.
+
+Finally, if surrender is impossible the doer stays in $H$. Iterating the bound on $C-W$ there gives $C-W\ge B-\beta$. Since $C\le B$ and $W\ge\beta$, equality holds at every history. A positive reward would let the doer keep the reward and consume forever, contradicting $W=\beta$. Without rewards the doer consumes fully.
+\end{proof}
+
+In the example $c_L=0$, $d\beta=1.5$ and $c_H=3.3$. The least cost across eight games falls from 42 to 26 as the cost per game rises from zero to 1.5. It remains 26 through 3.3. Immediately above 3.3 the planner's cost is 50. At the upper endpoint reopening is a credible response to nonpayment even though it never occurs on the intended path.
+
+\section{Irreversible reductions and immediate restraint}
+
+Return to irreversible reductions. Let $m$ denote the available quantity. The doer may abstain from a fraction $r$ tonight and remove a fraction $s$ of the available quantity from tomorrow onward, where $0\le r,s\le1$. These are distinct choices. A unit retained for tomorrow can be left unused tonight. Per unit currently available, the price and value of the combined concession are
+\[
+ p=r/d+\beta s,\qquad h=\chi r/D+Bs .
+\]
+When there is a smallest unit, consumption and removal are restricted to integer multiples of it. We allow any $\chi>1$ in this section.
+
+\begin{theorem}[Gradual reduction and immediate restraint]\label{thm:cut}
+With a finite integer stock and $\chi<1/d$, every equilibrium has full consumption and no rewards. With $\chi\ge1/d$, abstention can be sustained indefinitely, but the last unit is never surrendered.
+
+For a divisible stock, put $\theta_0=\beta/(DB)$.
+\begin{enumerate}
+\item If $\chi<1/d$ and $\theta_0\ge1$, no positive concession can be sustained. If $\chi<1/d$ and $\theta_0<1$, an optimal plan for the planner consumes the available quantity and leaves fraction $\theta_0$ for the next period. No agreement reduces the available quantity more quickly.
+\item If $\chi\ge1/d$, an optimal plan abstains immediately and leaves fraction $\theta$ each period, where $\theta$ is the smaller root of
+\[
+ D\theta^2-(1+d\rho)\theta+\rho=0,\qquad
+ \rho=\frac{1-D}{\chi d(1-d)}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At any fixed positive quantity, refraining from one unit every period satisfies~\eqref{eq:surplus} exactly when
+\[
+ 1/d\le \frac{D}{1-D}(\chi/D-1/d),
+\]
+or $\chi\ge1/d$. To prove necessity for any positive restraint when no more reductions are possible, let $R$ be the supremum of the amounts forgone at that stock across histories. If $\chi<D/d$, any positive restraint has negative net value in the surplus bound, so it cannot be sustained. Otherwise~\eqref{eq:surplus} implies $R/d\le(\chi-D/d)R/(1-D)$. A positive $R$ requires $\chi\ge1/d$. For a finite stock, apply this argument at the smallest stock that can be reached by a reduction. If $\chi<1/d$, nothing then backs the promised payment for that reduction. This excludes every reduction. For any $\chi$, eliminating the final unit precludes further concessions altogether.
+
+For the divisible case let $\pi$ be the supremum of the sum of gains per unit relative to perpetual full consumption, and write $y=\pi+\beta$. All options and incentive constraints scale with the stock. The upper bound $\pi\le B-\beta$ follows because each consumed unit costs the planner more than it gives the doer and the planner discounts less. For a current prescription $(r,s)$, the argument of Theorem~\ref{thm:exchange} gives an upper bound on the sum of gains and a necessary incentive constraint,
+\begin{align}
+ \pi &\le \sup_{r,s}\left\{(\chi-D/d)r+D(B-\beta)s+D\pi(1-s)\right\},\label{eq:upper}\\
+ r/d+\beta s &\le \pi(1-s). \label{eq:ic}
+\end{align}
+Here the supremum in~\eqref{eq:upper} is over $[0,1]^2$ subject to~\eqref{eq:ic}. These bounds hold conditional on any public draw. Hence a lottery cannot raise the upper bound.
+
+The expression is weakly increasing in $s$. Substitute $1-s=(\beta+r/d)/y$ and maximize the resulting affine function over $0\le r\le\min\{1,d\pi\}$. At least one endpoint must support the claimed supremum. At $r=0$, this requires $(y-\beta)(y-DB)\le0$. At $r=1$, feasible for $y\ge\beta/d$, it requires
+\[
+ P(y)=y^2-(B+\beta)y+\beta DB/d\le0 .
+\]
+If $d\pi<1$, the other endpoint is $r=d\pi$, $s=0$, which requires $\pi\le\chi d\pi$.
+
+For $\chi<1/d$, the last case forces $\pi=0$. Both $P(\beta/d)$ and $P(DB)$ are positive. If the quadratic is nonpositive anywhere at or above $\beta/d$, both roots must exceed $\beta/d$. Since their product is $(\beta/d)DB$, both are then below $DB$. Thus $y\le\max\{\beta,DB\}$. If $DB\le\beta$, the incentive constraint precludes any positive concession. Otherwise~\eqref{eq:ic} implies $1-s\ge\beta/y\ge\theta_0$ at every history. Consuming the current stock and leaving exactly this last fraction attains the bound. Pay $\beta$ per unit removed the following morning. Substitution in~\eqref{eq:surplus} gives equality.
+
+For $\chi\ge1/d$, $P(\beta/d)$ and $P(DB)$ are nonpositive. Denote the larger root by $y_+$. The three endpoint comparisons then give $y\le y_+$. Choose $r=1$ and $1-s=\beta/(dy_+)$. Substitution in the quadratic gives the smaller root for $\theta$ in the statement. The incentive condition and the upper bound hold with equality. The plan pays the price of each concession the following morning. To verify feasibility directly, the price per unit is $p=1/d+\beta(1-\theta)$ and $h=\chi/D+B(1-\theta)$. The root equation is equivalent to $p=D\theta h$, which gives~\eqref{eq:surplus} with equality. In both constructions the doer receives its outside value, so the planner captures the full gain.
+\end{proof}
+
+With $D=0.8$, $d=0.6$ and $\chi=1.25$, the remaining stock falls by half each week. Increasing $\chi$ to three makes immediate abstention optimal. The stock need not disappear at the same speed as consumption. The unused capacity sustains future rewards.
+
+\section{Implications}
+
+The model separates the incentive to adopt a restriction from the incentive to obey it once adopted. Consider an experiment offering a choice of reopening costs while holding the promised reward fixed. Under voluntary payment, raising the cost past $c_H$ eliminates the agreement. Guaranteeing the reward independently removes the planner's opportunity to default. Comparing those treatments would test whether the option to reverse a restriction helps enforce compensation. A preference for flexible access alone cannot distinguish this mechanism from a demand for insurance against unforeseen needs.
+
+The predicted effect requires the last concession to end the relevant exchange. A person who has a second project, a reputational concern or an independent way to enforce payment can still reward an irreversible step. The final-payment experiment is particularly informative when these alternatives are absent.
+
+\paragraph{Verification and contributions.}
+Claude developed the original model and arguments. Codex prepared the manuscript and checked the constructions. The accompanying programs recompute the examples, compare the reopening bounds with numerical payoff sets and check the divisible cases. The proofs above establish the general claims.
+
+{\small
+\section*{References}
+\entry{Koch, Alexander K., Julia Nafziger, Anton Suvorov, and Jeroen van de Ven (2014). \href{https://doi.org/10.1016/j.euroecorev.2014.03.002}{Self-rewards and personal motivation}. \emph{European Economic Review} 68, 151--167.}
+\entry{Laibson, David (2015). \href{https://doi.org/10.1257/aer.p20151084}{Why don't present-biased agents make commitments?} \emph{American Economic Review} 105(5), 267--272.}
+\entry{Lockwood, Ben, and Jonathan P. Thomas (2002). \href{https://doi.org/10.1111/1467-937X.00208}{Gradualism and irreversibility}. \emph{Review of Economic Studies} 69(2), 339--356.}
+\entry{Martin, Simon, and Karl H. Schlag (2020). \href{https://doi.org/10.1016/j.jet.2020.105092}{Split it up to create incentives: Investment, public goods and crossing the river}. \emph{Journal of Economic Theory} 189, 105092.}
+\entry{Pitchford, Rohan, and Christopher M. Snyder (2004). \href{https://ideas.repec.org/a/eee/jetheo/v114y2004i1p88-103.html}{A solution to the hold-up problem involving gradual investment}. \emph{Journal of Economic Theory} 114(1), 88--103.}
+}
+\end{document}

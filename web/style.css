@@ -13,3 +13,4 @@ article{padding:44px 0;display:grid;grid-template-columns:26% minmax(0,1fr);gap:
 .mini{padding:13px 18px}.mini small{display:block;margin-top:10px}#evidence{padding:54px 0 65px;max-width:790px}#evidence h2{margin-top:11px}
 @media(max-width:820px){.opening{gap:4%}.illustration{padding:18px}.cells b{font-size:21px}.opening>div:first-child p{font-size:16px}}
 @media(max-width:730px){.opening,article{display:block}article{padding:33px 0}.cover{display:none}.opening{padding:27px 0 15px}.illustration{margin-top:29px}.bar{gap:12px}.word{font-size:20px}nav{gap:16px}.kicker{letter-spacing:.95px}h1{font-size:clamp(38px,10.7vw,57px)}h2{font-size:31px}.illustration h2{font-size:26px}.cells b{font-size:20px}.cells div{padding:9px}.actions{gap:13px}.row{font-size:13px}}
+#help{display:block;font:inherit;color:var(--ink);width:100%;border:1px solid #aec7bb;border-radius:5px;margin:11px 0;padding:8px;background:white}#how{margin:6px 0 0}

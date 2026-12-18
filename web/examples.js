@@ -28,3 +28,13 @@ if (location.hostname.endsWith(".github.io")) {
     a.href=file==="README.md"?base:base+"/blob/main/"+file;
   }
 }
+const guarantee = [
+  ["8 → 8 → 8 → 8 → 8","No reward is credible after the last deletion. The whole sequence unravels."],
+  ["8 → 7 → 7 → 7 → 7","One reward is safe. After that, the next promise still lacks a reason to pay."],
+  ["8 → 4 → 2 → 1 → 0","The final reward makes the earlier promises worth keeping."]
+];
+byId("help").onchange=()=>{
+  const [path,reason]=guarantee[Number(byId("help").value)];
+  byId("gamesLeft").textContent=path;
+  byId("how").textContent=reason;
+};

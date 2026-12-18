@@ -1,10 +1,10 @@
 # The Economics of Self-Governance
 
-**[Four working papers](#papers)** · Research by [@kbitterpill](https://x.com/kbitterpill) · December 2026 · [Verification and AI contributions](EVIDENCE.md)
+**[Six working papers](#papers)** · Curated by [@kbitterpill](https://x.com/kbitterpill) · December 2026 · [Verification and AI contributions](EVIDENCE.md)
 
-What makes a promise to yourself credible when your future self can change the plan? Two papers study saving and voluntary restrictions. Two independent papers address mathematical questions in online selection and coding theory.
+What makes a promise to yourself credible when your future self can change the plan? Three papers study saving, temptation and the value of commitment. Three related papers address optimal selection, repeated games and coding theory.
 
-These are research preprints. Each paper has its own proof and source files. The claims of novelty are open to correction. All numerical examples below are constructed.
+Each preprint comes with source files and a guide to the evidence.
 
 ## Papers
 
@@ -14,6 +14,8 @@ These are research preprints. Each paper has its own proof and source files. The
 | When does a buyer lose the most by having to decide on the spot? | [A Uniform Horizon Bound for Multi-Choice Prophet Inequalities](papers/selection.pdf) | [Lean theorem and proof replay](evidence/selection/README.md) |
 | How small can two word lists be if no one-letter test can tell them apart? | [The Size and Structure of Minimum 1-Perfect Bitrades in Hamming Graphs](papers/bitrades.pdf) | [Formal minimum and finite enumeration](evidence/bitrades/README.md) |
 | Can someone benefit from every single restriction they buy and still lose from a bundle? | [The Welfare Effects of Partial Commitment under Forecast Errors](papers/restrictions.pdf) | [Example, bounds and proof scope](evidence/restrictions/README.md) |
+| Why can a reversible restriction help someone quit for good? | [The Last Vice](papers/vice.pdf) | [Payment schedules and reopening costs](evidence/vice/README.md) |
+| Can anyone compute the best agreement when both players see every move? | [Computing Optimal Equilibrium Payoffs in Two-Player Repeated Games](papers/games.pdf) | [Game generator and independent verifier](evidence/games/README.md) |
 
 ## Saving and the extra dollar
 
@@ -50,8 +52,24 @@ One block prevents a loss of ten points. A second can divert the buyer to an alt
 
 Harm from partial commitment is already known. The paper characterizes which forecast errors are safe for every paid restriction a buyer would accept. Four options suffice to exhibit failure when money has a common value. Without that assumption, five can be necessary. [The worked example](papers/restrictions.pdf#page=2) explains the distinction.
 
+## The last vice
+
+You delete a game on Sunday in exchange for Monday morning off. On Monday the game is already gone. What stops you from reneging on the promised break?
+
+If you can reinstall it, you can make breaking the promise costly. In the model, there is a range of reopening costs for which an agreement supports quitting for good. The option to return goes unused. Make the lock too hard to undo and nobody agrees to close it.
+
+An outside guarantee also works. With eight games, guaranteeing the first reward removes one game. Guaranteeing only the last reward can remove all eight. [Table 1](papers/vice.pdf#page=4) gives the schedule. The paper derives the common incentive condition behind both results.
+
+## Computing the best agreement
+
+Imagine two partners who observe every move, know the rules and can randomize privately. Is there an algorithm that always comes within a small tolerance of the best payoff one of them can sustain?
+
+[Theorems 1 and 2](papers/games.pdf#page=2) give a negative answer for general finite action sets. The construction encodes a program in two payments. Distinguishing a value of 0.65 from one at most 0.60 would decide whether the program halts. The incentive constraints must hold exactly.
+
+[Try the finite example](evidence/games/README.md). An independent verifier checks every unilateral move at each of twelve instructions. Two unused payments change whether a deviation pays even though the path itself earns exactly the same amount.
+
 ## Reproduce and challenge the results
 
-Run `python3 -B tools/check.py` with Python 3.10 or later. It uses the standard library and requires no network access. [EVIDENCE.md](EVIDENCE.md) separates numerical checks, written arguments and Lean proofs. Open [index.html](index.html) in a browser from the downloaded repository to try the examples.
+Run `python3 -B tools/check.py` with Python 3.11 or later. It uses the standard library and requires no network access. [EVIDENCE.md](EVIDENCE.md) separates numerical checks, written arguments and Lean proofs. Open [index.html](index.html) in a browser from the downloaded repository to try the examples.
 
-The broader research program used GPT‑6.3 Astra, Claude and Gemini. AI agents developed mathematical arguments, wrote code and text, and challenged one another’s work. The individual manuscripts describe their own contributions. A useful correction identifies a paper, statement, disputed step or missing reference and, where possible, an example that reproduces the issue.
+The research program used GPT‑6.3 Astra, Claude and Gemini. AI agents developed mathematical arguments, wrote code and text, and challenged one another’s work. The individual manuscripts describe their own contributions. A useful correction identifies a paper, statement, disputed step or missing reference and, where possible, an example that reproduces the issue.
