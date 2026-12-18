@@ -1,0 +1,57 @@
+\section{Localization after averaging the time}\label{frequency}
+
+Let $\FS$ be the annihilator in $\EP$ of the group $\Lambda$ of displacements between cuts of label $c$. This set is finite by Lemma~\ref{full}. Choose $r_0>0$ so small that the closed balls of radius $3r_0$ about these frequencies are disjoint and the ball at zero is inside a Euclidean coordinate chart.
+
+For $k$ in this chart set
+\[
+  D_n(k)=\max_{0\le t\le n}|1-\phi_t(k)|,\qquad
+  z_n(k)=-\log\phi_n(k)\quad\text{if }D_n(k)\le1/10 .
+\]
+The logarithm is the principal branch, so $\Re z_n\ge0$. Fix $\delta=1/100$ and put
+\[
+  \cl_n=\{k:|k|\le r_0,\ D_n(k)\le1/10,\ |z_n(k)|\le\delta\}.
+\]
+
+\begin{lemma}\label{localization}
+Let the nonnegative weights $w_{N,t}$ on integer times have mass $O(1)$, support in $[aN,bN]$ for fixed $0<a<b<\infty$, and $\sum_t|w_{N,t+1}-w_{N,t}|=O(1/N)$, extending by zero. Take fixed $f\in L^1(\nu)$ and bounded $g$. For every $\epsilon>0$ there is a fixed positive integer $l$ so that at all large $N=4^j$
+\begin{equation}\label{loc}
+  \left|\sum_t w_{N,t}\E[f(X)\ee^{\ii k\cdot X_t}g(\theta^t X)]\right|
+            \le\epsilon\quad\text{outside }\FS+\cl_{N/4^l}.
+\end{equation}
+Also $\sup_{k\in\cl_n}|k|\to0$.
+\end{lemma}
+\begin{proof}
+Truncate $f$ so that the error is at most $\epsilon/4$ uniformly in $N,k$, and use $f$ for the truncated test. Fix $l$ before extracting a subsequence. The constant $C$ in the shift estimate below depends only on the bounds on the tests and weights and the period $p$ in \eqref{ftests}. Choose $l$ so that $2C4^{-l}/\epsilon<\delta/4$.
+
+If \eqref{loc} fails for arbitrarily large $N$, choose frequencies $k_N$ outside the indicated sets that violate the bound. The truncated sums have modulus at least $3\epsilon/4$. Pass to a subsequence with $k_N\to k_*$. We first show $k_*\in\FS$. Along a further subsequence take a weak-star limit in $L^\infty(\nu)$,
+\[
+             h(X)=\lim\sum_t w_{N,t}
+                                      \ee^{\ii k_N\cdot X_t}g(\theta^tX).
+\]
+The predual is separable so sequential extraction suffices. We have $h\ne0$ by testing against $f$. This function belongs to the position tail $\Tr_+$. For a cylinder $g$ this follows by measurability in each sufficiently late position field. For general $g$ approximate by bounded cylinders in $L^1$, which gives arbitrarily small uniform error against bounded tests by stationarity. Reindexing the sum by any fixed $u\ge1$ costs $O(u/N)$ by the weight variation. This gives
+\[
+                      h(X)=\ee^{\ii k_*\cdot X_u}h(\theta^u X).
+\]
+Ergodicity makes $|h|$ a positive constant. For fixed $k_*$ the ratio of two unit-modulus solutions is shift invariant, hence constant almost surely. Thus the normalized $h$ is unique up to a constant phase. At any two cuts with label $c$ the values of $h$ agree, so $k_*$ annihilates $\Lambda$. This argument also proves the shrinking of $\cl_n$. Any limiting frequency of points in these sets must be in $\FS$ by taking the uniform average from $n/2$ to $n$ without tests. The only such frequency allowed by $r_0$ is zero.
+
+Write $\vartheta=k_N-k_*$. After normalizing $|h|=1$, the fixed factor $\ee^{\ii k_*\cdot X_t}$ equals $h(X)/h(\theta^t X)$ almost surely. Absorb these bounded functions into the two tests. By \eqref{ftests} the original sum is now within $o(1)$ of
+\[
+               S_N=\sum_t w_{N,t}\phi_t(\vartheta)d_t ,
+\]
+where $d_t$ is periodic with period $p$ and bounded by $\|f\|_\infty\|g\|_\infty$. For any integer $0\le s\le N$ replace $s$ by a multiple $s'$ of $p$ within $p$ steps. The weight variation and \eqref{semigroup} give
+\[
+              |S_N|\,|1-\phi_s(\vartheta)|\le C(s+p)/N+o(1)
+\]
+uniformly in $s$. Indeed shift all indices by $s'$, then replace $\phi_{t+s'}$ by $\phi_t\phi_{s'}$ and use $|\phi_s-\phi_{s'}|\le2p|\vartheta|$. Since $|S_N|\ge\epsilon/2$ for large $N$, our choice of $l$ gives
+\[
+ D_{N/4^l}(\vartheta)\le 2C4^{-l}/\epsilon+o(1)<\delta/2.
+\]
+As $\vartheta\to0$, this implies $\vartheta\in\cl_{N/4^l}$, contradicting the choice of $k_N$.
+\end{proof}
+
+\paragraph{Exponential approximation on each retained set.}
+Uniformly for $k\in\cl_n$ we have, for any fixed $A$,
+\begin{equation}\label{localexp}
+            \phi_t(k)=\exp(-(t/n)z_n(k))+o(1)\qquad (0\le t\le An).
+\end{equation}
+Indeed by \eqref{semigroup} and the shrinking just proved, the negative principal logs up to $n$ are bounded and have additive error $o(1)$ uniformly when the sum of the two times is at most $n$. The values up to $n/m$ are bounded by $C/m+o(1)$ for every fixed integer $m$, by adding $m$ copies. On the grid of multiples of $\lfloor n/m\rfloor$ the logs agree to $o(1)$ with linear interpolation from $0$ to $z_n$, since the final remainder has bounded length $<m$ and $k\to0$. The bound on the shorter intervals fills the gaps on letting $m$ increase. Finally use \eqref{semigroup} finitely many more times to cover any fixed $A$.

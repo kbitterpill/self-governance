@@ -1,0 +1,22 @@
+Part A  the price of self-control
+PASS C_R(m) = R*phi(m/R) equals the brute-force linear program  [6000 cases]
+PASS free up to R*sigma (conclusive evidence), impossible beyond R*TV
+PASS homogeneous: C_{cR}(c m) = c C_R(m)
+PASS a larger stake never raises the cost
+PASS convex in the objection
+PASS a garbled record never lowers the cost
+PASS binary example: objection 1/4, stake 1 costs 1/8
+PASS one-sided record: cost is zero if m <= pR and infinite otherwise (the leverage rule)
+
+Part B  the reduced form over menus
+PASS menu value = max_a [ v(a) - C_R(max w - w(a)) ]  [800 random menus]
+PASS large stake: identical to Gul-Pesendorfer with temptation utility w/(L-1), choices included  [787 menus]
+
+Part C  converse
+PASS 300 piecewise-linear curves reproduced by the constructed record
+
+Part D  several temptations
+PASS exclusive telltale deviations, ample stake: cost = sum_b m_b/(L_b - 1)
+PASS independent simultaneous decisions, ample stake: cost = max_u m_u/(L_u - 1)
+PASS with a finite stake: joint cost >= the larger single cost
+PASS with a finite stake: joint cost <= sum of single costs at half the stake each

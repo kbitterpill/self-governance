@@ -1,0 +1,16 @@
+\section{The implication in dimensions above four}
+
+For the same nearest-neighbor models on $\Z^d$, $d\ge4$, $0\le q<1$, define all counts with their weights as in Appendix A. The following are equivalent.
+\begin{enumerate}
+\item $\liminf_n A_n<\infty$.
+\item $\Bb=\sum_x(\sum_n a_n(x))^2<\infty$.
+\item The normalized count tends to a finite positive constant and the diffusively scaled walk has a nonsingular Brownian limit with convergence of all positive absolute moments of its endpoint.
+\end{enumerate}
+The bound $\sup_{0<z<1/\mu}(1-\mu z)\sum_n c_n z^n<\infty$ is equivalent as well. Indeed it gives the first condition by geometric averaging, and bounded $A_n$ implies the bound.
+
+The second condition gives the third by Theorem 1 of~\cite{bubble}. The third gives the first immediately. For the first to imply the second, use Sections 1--17 with the changes in Appendices A--F for $q>0$. The changes for $d>4$ are as follows. Replace $8$ by $2d$ for the number of steps. The displacement entropy bound is $d\log(2n+1)$. The contact switch and the integer direction argument give full rank $d$. In Section 10 the volume multiplier becomes $2^d$ by the spatial change of variables, whereas the time multiplier remains $16$. Thus in its notation
+\[
+ e_{j+1}+g_{j+1}\le 2^{4-d}(1+o(1))e_j,
+   \qquad e_j=N_j^2 W_{N_j},\quad g_j=N_j^2 G_{N_j}.
+\]
+For $d>4$ this proves summability directly without Section 12. The remaining estimates use only this summability, bounded increments and fixed constants. This proves the equivalence. The argument supplies no additional example of a model above four satisfying the bubble condition unconditionally.

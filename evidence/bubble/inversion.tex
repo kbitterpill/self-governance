@@ -1,0 +1,32 @@
+\section{Fourier inversion with the two ends observed}\label{fourier}
+
+Write $\delta(k)=\operatorname{dist}(k,\sym)$ on the torus.
+
+\begin{lemma}\label{decay}
+Fix an integer $r$. For every sequence $k_n$ with $\delta(k_n)\sqrt n\to\infty$,
+\[
+   \sup_{|f|\le1}\left|\E_{P_n} f\ee^{\ii k_n\cdot X_n}\right|\to0,
+\]
+where $f$ can be any function of the first and last $r$ increments.
+\end{lemma}
+\begin{proof}
+First work in a central block under $\nu$, with fixed tests on its two ends. Pass to a subsequence with $k_n\to k$. If $k\notin\sym$, apply Lemma~\ref{frequency}. If $k\in\sym$ remove its deterministic phase, so we may assume $k=0$. Take $b_n=\lfloor |k_n|^{-2}\rfloor$. Then $b_n\to\infty$, $b_n=o(n)$ and $|k_n|\sqrt{b_n}\to1$. The stationary Brownian limit from Section~\ref{motion} and positive definiteness give
+\[
+       \left|\E_\nu\ee^{\ii k_n\cdot X_{b_n}}\right|
+                             \le \theta<1
+\]
+for all large $n$. Use $h$ consecutive such blocks with gaps of length $l_n$ tending to infinity so slowly that $l_n|k_n|\to0$. Place them between the initial end test and the remaining increments, with the same gaps at the two ends. Omit the phases on the gaps at a cost $o(1)$ for fixed $h$. The separated lists are independent up to $o(1)$ in variation by Section~\ref{stat}. Thus the limit superior is at most $\theta^h$ for products of two end tests of modulus at most one. Let $h$ grow. A joint test is a bounded sum of such products since the end alphabet is finite at fixed width. The argument is uniform over such tests. It works also when the block length is any fixed fraction of $n$.
+
+To transfer to $P_n$ cut at one third and two thirds, with integer rounding. Retain the interactions up to a fixed width $L$ at the two cuts. The change in the normalized law costs $O(\sum_{j>L} b_j)$ by Lemma~\ref{discard}. Under the truncated law, conditional on the middle increments, the mean of the outside part of the phase times the original end test is a bounded function of the first and last $L$ increments of the middle block. This is true even if some configurations are impossible, by choosing any bounded version on zero-probability atoms. Use this conditional mean with the true middle marginal at the same error cost. Corollary~\ref{centralTV} replaces the marginal by the stationary one in variation. The stationary result gives convergence to zero at fixed $L$. Now let $L$ grow.
+\end{proof}
+
+\begin{lemma}\label{unifatom}
+For $n\ge1$, $\sup_x P_n(X_n=x)\le C n^{-d/2}$.
+\end{lemma}
+\begin{proof}
+Split into three nearly equal pieces and drop all interactions between them for an upper bound. There is no need to keep end windows in this step. The cost in density is at most $K^3$. Put $D_n^*=\max_{1\le j\le n} j^{d/2}\sup_x P_j(X_j=x)$. For each shorter piece of length $m$ the integral of the squared modulus of its transform in normalized torus measure is at most $D_{n-1}^* m^{-d/2}$ by Parseval. In the integral for the product, the balls $\delta(k)\sqrt n\le R$ cost $C R^d n^{-d/2}$. Outside them use two transforms in second norm and the third in supremum norm. By Lemma~\ref{decay} this last bound is arbitrarily small for sufficiently large fixed $R$ and then all large $n$. Thus
+\[
+                n^{d/2}\sup_x P_n(X_n=x)\le C R^d+D_{n-1}^*/2.
+\]
+Induction proves the assertion.
+\end{proof}

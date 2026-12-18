@@ -1,0 +1,27 @@
+\section{A restriction on two spatial sums}\label{second}
+
+For the fixed label $c$ and the words defined above, put
+\[
+ u_n(x)=\mu^{-n}\#\{w\in B_n:\Delta w=x\},\qquad U_N=\sum_{n=0}^N u_n ,
+\]
+\[
+                  E_N=\sum_x U_N(x)^2,\qquad R_N=\sum_x U_N(x)U_N(-x).
+\]
+\begin{proposition}\label{energy}
+If $E_N\to\infty$, then $R_N/E_N\to0$.
+\end{proposition}
+
+\begin{proof}
+Use independent rays $Y^+,Y^-$ under $\alpha_+,\alpha_-$ respectively. Count the pairs of marks at distances $1\le i,j\le N$ at which the positions agree. Call the number ${\cal N}_N$ and denote integration under the finite product measure by $\E_*$. Lemma~\ref{good} implies
+\[
+                    \E_* {\cal N}_N\ge\eta^2(R_N-1).
+\]
+Indeed the chronological segment on the past has displacement $-Y^-_{-j}$. Only the empty admissible word can have displacement zero by strictness. For the second moment, the mass of a specified ray segment of length $i'$ from its root is at most $C\mu^{-i'}$ by Lemma~\ref{weights}. Between successive marks use Lemma~\ref{good}. If two coincidences are at $(i,j)$ and $(i',j')$ with $i\le i'$ and $j\le j'$, their contribution summed over these indices is at most $C R_N^2$, by using the two successive displacements on each arm independently for an upper bound. If $i\le i'$ and $j'\le j$, write the two positions on the future as $Y_i^{+}=x$, $Y_{i'}^+=x+y$. The analogous sum is at most
+\[
+       C\sum_{x,y} U_N(x) U_N(y) U_N(-x-y) U_N(y)
+                                  \le C E_N^2 .
+\]
+Here the two suffixes on the past are read chronologically and Cauchy--Schwarz is applied in $x$. Reversing the order of the coincidences covers all cases, including coincident times by the empty word. Hence $\E_* {\cal N}_N^2\le C' E_N^2$.
+
+By Lemma~\ref{finite}, ${\cal N}_N$ stays finite almost surely even as $N\to\infty$, because both starting labels must equal $c$. Thus ${\cal N}_N/E_N$ tends to zero almost surely and has bounded second moments. Its first moment tends to zero as well. This proves the proposition.
+\end{proof}

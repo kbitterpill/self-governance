@@ -1,0 +1,39 @@
+\section{Words with extensions in both directions}
+
+Fix a label $c$ of positive probability. Let $J(a,b)$ be a density of the true joint law with respect to $\alpha_-\otimes\alpha_+$. Restrict the two factors to label $c$. In the relation $J>0$ remove null pairs so that both label descriptions agree at every finite shift and the resulting past and future both have positive $f,g$ there. Here the removal is from the positive-density relation only, so any removed set has product measure zero. Call the resulting relation $C$. It has strictly positive product measure.
+
+Choose $\eta>0$ so small that the mass of $C$ exceeds $\eta(\|\alpha_+\|+\|\alpha_-\|)$. There are sets $D_-,D_+$ of pasts and futures of label $c$ with
+\begin{align}
+   a\in D_-&\quad\Longrightarrow\quad
+         \alpha_+\{b\in D_+:(a,b)\in C\}\ge\eta,\nonumber\\
+   b\in D_+&\quad\Longrightarrow\quad
+         \alpha_-\{a\in D_-:(a,b)\in C\}\ge\eta,              \label{prune}\\
+    \nu(D)&>0,\qquad D=\{(a,b)\in C:a\in D_-,\ b\in D_+\}.\nonumber
+\end{align}
+Indeed repeatedly delete all points at which the corresponding inequality fails against the current opposite set. The total product measure of pairs of $C$ lost in all deletions is at most $\eta(\|\alpha_+\|+\|\alpha_-\|)$. Take the decreasing intersections and use finiteness. Positive product measure in $C$ implies positive joint measure there.
+
+For a word $w$ put
+\begin{align*}
+ F(w)&=\alpha_+\{b\in D_+: g(wb)>0,\ \lbl_+(wb)=c\},\\
+ G(w)&=\alpha_-\{a\in D_-: f(aw)>0,\ \lbl_-(aw)=c\}.
+\end{align*}
+Call $w$ admissible if $F(w),G(w)\ge\eta$. The empty word is admissible. Write $B_n$ for the set of admissible words of length $n$.
+
+\begin{lemma}\label{good}
+The following three properties hold, with the usual almost-sure convention for the rays.
+\begin{enumerate}
+\item If the cuts at times $0$ and $n$ both lie in $D$ on a stationary walk, the intervening word belongs to $B_n$.
+\item On a future ray mark a time $i\ge1$ if the starting label is $c$, the prefix $w$ of length $i$ is admissible and the remaining future belongs to $D_+$. For $w\in B_i$ the $\alpha_+$ mass with this prefix and mark is exactly $\mu^{-i} F(w)$. Between any two marked times the intervening word is admissible.
+\item On a past ray use the same rule in the other direction. Require the starting label to be $c$. At distance $i$ from the origin test the chronological suffix $w$ of length $i$ and require the remaining past to belong to $D_-$. For $w\in B_i$ the mass of this mark is $\mu^{-i} G(w)$ under $\alpha_-$. The chronological word between any two marks is admissible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first property use the neighbors in \eqref{prune} of the past at time $n$. Each such neighbor is a continuation $b\in D_+$ with $g(wb)>0$ and $\lbl_+(wb)=c$, since at time zero the true earlier past has label $c$. This gives $F(w)\ge\eta$. The neighbors of the future at time zero give $G(w)\ge\eta$ by the same argument.
+
+The formula for the marked mass follows from \eqref{plus}. Suppose now the two marked prefixes are $u$ and $uv$. At least $\eta$ mass of pasts $a\in D_-$ can be put before the actual remaining future $v b$ in the relation $C$ at the first mark. The future $b$ at the second mark has label $c$. Thus $f(av)>0$ and $\lbl_-(av)=c$ for these pasts, proving $G(v)\ge\eta$.
+
+For $F(v)$ use every $b'$ counted in $F(uv)$. Then $g(uvb')>0$ implies $g(vb')>0$ by the one-step inequality in Lemma~\ref{weights}. The initial label is $c$. At the end of $u$ the label must again be $c$ by Lemma~\ref{tail}, since the displacement and initial label agree with those on the marked path. This applies for $\alpha_+$-almost all such $b'$ by \eqref{plus}, which transfers the almost-sure label identity to all admitted continuations. Hence $F(v)\ge F(uv)\ge\eta$. The reversed argument, using \eqref{minus} and the reverse determination of labels, proves the last part.
+\end{proof}
+
+The two restrictions in the definition of a mark serve different purposes. A lower bound on the mass of a continuation controls the first moment. Requiring the actual remaining ray to meet \eqref{prune} makes the intervening word of two marks available for the second moment, even though its far end can depend on the entire past.

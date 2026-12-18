@@ -1,0 +1,32 @@
+\section{The correction near the starting point}\label{endpoints}
+
+\begin{proof}[Proof of Theorem~\ref{localthm}]
+For a path with prescribed endpoint $x$ the interaction between its two ends can be computed locally from the increments of the two ends and this fixed $x$. Let $\Theta_r(x)$ be the definition of $\Theta(x)$ with both indices at most $r$. The atom at distance $i$ under $P_\infty$ is bounded by $K a_i(x)$ from the prefix bound. Hence the difference between $\Theta$ and $\Theta_r$ tends to zero uniformly in $x$, by the bound
+\[
+        2K^2\left\|\sum_{i>r}a_i\right\|_2 \|G\|_2
+\]
+on the expected number of omitted matches. Here $\|\cdot\|_2$ refers to the spatial counting measure, and the first norm tends to zero by dominated convergence. For fixed $r$ there is no collision at sufficiently large $|x|$. This proves the assertion at infinity. The limiting mean for the ordinary positive-index join through $r$, denoted by $Q_r$, satisfies $Q_r\to1/A$, since the exact two-piece mean tends to $1/A$ as both lengths diverge and the error is bounded by $C\sum_{l>r} b_l$.
+
+Split the walk into three nearly equal pieces. Under their product law keep only the two adjacent interactions through fixed width $r$ and the terminal interaction with offset $x$ through the same width. Call this bounded product $Z_r^x$. Its last factor is computed with $x$ held fixed, regardless of the displacement of the pieces. On the event of displacement $x$ these are the actual factors. Indeed the terminal pair at distances $i,j$ from the two ends coincides exactly when $U_i=x+Y_j$, where $U,Y$ are read inwards from the ends. This includes the pair at $i=j=0$.
+
+On the prescribed event the other discarded pairs cost at most
+\begin{equation}\label{localerror}
+             C n^{-d/2}\sum_{l>r} (1+l)^{1-d/2}
+\end{equation}
+in the product measure. To see it an omitted pair at lag $l$ has $l>r$ and $n-l>r$. Further split the pieces at the two times. The matching imposes zero displacement on the intervening stretch and $x$ on the complementary part. Each constraint has a participating piece of length at least the corresponding total divided by five, and the two pieces are distinct. Lemma~\ref{unifatom} and the bounded cost of the extra cuts give
+$C (1+l)^{-d/2}(1+n-l)^{-d/2}$ per pair. There are at most $\min(2l,n-l+1)$ pairs at lag $l$ that cross one of the two cuts. This proves \eqref{localerror}, which suffices since $d>4$.
+For each $r$ we can invert the transform in total displacement, holding $Z_r^x$ fixed. Expand by the finitely many end words of length $r$ on the pieces. The Fourier integrals outside $\delta(k)\sqrt n\le R$ cost $o_R(1)n^{-d/2}$ in the limit of large $n$, then large $R$. For each term use Lemma~\ref{decay} for one piece and Parseval for the other two. The integral of the squared modulus of a transform restricted by a window event is bounded by the unconditioned maximum atom. For $k=u/\sqrt n$ on bounded $u$ sets, the limiting product characteristic function by Section~\ref{motion} is
+\[
+                 Q_r^2\Theta_r(x)\,\ee^{-u^\top\Sigma u/2}
+\]
+up to a vanishing error, uniformly in $x$ since the finite list of window coefficients has absolute values at most one. The translate at any other period point contributes equally at compatible $x$. Normalizing by $c_n/\prod c_{m_i}\to A^{-2}$, we obtain \eqref{locallaw} after taking $r\to\infty$.
+
+Finally mark the step at the middle of an odd-length word. Reversing the first $m$ increments and prescribing step $s$ followed by the other $m$ increments gives exactly
+\[
+ P_{2m+1}(\xi_{m+1}=s)=
+   p(s)\frac{c_m^2}{c_{2m+1}}
+       \E_{P_m\otimes P_m}\!\left[
+       q^{\sum_{0\le i,j\le m}\ind_{\{X_i=s+Y_j\}}}\right].
+\]
+The expectation tends to $\Theta(s)$ by the same uniform tail estimate. Corollary~\ref{centralTV} gives the left side's limit $\nu(\xi_1=s)$, and the count ratio tends to $A/\mu$. This proves the asserted identity.
+\end{proof}

@@ -1,0 +1,46 @@
+\section{Main result and proof strategy}
+
+For each $n\ge1$, let $c_n(x)$ count the nearest-neighbor walks of length $n$ from zero to $x$ in $\Z^4$ with all sites distinct. Write $c_n=\sum_x c_n(x)$ and let $P_n$ be the uniform law. Write $X_i$ for the positions, $\xi_i=X_i-X_{i-1}$, and put
+\[
+    \mu=\lim_n c_n^{1/n},\qquad a_n(x)=\mu^{-n}c_n(x),\qquad
+       A_n=c_n/\mu^n.
+\]
+At length zero the count measure is a unit atom at zero. Submultiplicativity gives the limit and $A_n\ge1$.
+
+\begin{theorem}\label{main}
+For nearest-neighbor strictly self-avoiding walk in four dimensions,
+\[
+            A_n\longrightarrow\infty,\qquad
+          \lim_{z\uparrow1/\mu}(1-\mu z)\sum_{n\ge0}c_n z^n=\infty .
+\]
+\end{theorem}
+
+Geometric averaging gives the second assertion from the first. In dimensions $d\ge5$, Hara and Slade~\cite{high} proved that $A_n$ converges to a finite positive limit. In dimension four the prediction is $A_n\sim a(\log n)^{1/4}$ for some $a>0$~\cite[(1.23)]{bdgs}. Theorem~\ref{main} rules out every bounded subsequence. The precise rate and the scaling limit of the path~\cite[Section 1]{hutch} remain open.
+
+\paragraph{Proof structure.}
+The main implication, through Section~\ref{fullbubble}, is that any bounded subsequence of $A_n$ would force
+\begin{equation}\label{finitebubble}
+                  \Bb=\sum_x\left(\sum_{n\ge0}a_n(x)\right)^2<\infty.
+\end{equation}
+The usual bubble criterion goes from \eqref{finitebubble} to mean-field susceptibility~\cite[Section 3.1]{hs}. Our implication in the opposite direction uses four stages.
+\begin{enumerate}
+\item A bounded subsequence gives one-sided extension measures for stationary laws of maximal entropy. A switch of two tails at a nearest-neighbor pair rules out a confined direction even though we have no lower bound on displacement.
+\item Among words between suitable cuts, finite intersection of compatible rays forces an asymmetry between a spatial sum and its reflection. An estimate on the volume of the frequencies contributing to these sums has exactly the critical factor $16=4^2$ on doubling a frequency and quadrupling the time. It gives summable second norms on words with sufficiently many possible extensions.
+\item The estimates imply finite intersections of stationary rays without any conditioning on the cuts and uniqueness of the maximizing law. We then count losses of past continuations of ordinary words. At a loss a second surviving past permits a charge to the first few intersections of two rays.
+\item A bounded subsequence supplies long intervals of bounded counts by Kesten's ratio theorem. Examining such intervals inside a word at a later record value of $A_n$ gives a uniform bound on all $A_n$. This allows transfer of the second norm estimate to all words, proving \eqref{finitebubble}.
+\end{enumerate}
+Corollary 1 of~\cite{bubble} rules out \eqref{finitebubble} in dimension four. Its proof uses only the finite-bubble hypothesis and is independent of the argument above. Appendices A--F extend the argument here to any fixed positive soft penalty. Appendix G gives the corresponding criterion above four dimensions.
+
+\paragraph{The subsequence hypothesis.}
+Suppose $L=\liminf_n A_n<\infty$. Kesten's ratio theorem~\cite{kesten} gives $c_{n+2}/c_n\to\mu^2$. Since $A_{n+1}\le A_1 A_n$, we can take a sequence $l_j\to\infty$ and a fixed $K_0$ such that
+\begin{equation}\label{bands}
+                       A_{l_j+i}\le K_0\qquad(0\le i\le j).
+\end{equation}
+Indeed choose $l_j$ with $A_{l_j}\le L+1$ sufficiently late that the next $j$ two-step ratios after normalization are at most $1+1/j$. No one-step ratio theorem is needed. We do not assume any uniform bound outside these intervals.
+
+A two-sided stationary walk means a shift-invariant probability law $\nu$ on its increment sequence indexed by $\Z$, with $X_0=0$ and all sites distinct. The shift $\theta^j$ moves the origin to time $j$ and recenters the positions. Write $\Ent_\nu(n)$ for the entropy of a block of $n$ increments in natural units. The entropy rate $h_\nu=\lim_n \Ent_\nu(n)/n$ is at most $\log\mu$. We call a law attaining $\log\mu$ maximizing.
+
+\paragraph{Existence and excess entropy.}
+There exists an ergodic maximizing law. Concatenate independent $P_n$ blocks with a uniform random origin in one block. These stationary increment laws have entropy rates $(\log c_n)/n$ since the random offset has entropy at most $\log n$. Any weak limit is supported on strict walks as every fixed window misses the joins with probability tending to one. Its entropy rate is at least $\log\mu$ because it is the infimum of the normalized finite-block entropies, which are continuous. The maximizing stationary laws form a compact face by affinity of entropy rate in finite mixtures. Indeed conditioning on the label costs only its finite entropy. Successively maximize all cylinder probabilities in a countable enumeration on this face. The nested faces have a single common element, which must be extreme among all stationary laws and hence ergodic.
+
+For a maximizing law the block excess $\Ent_\nu(n)-n\log\mu$ increases since the conditional entropies decrease to $\log\mu$. Its limit $I_\nu\le\log L$ is the mutual information between the past and future increments. Indeed the mutual information of the two length-$n$ blocks meeting at zero is $2\Ent_\nu(n)-\Ent_\nu(2n)$, with limit $I_\nu$.

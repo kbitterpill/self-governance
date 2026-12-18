@@ -1,0 +1,4 @@
+Pieces 2 strict 5946200 charged 413664 crossing several cuts 0
+Pieces 4 strict 5946200 charged 642144 crossing several cuts 332496
+Pieces 8 strict 5946200 charged 10831016 crossing several cuts 642144
+Chain determinants verified = 2187

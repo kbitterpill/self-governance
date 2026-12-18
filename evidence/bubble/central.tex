@@ -1,0 +1,39 @@
+\section{What is seen in the interior}\label{central}
+
+Write
+\[
+ b_l=\sum_{i,j\ge1,\ i+j=l}\sum_x a_i(x)a_j(x),\qquad
+                  \sum_l b_l\le\Bb .
+\]
+At a cut between two independent normalized pieces of lengths $u,v$ the extra interaction is $q$ to the number of matches with both distances from the seam positive. Its mean is $Q_{u,v}=c_{u+v}/(c_uc_v)\ge K^{-2}$. If we retain the interaction only within distance $r$ on both sides, changing the normalized law costs at most $C\sum_{l>r} b_l$ in variation. Indeed the atom for the displacement over $i$ increments at an end is at most $K a_i(x)$ by dropping the interactions with the rest. Sum over pairs and divide by the lower bound on the mean. In reversing a piece read from its endpoint we use symmetry of the walk weights.
+
+\begin{lemma}\label{localint}
+For a fixed finite window event $E$, its probability under $P_n$ at a cut $t$ in a fixed interior fraction $[a n,b n]$, $0<a<b<1$, converges to $\nu(E)$ in mean square over the choice of $t$.
+\end{lemma}
+\begin{proof}
+Take two independent words of law $P_n$ and center at the same uniformly chosen cut in this interval. Every subsequential limit of pairs is stationary and its marginals satisfy \eqref{cyl}, so both are $\nu$. For any centered interval of length $m$ its joint law has density at most $K^6$ with respect to $P_m\otimes P_m$ by the segment domination. Its mutual information is at most $6\log K$. Passing to increasing intervals gives absolute continuity of the full joint limit with respect to $\nu\otimes\nu$. Ergodicity of the product now forces equality. Evaluate the product of the two window indicators and the individual indicators to obtain the assertion.
+\end{proof}
+\begin{lemma}[Separated observations]\label{sep}
+Under $P_n$, the joint law of an initial and a final increment list with an intervening gap of length at least $\epsilon n$ differs from the product of the marginals by $o(1)$ in variation, for any fixed $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+Call these lists $E,T'$. First fix $r$ and then $L>2r$. Use cuts at $t,t+L$ in the intervening gap. We may take $t$ in an interval of length a positive fraction of $n$ bounded away from both the gap endpoints and the path endpoints. Let $U$ be the $r$ increments immediately before the first cut and $W$ the $r$ immediately after the second.
+
+Truncating interactions at the first cut to width $r$ makes $E$ conditionally independent of the right side given $U$. At the second cut a separate truncation makes $T'$ conditionally independent of the left side given $W$. Thus
+\[
+ \|\law(E,T')-\law(E)\otimes\law(T')\|
+ \le C\sum_{l>r} b_l+\|\law(U,W)-\law(U)\otimes\law(W)\|
+\]
+under the true law. Indeed apply the first truncated conditional kernel for $E$ given $U$ to the true law of $(U,T')$. This costs at most twice the truncation error by contraction under projection and the kernel. Replace $T'$ by the other kernel on the true law of $(U,W)$ in the same way. Projecting bounds the induced errors in the marginals as well. This proof never requires both conditional independences under one law.
+
+Average over $t$. For fixed $r,L$ the final norm converges to the corresponding stationary norm by Lemma~\ref{localint} on the finite joint window. If the gap moves, pass to a subsequence and average on a fixed interior subinterval within its limiting proportions. Let $L$ grow using mixing and then $r$ grow using summability.
+\end{proof}
+
+\begin{corollary}\label{centralTV}
+For any fixed $\epsilon>0$, the first $\lfloor(1-\epsilon)n\rfloor$ increments under $P_n$ and $P_\infty$ agree up to $o(1)$ in variation. A list of increments in the interior of $P_n$, separated from each end by at least $\epsilon n$, agrees up to $o(1)$ with the corresponding stationary list under $\nu$. These assertions allow growing lists.
+\end{corollary}
+\begin{proof}
+Append a piece of arbitrary length at either end. Truncate the join at fixed width $r$. For any observation at distance $\epsilon n$ from the changed end, Lemma~\ref{sep} separates the original observation from this boundary factor, since we can keep the entire initial or final list containing it. Divide by the bounded-below normalizer. The error after restoring the true join is $o(1)+O(\sum_{l>r}b_l)$ uniformly over extension lengths. For the initial law this proves the Cauchy criterion and the estimate by sending the future length to infinity.
+
+For an interior observation extend both ends at once. The same argument works by retaining the two links of width $r$ and dropping longer interactions including those spanning the middle piece. To bound this error, restore omitted factors in increasing order of lag. At a contact of lag $l>r$ spanning a cut, the two segments from the cut to the contact retain all internal interactions, since their lags are smaller. Reversing one segment and summing over their common displacement gives at most $C b_l$ after summing over the possible distances to that cut. The remaining pieces cost only a bounded factor, by $1\le A_m\le K$ for every length $m$. Summing over the two cuts gives $O(\sum_{l>r}b_l)$ uniformly in both exterior lengths. Use Lemma~\ref{sep} twice on the middle word. At fixed $n$, average the two extension lengths at a fixed large total over possible placements in the central third and then send this total to infinity. The resulting marginal is stationary by Lemma~\ref{localint}. The uniform extension bound proves the claim.
+\end{proof}

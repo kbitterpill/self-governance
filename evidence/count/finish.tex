@@ -1,0 +1,33 @@
+\section{The full critical bubble}\label{fullbubble}
+
+We finish the transfer. Given any $\tau>0$, choose the parameters in \eqref{many} so that under $P_n$ the words with more than $n/10000$ bad times have probability at most $\tau$ for all sufficiently large $n$. Call the corresponding counts after division by $\mu^n$ the exceptional counts, and the remaining ones the ordinary counts $p_n(x)$. The exceptional counts have first norm at most $K\tau$.
+
+Take $\beta=\eta/K_0$ in $b_n^{(1)}$ with $m_0=1$. On an ordinary word choose a good time $l\in[n/8,n/4]$ and a good time $r\in[3n/4,7n/8]$, also requiring that in every forward interval of times $(l,l+d]$ within the word at most $d/10$ times are bad. For large $n$ there are at least $c n^2$ choices. To see the last requirement, attach a witnessing interval $[l,l+d]$ to each excluded starting time. Choose disjoint such intervals greedily from left to right, skipping every starting time through the end of the chosen interval. They cover the excluded starts, with total number of sites at most $20$ times the number of bad times. Thus only a small fraction of the possible $l$ is excluded.
+
+The middle word from $l$ to $r$ is counted by $b_{r-l}^{(1)}$. Indeed at every good end time $u$ in the interval the suffix from $l$ to $u$ has $F_1\ge\beta$, since the whole prefix through $u$ has $F\ge\eta$. This gives both the final requirement at $r$ and regularity from the left. Consequently
+\[
+       p_n\le \frac C{n^2}\sum_{l,r}
+                          a_l*b_{r-l}^{(1)}*a_{n-r}.
+\]
+Use the notation $A_j^*=N_j^{-1}\sum_{N_j\le n<4N_j}a_n$, $P_j^*$ for the corresponding averages of $p_n$, and $B_j^*$ for those of $b_n^{(1)}$. Summing this inequality and dropping the relation among the three lengths gives
+\[
+        \|P_j^*\|_2\le C_K\sum_{i=j-2}^j\|B_i^*\|_2 ,
+\]
+by the first norm bound on the two raw factors. Thus $\sum N_j^2\|P_j^*\|_2^2<\infty$ by \eqref{left}.
+
+Split a general strict word at any $n/3\le t\le2n/3$. The first piece is either ordinary or exceptional. Average over the possible cuts. Both indices stay within the current or preceding geometric interval, and every full word determines the cut pieces. With $x_j=\|A_j^*\|_2$ this gives
+\[
+       x_j\le C_K(\|P_j^*\|_2+\|P_{j-1}^*\|_2)
+                      + C_K\tau (x_j+x_{j-1}).
+\]
+Here in the ordinary term take the second norm of the ordinary factor and the first norm of the unrestricted factor. In the exceptional term take the first norm of the exceptional factor. The constants are independent of $\tau$. Choose $\tau$ small enough to absorb the term with $x_j$ and, after squaring and multiplying by $N_j^2$, to leave a multiplier less than $1/2$ on $N_{j-1}^2 x_{j-1}^2$. Summation now gives $\sum N_j^2 x_j^2<\infty$.
+
+The same splitting without distinguishing the two terms gives $\|A_j^*\|_\infty\le C(x_j+x_{j-1})^2$ by Cauchy--Schwarz. Pairing each geometric interval with all previous ones as in Section~\ref{phase} yields
+\[
+         \left\|\sum_{n\ge0}a_n\right\|_2^2
+                     \le C_K\left(1+\sum_j N_j^2 x_j^2\right)<\infty .
+\]
+This proves the implication \eqref{finitebubble} from our initial subsequence hypothesis.
+
+
+In particular Corollary 1 of~\cite{bubble} is a contradiction in four dimensions. We conclude $A_n\to\infty$. Taking the geometric average gives the asserted divergence of the normalized susceptibility and completes the proof of Theorem~\ref{main}.

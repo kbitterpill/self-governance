@@ -1,0 +1,21 @@
+\section{Phases away from the period frequencies}\label{phase}
+
+\begin{lemma}\label{frequency}
+For fixed bounded $f,g$ on the stationary process, $k_j\to k\notin\sym$ and $n_j\to\infty$,
+\[
+                 \E_\nu[f\,\ee^{\ii k_j\cdot X_{n_j}}g\circ T^{n_j}]
+                           \longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to use bounded cylinder functions. Otherwise take a subsequence with a nonzero weak $L^2$ limit $h$ of $U_{k_j}^{n_j}g$, as detected by $f$. For each fixed integer $l$, $U_{k_j}^l$ tends to $U_k^l$ in operator norm since increments are bounded. Hence $U_k^l h$ is a weak limit of $U_{k_j}^{n_j+l}g$. It belongs to the future position tail since for each fixed $m$ the approximating functions are eventually measurable in $\sigma(X_i:i\ge m)$. All these limits are bounded by $\|g\|_\infty$.
+
+On a countable atomic probability space a uniformly bounded family is precompact in $L^2$, by keeping finitely many atoms of arbitrarily large total mass. Thus the orbit of $h$ has compact closure. We recall why this forces an eigenfunction. Average the rank-one operators $v\mapsto\langle v,U_k^j h\rangle U_k^j h$ for $0\le j<N$, using the scalar product linear in its first coordinate. These averages are precompact in operator norm, since the summands are precompact and convex combinations of a finite net lie in a compact set. Any limit is compact, positive and commutes with $U_k$. It is nonzero, since projection onto a finite-dimensional space approximating the orbit to within $\|h\|_2/2$ gives a finite compression with trace bounded away from zero. A positive eigenvalue has a nonzero finite-dimensional eigenspace invariant under $U_k$, contradicting Lemma~\ref{eig}.
+\end{proof}
+
+In particular for each real unit vector $e$,
+\begin{equation}\label{varianceunbounded}
+              \sup_m \E_\nu[(e\cdot X_m)^2]=\infty .
+\end{equation}
+Indeed a bounded second moment would keep the real part of the transform at sufficiently small fixed $k=t e\ne0$ uniformly positive by the cosine inequality.

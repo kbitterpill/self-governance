@@ -1,0 +1,36 @@
+\section{The tail field of positions}
+
+Let $\mathcal A=\sigma(\xi_j:j\le0)$ and $\mathcal B=\sigma(\xi_j:j>0)$. Let
+\[
+ \Tr_+=\bigcap_m\sigma(X_i:i\ge m),\qquad
+ \Tr_-=\bigcap_m\sigma(X_i:i\le -m),\qquad
+ \Tr=\Tr_+\vee\Tr_- .
+\]
+These are tails of positions. Use raw tail events first and then complete modulo null sets. An event represented modulo null sets at every cutoff by events $E_m$ has the raw representative $\limsup E_m$. The same choice applies simultaneously to the countably many atoms below.
+
+\begin{lemma}\label{tail}
+Both $\mathcal A$ and $\mathcal B$ determine $\Tr$ up to completion. This field has a countable atomic partition $\lbl$ of full measure, with entropy $\Ent(\lbl)\le I_\nu$. For each $n$ the new label $\lbl(\theta^n X)$ is determined by $\lbl(X)$ and $X_n$. Conversely $\lbl(X)$ is determined by $\lbl(\theta^n X)$ and $X_n$.
+\end{lemma}
+
+\begin{proof}
+For the future tail the chain rule gives
+\begin{equation}\label{chain}
+ n\,\MI_\nu(\xi_1;\Tr_+\mid\mathcal A)
+     =\MI_\nu(\xi_1,\ldots,\xi_n;\Tr_+\mid\mathcal A)
+     \le 4\log(2n+1)+I_\nu .
+\end{equation}
+For the equality, at step $j$ of the chain rule we already know $X_{j-1}$. The future position tail before and after shifting to this origin therefore gives the same information. Indeed a finite change of the time index and translation by any fixed lattice vector pull a raw tail event back to a raw tail event. Partition by the finitely many possible values of $X_{j-1}$ and apply stationarity. For the upper bound the future position tail is contained in the field of $X_n$ and the increments after time $n$. The position contributes at most $4\log(2n+1)$ units, and the mutual information of the increments through time $n$ with the later increments is $I_\nu$.
+
+It follows that the conditional information vanishes. The conditional probability of any future tail event given the past and the next $n$ increments therefore equals the one given the past alone. Letting $n$ grow gives measurability in $\mathcal A$. The other direction follows by reversing time. Every finite partition of $\Tr$ is thus known on both halves and has entropy at most $I_\nu$. This forces a countable atomic partition of full measure, since any nonatomic part of positive mass admits arbitrarily fine equal subdivisions. The entropy bound passes to the atoms. The last statement follows by the same raw-tail translation argument in both directions, now on both position tails.
+\end{proof}
+
+Use $\lbl_-,\lbl_+$ for the label read from one or the other half. We fix versions throughout. All identities on a path of positive density relative to a half-law hold up to null sets, which can be united over countably many word lengths and choices of words.
+
+\begin{lemma}\label{finite}
+For each positive-mass label $c$, two independent half-paths of laws $\alpha_-$ and $\alpha_+$ restricted to label $c$ have only finitely many common sites almost surely.
+\end{lemma}
+\begin{proof}
+First take the product of the unweighted half-laws. The event of infinitely many common sites is invariant under every finite change of the positions on either half separately. At fixed other half each section is a position tail event, hence constant almost surely on each label. By Fubini the event is therefore constant almost surely on the product of any two label classes.
+
+The true joint law of the halves is absolutely continuous with respect to their product, since their mutual information is finite. For example the binary entropy inequality on a finite window bounds the joint probability of an event by $(I_\nu+\log2)/\log(1/p)$ if its product probability is $p<1$. Approximation under the sum of the two laws gives the assertion also on null sets of the full product. Under the joint law the two labels agree and the halves cannot meet beyond the origin. Hence the constant for labels $c,c$ is zero. Equivalence of the half-laws with the weighted measures proves the lemma.
+\end{proof}

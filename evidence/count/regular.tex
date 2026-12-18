@@ -1,0 +1,40 @@
+\section{A density of useful intermediate cuts}\label{regular}
+
+We refine the marks so that a word between two marks can be split at many different positions. We need this to estimate its endpoint distribution without assuming a local limit theorem.
+
+Write
+\[
+  F_0(w)=\alpha_+\{b:g(wb)>0\},\qquad G_0(w)=\alpha_-\{a:f(aw)>0\}.
+\]
+Then $F_0(uv)\le F_0(v)$, and $G_0(uv)\le G_0(u)$ by Lemma~\ref{weights}. A word $w$ is \emph{regular from the left} for parameters $\beta>0,m_0\ge1$ if for every $m_0\le m\le |w|$ at least $9m/10$ of its prefixes of lengths $1,\ldots,m$ satisfy $F_0\ge\beta$. This property passes to all prefixes. Define regularity from the right by reading suffixes and using $G_0$. The same conditions apply to rays starting at the indicated side.
+
+\begin{lemma}\label{density}
+For every $\epsilon>0$ one can take $\beta$ sufficiently small and then $m_0$ sufficiently large so that under $\nu$ the future is regular from the left and the past regular from the right, each with probability at least $1-\epsilon$. One can also ensure $\nu(F_0(\xi_1\cdots\xi_n)<\beta)\le\epsilon$ uniformly in $n$.
+\end{lemma}
+\begin{proof}
+Use the full positive-density relation of Section 5 before restricting to a label, removing null exceptions at all shifts as there. For almost every actual past $a$, its set of neighboring futures has positive $\alpha_+$ measure $d(a)$. Every suffix $w$ of that past satisfies $F_0(w)\ge d(a)$. Indeed on each neighboring continuation $b$, $g(wb)>0$ at the cut immediately before $w$. Choose $\beta$ such that $\nu_-(d<\beta)<\min(\epsilon,1/20)$. By stationarity this proves the last assertion. By the ergodic theorem, at least nine tenths of the first $m$ ending times have $d\ge\beta$ for all sufficiently large $m$, almost surely. This gives the first assertion with a deterministic $m_0$ outside probability $\epsilon$. Use the reverse argument at the other end.
+\end{proof}
+
+\paragraph{Refining the construction.}
+Fix a positive-mass label $c$. In Section 5 before deletion in \eqref{prune}, restrict each side of the relation to regular rays from their respective starting ends. By Lemma~\ref{density}, choosing $\epsilon$ sufficiently small and then fixing the parameters retains positive joint measure on label $c$. Perform the same deletion procedure. In the definition of $B_n$, now require both regularities as well as $F,G\ge\eta$. We may decrease $\beta$ further to have $\beta\le\eta$. This only weakens the regularity conditions. Keep the same sets $D_\pm$.
+
+Lemma~\ref{good} and Proposition~\ref{energy} remain true. For the first assertion of Lemma~\ref{good}, both regularities are inherited from the rays at the two ends. For marks on a future at $i<i'$, the intervening word inherits left regularity from the remaining future in $D_+$ at $i$, and right regularity from the admissible prefix ending at $i'$. On a past interchange the roles. Nothing changes in the estimates of Section 6.
+
+\paragraph{An upper bound involving only one regular end.}
+Let $b_n(x)$ be $\mu^{-n}$ times the count of length-$n$ words $w$ of displacement $x$ that are regular from the left with $F_0(w)\ge\beta$. Write
+\[
+           r_l(x)=\alpha_+(X_l=x).
+\]
+We have $b_n\le r_n/\beta$ by \eqref{plus}, and $\|b_n\|_1\le\|\alpha_+\|/\beta$. The refined $B_n$ contributes at most $b_n$ pointwise. For every large $n$,
+\begin{equation}\label{rec}
+       b_n(x)\le\frac{6}{\beta n}
+                        \sum_{n/3\le t\le 2n/3}(b_t*r_{n-t})(x).
+\end{equation}
+Indeed there are at least $n/6$ possible cuts at which the left part is counted by $b_t$, by regularity of the word. For the right part $v$ we have $F_0(v)\ge\beta$ by monotonicity. Its count after multiplication by $\mu^{-(n-t)}$ is bounded by $r_{n-t}/\beta$. Sum over all cuts, dropping restrictions linking the two pieces. The regularity from the left is retained on the part that will be used recursively.
+
+Write $\widetilde b_n$ for the right-regular version using $G_0$ and $\widetilde r_n$ for the corresponding displacement measure on a chronological past segment. Then \eqref{rec} applies to these quantities by the reversed proof. We also have
+\begin{equation}\label{bridgeest}
+             u_n(x)\le \frac{12}{n}
+                  \sum_{n/3\le t\le 2n/3}(b_t*\widetilde b_{n-t})(x)
+\end{equation}
+for large $n$. Indeed at most $2n/10$ possible cuts fail one of the two requirements $F_0$ on the initial word and $G_0$ on the terminal word. The respective regularities are inherited. Both \eqref{rec} and its reversed version hold for \emph{any} fixed $\beta,m_0$. Equation \eqref{bridgeest} uses the specific parameters of the refined $B_n$.

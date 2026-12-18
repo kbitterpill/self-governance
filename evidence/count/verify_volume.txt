@@ -1,0 +1,3 @@
+Complex angular inequalities = 729
+Asymmetric spatial arrays = 1024
+Time lengths and triangular weights = 65472

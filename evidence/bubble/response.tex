@@ -1,0 +1,59 @@
+\section{Differentiating weights at a cut}\label{response}
+
+Fix a real unit vector $e$ and put
+\[
+   S_n=\E_{P_n}(e\cdot X_n)^2,\qquad V_n=S_n/n,\qquad
+                          T_n=\max(1,\max_{1\le i\le n} S_i).
+\]
+The use of the running maximum permits studying a possibly subdiffusive projection. Let $c_n(h)$ denote the weight sum after multiplication by $\exp(h e\cdot X_n)$ and $P_n^h$ the corresponding normalized law. Then $(\log c_n)''(0)=S_n$ by symmetry. On a family of finite signed measures or scalars put
+\[
+           \|\alpha\|_{[n]}=\sum_{l=0}^2
+                       \frac{\|\alpha^{(l)}(0)\|}{l!\,T_n^{l/2}} .
+\]
+Only derivatives through order two at zero are involved. The norm is submultiplicative for products and tensor products. Integration against a fixed test of modulus at most one is contractive, as is projection. For scalars with bounded norm and constant term bounded below by a fixed positive number, inversion and logarithm are bounded and Lipschitz on this set by the two derivative formulas. The norm of $P_m^h$ at scale $n$ is bounded for $m\le n$, since its derivatives use the first two absolute moments.
+
+Partition a path into $k$ positive lengths adding to $n$, for $k$ bounded. On the product of the tilted normalized piece laws let $\Gamma_0$ be the measure multiplied by all the interactions between pieces. Its mass equals $c_n(h)/\prod c_{m_i}(h)$ and its normalization is $P_n^h$. Obtain $\Gamma$ by retaining only the interactions across adjacent boundaries up to width $r$ on both sides, taking $r$ no larger than any interior piece length. Each interaction belongs to one specified pair of times. Times equal to a cut belong to both adjacent pieces when defining internal pairs. More explicitly the retained cross pairs at cut $t$ have indices $t-i,t+j$ with $1\le i,j\le r$, restricted to the two adjacent pieces. We can always take $r$ strictly smaller than the interior piece lengths to avoid duplicate pairs.
+
+\begin{lemma}\label{discard}
+We have
+\begin{equation}\label{discarded}
+                   \|\Gamma-\Gamma_0\|_{[n]}
+                          \le C_k\sum_{r<l\le n} b_l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restore the omitted factors by increasing lag, breaking ties in any deterministic order. On a path the decrease in a term of the telescoping difference is $1-q$ times the indicator of equality of the two tested positions times all preceding factors. If this equality is at times $i<j$ there is a cut $t$ strictly between them. The lag $l=j-i$ exceeds $r$. The two inner portions $[i,t]$ and $[t,j]$ each retain all their own interactions since their lags are smaller. After reversal of the first portion their displacements coincide on this equality. All exterior fragments of the original pieces retain their internal weights too.
+
+Differentiate these nonnegative weighted sums before dropping restrictions, reserving the scalar denominator for the end. The inner displacement from $i$ to $j$ vanishes identically. Thus in absolute value the derivatives cost at most the respective powers through two of the total exterior displacement projected on $e$. We can now drop every factor except the internal weights just listed and the equality. After division by $\mu^n$, the contribution from the inside is
+\[
+                      \sum_x a_{t-i}(x)a_{j-t}(x).
+\]
+The independent exterior fragments have total normalized mass bounded by a fixed power of $K$, mean zero and projected second moment at most $(k+1)T_n$. Thus they cost a bounded factor in the indicated norm. The scalar denominator $\prod_i(c_{m_i}(h)/\mu^{m_i})$ has bounded norm and constant term at least one. Finally for a prescribed cut and the two distances the tested pair is fixed. Summing over distances and cuts proves the assertion.
+\end{proof}
+
+For a word of length $m$, let $E_m,F_m$ be its first and last $\lfloor m/16\rfloor$ increments and write
+\[
+ \Delta_m(h)=\law_{P_m^h}(E_m,F_m)-
+              \law_{P_m^h}(E_m)\otimes\law_{P_m^h}(F_m),\qquad
+ d_m=\|\Delta_m\|_{[m]},\qquad d_m^0=\|\Delta_m(0)\|.
+\]
+Then $d_m$ is bounded and $d_m^0\to0$ by Lemma~\ref{sep}.
+
+\begin{lemma}\label{sum}
+              $\displaystyle\sum_{j\ge0}\max_{2^j\le n<2^{j+1}}d_n<\infty$.
+\end{lemma}
+\begin{proof}
+It suffices to consider $j\ge8$, since $d_n$ is bounded on the first eight dyadic intervals. For $n\ge256$ take eight nearly equal pieces $m_i$ and retain interactions at width $\lfloor n/256\rfloor$. The exterior observations $E_n,F_n$ lie within the two exterior pieces. Under $\Gamma$ write $H$ for the unnormalized law of these observations, $u,v$ for its marginals, $z$ for its mass. The normalized defect is
+\[
+                       (z H-u\otimes v)/z^2.
+\]
+At zero $z\ge K^{-8}$ by domination of $\Gamma_0$. In the six interior pieces insert the two-window law as the product of its marginals plus $\tau_i\Delta_{m_i}(h)$, with a scalar variable $\tau_i$ at each place. This suffices since all the link windows fit inside those two windows.
+
+The numerator $z H-u\otimes v$ is polynomial in the variables. Setting any one to zero splits the chain of factors into its two sides, making the numerator identically zero, including at nonzero field. Thus every surviving monomial has at least six factors of the signed defects across the two copies. At most two receive derivatives. Bound one factor in the derivative norm, three more by their undifferentiated norms, and the others by fixed constants. This is valid since $T_{m_i}\le T_n$. Set all variables to one and divide by the mass squared. Using Lemma~\ref{discard} and the normalization rule gives, for fixed $c>0$,
+\[
+       d_n\le C \sum_{cn\le l\le n} b_l
+                   +C(\max_i d^0_{m_i})^3\max_i d_{m_i}.
+\]
+Taking the maximum on the $j$th dyadic interval bounds it by a summable sequence and an $o(1)$ multiplier on the maximum for indices $j-4$ through $j-2$. Indeed a given lag belongs to only a bounded number of these sums. Sum the recurrence with the multiplier eventually less than $1/6$ to prove the claim.
+\end{proof}

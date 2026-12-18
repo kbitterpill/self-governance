@@ -1,0 +1,49 @@
+\section{A strict loss under doubling}\label{volume}
+
+Use normalized Haar measure $\dd k$ on the torus and define
+\[
+     w_n(k)=\ind_{\cl_n}(k)\left(1-\frac{|z_n(k)|}{\delta}\right),
+ \quad W_n=\int w_n(k)\dd k,\qquad
+     G_n=\int_{\cl_n}\frac{|z_n(k)|-\Re z_n(k)}{2\delta}\dd k.
+\]
+Outside $\cl_n$ the weight is zero by definition. By \eqref{localexp}, for large $n$,
+\begin{equation}\label{cover}
+                         |\cl_{4n}|\le2 W_n .
+\end{equation}
+Indeed on $\cl_{4n}$ one has $z_n=z_{4n}/4+o(1)$ and $w_n\ge1/2$.
+
+\begin{lemma}\label{anglesloss}
+As $n\to\infty$,
+\begin{equation}\label{doubling}
+                16(W_{4n}+G_{4n})\le (1+o(1))W_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k\in\cl_{4n}$ write $z=z_{4n}(k)$. Using $1-Z^2=2(1-Z)-(1-Z)^2$ for $Z=\exp(\ii k\cdot X_t)$ gives
+\[
+             |1-\phi_t(2k)|\le
+                    2|1-\phi_t(k)|+2(1-\Re\phi_t(k)).
+\]
+For $t\le n$ the right side is at most $|z|+o(1)$ by \eqref{localexp} and $|1-\exp(-a z)|\le a|z|$ for $a\ge0$. Hence the logarithm at $2k$ is defined. To bound it sharply use $t=\lfloor b n\rfloor$ for a small fixed $0<b<1$. The same approximation by an exponential holds for $2k$ through time $n$ by the proof of \eqref{localexp}, which only uses $D_n\le1/10$ and the shrinking frequencies. Expanding through first order in $b$ now gives
+\[
+         b|z_n(2k)|\le (b/2)(|z|+\Re z)+O(b^2)+o(1).
+\]
+Letting $b$ decrease after taking $n$ large yields a uniform upper bound by $(|z|+\Re z)/2+o(1)$ for $|z_n(2k)|$. Thus
+\[
+                 w_n(2k)\ge
+             w_{4n}(k)+\frac{|z|-\Re z}{2\delta}-o(1).
+\]
+This inequality remains true if the logarithm at $2k$ exceeds the weight threshold, since the positive part can only increase the left side. Doubling is injective on $\cl_{4n}$ for large $n$ and multiplies volume by $16$. Integrate and use \eqref{cover} for the error.
+\end{proof}
+
+Put $N_j=4^j$, $e_j=N_j^2 W_{N_j}$ and $g_j=N_j^2 G_{N_j}$. We will prove
+\begin{equation}\label{summable}
+                           \sum_{j\ge0} e_j<\infty .
+\end{equation}
+Suppose to the contrary $S_J=\sum_{j=0}^J e_j\to\infty$. The equality $4^2=16$ in \eqref{doubling} gives $e_{j+1}+g_{j+1}\le(1+o(1))e_j$. Thus
+\begin{equation}\label{lossbudget}
+              \sum_{j=0}^J g_j=o(S_J),\qquad
+      \sum_{j=1}^J N_j^2|\cl_{N_j}|\le32 S_J
+                                       +O(1).
+\end{equation}
+The first assertion follows by telescoping. For the second, \eqref{cover} gives $N_j^2|\cl_{N_j}|\le32e_{j-1}$ for all sufficiently large $j$. Thus the second estimate also holds when $S_J$ stays bounded. These assertions continue to hold with any fixed backward shift in the indices of $G_{N_j}$ and $|\cl_{N_j}|$, with constants allowed to depend on the shift when the multiplier remains $N_j^2$.

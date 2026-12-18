@@ -56,3 +56,10 @@ select{display:block;font:inherit;color:var(--ink);width:100%;border:1px solid #
 #marginGrid span.different{background:#fceddc;color:#923d11;border-color:#dea975}
 #colors .cells b{font-size:clamp(16px,2.1vw,24px)}
 @media(max-width:440px){.table-demo{grid-template-columns:105px 1fr;gap:12px}.table-demo output{font-size:16px}#colors .cells{grid-template-columns:1fr}#colors .cells b{font-size:19px}}
+
+.feature{margin:24px 0 0;padding:17px 0 0;border-top:1px solid var(--edge)}
+.feature a{display:block;margin-top:6px;font:22px/1.25 var(--serif);letter-spacing:-.025em;text-decoration-color:#a0bdb2}
+#count .cells b,#willpower .cells b{font-variant-numeric:tabular-nums}
+#willpower .mini p,#bubble .mini p{margin:11px 0 3px}
+#bubbleScale{font:28px/1.2 var(--serif)}
+@media(max-width:440px){.feature a{font-size:20px}#count .cells,#willpower .cells{gap:7px;font-size:13px}#count .cells b,#willpower .cells b{font-size:clamp(16px,5vw,20px)}}

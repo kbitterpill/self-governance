@@ -1,0 +1,5 @@
+Includes 25 labels 65 references 6
+Switch output length 3 tested 10784 marked 576
+Switch output length 4 tested 1144440 marked 34176
+Switch output length 5 tested 95139200 marked 2242464
+Switch output length 6 tested 6918763400 marked 115728672

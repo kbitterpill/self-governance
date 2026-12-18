@@ -1,0 +1,22 @@
+\section{Weighted marks and the frequency argument}
+
+Here we check the inputs for Sections 5--13 of the strict proof. For the positive-density relation on the two halves restricted to one label, require also that the cross factor $\cross(a,b)$ exceed some fixed $\tau>0$. This leaves positive mass for small enough $\tau$ by finiteness of the actual cross count. Delete null exceptions at all shifts, including any repetition of a site infinitely often. Prune as in that proof to have neighboring mass at least $\eta$ on both sides. With the same sets $D_\pm$ include the cross factors in the two continuation masses,
+\begin{align*}
+ F(v)&=\int_{D_+}\cross(v,b)
+          \ind_{\{g(vb)>0,\ \lbl_+(vb)=c\}}\dd\alpha_+(b),\\
+ G(v)&=\int_{D_-}\cross(a,v)
+          \ind_{\{f(av)>0,\ \lbl_-(av)=c\}}\dd\alpha_-(a).
+\end{align*}
+Use threshold $\tau\eta$ for admissibility. For the regularity tests take the threshold $\beta_{\rm reg}\le\tau\eta$ by decreasing it if necessary. Between two actual cuts in the pruned relation each neighbor contributes at least $\tau$, so the intervening word is admissible. The mass of a marked future prefix $v$ under $\alpha_+$ is $\mu^{-|v|}\rw(v) F(v)$ by \eqref{soft-plus}, with the analogous expression for a past. Between two future marks with prefixes $u,uv$, the neighbors at the first mark again give $G(v)\ge\tau\eta$. For $F(v)$ use $\cross(v,b)\ge\cross(uv,b)$, positivity of the shorter continuation from positivity of the longer one by the extension inequality, and the unchanged label argument. On the past reverse the calculation.
+
+Let $u_n(x)$ denote the sum of $\mu^{-n}\rw(v)$ over these words with displacement $x$. Use $U_N=\sum_{n=0}^Nu_n$, $E_N=\sum_x U_N(x)^2$ and $R_N=\sum_x U_N(x)U_N(-x)$. For equal starting labels independent rays have almost surely only finitely many equal-position pairs, by the position-tail argument of Section 3 of the strict proof. The first moment in Section 6 there can now be bounded below by
+\[
+               (\tau\eta)^2\big(R_N-2U_N(0)\big)
+\]
+since removing distance zero from either ray drops at most the indicated two terms. The second moment is bounded by $C E_N^2$ exactly as there. When one marked word is extended by another, $\rw(uv)\le\rw(u)\rw(v)$ gives the required product upper bound. Thus $R_N/E_N\to0$ if $E_N\to\infty$, using $U_N(0)\le\sqrt{E_N}$. All encounters here count pairs of times, including repeated sites.
+
+For the regularity tests of Section 7 of the strict proof insert the same cross factors in $F_0,G_0$ from that section. Almost every actual past has a set of compatible futures of positive mass with positive cross factors, giving a strictly positive common lower bound on $F_0$ of all its suffixes by integrating those factors. Apply ergodicity as before to choose parameters. Pruning after the regularity test and inheritance at intermediate cuts are unchanged. For every one-sided count use $\mu^{-n}\rw(v)$ per word. Its mass is bounded by \eqref{soft-plus} or \eqref{soft-minus} at the required positive threshold. Both recursive convolution bounds still hold since splitting a word can only increase the product weight.
+
+The finite cycle and conditional mixing of Section 8 in the strict proof use just the finite information proved above. Fourier localization and doubling in Sections 9--10 use bounded lattice increments, that mixing property and full rank. In Sections 11--12 the bounds on unrestricted pieces used in the signed approximation are replaced by the cylinder bound $C_\nu\mu^{-n}\rw(v)$. The fixed-label endpoints still annihilate the finite exceptional characters. These are all the required inputs. The same proof gives the summable second norms for the one-sided regular counts. In passing to stationary rays in Section 13 use \eqref{soft-plus} on the joint prefix through the second selected good cut, discarding the indicator and its cross factor. The weighted submultiplicative inequality again gives the asserted upper bound. A finite squared sum of the restricted occupation measure now bounds the expected number of equal-position \emph{time pairs} of independent restricted rays. Thus independent stationary rays have only finitely many meetings almost surely.
+
+Consequently every pair of ergodic maximizing laws permits a positive-weight direct join almost surely under independent half-laws. By restricting to a fixed positive lower bound with positive probability, the same interface count proves uniqueness. In particular the unique law is reversible.

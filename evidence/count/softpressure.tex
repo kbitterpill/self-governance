@@ -1,0 +1,42 @@
+\section{Stationary pressure and the two half-laws}
+
+For a stationary increment law $\nu$ on the full shift, let $\Ent_\nu(n)$ be its $n$-word entropy and $h(\nu)$ its entropy rate. Put $p_i=\nu(X_i=0)$ and $J(\nu)=\sum_{i\ge1}p_i$. Then
+\begin{equation}\label{soft-finite}
+            \Ent_\nu(n)-\lambda_0\E_\nu I_n\le\log c_n,
+             \qquad \E_\nu I_n=\sum_{i=1}^n(n+1-i)p_i
+\end{equation}
+by relative entropy and stationarity. Dividing by $n$ shows that the pressure $h(\nu)-\lambda_0 J(\nu)$ is at most $\log\mu$. Call a law attaining this pressure maximizing.
+
+To see attainment, concatenate independent $P_m$ words with a uniform random offset. For fixed $R$, the entropy rate minus $\lambda_0\sum_{i\le R}p_i$ of this stationary law is at least $(\log c_m)/m-O_R(1/m)$ by the finite Gibbs identity, since only $O(R^2)$ pairs per block of these lengths can cross its boundaries. Any subsequential limit as $m\to\infty$ thus has pressure at least $\log\mu$ by upper semicontinuity for each fixed $R$ and then passage to the limit in $R$. As in Section 1 of the strict proof, the maximizing laws form a compact face and ergodic maximizing laws exist.
+
+For a maximizing law the finite excess in \eqref{soft-finite} above $n\log\mu$ equals
+\[
+  \Ent_\nu(n)-nh(\nu)
+          +\lambda_0\sum_{i\ge1}\min(i-1,n)p_i .
+\]
+Both terms are nonnegative and increasing. Their sum is at most $\liminf_n\log A_n<\infty$. Thus the mutual information of past and future is finite as before. The expected number of equal-position pairs strictly across zero is finite as well. In particular each site is visited only finitely often on a typical two-sided path, by considering returns to each visited site at every integer time. The position-tail lemma in Section 3 of the strict proof uses only the information bound and bounded lattice increments, so it gives the same label $\lbl$ here.
+
+\paragraph{Extension weights.}
+For a past $a$ use
+\[
+              f_n(a)=\mu^{-n}\sum_{|w|=n}\rw(w)\cross(a,w).
+\]
+Conditional entropy comparison gives $\int\log f_n\dd\nu_-\ge0$ as before, since the expected total number of equalities charged by the word and its links with the past is $nJ(\nu)$. The averaging and lower limit construction in Section 2 of the strict proof therefore gives $0<f\le K_0$ almost surely with integrable logarithm, and
+\[
+                 \sum_x \cross(a,x) f(ax)\le\mu f(a)
+\]
+everywhere for single steps $x$. Apply relative entropy to the resulting subprobability for the next step. Its mean negative logarithm is $\log\mu+\lambda_0 J(\nu)=h(\nu)$. Thus for any word $w$ of length $n$ the conditional probability is
+\[
+                 \mu^{-n}\rw(w)\cross(a,w)f(aw)/f(a).
+\]
+The iteration is valid on the almost-sure set of pasts with finite local times, where every finite extension factor is positive. The conditional mean of $1/f$ at the new past is at most $A_n/f(a)$. The same moving-average argument gives integrability of $1/f$. With the analogous $g$ on futures the finite measures $\alpha_-=\nu_-/f$, $\alpha_+=\nu_+/g$ satisfy
+\begin{align}
+ \alpha_-(A w)&=\mu^{-n}\rw(w)\int_A
+                  \cross(a,w)\ind_{\{f(aw)>0\}}\dd\alpha_-(a),\label{soft-minus}\\
+ \alpha_+(w B)&=\mu^{-n}\rw(w)\int_B
+                  \cross(w,b)\ind_{\{g(wb)>0\}}\dd\alpha_+(b).\label{soft-plus}
+\end{align}
+In particular the stationary probability of a specified word is at most $C_\nu\mu^{-n}\rw(w)$.
+
+\paragraph{Joining.}
+In any use of the interface count of the strict proof, a positive probability of finite cross interactions suffices for a specified join. Restrict to a fixed upper bound on the number of interactions on a positive-probability part of that event. Any finite truncation then has joining weight bounded below by a fixed positive number. This also holds with a fixed finite connector if each ray has finite local times. The cylinder upper bounds now transfer the joining probability to a lower bound on the \emph{weighted} number of words. The interface tests and the contradiction with $A_{l_j}\le K_0$ are unchanged.

@@ -1,0 +1,25 @@
+\section{A finite cycle and characteristic functions}\label{mix}
+
+Let $\CY$ be the tail of the future \emph{increments}. It is contained in $\Tr_+$ and hence has a countable atomic partition. The shift acts invertibly on this tail, and ergodicity implies that its positive-mass atoms form one finite cycle, of some period $p$. We also write $\CY$ for the atom label. This label is a function of $\lbl$ and is known on both halves.
+
+\paragraph{Mixing conditional on the cycle.}
+Under the law conditioned on a specified cycle atom, the past increments and the increments after time $r$ become independent in total variation as $r\to\infty$, uniformly over the cycle atoms. Indeed the joint law of the two halves so conditioned still has a density with respect to the product of their conditioned marginals. Approximate this density in $L^1$ of the product by finite sums of bounded products of a past and a future function. For each future factor, conditional expectation given the increments after $r$ tends in $L^1$ to its mean by the reverse martingale theorem, since the increment tail is trivial under that conditioning. To see the last point, restrictions to the atom commute with these decreasing fields because the atom belongs to all of them, modulo completion. Thus the density of the projected joint law relative to the projected product tends to one in $L^1$. This proves the assertion. At a shifted cut the conditioning simply specifies another cycle atom. A fixed finite list of intervals separated by gaps tending to infinity can therefore be treated as independent given the cycle, with vanishing variation error, by detaching them successively.
+
+\paragraph{An approximate semigroup.}
+For $k$ in the frequency torus $\EP=(\R/(2\pi\Z))^4$ write
+\[
+            \phi_t(k)=\E[\ee^{\ii k\cdot X_t}].
+\]
+As $k\to0$ we have
+\begin{equation}\label{semigroup}
+     \sup_{m,l\ge0}|\phi_{m+l}(k)-\phi_m(k)\phi_l(k)|\longrightarrow0 .
+\end{equation}
+Indeed moving one block by a fixed gap $r$ changes its displacement by at most $4r$, and hence its phase by at most $4r|k|$. Across that gap use the conditional mixing. The conditional transforms of a given length on different cycle atoms differ by at most $4p|k|$ by shifting up to $p$ positions. Take the gap large first, then $k$ small.
+
+For fixed bounded tests $f(X),g(\theta^t X)$ on the two original ends, the same argument gives
+\begin{equation}\label{ftests}
+ \E[f(X)\ee^{\ii k\cdot X_t}g(\theta^t X)]
+   =\phi_t(k)\frac1p\sum_{a\bmod p}f_a g_{a+t}+o(1)
+                    \qquad(k\to0,\ t\to\infty),
+\end{equation}
+where $f_a,g_a$ denote conditional means on cycle atoms indexed so that a shift adds one. Approximate the tests by bounded cylinders. Delete the finitely many positions used by the cylinders and gaps of a large fixed length from the phase, use conditional mixing twice, and restore the omitted terms in the unconditional transform. This proves \eqref{ftests} without any uniform mixing rate.

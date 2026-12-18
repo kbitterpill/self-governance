@@ -1,0 +1,3 @@
+Shuttle toggles with exact occupation changes = 32204
+Repeated-site encounter orders = 4032
+Cases breaking this bound with ascending ties = 480

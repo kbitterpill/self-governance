@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Twenty research papers with interactive examples on saving, incentives, cooperation, market design, optimal stopping and combinatorics.">
+<meta name="description" content="Twenty-three papers on self-control, game theory, market design and mathematics. Explore the cost of willpower and the count of four-dimensional self-avoiding walks.">
 <title>The Economics of Self-Governance</title>
 <link rel="stylesheet" href="web/style.css">
 <script defer src="web/examples.js"></script>
@@ -15,9 +15,10 @@
 <section class="opening">
 <div><span class="kicker">Research preprints · December 2026</span>
 <h1>The Economics of <em>Self-Governance</em></h1>
-<p>Twenty papers on decision-making, incentives, cooperation and mathematics.</p>
-<p>How cheaply can you motivate someone to finish a project? How much can two people gain from an honest division of resources? When does greater patience make saving harder?</p>
-<a class="primary" href="#papers">Explore the papers and interactive examples ↓</a>
+<p>Which promises to yourself can you keep? We study how rewards, information and the right to change your mind determine whether a plan survives.</p>
+<p>Seven papers on self-control, plus independent results in game theory, market design and mathematics.</p>
+<a class="primary" href="#papers">Explore all 23 papers and interactive examples ↓</a>
+<div class="feature"><span class="kicker">Selected result · Probability</span><a href="#count">Counting self-avoiding walks in four dimensions →</a></div>
 </div>
 <div class="illustration">
 <span class="kicker">A saving decision</span><h2>What difference does $1 make?</h2>
@@ -29,11 +30,12 @@
 <a href="#saving">Why this changes the argument →</a>
 </div></section>
 <section id="papers" aria-labelledby="papers-title">
-<div class="bar"><h2 id="papers-title">Twenty papers</h2><a href="https://github.com/kbitterpill/self-governance#published-questions-answered">Published questions and results ↗</a></div>
+<div class="bar"><h2 id="papers-title">Twenty-three papers</h2><a href="https://github.com/kbitterpill/self-governance#published-questions-answered">Published questions and results ↗</a></div>
 <nav class="contents" aria-label="Papers by subject">
 <div><h3 class="topic-title">Behavioral economics and self-control</h3>
+<a href="#the-divided-self">The divided self · The Last Vice</a>
+<a href="#willpower">The price of self-control</a>
 <a href="#saving">Saving under present bias</a>
-<a href="#the-divided-self">The divided self</a>
 <a href="#restrictions">Paid restrictions</a>
 <a href="#patience">Temporary patience</a>
 <a href="#forecasts">Saving forecasts</a>
@@ -50,15 +52,45 @@
 <a href="#fourth">The fourth place</a>
 <a href="#prices">Auction pricing</a></div>
 <div><h3 class="topic-title">Mathematics</h3>
+<a href="#count">Four-dimensional walks</a>
+<a href="#bubble">The bubble condition</a>
+<a href="#walks">Sign alternation</a>
 <a href="#bitrades">Minimum bitrades</a>
 <a href="#vertices">Counting vertices</a>
 <a href="#layers">Table complexity</a>
 <a href="#colors">Three colors</a>
-<a href="#walks">Lattice walks</a></div>
+</div>
 </nav>
 </section>
 <section class="topic-group" id="behavioral-economics-and-self-control" aria-labelledby="behavioral-economics-and-self-control-label">
 <div class="bar"><h2 id="behavioral-economics-and-self-control-label">Behavioral economics and self-control</h2><a href="#papers">All papers ↑</a></div>
+<div id="the-divided-self">
+<article id="vice">
+<a class="cover" href="papers/vice.pdf"><img src="preview/vice.png" width="949" height="1228" alt="First page of The Last Vice"></a>
+<div><span class="kicker">The divided self</span><h3>The Last Vice</h3>
+<p>Suppose you promise yourself Monday morning off if you delete a game on Sunday. Once the game is gone, why honor the promise?</p>
+<p>A planner controls rewards. A doer controls consumption. The option to reinstall the game gives the doer a way to enforce the bargain. We find the <strong>exact range of reversal costs</strong> that supports permanent abstinence. Making reversal harder can lower the cost of cooperation, then destroy it altogether.</p>
+<p>In the eight-game example, guaranteeing the first reward removes one game. Guaranteeing the last removes all eight.</p>
+<div class="mini"><label for="help">Which reward is guaranteed?</label><select id="help"><option value="0">No outside help</option><option value="1">Guarantee the first reward</option><option value="2" selected>Guarantee the last reward</option></select>
+<div class="row"><span>Games left by week</span><b id="gamesLeft">8 → 4 → 2 → 1 → 0</b></div><p id="how">The final reward makes the earlier promises worth keeping.</p></div>
+<div class="actions"><a class="paper" href="papers/vice.pdf">Read paper · 8 pp.</a><a href="papers/vice.pdf#page=4">Eight games</a><a href="papers/vice.pdf#page=5">Reversal costs</a><a href="evidence/vice/README.md" data-source>Calculations ↗</a></div></div>
+</article>
+<article id="willpower">
+<a class="cover" href="papers/willpower.pdf"><img loading="lazy" src="preview/willpower.png" width="949" height="1228" alt="First page of The Price of Self-Control"></a>
+<div><span class="kicker">The divided self</span><h3>The Price of Self-Control</h3>
+<p>When compliance is hard to observe, even someone who follows a rule can lose a promised reward. The expected loss from these false alarms is the cost of self-control.</p>
+<p>We derive a <strong>fixed willpower budget, linear costs and convex costs</strong> from one model. The form depends on how well a signal distinguishes a lapse from compliance and how much future cooperation is at stake.</p>
+<p>Consider two tasks. Each flag has a 25% chance of appearing after compliance and a 50% chance after a lapse. Skipping a task saves one unit of effort. One system allows at most one flag. The other records them independently. For every stake shown, either system costs one unit to enforce a single task. For both tasks together, <strong>the ranking reverses at a stake of eight</strong>.</p>
+<div class="mini">
+<div class="row"><label for="stake">Future cooperation at stake</label><output for="stake" id="stakeValue">7.0</output></div>
+<input type="range" id="stake" min="4" max="18" step="0.1" value="7">
+<div class="statline">Expected cost of enforcing both tasks</div>
+<div class="cells" aria-live="polite"><div id="exclusiveCell">Exclusive flags<b id="exclusiveCost">2.00</b></div><div id="independentCell">Independent flags<b id="independentCost">2.50</b></div></div>
+<p id="stakeExplain" aria-live="polite"></p>
+</div>
+<div class="actions"><a class="paper" href="papers/willpower.pdf">Read paper · 7 pp.</a><a href="papers/willpower.pdf#page=3">Cost curves</a><a href="papers/willpower.pdf#page=5">Two tasks</a><a href="evidence/willpower/README.md" data-source>Proof and checks ↗</a></div></div>
+</article>
+</div>
 <article id="saving">
 <a class="cover" href="papers/saving.pdf"><img src="preview/saving.png" width="949" height="1228" alt="First page of the saving preprint"></a>
 <div><span class="kicker">Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
@@ -66,17 +98,6 @@
 <p>A one-dollar change exposes a profitable deviation from their proposed counterexample. At $100, the saver is indifferent between leaving $97.75 and $100. At $101, the saver strictly prefers $100, while equation (8) still prescribes $97.75.</p>
 <div class="actions"><a class="paper" href="papers/saving.pdf">Read paper · 36 pp.</a><a href="papers/saving.pdf#page=4">The extra dollar</a><a href="evidence/saving/README.md" data-source>Proof files ↗</a></div></div>
 </article>
-<div id="the-divided-self">
-<article id="vice">
-<a class="cover" href="papers/vice.pdf"><img src="preview/vice.png" width="949" height="1228" alt="First page of The Last Vice"></a>
-<div><span class="kicker">The divided self</span><h3>The Last Vice</h3>
-<p>We model self-control as a repeated bargain between a planner who controls rewards and a doer who controls consumption. Permanent abstinence is sustainable over an <strong>exact interval of reversal costs</strong>. Making a restriction irreversible can prevent its adoption.</p>
-<p>Suppose you promise yourself Monday morning off in exchange for deleting a game on Sunday. Once the game is gone, why honor the promise? The option to reinstall it gives the planner a reason to deliver the reward.</p>
-<div class="mini"><label for="help">Which reward does a friend guarantee?</label><select id="help"><option value="0">No outside help</option><option value="1">Guarantee the first reward</option><option value="2" selected>Guarantee the last reward</option></select>
-<div class="row"><span>Games left by week</span><b id="gamesLeft">8 → 4 → 2 → 1 → 0</b></div><p id="how">The final reward makes the earlier promises worth keeping.</p></div>
-<div class="actions"><a class="paper" href="papers/vice.pdf">Read paper · 8 pp.</a><a href="papers/vice.pdf#page=4">Eight games</a><a href="evidence/vice/README.md" data-source>Calculations ↗</a></div></div>
-</article>
-</div>
 <article id="restrictions">
 <a class="cover" href="papers/restrictions.pdf"><img src="preview/restrictions.png" width="949" height="1228" alt="First page of the commitment preprint"></a>
 <div><span class="kicker">Commitment and welfare</span><h3>The Welfare Effects of Partial Commitment under Forecast Errors</h3>
@@ -224,6 +245,40 @@
 </section>
 <section class="topic-group" id="mathematics" aria-labelledby="mathematics-label">
 <div class="bar"><h2 id="mathematics-label">Mathematics</h2><a href="#papers">All papers ↑</a></div>
+<article id="count">
+<a class="cover" href="papers/count.pdf"><img loading="lazy" src="preview/count.png" width="949" height="1228" alt="First page of Counting Self-Avoiding Walks in Four Dimensions"></a>
+<div><span class="kicker">Probability · Four dimensions</span><h3>Counting Self-Avoiding Walks in Four Dimensions</h3>
+<p>Let <i>c</i><sub>n</sub> count the <i>n</i>-step paths from the origin on an integer lattice that move to a nearest neighbor and never revisit a site. Their exponential growth constant is μ. In <a href="https://doi.org/10.1007/BF02099530">five or more dimensions</a>, the ratio <i>c</i><sub>n</sub> / μ<sup>n</sup> converges to a finite positive constant. <strong>In four dimensions it tends to infinity.</strong></p>
+<p>Even one bounded subsequence would force the critical bubble to be finite. <a href="#bubble">The second paper</a> proves that it diverges. The <a href="https://arxiv.org/pdf/1206.2092#page=5">predicted growth rate</a> of the ratio is proportional to the fourth root of log <i>n</i>.</p>
+<div class="mini">
+<div class="row"><label for="walkFour">Steps in four dimensions</label><output for="walkFour" id="fourLength">8</output></div>
+<input type="range" id="walkFour" min="1" max="9" step="1" value="8">
+<div class="cells" aria-live="polite"><div class="win">Self-avoiding<b id="strictTotal">5,946,200</b></div><div>All paths<b id="pathTotal">16,777,216</b></div></div>
+<small id="countExplain"></small></div>
+<div class="actions"><a class="paper" href="papers/count.pdf">Read paper · 34 pp.</a><a href="papers/count.pdf#page=24">Proof of divergence</a><a href="#bubble">The bubble condition ↓</a><a href="evidence/count/README.md" data-source>Proof and checks ↗</a></div></div>
+</article>
+<article id="bubble">
+<a class="cover" href="papers/bubble.pdf"><img loading="lazy" src="preview/bubble.png" width="949" height="1228" alt="First page of The Bubble Condition for Self-Avoiding Walks"></a>
+<div><span class="kicker">Probability · Critical dimension</span><h3>The Bubble Condition for Self-Avoiding Walks</h3>
+<p>At each site, sum the weights of all paths to that site, dividing each weight by μ raised to the path length. The critical bubble is the sum of the squares of these totals. We prove that it <strong>diverges in dimensions one through four</strong> for symmetric finite-range self-avoiding walks. A finite bubble implies a Brownian scaling limit.</p>
+<p>Suppose the bubble were finite. For lengths from <i>N</i> to 2<i>N</i> − 1, at least half the mass at each length would stay in a ball of radius proportional to √<i>N</i>. In dimension <i>d</i>, this gives a lower bound proportional to <i>N</i><sup>2 − d/2</sup> for the contribution from that band.</p>
+<div class="mini"><div class="row"><label for="bubbleDim">Dimension</label><output for="bubbleDim" id="dimensionValue">4</output></div>
+<input type="range" id="bubbleDim" min="1" max="7" step="1" value="4">
+<div class="row"><span>When <i>N</i> quadruples, the bound scales by</span><output for="bubbleDim" id="bubbleScale">1×</output></div>
+<p id="bubbleExplain" aria-live="polite"></p></div>
+<div class="actions"><a class="paper" href="papers/bubble.pdf">Read paper · 16 pp.</a><a href="papers/bubble.pdf#page=12">Critical dimension</a><a href="#count">Walk counts ↑</a><a href="evidence/bubble/README.md" data-source>Proof and checks ↗</a></div></div>
+</article>
+<article id="walks">
+<a class="cover" href="papers/walks.pdf"><img loading="lazy" src="preview/walks.png" width="949" height="1228" alt="First page of Sign Alternation for Self-Avoiding Walk in High Dimensions"></a>
+<div><span class="kicker">Probability</span><h3>Sign Alternation for Self-Avoiding Walk in High Dimensions</h3>
+<p>The lace coefficients of nearest-neighbor self-avoiding walk alternate strictly in sign at every length from two onward in all sufficiently high dimensions. This answers the high-dimensional case of <a href="https://personal.math.ubc.ca/~slade/clisby_slade.pdf#page=19">Clisby and Slade’s sign question</a>.</p>
+<p>Form the power series of the counts of paths that never revisit a site. Subtract its reciprocal from one. The example shows the coefficients for lengths two through twelve in three dimensions.</p>
+<div class="mini"><div class="row"><label for="walkLength">Steps on a three-dimensional grid</label><output for="walkLength" id="stepCount">6</output></div>
+<input type="range" id="walkLength" min="2" max="12" step="1" value="6">
+<div id="signs" aria-hidden="true"></div><div class="row"><span>Coefficient at this length</span><output id="coefficient" for="walkLength" aria-live="polite"></output></div>
+<small>These first twelve terms come from direct counting in three dimensions.</small></div>
+<div class="actions"><a class="paper" href="papers/walks.pdf">Read paper · 19 pp.</a><a href="papers/walks.pdf#page=2">Sign theorem</a><a href="evidence/walks/README.md" data-source>Code and proofs ↗</a></div></div>
+</article>
 <article id="bitrades">
 <a class="cover" href="papers/bitrades.pdf"><img src="preview/bitrades.png" width="949" height="1228" alt="First page of the bitrade preprint"></a>
 <div><span class="kicker">Coding theory</span><h3>The Size and Structure of Minimum 1-Perfect Bitrades in Hamming Graphs</h3>
@@ -265,20 +320,9 @@
 <small>For each example the constraint matrix has full column rank, so the feasible table is unique.</small></div>
 <div class="actions"><a class="paper" href="papers/colors.pdf">Read paper · 5 pp.</a><a href="papers/colors.pdf#page=2">The construction</a><a href="evidence/colors/README.md" data-source>Code and proofs ↗</a></div></div>
 </article>
-<article id="walks">
-<a class="cover" href="papers/walks.pdf"><img loading="lazy" src="preview/walks.png" width="949" height="1228" alt="First page of Sign Alternation for Self-Avoiding Walk in High Dimensions"></a>
-<div><span class="kicker">Probability</span><h3>Sign Alternation for Self-Avoiding Walk in High Dimensions</h3>
-<p>The lace coefficients of nearest-neighbor self-avoiding walk alternate strictly in sign at every length from two onward in all sufficiently high dimensions. This answers the high-dimensional case of <a href="https://personal.math.ubc.ca/~slade/clisby_slade.pdf#page=19">Clisby and Slade’s sign question</a>.</p>
-<p>Form the power series of the counts of paths that never revisit a site. Subtract its reciprocal from one. The example shows the coefficients for lengths two through twelve in three dimensions.</p>
-<div class="mini"><div class="row"><label for="walkLength">Steps on a three-dimensional grid</label><output for="walkLength" id="stepCount">6</output></div>
-<input type="range" id="walkLength" min="2" max="12" step="1" value="6">
-<div id="signs" aria-hidden="true"></div><div class="row"><span>Coefficient at this length</span><output id="coefficient" for="walkLength" aria-live="polite"></output></div>
-<small>These first twelve terms come from direct counting in three dimensions.</small></div>
-<div class="actions"><a class="paper" href="papers/walks.pdf">Read paper · 19 pp.</a><a href="papers/walks.pdf#page=2">Sign theorem</a><a href="evidence/walks/README.md" data-source>Code and proofs ↗</a></div></div>
-</article>
 </section>
 <section id="evidence"><h2>About the research</h2>
-<p><a href="https://x.com/kbitterpill">@kbitterpill</a> directed the research. GPT‑6.3 Astra, Claude and Gemini helped develop the models, proofs, code and manuscripts.</p>
-<div class="actions"><a href="EVIDENCE.md" data-source>Reproduction guide ↗</a><a href="README.md" data-source>GitHub ↗</a><a href="#top">Back to top ↑</a></div></section>
+<p><a href="https://x.com/kbitterpill">@kbitterpill</a> directed the research. GPT‑6.3 Astra led the development of the models, proofs and computational checks, with additional contributions from Claude and Gemini.</p>
+<div class="actions"><a href="https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-three-preprints.zip">Download all 23 papers and code</a><a href="EVIDENCE.md" data-source>Reproduction guide ↗</a><a href="README.md" data-source>GitHub ↗</a><a href="#top">Back to top ↑</a></div></section>
 </main>
 </body></html>

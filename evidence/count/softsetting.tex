@@ -1,0 +1,29 @@
+\appendix
+\section{Finite positive penalties}
+
+Fix $0<q<1$ and write $\lambda_0=-\log q$. For any $n$-step nearest-neighbor walk $w$ starting at zero in $\Z^4$, let $X_i$ be its positions, $\xi_i$ its steps and
+\[
+  I(w)=\#\{(i,j):0\le i<j\le n,\ X_i=X_j\},\qquad
+         \rw(w)=q^{I(w)},\quad c_n=\sum_{|w|=n}\rw(w).
+\]
+Write $\mu=\lim_n c_n^{1/n}$, $A_n=c_n\mu^{-n}$ and $P_n(w)=\rw(w)/c_n$. As in the strict model, submultiplicativity gives the limit and $A_n\ge1$. The retained fraction $q$ is one minus the usual pair penalty.
+
+\begin{theorem}\label{soft-main}
+For each fixed $0<q<1$,
+\[
+        \lim_{n\to\infty} A_n=\infty,\qquad
+       \lim_{z\uparrow1/\mu}(1-\mu z)\sum_{n\ge0} c_nz^n=\infty .
+\]
+\end{theorem}
+
+The second limit again follows by geometric averaging. With the strict result at $q=0$, this covers each fixed positive strength of repulsion. The case $q=1$ has $A_n=1$ identically. We do not obtain the logarithmic rate predicted in~\cite[(1.23)]{bdgs} or uniformity as $q$ approaches either endpoint.
+
+The appendices use the section numbers of the strict proof above. We supply all changes for positive weights. No monotonicity in the penalty is assumed.
+
+\paragraph{Factorization.}
+On concatenating two chronological words or half-words $a,b$ define
+\[
+      \cross(a,b)=q^{\#\{(i,j):i<0<j,\ X_i=X_j\}}
+\]
+with the cut at time zero and $q^\infty=0$. For finite words,
+$\rw(ab)=\rw(a)\rw(b)\cross(a,b)$. The two weights within the pieces already include any returns involving the cut site itself. The factor $\cross$ is nonincreasing when either word is extended away from the cut.

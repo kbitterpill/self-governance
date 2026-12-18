@@ -1,0 +1,51 @@
+\section{Extension weights on one side}
+
+Fix an ergodic maximizing law $\nu$. Write $a=(\ldots,\xi_{-1},\xi_0)$ for a past ending at the origin and $b=(\xi_1,\xi_2,\ldots)$ for a future starting there, both in chronological order. Let $\nu_-,\nu_+$ be their laws.
+
+For a past $a$ define
+\[
+    f_n(a)=\mu^{-n}\#\{w: |w|=n,\ aw\text{ is strict}\},
+             \qquad F_j(a)=\frac1j\sum_{i=0}^{j-1} f_{l_j+i}(a).
+\]
+Use the analogous quantities extending a future to its left. Set all these functions to zero on a non-strict sequence. Write $\Delta w$ for the sum of a finite word of increments.
+
+\begin{lemma}\label{weights}
+There are measurable functions $0<f\le K_0$, $0<g\le K_0$ almost surely under the past and future laws respectively, for which the measures $\alpha_-=\nu_-/f$ and $\alpha_+=\nu_+/g$ are finite and equivalent to the respective half-laws. For any word $w$ of length $n$ and measurable sets of half-words $A,B$,
+\begin{align}
+  \alpha_-(A w)&=\mu^{-n}\int_A \ind_{\{f(aw)>0\}}\dd\alpha_-(a),
+                                                       \label{minus}\\
+  \alpha_+(w B)&=\mu^{-n}\int_B \ind_{\{g(wb)>0\}}\dd\alpha_+(b).
+                                                       \label{plus}
+\end{align}
+In particular $\nu$ gives mass at most $C \mu^{-n}$ to a specified word at a specified position.
+\end{lemma}
+
+\begin{proof}
+By \eqref{bands} we have $0\le F_j\le K_0$. Conditional on the entire past the next $n$ steps have entropy $n\log\mu$ on average. Hence $\int\log f_n\dd\nu_-\ge0$ and also $\int\log F_j\dd\nu_-\ge0$ by concavity. Moreover
+\[
+                \sum_x F_j(ax)/\mu-F_j(a)
+                           =(f_{l_j+j}(a)-f_{l_j}(a))/j
+\]
+is uniformly $O(1/j)$, with $x$ ranging over the step directions.
+
+Choose convex combinations of tails of $F_j$ converging $\nu_-$-almost surely. For example take a weakly convergent subsequence in $L^2(\nu_-)$, approximate its weak limit in norm by finite convex combinations of each successive tail, and then extract for almost sure convergence. Norm approximation follows from separation of a point from a closed convex set. Use those combinations as functions on all pasts and take the pointwise lower limit $f$. Thus $0\le f\le K_0$ everywhere and $\int\log f\dd\nu_-\ge0$ by the upper bound, concavity and Fatou's lemma. In particular $f>0$ almost surely and $\log f$ is integrable. Taking lower limits in the last display gives $\sum_x f(ax)\le\mu f(a)$ everywhere, without requiring convergence at exceptional extended pasts.
+
+Conditional on $a$, compare the law of the next symbol to the subprobability $f(ax)/(\mu f(a))$. The mean negative log of that subprobability evaluated on the actual next symbol is $\log\mu$, by stationarity and integrability. This equals the conditional entropy. Nonnegativity and the equality case of relative entropy, adjoining a cemetery symbol for missing mass, imply
+\[
+               \nu(\xi_1=x\mid a)=\frac{f(ax)}{\mu f(a)}
+                       \quad\text{for }\nu_-\text{-almost every }a.
+\]
+For every $\nu_-$-null set $E$ and fixed word $w$ of length $n$, stationarity gives
+\[
+ \int \ind_{\{aw\in E\}}\nu(w\mid a)\dd\nu_-(a)\le\nu_-(E)=0 .
+\]
+There are only countably many prefixes. Hence for almost every past we may iterate the conditional law along every prefix of positive conditional probability. This gives probability $\mu^{-n}f(aw)/f(a)$ for a word. A zero intermediate factor forces zero at every extension by the inequality for $f$.
+
+For the past $a_n$ after the next $n$ steps, this identity gives
+\[
+          \E_\nu[1/f(a_n)\mid a]\le A_n/f(a),
+\]
+since the summand for each possible word is at most $\mu^{-n}/f(a)$. For fixed $M$ average the random variables $\min(M,1/f(a_n))$ over $n=l_j,\ldots,l_j+j-1$. They converge in first norm to the stationary mean of the truncation. Indeed the averaging intervals have length $j$ and moving the interval does not change this norm of the error by stationarity. The same holds after conditioning on $a$. Since the averages of the conditional means are bounded by $K_0/f(a)$, the limiting mean is also at most $K_0/f(a)$ almost surely, simultaneously for positive integer $M$. Since $\int\log f\dd\nu_-\ge0$, the essential supremum of $f$ is at least one. Taking the essential infimum of $K_0/f(a)$ bounds each truncated mean by $K_0$. Monotone convergence gives $\int f^{-1}\dd\nu_-\le K_0$. Weighting by $1/f(a_n)$ in the word formula proves \eqref{minus}. Apply the same argument in the other direction for \eqref{plus}. Finally $\nu_+\le K_0\alpha_+$ gives the stated cylinder bound.
+\end{proof}
+
+The measures also satisfy the following localized versions of \eqref{minus} and \eqref{plus}. In the first integral we can impose any further event on $aw$ by inserting its indicator on the right. In the second one can impose any event on $wb$. In particular a null exceptional set of continued futures pulls back to a null set of $b$ on $g(wb)>0$. Indeed apply \eqref{plus} with the indicator of this exceptional set. The same holds for pasts on $f(aw)>0$. We use this for the labels of both ends of a word.

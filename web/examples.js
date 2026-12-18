@@ -221,3 +221,49 @@ for(const [id,fn] of Object.entries({stagePair:showSignals,firmCount:showHiring,
   el.addEventListener(el.tagName==="SELECT"?"change":"input",fn);
   fn();
 }
+
+// The Price of Self-Control, Theorem 2. Integer tenths preserve the thresholds.
+function taskCosts() {
+  const t = Math.round(10 * Number(byId("stake").value));
+  const cost = t < 64 ? Infinity : t <= 80 ? 6 - t / 20 : Math.max(1, 3 - t / 80);
+  byId("stakeValue").textContent = (t / 10).toFixed(1);
+  byId("exclusiveCell").classList.toggle("win", t < 80);
+  byId("independentCell").classList.toggle("win", t > 80);
+  const costLabel = Number.isFinite(cost) ? cost.toFixed(4).replace(/0{1,2}$/, "") : "Infeasible";
+  byId("independentCost").textContent = costLabel;
+  byId("stakeExplain").textContent = t < 64
+    ? "Independent flags cannot deter both lapses at this stake. Exclusive flags can."
+    : t < 80 ? "Exclusive flags cost less. With independent flags, the loss after a single warning must still be large."
+    : t === 80 ? "Both rules cost two units. Above this point, independent flags cost less."
+    : t < 160 ? "Independent flags cost less. A larger loss after two warnings allows a smaller loss after one."
+    : "A loss only when both flags appear now enforces both tasks for the price of one.";
+}
+
+// Exact enumeration in evidence/count/lattice.py.
+const strictCounts = [1, 8, 56, 392, 2696, 18584, 127160, 871256, 5946200, 40613816];
+function countPaths() {
+  const n = Number(byId("walkFour").value);
+  const valid = strictCounts[n];
+  const total = 8 ** n;
+  byId("fourLength").textContent = n;
+  byId("strictTotal").textContent = valid.toLocaleString("en-US");
+  byId("pathTotal").textContent = total.toLocaleString("en-US");
+  byId("countExplain").textContent = n === 1 ? "There are eight possible first steps. All eight are self-avoiding."
+    : (100 * valid / total).toFixed(2) + "% of all paths avoid revisiting a site. This comparison uses all eight possible directions at each step.";
+}
+
+// The lower bound on one band of lengths is a constant times N^(2 - d/2).
+function bubbleBand() {
+  const d = Number(byId("bubbleDim").value);
+  byId("dimensionValue").textContent = d;
+  byId("bubbleScale").textContent = ["", "8", "4", "2", "1", "½", "¼", "⅛"][d] + "×";
+  byId("bubbleExplain").textContent = d === 4
+    ? "Every band contributes at least the same positive amount. Summing over disjoint bands forces the bubble to diverge."
+    : d < 4 ? "The lower bound grows with the length. A finite bubble is impossible."
+    : "The lower bounds now form a convergent geometric series. This argument allows a finite bubble.";
+}
+
+for (const [id, update] of [["stake", taskCosts], ["walkFour", countPaths], ["bubbleDim", bubbleBand]]) {
+  byId(id).addEventListener("input", update);
+  update();
+}

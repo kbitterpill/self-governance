@@ -1,0 +1,21 @@
+\section{First visits at a contact}
+
+We replace the switch for strict paths by a count with multiplicity. Under an ergodic maximizing law, all local times are finite as shown in Appendix C. Read both arms outwards and count neighboring site pairs $(x,y)$, with $x,y$ distinct from zero, only at their first visit on the respective arms. Choose a large $N$ on the bounded subsequence. For $1\le i,j<N$ use arm lengths $N-1+i-j,N-1+j-i$. The first-visit condition is visible on these arms. When $x=X_{-i}$, $y=X_j$ give such a mark, make the two length-$N$ outputs $P,Q$ of Section 4. The first runs from the root to $x$, steps to $y$ and follows the remaining future. The second runs to $y$, steps to $x$ and follows the remaining past outwards.
+
+Let $U$ be the original chronological input block, $u_z,v_z$ the two output local times at $z$, and $S=\{0,x,y\}$. Then the input local time at $z$ is $u_z+v_z-\ind_S(z)$. Consequently
+\[
+        I(U)-I(P)-I(Q)
+           =\sum_{z\notin S}u_z v_z
+                   +\sum_{z\in S}(u_z-1)(v_z-1).
+\]
+Each site in $S$ occurs in both outputs. If they have $s$ common sites, $s\ge3$, so $\rw(U)\le q^{s-3}\rw(P)\rw(Q)$. There are at most $s-1$ marked preimages of fixed ordered outputs, across all $i,j$. Indeed specify $x$ among the common nonzero sites. Its first visit on $P$ determines $i$. Its successor is $y$, whose first visit on $Q$ determines $j$. Deleting the two connecting steps and switching back gives the only possible input.
+
+By the weighted cylinder bound in Appendix C, summing over marks and then grouping by output gives an expected number in this square at most
+\[
+          C_\nu\mu^2 K_0^2\sup_{s\ge3}(s-1)q^{s-3}
+                    \le \frac{2C_\nu\mu^2 K_0^2}{1-q}.
+\]
+The last inequality uses $(k+2)q^k\le 2\sum_{i=0}^k q^i$. Take $N$ to infinity on the subsequence. Thus only finitely many neighboring site pairs occur almost surely. Each gives finitely many pairs of times by finiteness of the local times, which also handles the finitely many neighboring sites of the root. We need only almost sure finiteness for the time pairs.
+
+\paragraph{No confined direction.}
+If the displacements between returns to a positive-mass label fail to span four dimensions, the integer-valued $H$ and nonzero integral direction $e$ in Section 4 of the strict proof satisfy $e\cdot X_t=H(\theta^tX)-H(X)$. The two half-readings of $H$ agree. Translate the future by a unit step $z$ with $e\cdot z\ne0$. The two parts now have only finitely many meetings almost surely by the preceding argument. Absolute continuity yields positive probability of equal initial readings and finitely many translated meetings for the independent halves. A one-step connector $z$ has strictly positive weight on this event, including any visits involving the connector itself. Fix the common reading and a positive lower bound on this weight on part of the event. The interface count in the strict proof, with the modification in Appendix C, would force the two readings to differ by $e\cdot z$. This contradiction supplies the full rank needed for the frequency argument.

@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{The Price of Self-Control}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+A person can reward compliance with a plan by making future cooperation contingent on a signal of today's action. How much cooperation must the person forgo even when the plan is followed? We characterize the resulting cost of self-control as a function of temptation and the amount at stake. A fixed willpower budget, a linear temptation cost and a convex cost with a capacity constraint arise from different signal distributions. We give a converse that recovers a monitoring technology from an entire family of cost curves. With two tasks, identical costs for each task in isolation can conceal opposite rankings of two technologies. The ranking reverses as the stake increases.
+\meta{self-control, temptation, monitoring, incentives}{JEL classification: D82, D91, C72}
+\end{abstract}
+
+\section{Introduction}
+
+A writer would like to finish a draft before taking the afternoon off. A rule that conditions the break on a completed draft can deter a lapse. If good work sometimes leaves an unfinished draft, the same rule also costs the writer some well-earned afternoons. That expected loss is a price of self-control.
+
+Two features of the rule matter. One is the evidence available when the reward comes due. The other is how much future cooperation the writer can credibly put at risk. We take this second quantity, the \emph{stake}, as given and ask which plans it can support. The two features have different effects. With a binary signal, doubling the stake doubles the largest temptation that can be resisted and leaves the cost of resisting any previously feasible temptation unchanged.
+
+We derive the menu value when the same signal law applies to every departure from a requested action. The cost curve is the inverse of a testing frontier, rescaled by the stake. We characterize exactly which families of curves can arise from one fixed monitoring technology. A second result concerns joint enforcement. In our example, the two technologies have identical cost curves for each task at \emph{every} stake. Yet one is cheaper for the pair at a stake of seven and the other is cheaper at a stake of twelve.
+
+\paragraph{Related work.}
+Gul and Pesendorfer~\cite{gp} characterize a linear cost of resisting temptation. Noor and Takeoka~\cite{nt} study nonlinear costs, and Masatlioglu, Nakajima and Ozdenoren~\cite{mno} study limited willpower. Liang, Grant and Hsieh~\cite{lgh} combine a linear cost with a binding willpower constraint. B\'enabou and Pycia~\cite{bp} derive the linear representation from a contest between a planner and a doer. Our mechanism instead prices the cooperation lost after false alarms. It gives restrictions across stakes and across sets of tasks.
+
+The underlying optimization is a hypothesis test. Statistical contracts also exploit the link between bounded incentives and testing~\cite{saig}. The characterization of binary testing trade-offs in Dong, Roth and Su~\cite[Proposition 2.2]{drs} concerns the full error frontier. Here the relevant portion ends where the difference in detection probabilities is greatest. We construct a signal law directly from this portion. This yields a behavioral representation conditional on credible stakes. The determination of those stakes is a separate equilibrium question, illustrated in~\cite{vice}.
+
+\section{The cost of implementing an action}
+
+Fix a finite menu $M$. A planner values the actions at $v(a)$ and a chooser values them at $w(a)$. Normalize payoffs to include the full continuation reward. Both parties value a unit of that reward equally. The planner requests $a$ and specifies a measurable loss $\rho$ of future cooperation contingent on a public signal. The parties can implement any such schedule satisfying $0\le \rho\le R$, where $R>0$. A public lottery between two credible continuation payoffs suffices if both parties value the payoff difference at $R$.
+
+The signal has law $P$ after compliance and $Q$ after any deviation. Write $P\rho$ for the expectation of $\rho$ under $P$. Preferences are linear in continuation payoffs and ties can be resolved in favor of compliance. Define the temptation gap
+\[
+        m(a)=\max_{b\in M}w(b)-w(a).
+\]
+If $m(a)>0$, compliance requires $(Q-P)\rho\ge m(a)$. A maximizing action for the chooser needs no incentive. The minimum expected loss and the value to the planner are therefore
+\begin{align}
+ C_R(m)&=\min\{P\rho:0\le\rho\le R,\ (Q-P)\rho\ge m\},\label{cost}\\
+ V_R(M)&=\max_{a\in M}\{v(a)-C_R(m(a))\}.\label{menu}
+\end{align}
+An infeasible request has cost $+\infty$. A zero gap costs zero.
+
+For a randomized test $f$ of a deviation, $Pf$ is the false-alarm probability and $Qf$ the detection probability. Define
+\[
+ s(t)=\max_{0\le f\le1,\ Pf\le t}(Q-P)f,\qquad
+ \varphi(u)=\min\{t\in[0,1]:s(t)\ge u\}.
+\]
+Use $+\infty$ for an empty minimum. Put $D=\sup_A[Q(A)-P(A)]$, the total variation distance, and $\sigma=\sup_{A:P(A)=0}Q(A)$, the probability of conclusive evidence under a deviation.
+
+\begin{proposition}\label{price}
+For every stake $R$ and every $m\ge0$,
+\[
+                 C_R(m)=R\varphi(m/R).
+\]
+The cost is zero exactly for $m\le R\sigma$, finite exactly for $m\le RD$, and satisfies $C_R(m)+m\le R$ whenever finite. Increasing the stake weakly lowers the cost. Garbling the signal weakly raises it.
+\end{proposition}
+\begin{proof}
+The set of attainable pairs $(Pf,Qf)$ is compact and convex. Indeed the tests form a weak-star compact subset of $L^\infty(P+Q)$ and both densities belong to $L^1(P+Q)$. Substituting $\rho=Rf$ in \eqref{cost} proves the formula. A test of zero size can be positive only on a $P$-null set. The largest possible difference is $D$, attained on the set where the density of $Q$ exceeds that of $P$. For every feasible schedule,
+\[
+             P\rho +m\le Q\rho\le R.
+\]
+A higher stake enlarges the set of schedules. For a garbled signal, take the conditional mean of the new schedule given the original signal under the garbling kernel. Both expectations are preserved.
+\end{proof}
+
+\paragraph{Finite signals.}
+For each signal $i$ with $Q_i>P_i$, define $d_i=Q_i-P_i$ and $k_i=P_i/d_i$. Order these signals by increasing $k_i$. At stake $R$, signal $i$ supplies up to $Rd_i$ units of incentives at price $k_i$ per unit. Other signals can be ignored. If a more expensive signal is used while capacity remains on a cheaper one, shifting a small amount of incentives to the cheaper signal reduces the loss. Thus the cost curve consists of successive segments of lengths $Rd_i$ and slopes $k_i$.
+
+\section{Which cost curves can one signal generate?}
+
+We allow general signal spaces and take a family of extended real costs $c_R$ on $[0,\infty)$, indexed by all $R>0$. Closedness below means lower semicontinuity, including at the boundary of feasibility.
+
+\begin{theorem}\label{representation}
+There exists a pair $(P,Q)$ generating $C_R=c_R$ simultaneously for all $R$ if and only if
+\begin{enumerate}
+\item each $c_R$ is closed, convex and nondecreasing, with $c_R(0)=0$,
+\item $c_{aR}(am)=a c_R(m)$ for every $a>0$, and
+\item $m+c_R(m)\le R$ wherever $c_R(m)$ is finite.
+\end{enumerate}
+A finite signal space suffices exactly when $c_1$ is piecewise linear with finitely many pieces on its finite domain.
+\end{theorem}
+
+\begin{proof}
+Compactness of the attainable set gives closedness. Mixing two schedules proves convexity. A larger gap imposes a stronger inequality. Scaling the schedule gives the second condition, and Proposition~\ref{price} gives the third. The finite-signal calculation proves the necessity of piecewise linearity.
+
+For sufficiency, write $c=c_1$. Its finite domain is $[0,D]$ for some $D\le1$. Indeed the finite values are bounded by one, so lower semicontinuity includes the upper endpoint. If $D=0$, take $P=Q$. Otherwise $c$ is continuous on $[0,D]$ by convexity and closedness, including at the endpoints. Its almost everywhere derivative $k$ has a nonnegative nondecreasing version on $(0,D)$ with
+\[
+                  c(u)=\int_0^u k(x)\,dx,\qquad 0\le u\le D.
+\]
+This follows first on interior intervals by convexity and then at the endpoints by continuity and monotone convergence.
+
+On $(0,D)$ set $dP=k(x)\,dx$ and $dQ=(1+k(x))\,dx$. At one extra point $\ast$, put
+\[
+             P(\ast)=1-c(D),\qquad Q(\ast)=1-c(D)-D .
+\]
+These masses are nonnegative by the third condition and both laws have total mass one. Setting a test to zero at $\ast$ weakly reduces its cost and weakly increases its detection advantage. On the interval the advantage of $f$ is simply $\int f(x)\,dx$. To attain $u\le D$ at least cost, take $f=\mathbf 1_{(0,u)}$. For $0<u<D$, any competing test with $\int f\ge u$ satisfies
+\[
+ \int_0^D k(x)(f(x)-\mathbf 1_{(0,u)}(x))\,dx
+       \ge k(u)\left(\int_0^D f(x)\,dx-u\right)\ge0 .
+\]
+The endpoints follow directly. Thus the unit-stake cost is $c$, and scaling gives the entire family. When $c$ is piecewise linear, replace each interval of constant slope by one atom with the same masses.
+\end{proof}
+
+\paragraph{Why the endpoint matters.}
+A cost that is zero for $m<R/2$ and infinite otherwise obeys convexity, scaling and the budget bound. It cannot arise from a signal because a test attains the maximum feasible gap.
+
+\section{Willpower and temptation costs}
+
+If the signal is a flag with probabilities $q$ after compliance and $p>q$ after a deviation, put $\Delta=p-q$. A flag loss $m/\Delta$ and zero loss otherwise attain the minimum whenever feasible. Indeed the loss after a flag must exceed the loss without a flag by at least $m/\Delta$. Hence
+\begin{equation}\label{flag}
+ C_R(m)=
+ \begin{cases}
+      qm/\Delta,& m\le R\Delta,\\
+      +\infty,& m>R\Delta .
+ \end{cases}
+\end{equation}
+
+\paragraph{A willpower budget.}
+For $q=0$ the planner chooses the best action within distance $pR$ of the chooser's favorite, measured in units of $w$. There is no loss under compliance.
+
+\paragraph{A linear cost.}
+If every gap in the menu lies below the capacity, \eqref{menu} becomes
+\[
+ V_R(M)=\max_{a\in M}\{v(a)+\kappa w(a)\}-\kappa\max_{b\in M}w(b),
+                  \qquad \kappa=q/\Delta .
+\]
+This is the Gul--Pesendorfer formula. When $q>0$ and capacity can bind, the constraint $m\le R\Delta$ is equivalent to $\kappa m\le qR$. Hence the same flag yields the representation of Liang, Grant and Hsieh~\cite[eq.~(1)]{lgh}, with temptation utility $\kappa w$ and willpower stock $qR$.
+
+For a finite signal with several likelihood ratios and no conclusive evidence, the same equality holds if the cheapest segment covers every gap. Its price is $1/(\Lambda-1)$, where $\Lambda=\max_{i:P_i>0}Q_i/P_i>1$.
+
+\paragraph{A convex cost.}
+Less diagnostic signals are more expensive to use. For example, let $P=(1/10,3/10,6/10)$ and $Q=(4/10,5/10,1/10)$. The marginal cost is $1/3$ up to a gap of $0.3R$ and $3/2$ from there to $0.5R$. At fixed $R$, any closed, convex, nondecreasing cost on $[0,b]$ with $c(0)=0$ and $c(b)+b\le R$ has a signal representation by Theorem~\ref{representation}.
+
+\paragraph{A comparison across stakes.}
+Suppose $P,Q$ and the current payoffs are held fixed. If the maximum enforceable gap is $b$ and a gap $m$ costs $z$ at stake $R$, the maximum gap is $ab$ and a gap $am$ costs $az$ at stake $aR$. In the binary model the entire linear segment keeps its slope. Changing the value of future cooperation thus moves the threshold for abandoning a plan without changing the marginal cost of keeping it below the threshold.
+
+\section{Two promises backed by the same stake}
+
+Two tasks are reviewed together. Skipping either gives the chooser one unit, and skipping both gives two. The planner can condition a single loss in $[0,R]$ on the record. Consider two ways of recording lapses. For each task its flag probability rises from $1/4$ to $1/2$ when it is skipped, irrespective of the other action.
+\begin{enumerate}
+\item \emph{Exclusive flags.} At most one flag appears. The remaining probability is assigned to no flag.
+\item \emph{Independent flags.} Conditional on the actions, the two flags are independent.
+\end{enumerate}
+When testing just one task, hold the other action fixed at compliance and allow the planner to observe both flags.
+
+\begin{theorem}\label{joint}
+Under either record, enforcing either task alone costs one if $R\ge4$ and is impossible otherwise. The minimum expected losses for enforcing both tasks are
+\[
+  C^{\rm ex}(R)=
+   \begin{cases}+\infty,&R<4,\\ 2,&R\ge4,\end{cases}
+\qquad
+  C^{\rm ind}(R)=
+   \begin{cases}
+     +\infty,&R<32/5,\\
+     6-R/2,&32/5\le R\le8,\\
+     3-R/8,&8<R\le16,\\
+     1,&R>16 .
+   \end{cases}
+\]
+Among stakes where both can enforce the pair, exclusive flags cost less below eight and independent flags cost less above eight.
+\end{theorem}
+\begin{proof}
+With exclusive flags a single lapse moves probability $1/4$ from no flag to the corresponding flag. Its loss must therefore exceed the no-flag loss by four. Setting the no-flag loss to zero and each relevant flag loss to four attains the lower bound and also deters the double lapse. With independent flags, averaging over the unchanged flag leaves a one-task problem of the form \eqref{flag}.
+
+For joint enforcement with independent flags, average any feasible rule with its image under interchange of the tasks. This preserves cost and feasibility. Every deviation makes the no-flag event less likely, so we can set its loss to zero. Let $y$ be the loss for exactly one flag and $z$ the loss for two. The relevant probabilities, multiplied by sixteen, are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & No flag & One flag & Two flags\\
+\midrule
+Compliance & 9 & 6 & 1\\
+One lapse & 6 & 8 & 2\\
+Two lapses & 4 & 8 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The planner minimizes $(6y+z)/16$ subject to
+\[
+             2y+z\ge16,\qquad 2y+3z\ge32,\qquad 0\le y,z\le R .
+\]
+The second inequality requires $R\ge32/5$, and then $y=z=R$ is feasible. At fixed $z$, the least eligible $y$ is $\max\{0,8-z/2,16-3z/2\}$ provided it is at most $R$. The cost decreases with $z$ until $z=16$ and then increases. Substitution of $z=\min\{R,16\}$ gives the stated formula.
+\end{proof}
+
+At a stake of seven the independent record costs $5/2$ and the exclusive record costs two. At twelve the comparison is $3/2$ against two. With enough at stake, the planner can use a single rare event to deter both deviations. With little at stake, that event is too rare to carry a sufficient penalty. Observing each task in isolation would miss the reversal entirely.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bp} R. B\'enabou and M. Pycia (2002). \href{https://doi.org/10.1016/S0165-1765(02)00158-1}{Dynamic inconsistency and self-control: a planner--doer interpretation}. \emph{Economics Letters} 77, 419--424.
+\bibitem{drs} J. Dong, A. Roth and W. J. Su. \href{https://arxiv.org/pdf/1905.02383\#page=8}{Gaussian differential privacy}. arXiv:1905.02383, Proposition~2.2.
+\bibitem{gp} F. Gul and W. Pesendorfer (2001). \href{https://doi.org/10.1111/1468-0262.00252}{Temptation and self-control}. \emph{Econometrica} 69, 1403--1435.
+\bibitem{lgh} M.-Y. Liang, S. Grant and S.-L. Hsieh (2020). \href{https://doi.org/10.1007/s00199-019-01231-6}{Costly self-control and limited willpower}. \emph{Economic Theory} 70, 607--632.
+\bibitem{mno} Y. Masatlioglu, D. Nakajima and E. Ozdenoren (2020). \href{https://doi.org/10.3982/TE3086}{Willpower and compromise effect}. \emph{Theoretical Economics} 15, 279--317.
+\bibitem{nt} J. Noor and N. Takeoka (2010). \href{https://doi.org/10.3982/TE536}{Uphill self-control}. \emph{Theoretical Economics} 5, 127--158.
+\bibitem{saig} E. Saig, O. Einav and I. Talgam-Cohen (2024). \href{https://proceedings.neurips.cc/paper_files/paper/2024/file/5b93ce41ac6de2bf9aca7e4ba5ba01d5-Paper-Conference.pdf}{Incentivizing quality text generation via statistical contracts}. \emph{Advances in Neural Information Processing Systems} 37.
+\bibitem{vice} Anonymous (2026). \href{https://kbitterpill.github.io/self-governance/papers/vice.pdf}{The Last Vice}. Preprint.
+\end{thebibliography}
+\paragraph{Research disclosure.} Claude developed the original cost representation and checks. OpenAI Codex developed the finite-stake comparison and prepared the manuscript.
+\end{document}

@@ -1,0 +1,51 @@
+\section{Passing from stationary rays to all words}
+
+Use the operator $T$ of Section 14 of the strict proof with $\cross(a,x)$ in place of the indicator of strictness for each appended step $x$. Then \eqref{soft-minus} gives $\alpha_- T\ge\alpha_-$ and $\|\alpha_- T^n\|\le A_n\|\alpha_-\|$, by multiplicativity of the within-word charges. The increasing measures therefore converge to a finite invariant measure $\Mm_-$, using the bounded subsequence. For its suffix cylinders and the analogous prefix cylinders of the independently constructed $\Mm_+$ the exact formula reads
+\begin{equation}\label{soft-push}
+       \Mm_-\{av:a\in B\}=\mu^{-|v|}\rw(v)\int_B\cross(a,v)\dd\Mm_-(a).
+\end{equation}
+The one-sided estimates for the new continuation masses hold as before. Approximate $\Mm_+$ by adding a fixed length-$r$ prefix under the transfer operation. For each specified prefix $v$, the mass multiplier is $\mu^{-r}\rw(v)$ and the fixed test on the remaining future $b$ is $\cross(v,b)$, bounded by one. This gives the required Fourier localization. Also $\nu_\pm\le K_0\Mm_\pm$. Use explicitly
+\[
+          F_1(v)=\int\cross(v,b)\dd\Mm_+(b),\qquad
+          G_1(v)=\int\cross(a,v)\dd\Mm_-(a)
+\]
+for the two continuation masses in the one-sided bounds. Since an invariant past sampled from the actual stationary law has finite local times, the same holds under the equivalent law $\alpha_-$. Appending any finite word preserves this assertion. The limit in variation used to construct $\Mm_-$ therefore preserves it as well.
+
+\paragraph{The loss estimate with repeated visits.}
+As in Section 15 of the strict proof choose a restriction $\gamma$ of the stationary past law, discarding less than $\eta$ mass. For
+\[
+                         G_{\gamma}(v)=\int\cross(a,v)\dd\gamma(a)
+\]
+we can make the probability that any prefix of the actual future has $G_{\gamma}(v)<3\eta$ arbitrarily small by taking $\eta$ small. Indeed the full cross weight with an independent past has strictly positive conditional expectation almost surely. Require moreover, for every retained $a$, that an independent stationary past $a'$ have probability at most $\eta/2$ of more than $k_0$ common time pairs with $a$, including roots. This is possible with $k_0$ fixed sufficiently large. Then
+\begin{equation}\label{soft-loss}
+             \sum_{n\ge1}\sum_{\substack{|v|=n,\ x\ {\rm a\ step}\\G(v)\ge\eta}}
+                    \mu^{-n}\rw(v)(G_{\gamma}(v)-G_{\gamma}(vx))<\infty .
+\end{equation}
+
+To prove it, fix $v,x$ as in the sum. In the integrand for the difference use
+\[
+       \cross(a,v)-\cross(a,vx)
+            \le (1-q)\cross(a,v)
+                  \sum_{l\ge1}\ind_{\{a_{-l}=\Delta v+x\}},
+\]
+where $a_{-l}$ denotes the position at time $-l$ on the past. There is $\gamma$-mass at least $\eta/2$ after multiplication by $\cross(a',v)$ of additional pasts $a'$ with at most $k_0$ common time pairs with $a$. Insert this integral at cost $2/\eta$.
+
+Recenter at the end of $v$. The measure of $a'$ with factor $\mu^{-n}\rw(v)\cross(a',v)$ is dominated by $K_0\Mm_-$ on $b=a'v$ by \eqref{soft-push}. Read the $l$ steps from $a_{-l}$ to zero on $a$ chronologically. Their law before testing is dominated by the law of those steps on a stationary future $c$ starting at $x$ in the new coordinates. The selected encounter is between $b$ at past distance $n$ and $c$ at time $l$.
+
+Order all encounters between the entire $b$ and $c$ by increasing future time and, at ties, \emph{decreasing} past distance. Each time has finitely many encounters almost surely. Indeed $\Mm_-$ is the increasing limit of measures adding finite words to rays with finite local times, so it also has finite local times. For the selected pair let $R$ count the strictly earlier encounters in this order. Those earlier encounters with the $a'$ part of $b$, including its junction with $v$, number at most $k_0$ on the original event. Every other earlier encounter uses a strictly positive time of $v$ and a strictly negative time of $a$, since at time $l$ only larger past distances precede the selected pair. Hence
+\[
+                           \cross(a,v)\le q^{(R-k_0)_+}.
+\]
+The right side is determined by $b$ and the observed $l$-prefix of $c$, and can be used in the dominating product without further restrictions. The summed charge per pair of rays is at most $\sum_{R\ge0}q^{(R-k_0)_+}$ since each ordered encounter determines $n,l$ and the suffix $v$. This proves \eqref{soft-loss} after summing the eight directions. The reverse order at ties avoids charging a return of $v$ to its own starting point as a cross pair.
+
+\paragraph{Record lengths and the full bubble.}
+At a record length $n$ the probability of a specified $r$-word $v$ after a cut $i$ in a bounded interval is at most
+\[
+                   \frac{A_i A_{n-i-r}}{A_n}\mu^{-r}\rw(v)
+                              \le K_0\mu^{-r}\rw(v).
+\]
+The local limit at a uniformly chosen cut of this interval is stationary as before. The bound on each fixed word forces its limiting pressure to be maximal, using \eqref{soft-finite} with error at most $\log K_0$ before division by $r$. Uniqueness therefore identifies the limit. Apply the stopping argument of Section 16 in the strict proof using \eqref{soft-loss}. The total weighted count of suffixes with $G_{\gamma}(v)\ge\eta$ is at most $\mu^{|v|}K_0\|\Mm_-\|/\eta$ by \eqref{soft-push}. This gives the same bound on record values and hence on all $A_n$.
+
+The good-cut proportion throughout the word follows by the same argument after obtaining the global bound. Section 17 of the strict proof uses only these proportions, the second norm inequality for one-sided counts under $\Mm_+$ and dropping the cross interactions at a fixed number of cuts. Each applies with the weights just given. This proves the finite bubble implication for the weighted two-point function.
+
+Apply Corollary 1 of~\cite{bubble} to this weighted bubble to get the contradiction in dimension four. This completes Theorem~\ref{soft-main}.

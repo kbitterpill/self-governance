@@ -1,0 +1,7 @@
+\section{Rates from the bubble tail}\label{rates}
+
+By Lemma~\ref{unifatom} and the bounded counts,
+\[
+       b_l\le C l^{1-d/2},\qquad \sum_{l\ge n}b_l=O(n^{-\alpha})
+\]
+using the larger time at each meeting for the supremum. In the recurrence of Lemma~\ref{sum} the first term is therefore $O(2^{-\alpha j})$ on the $j$th dyadic band. The multiplier of the preceding band maxima tends to zero. Induction with that multiplier smaller than $2^{-4\alpha}/2$ gives $D_j^*=O(2^{-\alpha j})$, hence the same for $\epsilon_j$ in Section~\ref{difference}. Its recursion from infinity gives $L_{2^j}-\log A=O(2^{-\alpha j})$. For $v_j$ the recurrence with multiplier $1/2$ has errors $O(2^{-\alpha j})$ by boundedness of $x_j$. The absolute successive differences are $O(2^{-\min(1,\alpha)j})$ for $\alpha\ne1$ and $O(j2^{-j})$ otherwise. Sum the tails and use the midpoint estimates from Section~\ref{difference}. Applying these estimates to a fixed finite set of directions and polarizing gives the asserted covariance bounds. This proves Theorem~\ref{finite}.

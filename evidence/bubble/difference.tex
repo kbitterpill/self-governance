@@ -1,0 +1,80 @@
+\section{A summable equation for the second moments}\label{difference}
+
+\paragraph{Mixed second differences.}
+Put $D_j^*=\sup_{2^j\le n<2^{j+1}}d_n$. There is a summable nonnegative sequence $\epsilon_j$ such that for $N=2^j$ and $N\le u,v,w\le 8N$,
+\begin{align}
+ \left|\Delta_u\Delta_w\log A_v\right|&\le C\epsilon_j,\nonumber\\
+ \left|\Delta_u\Delta_w S_v\right|&\le C\epsilon_j T_{32N},\label{mixed}
+\end{align}
+where $\Delta_u H_v=H_{v+u}-H_v$. Indeed take the three pieces of lengths $u,v,w$ and separately the pairs $u,v$ and $v,w$, using the same link windows of width $\lfloor N/32\rfloor$. In the three-piece mass the defect of the middle piece costs $O(D_j^*+\cdots+D_{j+3}^*)$ after replacing its two windows by a product. The remaining mass factors into the same two link means as in the pair comparisons. All relevant masses relative to their independent products have positive lower bounds at zero by the bounded counts. Therefore the quantity
+\[
+         \log\frac{c_{u+v+w}(h)c_v(h)}
+                       {c_{u+v}(h)c_{v+w}(h)}
+\]
+has norm at scale $32N$ at most a constant times $D_j^*+\cdots+D_{j+3}^*+\sum_{c'N\le l\le32N}b_l$, with $c'>0$ fixed. This gives \eqref{mixed}, using $(\log c_m)''(0)=S_m$. Take this sum with sufficiently enlarged fixed scale ranges as $\epsilon_j$. Applying Lemma~\ref{discard} to two and four pieces of length $N$ with the same link width and replacing the interior window laws by products gives the same link mean to powers one and three. Subtract three times the two-piece logarithm from the four-piece logarithm. The link cancels and we get
+\begin{align}
+  |L_{4N}-3L_{2N}+2L_N|&\le C\epsilon_j,\qquad L_n=\log A_n,
+                                                    \nonumber\\
+  |S_{4N}-3S_{2N}+2S_N|&\le C\epsilon_j T_{4N} .\label{rec}
+\end{align}
+
+\paragraph{Dyadic convergence.}
+For $L$ the sequence $h_j=L_{2^{j+1}}-L_{2^j}$ is bounded and $h_{j+1}-2h_j=O(\epsilon_j)$. Summing from infinity gives $|h_j|\le C\sum_{l\ge j}2^{j-l}\epsilon_l$. Thus $L_{2^j}$ has a finite limit.
+
+For displacement put $v_j=V_{2^j}$ and $x_j=T_{2^j}/2^j$. The binary decomposition into pieces of distinct dyadic lengths down to $2^j$, with one remaining piece shorter than $2^j$, gives for $k\ge j$
+\begin{equation}\label{binary}
+                  x_k\le C\max(x_j,\max_{j\le l\le k}v_l).
+\end{equation}
+Indeed the marginal of any subword of length $r$ is bounded by $K^3 P_r$ by cutting on both sides. Apply the triangle inequality in second norm and sum a geometric series. The same estimate on two equal pieces gives $v_{j+1}\le C x_j$.
+
+By \eqref{rec} we have
+\[
+         |v_{l+2}-v_{l+1}|\le\tfrac12|v_{l+1}-v_l|
+                                           +C\epsilon_l x_{l+2}.
+\]
+Sum this inequality from $l=j$ to $k-2$ and apply \eqref{binary}. Since $v_{j+1}+v_j\le C x_j$, the total variation from $j$ to $k$ is bounded by $C' x_j$ plus the same total variation times $C'\sum_{l\ge j}\epsilon_l$. Thus for all sufficiently large $j$ we have
+\begin{equation}\label{total}
+     \sum_{l\ge j}|v_{l+1}-v_l|\le C x_j,\qquad
+                       \sup_{k\ge j}x_k\le C x_j.
+\end{equation}
+In particular $v_j$ has a nonnegative finite limit and $S_n=O(n)$ at all lengths.
+
+
+\paragraph{The critical dimension.}
+Apply the bound just obtained to each coordinate. For $N\le n<2N$ at least half the mass under $P_n$ lies in a common ball of radius $C\sqrt N$. Cauchy--Schwarz gives
+\[
+ \sum_x\left(\sum_{N\le n<2N} a_n(x)\right)^2
+      \ge\frac{(N/2)^2}{\#\{x:|x|\le C\sqrt N\}}
+      \ge c N^{2-d/2}.
+\]
+Summing over dyadic intervals contradicts $\Bb<\infty$ when $d\le4$, by nonnegativity. This proves Corollary~\ref{barrier}.
+\paragraph{All lengths.}
+
+We fill the gaps between dyadic lengths. Equation~\eqref{mixed} also controls $\Delta_r\Delta_s H_t$ for $N\le t\le2N$ and $0\le r,s\le N$, with $H=L$ or $S$. Indeed use
+\[
+ \Delta_r\Delta_s H_t
+  =\Delta_{r+N}\Delta_{s+N}H_t-\Delta_N\Delta_{s+N}H_{t+r}
+      -\Delta_{r+N}\Delta_N H_{t+s}+\Delta_N\Delta_N H_{t+r+s}.
+\]
+In particular the midpoint defect on $[N,2N]$ is uniformly bounded by $C\epsilon_j$ for $L$ and $C N\epsilon_j$ for $S$. The same bounds up to a fixed constant hold for the difference from the linear interpolation of the endpoint values. Subtract the interpolation. Each interior integer is the midpoint of one endpoint and another integer in the interval, so the supremum is at most half itself plus the midpoint error. This proves $L_n\to\log A$ and $V_n\to V$ for all $n$.
+
+\paragraph{Nondegeneracy in every direction.}
+Suppose the limit in direction $e$ is zero. Put $r_j=v_{j+1}-v_j/2$. Then $r_j\to0$ and by \eqref{rec}
+\[
+ |r_{j+1}-r_j|\le C\epsilon_j x_{j+2},\qquad
+ |r_j|\le C x_j\sum_{l\ge j}\epsilon_l=o(x_j)
+\]
+using \eqref{total}. Thus $|S_{2^{j+1}}-S_{2^j}|=o(T_{2^j})$. For fixed $h$ all the $S_{2^{j+i}}$, $0\le i\le h$, are at most $(1+o(1))T_{2^j}$ by \eqref{total}. Decompose any length through $2^{j+h}$ into at most $h+1$ dyadic pieces of size at least $2^j$ and one remainder below $2^j$. Using the triangle inequality and the single-piece domination gives
+\[
+             \limsup_j T_{2^{j+h}}/T_{2^j}\le C(h+2)^2
+\]
+with $C$ independent of $h$. Choose $h$ large enough that this bound is strictly below $2^{h/2}$. Iteration and monotonicity give
+\[
+       T_{2^k}\le C'2^{(k-j)/2}T_{2^j}\qquad(k\ge j\ge j_0).
+\]
+Returning to the sum for $r_j$ now gives
+\[
+     |S_{2^{j+1}}-S_{2^j}|\le C T_{2^j}
+                      \sum_{l\ge j}2^{-(l-j)/2}\epsilon_l .
+\]
+By the midpoint bound before replacing $T_{32N}$ by $O(N)$, the interior of $[2^j,2^{j+1}]$ exceeds the larger endpoint value by at most $C\epsilon_j T_{32\cdot2^j}\le C'\epsilon_j T_{2^j}$. Hence $T_{2^{j+1}}\le T_{2^j}(1+\delta_j)$ with $\sum_j\delta_j<\infty$. All projected second moments would be bounded. Since $\nu$ is dominated on each such block by $C_\nu K P_n$, this contradicts \eqref{varianceunbounded}. We have proved positivity for every unit direction. Polarization gives convergence of the covariance matrices to a positive definite matrix $\Sigma$.

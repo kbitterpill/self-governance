@@ -1,0 +1,43 @@
+\section{The loss of a possible past}\label{loss}
+
+We will choose a restriction $\gamma$ of the stationary past law $\nu_-$ to a high-probability set and a small threshold $\eta>0$. Put
+\[
+                    G_{\gamma}(v)=\gamma\{a:av\text{ strict}\}.
+\]
+Here $G_{\gamma}$ measures compatibility with the restricted past law $\gamma$ without the label test of Section~5. It decreases as the word is extended to the right. We use its reversed version $F_{\gamma}(v)$ defined by the reversed image of $\gamma$ on futures. We have $G_1\ge G_{\gamma}/K_0$ and $F_1\ge F_{\gamma}/K_0$.
+
+Given $\epsilon>0$ we can choose $\eta$ small so that all prefixes of a stationary future have untrimmed survival mass at least $4\eta$, outside probability $\epsilon$. Indeed the actual joint stationary law is absolutely continuous relative to the product of the two half-laws, by Section 3. Therefore almost every future has strictly positive probability of being disjoint from an independent past except at zero. Choose $\gamma$ by discarding less than $\eta$ mass, so the corresponding lower bound for $G_{\gamma}$ is $3\eta$. We can make the choice so that for some fixed integer $k_0$, each past $a$ retained by $\gamma$ has
+\begin{equation}\label{contact}
+       \nu_-\{a': |a'\cap a|>k_0\}\le \eta/2 .
+\end{equation}
+Here intersections count common sites of the two outward rays, including the origin. This follows by Lemma~\ref{rays} and convergence of the integrated probability to zero with increasing $k_0$.
+
+\begin{lemma}\label{losslemma}
+For these choices
+\begin{equation}\label{finitecost}
+  \sum_{n\ge1}\ \sum_{\substack{|v|=n,\,vx\ {\rm strict}\\
+                    x\ {\rm a\ step},\ G_{\gamma}(v)\ge\eta}}
+                  \mu^{-n}\big(G_{\gamma}(v)-G_{\gamma}(vx)\big)<\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $v,x$ as in the sum. A past $a$ contributing to the difference avoids $v$ except at the initial point, and the next step $x$ reaches a site of this past. The latter site is at some unique positive distance $l$ on $a$. For this $a$ a second past $a'$ from $\gamma$ has mass at least $\eta/2$ of choices for which $a'v$ is strict and $|a'\cap a|\le k_0$, by \eqref{contact}. The two pasts are initially rooted at the start of $v$. We may bound the difference by $2/\eta$ times the integral with this additional requirement.
+
+Now recenter at the terminal point of $v$. Form a past $b$ there by appending $v$ to $a'$. By \eqref{transfer} and $\gamma\le K_0\Mm_-$, the measure $\mu^{-n}\dd\gamma(a')$ on these choices is bounded by $K_0\dd\Mm_-(b)$ restricted to the required suffix. Independently take the $l$ steps of $a$ from the newly reached site back to the start of $v$, in chronological order. Before any restrictions, this $l$-word under $\gamma$ is dominated by the $l$-word of a stationary future by stationarity. Place that future $c$ at $x$ relative to the new origin. The two restrictions can be kept after these dominations by using only the following necessary conditions on $b,c$.
+\begin{itemize}
+\item The outward past $b$ at distance $n$ and the future $c$ at distance $l$ meet at the original start of $v$.
+\item In the first $l$ steps of $c$, including its starting point, there are at most $k_0$ encounters with the entire past $b$. Indeed $c$ through $l$ was a segment of $a$. Its only intersection with $v$ is the common start of $v$, already in $a'$. Its intersections with $a'$ are bounded by $k_0$ on the chosen pair.
+\end{itemize}
+The second condition involves only the displayed $l$-word and the entire $b$, so it is valid when passing to the dominating product. Writing $D_{v,x,l}$ for the mass lost at this step by hitting the past at distance $l$, $B_i$ for the position at distance $i$ on $b$ and $C_j$ for the position at time $j$ on a future from zero, the bound just proved is
+\[
+ \mu^{-n}D_{v,x,l}
+ \le\frac{2 K_0}\eta
+   \int\ind_{\{b\ \mathrm{ends\ in}\ v,\ B_n=x+C_l,\
+                   \#\{0\le j\le l:x+C_j\in b\}\le k_0\}}
+         \,\dd(\Mm_-\otimes\nu_+).
+\]
+Here the second past is required to survive only through $v$. It may itself fail on $vx$. There is no test on the discarded portion of the original past after the projection onto its last $l$ increments.
+
+For each fixed $b,c,x$ the number of possible pairs $(n,l)$ is now at most $k_0$. They belong to the first $k_0$ encounters in the order along $c$, and the past $b$ is strict. For each pair, $v$ is uniquely determined by the indicated suffix. Summing under the single product $\Mm_-\otimes\nu_+$ and over the eight values of $x$ thus costs at most $16K_0 k_0\|\Mm_-\|/\eta$. This proves \eqref{finitecost}.
+\end{proof}

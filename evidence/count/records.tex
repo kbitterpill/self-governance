@@ -1,0 +1,35 @@
+\section{Uniform bound on the normalized counts}\label{records}
+
+Call $n$ a record if $A_n=\max_{0\le t\le n}A_t$. We claim that
+\begin{equation}\label{bounded}
+                                  A_n\le K<\infty
+                                      \qquad(n\ge0)
+\end{equation}
+for a fixed constant $K$. Suppose instead that the record values are unbounded. For each interval in \eqref{bands} choose a later record $n=n_j>l_j+2j$ with $A_{n_j}\to\infty$. Use a uniform cut $i$ among the $j$ times $l_j,\ldots,l_j+j-1$, independently of the word under $P_n$.
+
+For fixed $r$ the probability of a specified word of $r$ increments immediately after any such cut satisfies
+\begin{equation}\label{record}
+      P_n(\xi_{i+1}\cdots\xi_{i+r}=w)
+        \le \frac{A_i A_{n-i-r}}{A_n}\,\mu^{-r}
+        \le K_0\mu^{-r} .
+\end{equation}
+This holds also for any $r\le n-i$, since $n$ is a record. The local law seen from the random cut therefore converges to $\nu$. Indeed any limit is stationary by the averaging over $j$ consecutive positions, is strict, and by \eqref{record} has entropy rate at least $\log\mu$. The same finite-word bound applies to all fixed windows by stationarity of the limit. Uniqueness was proved in Section~\ref{phase}.
+
+Choose the parameters in Section~\ref{loss} with $\epsilon<1/8$. Choose a fixed $m$ so large that the tail of \eqref{finitecost} over $|v|\ge m$, times $K_0/\mu$, is less than $\eta/4$. For the first $m$ steps after the cut, the test $G_{\gamma}\ge3\eta$ has probability at least $3/4$ for all large $j$ by local convergence. Continue from there to the end, stopping at the first drop below $\eta$. By \eqref{record} for the word $vx$, the expected sum of the losses on this continuation while the previous mass is at least $\eta$ is bounded by $K_0/\mu$ times the chosen tail. To drop below $\eta$ from $3\eta$ costs at least $2\eta$. Thus with probability at least $1/2$ the entire suffix $v$ after the random cut has $G_{\gamma}(v)\ge\eta$.
+
+For each fixed cut the number of possible suffixes meeting this condition is at most
+\[
+               \mu^{n-i} K_0\|\Mm_-\|/\eta
+\]
+by $G_1\ge G_{\gamma}/K_0$ and \eqref{transfer}. The number of possible prefixes is at most $K_0\mu^i$. Hence the probability just bounded below is at most $K_0^2\|\Mm_-\|/(\eta A_n)$, a contradiction. This proves \eqref{bounded}.
+
+\paragraph{All interior cuts after obtaining the global bound.}
+Given any $\delta>0$, choose the parameters in Section~\ref{loss} anew, with sufficiently small $\epsilon$, and choose $m$ so the same tail with multiplier $K^2/\mu$ is small compared with $\eta\delta$. Call a cut $i$ good if
+\[
+                 G_{\gamma}(\xi_{i+1}\cdots\xi_n)\ge\eta,
+                 \qquad F_{\gamma}(\xi_1\cdots\xi_i)\ge\eta .
+\]
+Now \eqref{record} holds at all cuts with $K^2$ in place of $K_0$. The same local convergence applies to the uniform cut over all $0\le i\le n$, since a fixed distance from either end costs vanishing probability. Repeat the stopping argument on the right of the cut and reverse time on the left. The estimates and a union bound give, for all sufficiently large $n$,
+\begin{equation}\label{many}
+        \E_{P_n}\frac1n\#\{0\le i\le n:i\text{ is not good}\}<\delta.
+\end{equation}

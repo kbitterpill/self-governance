@@ -1,0 +1,33 @@
+\section{A finite measure allowing every strict extension}
+
+For a past ending at the origin write $av$ for appending a word and recentering. Let $T$ act on finite measures on pasts by
+\[
+        (\sigma T)(B)=\mu^{-1}\sum_{x}
+                         \int\ind_{\{ax\ {\rm strict},\,ax\in B\}}\dd\sigma(a),
+\]
+where $x$ runs over the eight step directions. Then $\|\sigma T^n\|\le A_n\|\sigma\|$ for every positive $\sigma$ by ignoring the past. Formula \eqref{minus} shows
+\[
+                       \alpha_- T\ge\alpha_- .
+\]
+Indeed the formula for $\alpha_-$ inserts the additional requirement $f(ax)>0$ in the integral. Thus $\alpha_- T^n$ increases. Its mass along the bounded subsequence is at most $K_0\|\alpha_-\|$, hence it converges in variation to a finite measure $\Mm_-$ satisfying $\Mm_- T=\Mm_-$. In particular
+\begin{equation}\label{transfer}
+    \Mm_-\{b:b\text{ ends in }v,\ b=av,\ a\in B\}
+          =\mu^{-|v|}\int_B\ind_{\{av\ {\rm strict}\}}\dd\Mm_-(a).
+\end{equation}
+Here the past before the word is recentered at the join. Construct $\Mm_+$ in the other direction. The two measures dominate the corresponding stationary marginals times $1/K_0$, since $f,g\le K_0$. Start this future construction directly from the original $\alpha_+$, with letters prepended. Uniqueness implies reversal invariance of the stationary law. We need domination of its reversed restriction, with no identity between the separate choices of the two extension weights.
+
+\paragraph{One-sided count estimates under the new measures.}
+Define
+\[
+       F_1(v)=\Mm_+\{b:vb\text{ strict}\},\qquad
+       G_1(v)=\Mm_-\{a:av\text{ strict}\}.
+\]
+For any fixed $\beta,m_0$, define $b^{(1)}_n$ as in Section~\ref{regular} with $F_1$ instead of $F_0$. The estimate \eqref{left} still holds for these counts.
+
+To check this, the recursion \eqref{rec} requires only $F_1(uv)\le F_1(v)$ and the bound by $\Mm_+\{X_n=x\}/\beta$ when $F_1\ge\beta$. Both follow from the definition and \eqref{transfer}. To apply the proof of \eqref{secondnorm}, the only remaining requirement is averaged Fourier localization of these displacement measures, with the same frequency sets used above. For any fixed accuracy, approximate $\Mm_+$ in total variation by the measure obtained by adding $r$ letters to the left of a future of law $\alpha_+$, with the strictness requirement and weight $\mu^{-r}$, taking $r$ fixed sufficiently large. The approximation has uniformly small error at all lengths by monotone convergence of the measures. For $n>r$ its characteristic transform is a sum over the $8^r$ words $v$ of the terms
+\[
+      \mu^{-r}\ee^{\ii k\cdot\Delta v}
+          \int\ind_{\{vb\ {\rm strict}\}}
+                    \ee^{\ii k\cdot X_{n-r}(b)}\dd\alpha_+(b).
+\]
+The fixed tests, including the finite density of $\alpha_+$ relative to $\nu_+$, are integrable. The shift of the time weights by $r$ preserves the averaging hypotheses in Lemma~\ref{localization}. Fix $r$ and divide the remaining error tolerance among the at most $8^r$ summands. Let $l_v$ be the shift given by Lemma~\ref{localization} for the prefix $v$, and put $l=\max_v l_v$. The argument for \eqref{cover} gives $\cl_{4m}\subseteq\cl_m$ for all sufficiently large $m$. Hence $\cl_{N/4^{l_v}}\subseteq\cl_{N/4^l}$ for every $v$ once $N$ is large. Outside $\FS+\cl_{N/4^l}$ all the estimates hold simultaneously. This proves the required localization and \eqref{left} with $b^{(1)}_n$.

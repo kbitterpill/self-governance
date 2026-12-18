@@ -1,0 +1,87 @@
+\section{Two ways of joining the same halves}\label{stat}
+
+Throughout the proof assume $\Bb<\infty$. All constants may depend on the finite alphabet, weights, dimension and bubble. We use absolute variation, with no factor $1/2$.
+
+\begin{lemma}\label{coef}
+For all $n$, $1\le A_n\le\Bb$.
+\end{lemma}
+\begin{proof}
+In two paths from zero of lengths $l,m$, take a common site $X_i=Y_j$ maximizing $i+j$, with a fixed tie rule. At least $(0,0)$ is available. The two final portions have no further common site, even at one of their zero indices. After reversal of the first portion they concatenate without any cross cost. Reversal preserves weights. The two prefixes, their lengths and the translated concatenation determine the original paths, by splitting at length $l-i$ and translating back to the known joining site. Dropping the interactions at the two original cuts can only increase weight. Thus
+\[
+ A_l A_m\le \sum_{i=0}^l\sum_{j=0}^m
+            \left(\sum_x a_i(x)a_j(x)\right) A_{l+m-i-j}.
+\]
+For $D_n=\max_{i\le n}A_i$, this gives $D_n^2\le\Bb D_{2n}$. If $D_n>\Bb$, iteration gives $D_{2^j n}\ge\Bb(D_n/\Bb)^{2^j}$, contradicting $\log D_N=o(N)$.
+\end{proof}
+
+Put $K=\Bb$. For a partition into $h$ pieces of positive lengths $m_i$, ignoring interactions between the pieces costs at most $K^h$ in density relative to the independent $P_{m_i}$, since $\prod_i c_{m_i}/c_{\sum m_i}=\prod_i A_{m_i}/A_{\sum m_i}$. In particular any one segment of length $m$ has law dominated by $K^3P_m$. Its probability at a specified word $w$ is at most $K^2\mu^{-m}\wk(w)$ by retaining its own weight and summing the two exterior pieces.
+
+\paragraph{A stationary class.}
+On doubly infinite increments write $T$ for the left shift, with $X_0=0$ and $X_i-X_{i-1}=\xi_i$ also at nonpositive indices. The positions after a shift are recentered. Consider all stationary laws $\nu$ with the bound
+\begin{equation}\label{cyl}
+           \nu[w]\le C_\nu\mu^{-|w|}\wk(w)
+\end{equation}
+on every finite consecutive word. This class is nonempty. Center $P_n$ at a uniformly chosen cut in an interior fraction of its times and pass to a subsequential limit on each fixed window. Stationarity follows since translating a uniform interval by one changes its law in variation by $O(1/n)$. The preceding cylinder bound passes to the limit. Conditioning a member of the class on a positive-probability invariant event preserves membership.
+
+\paragraph{Simultaneous joins.}
+Take any two such stationary laws, independently, using the past of the first and the future of the second. Let $v$ be a fixed nonzero allowed step. The expected number of pairs with $X_{-i}-Y_j\in\{0,v\}$, $i,j\ge0$, is finite by \eqref{cyl}, reversal symmetry and Cauchy--Schwarz, since for either $u=0,v$
+\[
+      \sum_x G(x)G(x-u)\le\Bb .
+\]
+Take such a pair maximizing $i+j$, and write $u$ for its displacement and $u'$ for the other one. Keep the first past through time $-i$ and the second future starting at time $j$. Align their endpoints, or insert a single step $u'-u$. In the first case there is no further equality across the cut since that would give displacement $u$ at larger index sum. In the second there is no equality between the two halves at all since that would give displacement $u'$. Thus each construction has exactly the product weight times the weight of the connector, also after any finite truncation.
+
+For some deterministic $i,j,u$ this selection has positive probability. Before restriction to that event, the shifted halves are independent and have the original half-laws. Hence for the original independent half-laws both joins are available simultaneously with positive probability, for one fixed sign of $v$. We only use stationarity at deterministic shifts.
+
+\begin{lemma}\label{unique}
+There is just one member of the stationary class. It is ergodic.
+\end{lemma}
+\begin{proof}
+If two members differ on a cylinder, the limiting frequencies of that cylinder have different means by the ergodic theorem. Condition on two disjoint closed bands of these frequencies, at positive distance, each having positive probability in the respective law. Consider the two independent halves after this conditioning. A direct join has probability at least some $\eta>0$ as above. Fix $h$ and choose $h$ possible joining times dividing a word of length $n$ into $h+1$ blocks all tending to infinity. At a chosen cut require each block to have frequency in a small enlargement of the left or right band according to its position. Measure only occurrences wholly within that block. Under either half before imposing legality the respective tests succeed jointly with probability $1-o(1)$ by stationarity and the ergodic theorem. Hence the test and legality hold with probability at least $\eta/2$.
+
+The sets of words obtained at the different cuts are disjoint. For one cut the product probability of the two parts of a legally joined word $w$ is at most $C\mu^{-n}\wk(w)$ by \eqref{cyl}. Consequently $A_n\ge h\eta/(2C)$ for large $n$ and every fixed $h$, impossible. The unique member is ergodic, since otherwise conditioning on an invariant event and its complement would give two members.
+\end{proof}
+
+Denote this law by $\nu$. It is invariant under inversion of all increments, and under reversal of time with recentering, by uniqueness and symmetry. Thus the simultaneous joins of independent $\nu$ halves are available for \emph{both} signs of any $v\in S\setminus\{0\}$, each on an event of positive probability. When $0\in S$ and $q>0$ the join with one additional zero step and the direct join are also both possible on a common positive event, with a bounded additional cost. At a simultaneous join made by the maximizing-pair construction neither endpoint is revisited on its own half. Inserting a zero step therefore contributes exactly $q p(0)$ in place of the empty connector.
+
+\paragraph{Excluding a phase mismatch.}
+On $L^2(\nu)$ define the unitary
+\[
+                 U_k f=\ee^{\ii k\cdot\xi_1} f\circ T ,
+             \qquad k\in\Tor^d=(\R/2\pi\Z)^d .
+\]
+Let $\sym$ be the annihilator of $D$, the set of $p_0$ frequencies whose character is constant on $S$.
+
+\begin{lemma}\label{eig}
+If $U_k f=\gamma f$ and $f\ne0$, then $k\in\sym$, $\ee^{\ii k\cdot s}=\gamma$ for all $s\in S$, and $f$ is constant.
+\end{lemma}
+\begin{proof}
+We have $|\gamma|=1$ and can take $|f|=1$ by ergodicity. Thus
+\[
+ f(T^j\omega)=\gamma^j\ee^{-\ii k\cdot X_j}f(\omega)
+\]
+for every integer $j$ on a common full-measure set. Take two independent two-sided samples, using the past of the first and the future of the second. For a legal join by a connector of length $l=0$ or 1 with displacement $b$, we claim that almost surely on the legal event
+\begin{equation}\label{matching}
+                       f_2=\gamma^l\ee^{-\ii k\cdot b} f_1 .
+\end{equation}
+Here $f_1,f_2$ are evaluated on the original full samples at their time zero. Legality means there is no extra cross cost, allowing the stated fixed cost for a zero step.
+
+If the identity fails on a set of positive probability, take a positive-probability part with discrepancy greater than $6\epsilon$ for some $\epsilon>0$. For $h$ possible cuts as in Lemma~\ref{unique}, take one marker well inside each intervening block. At a marker $j$ evaluate a fixed finite-window approximation $g$ of $f$ centered there, and multiply by $\gamma^{-j}\ee^{\ii k\cdot X_j}$ using the total word's position. The approximation can be chosen so that all these evaluations before multiplication differ by at most $\epsilon$ from the original shifted $f$ values except on a set of probability less than half the chosen positive probability. This follows by a union bound and stationarity, before imposing the join or the discrepancy. The markers are away from the connector for large $n$.
+
+If the connector starts at $t$, then to this accuracy the marked values to the left all equal $\gamma^{-t}\ee^{\ii k\cdot X_t} f_1$. Those to the right all equal $\gamma^{-t-l}\ee^{\ii k\cdot (X_t+b)} f_2$. There is exactly one gap between consecutive marked values of magnitude greater than $3\epsilon$. This identifies the cut from the word. Once again there are disjoint sets of words, each of total weight at least a fixed positive multiple of $\mu^{n-l}$, using the fixed positive connector weight and \eqref{cyl}. This contradicts the count bound for large $h$. Thus \eqref{matching} holds.
+
+Use the same pair of samples for the two simultaneous joins, for each sign separately. Comparing the equations gives the asserted identity on $S$, and then $f\circ T=f$.
+\end{proof}
+
+\paragraph{The two tails.}
+Put $\mathcal A=\sigma(\xi_i:i\le0)$ and $\mathcal B=\sigma(\xi_i:i\ge1)$. The mutual information $\MI(\mathcal A;\mathcal B)$ is finite. Indeed for any past and future blocks of lengths $a,b$ their joint law has density at most $C_\nu K^2$ relative to $P_a\otimes P_b$, with the past taken in chronological order. This follows by dropping cross interactions in \eqref{cyl}. Relative entropy against this product bounds mutual information from above. Take increasing blocks. In particular the joint law is absolutely continuous relative to the product of the two true marginals. This follows also from the binary relative entropy bound and approximation of events by finite cylinders.
+
+Consider either the future increment tail or the future position tail $\mathcal T=\bigcap_{m\ge1}\sigma(X_i:i\ge m)$. For either one,
+\begin{equation}\label{ent}
+ n\MI(\xi_1;\mathcal T\mid\mathcal A)
+       =\MI(\xi_1,\ldots,\xi_n;\mathcal T\mid\mathcal A)
+       \le d\log(1+C n)+\MI(\mathcal A;\mathcal B).
+\end{equation}
+For the chain-rule equality, at step $i$ the past determines the new origin $X_{i-1}$. Conditional on it, translation and finite time shifts preserve the information of the raw position tail, in both directions. Indeed, on each atom $\{X_{i-1}=x\}$ the recentering is a fixed translation. For a decreasing sequence of fields $\mathcal G_m$, an event measurable in every $\mathcal G_m\vee\sigma(X_{i-1})$ agrees on each atom with a $\mathcal G_m$-event for each $m$. The limsup of these representatives belongs to $\bigcap_m\mathcal G_m$ and agrees on that atom. Recombine the finitely many atoms and apply stationarity. For the increment tail no translation is needed. For the inequality, $X_n$ together with the increments after time $n$ determines the future position tail. The first variable has the displayed entropy bound, and the conditional information supplied by the later increments is at most the full information across that cut.
+Dividing by $n$ gives zero conditional information. Thus for each tail event its conditional expectation given the past and any finite future equals that given the past alone. Martingale convergence gives measurability in the past modulo null sets. The entropy of any finite partition of either tail is bounded by $\MI(\mathcal A;\mathcal B)$. Hence each tail consists of countably many atoms modulo null sets, since a nonatomic part would admit arbitrarily fine equal subdivisions. One can use completed fields throughout by replacing each tail event by a raw version, taking the limsup of a version at each successive time.
+
+The future increment tail is invariant as a field. Ergodicity forces its positive atoms to be a single finite cycle, and a nontrivial cycle would give a nonconstant eigenfunction of $U_0$. Thus it is trivial by Lemma~\ref{eig}. The past and the increments after time $r$ become independent in variation as $r\to\infty$. Indeed approximate the joint density relative to the product in $L^1$ by sums of bounded products of a past and future function. Under projection the conditional expectations of the future factors tend in first norm to their means by the reverse martingale theorem. In particular $\nu$ is mixing and $\nu\otimes\nu$ is ergodic. We use only atomicity for the position tail.

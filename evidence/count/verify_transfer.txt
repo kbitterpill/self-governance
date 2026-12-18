@@ -1,0 +1,3 @@
+Legal pairs in the inverse charging map = 126508
+Rank-restricted counts on finite products = {1: 83210, 2: 277154, 3: 388056}
+Subdivision lengths checked = 3937

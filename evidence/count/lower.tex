@@ -1,0 +1,80 @@
+\section{A lower estimate for reflected displacements}\label{lower}
+
+Use the fixed event $D$ of Section~\ref{regular} and put $p_D=\nu(D)>0$. For $N=N_j$ consider
+\[
+  p_j(x)=\frac{1}{N^2}\sum_{N\le l,m<2N}
+               \nu\big(D,\ \theta^{l+m}X\in D,\ X_{l+m}=x\big).
+\]
+The triangular distribution of $l+m$ has mass at most $1/N$ at any one time and satisfies Lemma~\ref{localization}. Lemmas~\ref{weights} and~\ref{good} imply
+\begin{equation}\label{pdom}
+            p_j\le C U_j^*,\qquad
+            \sum_{j\le J}N_j^2\|p_j\|_\infty=O(1+S_J).
+\end{equation}
+
+\paragraph{Frequencies with small exponent.}
+By \eqref{ftests} and \eqref{localexp}, for every fixed integer $r\ge0$ and $k\in\cl_{N/4^r}$,
+\begin{equation}\label{stationaryphase}
+       \widehat p_j(k)=p_D^2\left(
+                    \int_1^2\exp(-4^r t z_{N/4^r}(k))\dd t
+                              \right)^2+o_r(1)
+\end{equation}
+uniformly. Indeed average the periodic coefficient in \eqref{ftests} over the two time indices. On each residue class the exponential contributes its ordinary Riemann integral, and the average of the periodic coefficients is $p_D^2$. The same formula holds at every translate of this set by $\FS$. On $D$ at both ends the original displacement is in $\Lambda$ and its characters in $\FS$ equal one. With $r=0$ in particular, $|\widehat p_j|\ge p_D^2/2$ on $\cl_N$ at large $j$. Thus
+\begin{equation}\label{low}
+             \sum_{j\le J} N_j^2 \|p_j\|_2^2\ge c_1 S_J-O(1)
+\end{equation}
+for $c_1>0$, by Parseval and $|\cl_N|\ge W_N$.
+
+We will prove that
+\begin{equation}\label{imag}
+            \sum_{j\le J}N_j^2
+               \int |\operatorname{Im}\widehat p_j(k)|^2\dd k=o(S_J).
+\end{equation}
+For every fixed $r$, the part on $\FS+\cl_{N/4^r}$ has this bound by \eqref{stationaryphase}. In fact there the imaginary part is bounded in absolute value by $C_r|\operatorname{Im} z_{N/4^r}|+o_r(1)$. Now
+\[
+              |\operatorname{Im} z|^2
+                     \le 2\delta(|z|-\Re z)\qquad (|z|\le\delta)
+\]
+so the first term contributes $o_r(S_J)$ by the first estimate in \eqref{lossbudget}. Let $\alpha_{r,j}\to0$ bound the absolute value of the uniform error for fixed $r$. Given $\rho>0$, choose $j_0\ge r$ so that $\alpha_{r,j}\le\rho$ for $j\ge j_0$. The second estimate in \eqref{lossbudget} gives
+\[
+ \sum_{j=r}^J \alpha_{r,j}^2 N_j^2|\cl_{N_j/4^r}|
+ \le O_{r,j_0}(1)+\rho^2 O_r(1+S_J).
+\]
+Divide by $S_J$, let $J\to\infty$ and then let $\rho\downarrow0$. The finitely many translates in $\FS$ and initial scales $j<r$ do not affect the conclusion.
+
+\paragraph{Controlling a small transform over a large region.}
+For every $\epsilon>0$ there are real signed measures $v_j$ such that
+\begin{equation}\label{approx}
+       \|p_j-v_j\|_1\le\epsilon,\qquad
+       \sum_{j\le J}N_j^2\int|\widehat v_j|\dd k
+                                        \le C_\epsilon(1+S_J).
+\end{equation}
+Here are the details. Approximate both indicators of $D$ by bounded cylinder tests at arbitrarily small first norm cost under $\nu$, uniformly in the lengths. At the cut between blocks of lengths $l,m$, approximate the density of the two stationary halves with respect to the product of their marginals by a finite sum of bounded products of cylinder functions, in first norm of that product. The error again has arbitrarily small first norm uniformly in $l,m$ by stationarity. The tests of $D$ may include a bounded number of exterior increments at either end, which remain on the appropriate side of the cut. For large $N$ the resulting displacement measures are a fixed finite sum of convolutions of two weighted displacement measures averaged separately over $l$ and over $m$. Each constituent uses a block under the stationary law with fixed bounded tests at both ends. More explicitly, recenter at the cut at $l$. The start and end cylinders are centered at $-l,m$, respectively, and the displacement is $X_m-X_{-l}$. The density approximation can be its conditional mean on finite cylinder partitions of the halves. Each pushed-forward first-norm error is at most the original one. The product replacement now permits averaging $l$ on the past and $m$ on the future independently. This explains the triangular weights.
+
+On each such block drop the trajectories failing the left-regularity or terminal $F_0$ requirement in $b_l$ or $b_m$. Choose new $\beta,m_0$ in Lemma~\ref{density} for this operation, after fixing the approximation functions. It costs arbitrarily little in first norm by stationarity before weighting and boundedness of the tests. Each remaining averaged measure is bounded in absolute value pointwise by a constant times the new $B_j^{\rm L}$, by the cylinder bound of Lemma~\ref{weights}. Cauchy--Schwarz and Parseval give the second estimate of \eqref{approx} by \eqref{secondnorm}. Choose the errors to have sum below $\epsilon$. Finitely many small $j$ can use $v_j=p_j$ with an enlarged constant.
+
+Set $P=\operatorname{Im}\widehat p_j$ and $V=\operatorname{Im}\widehat v_j$. Parseval, or reflection in the physical variable, gives
+\[
+                    \left|\int P(P-V)\dd k\right|
+                               \le\epsilon\|p_j\|_\infty .
+\]
+For $\int PV$ take a second small number $\epsilon'>0$ and use Lemma~\ref{localization} on $P$. Off $\FS+\cl_{N/4^r}$, for a fixed $r$ chosen after $\epsilon'$, the cost is at most $\epsilon'\int|\widehat v_j|$ for all large $j$. On that set use $|V|\le1+\epsilon$ and Cauchy--Schwarz. The sum of its squared $P$ costs with multipliers $N_j^2$ is $o(S_J)$ as already proved, and the corresponding sum of volumes is $O_r(1+S_J)$. Thus
+\[
+        \limsup_{J\to\infty}
+       \frac{1}{S_J}\sum_{j\le J}N_j^2\int P^2\dd k
+                         \le C\epsilon+C_\epsilon\epsilon' .
+\]
+First take $\epsilon'$ small for each fixed $\epsilon$, then let $\epsilon$ tend to zero. This proves \eqref{imag}. Using the approximation only in this pairing avoids multiplying the initial approximation error by the volume constant associated with a later frequency cutoff.
+
+\paragraph{Contradiction.}
+Since $p_j$ is real,
+\[
+             \sum_x p_j(x)p_j(-x)
+                     =\|p_j\|_2^2-2\int|\operatorname{Im}\widehat p_j|^2\dd k.
+\]
+By \eqref{pdom}, \eqref{low}, \eqref{imag} and nonnegativity across distinct time intervals,
+\[
+               R_{4^{J+1}-1}\ \ge\
+                 c\sum_{j\le J}N_j^2\sum_x p_j(x)p_j(-x)
+                                        \ge c' S_J
+\]
+for all large $J$. Since $R_N\le E_N$, the latter diverges. But \eqref{energyupper} now contradicts Proposition~\ref{energy}. This proves \eqref{summable}. All estimates through this point used only the hypothetical bounded subsequence via \eqref{bands}.

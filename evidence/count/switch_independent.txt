@@ -1,0 +1,3 @@
+N=3 orbits=49 words=4096 marked_orbits=26 strict_marked=6 images=23 multi_images=3 repeat_same_edge=0 first_marks=26 max_firsts_per_image=2 max_shared_sites=4 repeat_edge_without_extra_cost=0
+N=4 orbits=1508 words=262144 marked_orbits=1222 strict_marked=168 images=1092 multi_images=112 repeat_same_edge=26 first_marks=1092 max_firsts_per_image=2 max_shared_sites=5 repeat_edge_without_extra_cost=8
+N=5 orbits=66384 words=16777216 marked_orbits=80570 strict_marked=7972 images=69356 multi_images=9568 repeat_same_edge=2366 first_marks=66492 max_firsts_per_image=4 max_shared_sites=6 repeat_edge_without_extra_cost=902

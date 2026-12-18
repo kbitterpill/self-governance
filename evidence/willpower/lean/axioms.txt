@@ -1,0 +1,8 @@
+'PriceTheory.price_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.price_add_gap_le_stake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.gap_le_stake_mul_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.conclusive_budget_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.conclusive_budget_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.flag_price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.flag_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceTheory.flag_price_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

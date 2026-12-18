@@ -1,0 +1,39 @@
+\section{The two-step ratio for a positive soft weight}
+
+\begin{proposition}\label{soft-ratio}
+At fixed $0<q<1$ we have $c_{n+2}/c_n\to\mu^2$.
+\end{proposition}
+
+\begin{proof}
+We give a direct pattern replacement argument in the spirit of Kesten's two-step ratio theorem for strict walks~\cite{kesten}. It uses no pattern theorem. The total weight after division by $\mu^n$ of the walks with $I(w)>C n$ is exponentially small for a sufficiently large constant $C$, since it is at most $(8q^C/\mu)^n$. Otherwise the number of visited sites is at least $c n$ for a fixed $c>0$ by Cauchy--Schwarz and
+\[
+                   \sum_x L_x^2=n+1+2I(w)
+\]
+for the visit counts $L_x$.
+
+Scan a word chronologically, choosing a site as soon as it has graph distance greater than two from every previously chosen site. This gives at least $c'n$ chosen sites on the words just considered because the radius-two balls cover the range. At the first visit to each chosen site $v$, remove the maximal initial string of consecutive two-step returns $v,v+e_1,v$. The shortened word together with the numbers $m_v$ of removed returns recovers the input uniquely. In particular the same chosen sites in the same order are found after arbitrary changes of the numbers $m_v$. Each added site is within distance one of an already chosen site and cannot be chosen, and the visits used by the operations at different chosen sites are disjoint. Removing a maximal string at one chosen site cannot create a further such return at another, since that would require changing the path within distance one of the other site.
+
+Hold fixed the shortened word and the integers $k_v=\lfloor m_v/2\rfloor$. The only remaining choices are bits indicating one additional return after $2k_v$ returns. If the two visit counts in the shortened word are $a_v,b_v$ at $v,v+e_1$, the extra bit adds
+\[
+                             h_v=a_v+b_v+4k_v
+\]
+to $I$. This is because each of the two local times increases by one. These changes are additive over the chosen sites. Since their pairs of sites are disjoint, $\sum_v h_v\le n+1$ on every original word of length $n$. Choose a fixed $H$ so large that at least $c'n/2$ of the chosen sites have $1\le h_v\le H$ when $I\le Cn$.
+
+Among $1,\ldots,H$ select the value $h$ with most sites, breaking ties by the smaller value. Freeze all other bits. These rules partition all words into disjoint finite classes, with $b$ free bits in a class. Empty choices may be treated as singleton classes. For words of length $n$ with $I\le Cn$ we have $b\ge c''n$. In each class the mass after division by $\mu^{\text{length}}$ at $j$ active bits is
+\[
+                         B_j=B_0\binom bj(q^h/\mu^2)^j ,
+\]
+and the length changes by two per active bit. For all classes meeting length $n$ every length in the class is at most $3n+2$, since there are at most $n+1$ chosen sites. Under this mass normalized within a class, $j$ has binomial distribution with parameter bounded away from zero and one uniformly over $h$. For a fixed small $\epsilon>0$, the total normalized mass at length $n$ from classes with $b\ge c''n$ but $j$ outside $[\epsilon b,(1-\epsilon)b]$ is exponentially small. Indeed the binomial tail is exponentially small in $n$, and the mass of all these classes is at most $\sum_{m\le3n+2}A_m=\exp(o(n))$.
+
+In the remaining classes
+\[
+                  \frac{B_{j-1}B_{j+1}}{B_j^2}
+                      =\frac{j(b-j)}{(j+1)(b-j+1)}
+                            \ge 1-C'/n .
+\]
+Sum over the disjoint classes. Cauchy--Schwarz gives $A_{n-2}A_{n+2}\ge(1-C''/n)A_n^2$, using $A_n\ge1$ to absorb the exceptional mass.
+
+Let $d_n=\log A_n-\log A_{n-2}$. Thus $d_{n+2}\ge d_n-C'''/n$. If $d_n$ stays above some positive value on a subsequence, it stays above half that value on a following interval of length a fixed small multiple of $n$, on the same parity. If it stays below a negative value the analogous conclusion holds on a preceding interval. Either case contradicts $0\le\log A_n=o(n)$. This proves the proposition.
+\end{proof}
+
+Hence a bounded subsequence of $A_n$ again gives intervals $l_j,\ldots,l_j+j$ with a common bound $K_0$ as in Section 1 of the strict proof. We assume such a subsequence for the rest of the argument.

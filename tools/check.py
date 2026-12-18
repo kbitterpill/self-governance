@@ -40,7 +40,7 @@ def check_links():
 
 def run(path,*args, expected=None, stdin=None):
     f=ROOT/path
-    flags='-BS' if f.stem in {'check_sample','check_switch','check_examples','check_anchor','check_layout','check_diagonal','check_contract'} else '-IBS'
+    flags='-BS' if f.stem in {'joint','check_sample','check_switch','check_examples','check_anchor','check_layout','check_diagonal','check_contract'} else '-IBS'
     result=subprocess.run([sys.executable,flags,f.name,*args],cwd=f.parent,text=True,capture_output=True,input=stdin)
     if result.returncode:
         raise SystemExit(result.stderr or result.stdout or f'{path} failed')
@@ -97,6 +97,16 @@ if __name__=='__main__':
         for f in sorted((ROOT/'evidence'/folder/'code').glob('check_*.py')):
             run(str(f.relative_to(ROOT)))
     for folder,script,reference in (
+        ('count','check_soft','check_soft.txt'),
+        ('count','check_strict','check_strict.txt'),
+        ('count','lattice','lattice.txt'),
+        ('count','switch_independent','switch_independent.txt'),
+        ('count','verify_transfer','verify_transfer.txt'),
+        ('count','verify_volume','verify_volume.txt'),
+        ('bubble','check_bubble','check_bubble.txt'),
+        ('bubble','check_glue','check_glue.txt'),
+        ('willpower','checks','checks.txt'),
+        ('willpower','joint','joint.txt'),
         ('curvature','check','check.txt'),
         ('colors','slim','slim-check.txt'),
         ('colors','replay_signed','signed-results.txt'),

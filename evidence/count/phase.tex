@@ -1,0 +1,38 @@
+\section{Finite intersections and uniqueness}\label{phase}
+
+By \eqref{summable} and \eqref{secondnorm}, for every ergodic maximizing law and all fixed $\beta>0,m_0\ge1$,
+\begin{equation}\label{left}
+       \sum_{j\ge0}N_j^2\left\|
+                \frac1{N_j}\sum_{N_j\le n<4N_j} b_n
+                                    \right\|_2^2<\infty .
+\end{equation}
+\begin{lemma}\label{rays}
+Any two independent stationary rays of ergodic maximizing laws, in either direction of time, have only finitely many common sites almost surely.
+\end{lemma}
+\begin{proof}
+Consider a future ray of one such law. We claim that outside arbitrarily small probability it has a restricted occupation measure of finite squared sum. More precisely, for every $\epsilon>0$ we will find an event $R$ of probability at least $1-\epsilon$ with
+\[
+                \left\|\sum_{n\ge0}p_n\right\|_2<\infty,\qquad
+                       p_n(x)=\nu(R,X_n=x).
+\]
+The event may use the two-sided process. By the proof of Lemma~\ref{density}, at a cut of arbitrarily high stationary probability every terminal word of the actual past satisfies $F_0\ge\beta$ if $\beta$ is sufficiently small. Indeed the positive mass of its neighboring futures in the joint density relation is a common lower bound. Choose $\beta$ so that $\nu_-(d<\beta)<1/2000$. Holding $\beta$ fixed, choose $m_0$ so that the probability of failure of left regularity is below $\min(1/2000,\epsilon/2)$. The joint test at a given cut now fails with probability less than $1/1000$, and the future from zero is regular with probability greater than $1-\epsilon/2$. The same $(\beta,m_0)$ thus defines both word counts below. By ergodicity we may choose $n_0$ so that except on probability $\epsilon/2$ at least $99/100$ of the first $n$ times pass the cut test simultaneously for all $n\ge n_0$. Their intersection with regularity from zero defines $R$.
+
+For $n$ large choose two passing times $t\in[n/4,n/3]$ and $u\in[2n/3,3n/4]$, in at least $c n^2$ ways. Both first words, from zero to $t$ and from $t$ to $u$, meet the requirements for $b$. Use $\nu_+\le K_0\alpha_+$. In \eqref{plus} take the whole initial word of length $u$ and keep the remaining displacement event in the future measure. Discarding the indicator there gives
+\[
+                   p_n\le \frac C{n^2}
+                       \sum_{t,u} b_t*b_{u-t}*r_{n-u}
+\]
+pointwise. On summing in $N_j\le n<4N_j$, all three indices lie in $[N_j/4,4N_j)$, and their relation can be discarded. Use Cauchy--Schwarz on the convolution of the two sums of $b$ and the first norm bound for the sum of $r$. In particular we have used the bounded mass of $r_l$, with no bound needed on $A_l$. With $B_j=N_j^{-1}\sum_{N_j\le n<4N_j} b_n$ this gives
+\[
+             \left\|\sum_{N_j\le n<4N_j}p_n\right\|_\infty
+                          \le C N_j(\|B_j\|_2^2+\|B_{j-1}\|_2^2).
+\]
+Pair with the sum of $p_n$ up to length $4N_j$ of mass $O(N_j)$ and sum over $j$. Equation \eqref{left} proves the claim. The same reasoning applies backward by reversing time. For two independent rays restricted this way the expected number of common sites is finite by Cauchy--Schwarz. Letting the excluded probabilities tend to zero proves the lemma.
+\end{proof}
+
+\paragraph{Uniqueness.}
+Suppose two distinct ergodic maximizing laws exist. Take an independent past and future of these two laws. By Lemma~\ref{rays} there is a last common site, maximizing the sum of the two distances from the origin. For some fixed pair of distances this event has positive probability. Discard to those distances and recenter the rays. On the event they give a strict union. Before restricting to the event, the new rays have the original independent half-laws by stationarity. Thus the independent half-laws give a strict direct join with positive probability.
+
+Choose a word having different frequencies under the two laws. Put the interface at any of $h$ cuts in a length-$n$ word, with all cuts separated from each other and both ends by distances of order $n/(h+1)$. For fixed $h$ the $h+1$ intervening blocks have frequencies arbitrarily close to the corresponding left and right frequencies with probability tending to one under the two half-laws, by stationarity and ergodicity. Use disjoint tolerances. These tests distinguish all $h$ locations. By the cylinder bounds of Lemma~\ref{weights}, legal words passing the respective test number at least $c_1\mu^n$ per location, with $c_1>0$ independent of $h$. This contradicts boundedness on the subsequence for large $h$.
+
+There is thus a unique maximizing law $\nu$. Indeed two different maximizing laws would give two distinct ergodic ones by first maximizing and minimizing a distinguishing cylinder in the construction of Section 1. In particular $\nu$ is invariant under time reversal.

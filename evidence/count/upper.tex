@@ -1,0 +1,52 @@
+\section{Upper estimates for the spatial sums}\label{upper}
+
+Write $\widehat b(k)=\sum_x b(x)\exp(\ii k\cdot x)$. For $N=N_j$ put
+\[
+      B_j^{\rm L}=\frac1N\sum_{N\le n<4N} b_n,\qquad
+      B_j^{\rm R}=\frac1N\sum_{N\le n<4N}\widetilde b_n,\qquad
+      U_j^*=\frac1N\sum_{N\le n<4N}u_n .
+\]
+These functions have bounded first norms.
+
+\begin{lemma}\label{norms}
+For every fixed choice of $\beta,m_0$ used to define the one-sided requirements,
+\begin{equation}\label{secondnorm}
+       \sum_{j=0}^J N_j^2
+         (\|B_j^{\rm L}\|_2^2+\|B_j^{\rm R}\|_2^2)
+                       \le C_{\beta,m_0}(1+S_J).
+\end{equation}
+For the specific refined word sets from Section~\ref{regular},
+\begin{equation}\label{energyupper}
+            E_{4^{J+1}-1}+
+                 \sum_{j=0}^J N_j^2\|U_j^*\|_\infty
+                                      \le C(1+S_J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Summing \eqref{rec} over $N\le n<4N$ gives, pointwise,
+\[
+        B_j^{\rm L}\le
+          C_\beta(B_j^{\rm L}+B_{j-1}^{\rm L})* R_j^*,
+                 \qquad R_j^*=\frac1N
+                      \sum_{N/3\le t\le 8N/3} r_t.
+\]
+Indeed the two indices on the right of \eqref{rec} are between $N/3$ and $8N/3$. Discard the relation between them after summation. By Lemma~\ref{localization} with the initial weight $1/g$ from Lemma~\ref{weights}, the transform of $R_j^*$ is at most $\epsilon$ in absolute value off $\FS+\cl_{N/4^l}$, at all large $j$ with $l$ fixed after $\epsilon$. Its global bound is a constant. Thus the first norm bounds and Parseval give, writing $x_j=\|B_j^{\rm L}\|_2$,
+\[
+          x_j\le C_\beta'
+                     \big(|\cl_{N/4^l}|^{1/2}
+                                      +\epsilon(x_j+x_{j-1})\big).
+\]
+The pointwise comparison was of nonnegative functions before taking the second norm. No pointwise comparison of the transforms is used. Choose $\epsilon$ sufficiently small depending on the fixed constant, absorb the $x_j$ term, square and multiply by $N^2$. This gives
+\[
+       N^2 x_j^2\le C''_\beta N^2|\cl_{N/4^l}|
+                                  +\tfrac12 (N/4)^2 x_{j-1}^2 .
+\]
+Sum and apply \eqref{lossbudget}. On the right-regular side use the terminal weight $1/f$ of Lemma~\ref{weights} on the chronological past, shifting to start the segment at time zero. This is the version of Lemma~\ref{localization} with an integrable terminal test, obtained by truncation since the initial test is one. This proves \eqref{secondnorm}.
+
+The same summation in \eqref{bridgeest} gives
+\[
+    U_j^*\le C(B_j^{\rm L}+B_{j-1}^{\rm L})*
+                       (B_j^{\rm R}+B_{j-1}^{\rm R}).
+\]
+Cauchy--Schwarz and \eqref{secondnorm} prove the supremum bound in \eqref{energyupper}. For its first term pair each interval $[N,4N)$ with this and all previous intervals. The first norm of the sum up to $4N-1$ is at most $C N$ since $u_n\le b_n$ and the latter have bounded first norms. Its inner product with $N U_j^*$ is at most $C N^2\|U_j^*\|_\infty$. The term at length zero only adds a fixed constant after summing these bounds twice.
+\end{proof}
