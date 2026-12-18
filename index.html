@@ -7,6 +7,7 @@
 <title>The Economics of Self-Governance</title>
 <link rel="stylesheet" href="web/style.css">
 <script defer src="web/examples.js"></script>
+
 </head>
 <body>
 <header><div class="bar"><a class="word" href="#top"><svg viewBox="0 0 44 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="16" cy="20" r="13"/><circle cx="28" cy="20" r="13"/></g><path fill="currentColor" d="M22 8.5 Q36 20 22 31.5 Q8 20 22 8.5"/></svg>Self-Governance</a><nav><a href="#papers">Papers</a><a href="#evidence">About</a><a href="https://x.com/kbitterpill">@kbitterpill ↗</a></nav></div></header>
@@ -14,8 +15,9 @@
 <section class="opening">
 <div><span class="kicker">Research preprints · December 2026</span>
 <h1>The Economics of <em>Self-Governance</em></h1>
-<p>How much would you save today if you couldn’t tell tomorrow’s self what to do? What would you pay to take a choice away from yourself? Explore fourteen papers through the decisions behind them. Move a slider to see when a larger prize makes someone quit or a better deal gets harder to keep.</p>
-<a class="primary" href="#papers">Explore all 14 papers ↓</a>
+<p>Fourteen papers on decision-making, incentives, cooperation and a handful of mathematical problems.</p>
+<p>How cheaply can you motivate someone to finish a project? How much can two people gain from an honest division of resources? When does greater patience make saving harder?</p>
+<a class="primary" href="#papers">Explore the papers and interactive examples ↓</a>
 </div>
 <div class="illustration">
 <span class="kicker">A saving decision</span><h2>What difference does $1 make?</h2>
@@ -26,73 +28,62 @@
 <p id="difference">Leaving $100 wins. Giving up $2.25 hurts less as your budget grows, and the future benefit stays the same.</p>
 <a href="#saving">Why this changes the argument →</a>
 </div></section>
-<section id="papers"><div class="bar"><h2>Fourteen papers</h2><span class="kicker">December 2026</span></div>
-<nav class="contents" aria-label="Jump to a paper">
-<a href="#saving">01 Saving</a><a href="#selection">02 Selection</a><a href="#restrictions">03 Restrictions</a><a href="#bitrades">04 Bitrades</a><a href="#vice">05 The Last Vice</a><a href="#games">06 Repeated games</a><a href="#gains">07 Fair division</a><a href="#patience">08 Temporary patience</a>
-<a href="#prize">09 Completion prizes</a><a href="#dilemma">10 Prisoner’s dilemma</a><a href="#forecasts">11 Saving forecasts</a><a href="#prices">12 Auction pricing</a><a href="#order">13 Random order</a><a href="#walks">14 Lattice walks</a>
+<section id="papers" aria-labelledby="papers-title">
+<div class="bar"><h2 id="papers-title">Fourteen papers</h2><a href="https://github.com/kbitterpill/self-governance#published-questions-answered">Published questions and results ↗</a></div>
+<nav class="contents" aria-label="Papers by subject">
+<div><h3 class="topic-title">Behavioral economics and self-control</h3>
+<a href="#saving">Saving under present bias</a>
+<a href="#the-divided-self">The divided self</a>
+<a href="#restrictions">Paid restrictions</a>
+<a href="#patience">Temporary patience</a>
+<a href="#forecasts">Saving forecasts</a>
+<a href="#prize">Completion prizes</a></div>
+<div><h3 class="topic-title">Cooperation and game theory</h3>
+<a href="#dilemma">Prisoner’s dilemma</a>
+<a href="#games">Repeated games</a></div>
+<div><h3 class="topic-title">Market design and online decisions</h3>
+<a href="#gains">Fair division</a>
+<a href="#selection">Online selection</a>
+<a href="#order">Random order</a>
+<a href="#prices">Auction pricing</a></div>
+<div><h3 class="topic-title">Mathematics</h3>
+<a href="#bitrades">Minimum bitrades</a>
+<a href="#walks">Lattice walks</a></div>
 </nav>
+</section>
+<section class="topic-group" id="behavioral-economics-and-self-control" aria-labelledby="behavioral-economics-and-self-control-label">
+<div class="bar"><h2 id="behavioral-economics-and-self-control-label">Behavioral economics and self-control</h2><a href="#papers">All papers ↑</a></div>
 <article id="saving">
 <a class="cover" href="papers/saving.pdf"><img src="preview/saving.png" width="949" height="1228" alt="First page of the saving preprint"></a>
-<div><span class="kicker">01 · Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
-<p>At $100 the two plans above tie once the future is counted. At $101 the saver strictly prefers leaving $100. The rule in <a href="https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf#page=16">Cao and Werning’s equation (8)</a> would still choose $97.75. Amounts are rounded.</p>
-<p>That rules out the proposed exception. A separate proof shows that above the authors’ threshold every pure stationary equilibrium increases wealth at every positive balance in the model. The theorem holds even when utility is nearly linear.</p>
-<div class="actions"><a class="paper" href="papers/saving.pdf">Read paper · 36 pp.</a><a href="papers/saving.pdf#page=4">The deviation</a><a href="evidence/saving/README.md" data-source>Proof files ↗</a></div></div>
+<div><span class="kicker">Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
+<p>Above <a href="https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf#page=16">Cao and Werning’s return threshold</a>, every pure stationary equilibrium exhibits strict saving at every positive wealth level. We remove the additional curvature restriction in their high-return theorem.</p>
+<p>A one-dollar change exposes a profitable deviation from their proposed counterexample. At $100, the saver is indifferent between leaving $97.75 and $100. At $101, the saver strictly prefers $100, while equation (8) still prescribes $97.75.</p>
+<div class="actions"><a class="paper" href="papers/saving.pdf">Read paper · 36 pp.</a><a href="papers/saving.pdf#page=4">The extra dollar</a><a href="evidence/saving/README.md" data-source>Proof files ↗</a></div></div>
 </article>
-<article id="selection">
-<a class="cover" href="papers/selection.pdf"><img src="preview/selection.png" width="949" height="1228" alt="First page of the selection preprint"></a>
-<div><span class="kicker">02 · Optimal stopping</span><h3>A Uniform Horizon Bound for Multi-Choice Prophet Inequalities</h3>
-<p>Hire three applicants, deciding immediately after each interview. How much of the best three scores can you expect to capture? How long a list makes that guarantee worst?</p>
-<p>For every fixed number of places, any finite list gives a better worst-case guarantee than the limit. The gap is at least <strong>0.004√k / n</strong> for k places among n offers. This answers <a href="https://arxiv.org/pdf/2205.00588#page=6">Jiang, Ma and Zhang’s question</a> for every capacity. Scores are independent draws from one known distribution.</p>
-<div class="actions"><a class="paper" href="papers/selection.pdf">Read paper · 24 pp.</a><a href="papers/selection.pdf#page=2">Theorem 1</a><a href="evidence/selection/README.md" data-source>Proof files ↗</a></div></div>
-</article>
-<article id="restrictions">
-<a class="cover" href="papers/restrictions.pdf"><img src="preview/restrictions.png" width="949" height="1228" alt="First page of the commitment preprint"></a>
-<div><span class="kicker">03 · Commitment and welfare</span><h3>The Welfare Effects of Partial Commitment under Forecast Errors</h3>
-<p>You pay to block two distractions. One restriction saves ten points on a good day. The other diverts you to a substitute costing eighteen extra points on a bad day. You know the consequences. You underestimate how often the bad day comes.</p>
-<div class="mini"><div class="row"><label for="risk">Actual chance of the bad day</label><output id="chance" for="risk">40%</output></div><input type="range" id="risk" min="0" max="60" step="1" value="40"><div class="row"><span>Forecast at 10% <b>+1.2</b></span><span>Actual net gain <b id="net">−4.2</b></span></div><small>Good days occur 40% of the time. The fee is one point. Other days have no effect.</small></div>
-<div class="actions"><a class="paper" href="papers/restrictions.pdf">Read paper · 22 pp.</a><a href="papers/restrictions.pdf#page=2">Example</a><a href="evidence/restrictions/README.md" data-source>Proof files ↗</a></div></div>
-</article>
-<article id="bitrades">
-<a class="cover" href="papers/bitrades.pdf"><img src="preview/bitrades.png" width="949" height="1228" alt="First page of the bitrade preprint"></a>
-<div><span class="kicker">04 · Coding theory</span><h3>The Size and Structure of Minimum 1-Perfect Bitrades in Hamming Graphs</h3>
-<p>Imagine searching two disjoint word lists for an exact match or a match one letter away. Every search must return one match from each list or none from either. How small can the two lists be?</p>
-<p>With eleven positions and five letters the minimum is <strong>28,800 words</strong> across both lists. The general lower bound matches the <a href="https://arxiv.org/abs/1912.09089">known construction</a> and addresses <a href="https://arxiv.org/pdf/2102.11142#page=17">Problem 4 in the survey preprint</a>.</p>
-<div class="actions"><a class="paper" href="papers/bitrades.pdf">Read paper · 9 pp.</a><a href="evidence/bitrades/README.md" data-source>Proof files ↗</a></div></div>
-</article>
+<div id="the-divided-self">
 <article id="vice">
 <a class="cover" href="papers/vice.pdf"><img src="preview/vice.png" width="949" height="1228" alt="First page of The Last Vice"></a>
-<div><span class="kicker">05 · The divided self</span><h3>The Last Vice</h3>
-<p>You promise yourself Monday morning off if you delete the games on your phone this Sunday. Come Monday, what makes you keep that promise?</p>
-<p>Keeping a costly way to reinstall the games can give you a reason to honor the deal. If the restriction is impossible to undo, you may never agree to it in the first place.</p>
-<div class="mini"><label for="help">A friend can guarantee one reward</label><select id="help"><option value="0">No outside help</option><option value="1">Guarantee the first reward</option><option value="2" selected>Guarantee the last reward</option></select>
+<div><span class="kicker">The divided self</span><h3>The Last Vice</h3>
+<p>We model self-control as a repeated bargain between a planner who controls rewards and a doer who controls consumption. Permanent abstinence is sustainable over an <strong>exact interval of reversal costs</strong>. Making a restriction irreversible can prevent its adoption.</p>
+<p>Suppose you promise yourself Monday morning off in exchange for deleting a game on Sunday. Once the game is gone, why honor the promise? The option to reinstall it gives the planner a reason to deliver the reward.</p>
+<div class="mini"><label for="help">Which reward does a friend guarantee?</label><select id="help"><option value="0">No outside help</option><option value="1">Guarantee the first reward</option><option value="2" selected>Guarantee the last reward</option></select>
 <div class="row"><span>Games left by week</span><b id="gamesLeft">8 → 4 → 2 → 1 → 0</b></div><p id="how">The final reward makes the earlier promises worth keeping.</p></div>
 <div class="actions"><a class="paper" href="papers/vice.pdf">Read paper · 8 pp.</a><a href="papers/vice.pdf#page=4">Eight games</a><a href="evidence/vice/README.md" data-source>Calculations ↗</a></div></div>
 </article>
-<article id="games">
-<a class="cover" href="papers/games.pdf"><img src="preview/games.png" width="949" height="1228" alt="First page of the repeated-games paper"></a>
-<div><span class="kicker">06 · Game theory</span><h3>Computing Optimal Equilibrium Payoffs in Two-Player Repeated Games</h3>
-<p>Two partners can see every move once it happens. They even know how badly each could be punished. Can an algorithm tell them how much the best agreement is worth?</p>
-<p>In a family of games with large action sets and private randomization, an exact equilibrium payoff of 0.65 is possible if a program runs forever. If it stops, the best payoff is at most 0.60. A reliable estimate within 0.02 would decide the halting problem.</p>
-<div class="actions"><a class="paper" href="papers/games.pdf">Read paper · 18 pp.</a><a href="papers/games.pdf#page=2">Theorems 1–2</a><a href="evidence/games/README.md" data-source>Verifier ↗</a></div></div>
-</article>
-<article id="gains">
-<a class="cover" href="papers/gains.pdf"><img src="preview/gains.png" width="949" height="1228" alt="First page of The Price of Equal Gains"></a>
-<div><span class="kicker">07 · Fair division</span><h3>The Price of Equal Gains</h3>
-<p>Two people share a studio. One wants Monday more, the other Friday. Can they get equal gains over splitting each day in half, while neither has a reason to lie?</p>
-<p>Yes. With additive values, the rule guarantees at least <strong>82.84% of the best combined value</strong>, rounded. That is the sharp guarantee across any number of divisible goods. <a href="https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf#page=3">Han and coauthors asked if a rule could beat 50%</a>.</p>
-<div class="mini">
-<div class="row"><label for="preferred">Value of each person’s favorite day</label><output id="day" for="preferred">70.7%</output></div>
-<input type="range" min="500" max="1000" step="1" value="707" id="preferred">
-<div class="cells" aria-live="polite"><div>Split each day in half<b id="equalSplit">70.72%</b></div><div class="win">Equal gains rule<b id="equalGains">82.84%</b></div></div>
-<small id="divisionNote">Each percentage compares total value to the best possible allocation. Each person values the other day at 29.3%.</small>
 </div>
-<div class="actions"><a class="paper" href="papers/gains.pdf">Read paper · 44 pp.</a><a href="papers/gains.pdf#page=2">Theorem 1</a><a href="evidence/gains/README.md" data-source>Proof files ↗</a></div></div>
+<article id="restrictions">
+<a class="cover" href="papers/restrictions.pdf"><img src="preview/restrictions.png" width="949" height="1228" alt="First page of the commitment preprint"></a>
+<div><span class="kicker">Commitment and welfare</span><h3>The Welfare Effects of Partial Commitment under Forecast Errors</h3>
+<p>We characterize the forecast errors under which every voluntary purchase of a restriction weakly improves welfare. With a common monetary scale, <strong>four options</strong> suffice to expose a violation. This bound is sharp.</p>
+<p>In the example, blocking either distraction helps. Blocking both diverts the buyer to a worse alternative. A forecast gain of 1.2 points becomes a loss of 4.2.</p>
+<div class="mini"><div class="row"><label for="risk">Actual chance of the bad day</label><output id="chance" for="risk">40%</output></div><input type="range" id="risk" min="0" max="60" step="1" value="40"><div class="row"><span>Forecast at 10% <b>+1.2</b></span><span>Actual net gain <b id="net">−4.2</b></span></div><small>Good days occur 40% of the time. The fee is one point. Other days have no effect.</small></div>
+<div class="actions"><a class="paper" href="papers/restrictions.pdf">Read paper · 22 pp.</a><a href="papers/restrictions.pdf#page=2">Example</a><a href="evidence/restrictions/README.md" data-source>Proof files ↗</a></div></div>
 </article>
 <article id="patience">
 <a class="cover" href="papers/patience.pdf"><img src="preview/patience.png" width="949" height="1228" alt="First page of If Patience Has an End Date"></a>
-<div><span class="kicker">08 · Saving and self-control</span><h3>If Patience Has an End Date</h3>
-<p>A saver starts with 145 and wants to get above 159.50. At first, the fastest credible plan takes 38 decisions. Put a little more weight on the future for three decisions and it takes four. Make the change permanent and no plan reaches the goal.</p>
-<p>Why? After an early withdrawal, a more patient successor takes better care of what remains. That makes withdrawing today more attractive. The last day of a temporary change preserves a reason to resist.</p>
+<div><span class="kicker">Saving and self-control</span><h3>If Patience Has an End Date</h3>
+<p>A temporary reduction in present bias can sustain saving when a permanent reduction cannot. In the same economy, the target is attainable under <strong>every announced finite duration</strong> of treatment and unattainable under permanent treatment.</p>
+<p>The fastest plan takes 38 decisions at baseline and four after a three-period intervention. More patient successors reduce the cost of an early withdrawal, weakening the incentive to stay on plan today.</p>
 <div class="mini">
 <div class="row"><label for="duration">How long does the change last?</label><output id="durationText" for="duration">3 decisions</output></div>
 <input type="range" min="0" max="40" step="1" value="3" id="duration">
@@ -102,11 +93,21 @@
 </div>
 <div class="actions"><a class="paper" href="papers/patience.pdf">Read paper · 31 pp.</a><a href="papers/patience.pdf#page=3">Duration table</a><a href="evidence/patience/README.md" data-source>Calculations ↗</a></div></div>
 </article>
+<article id="forecasts">
+<a class="cover" href="papers/forecasts.pdf"><img loading="lazy" src="preview/forecasts.png" width="949" height="1228" alt="First page of What Did the Household Expect to Save?"></a>
+<div><span class="kicker">Behavioral economics</span><h3>What Did the Household Expect to Save?</h3>
+<p>Two purchases and an account balance can identify overestimation of self-control in the infinite-horizon model of <a href="https://sites.duke.edu/toddsarver/files/2021/07/Ahn-Iijima-Sarver-naive-self-control.pdf#page=46">Ahn, Iijima and Sarver</a>. The result requires no direct report of beliefs.</p>
+<p>A household spends 104 and has 154 available for its next purchase. It spends 153. With known returns of 2% and then 4%, the first choice implies a forecast above <strong>17⅓</strong> for the final balance. The realized balance is <strong>1.04</strong>.</p>
+<div class="mini"><label for="deposit">Interest rates known at the start</label><select id="deposit"><option value="0">First 2%, then 4%</option><option value="1">4% both times</option></select>
+<div class="cells" aria-live="polite"><div>Expected balance<b id="expectedBalance">Above 17⅓</b></div><div>Actual balance<b>1.04</b></div></div>
+<small id="forecastNote">Two different initial deposits can leave 154 for the second purchase.</small></div>
+<div class="actions"><a class="paper" href="papers/forecasts.pdf">Read paper · 33 pp.</a><a href="papers/forecasts.pdf#page=4">The forecast test</a><a href="evidence/forecasts/README.md" data-source>Code and proofs ↗</a></div></div>
+</article>
 <article id="prize">
 <a class="cover" href="papers/prize.pdf"><img loading="lazy" src="preview/prize.png" width="949" height="1228" alt="First page of The Cheapest Prize for a Sophisticated Present-Biased Agent"></a>
-<div><span class="kicker">09 · Present bias and incentives</span><h3>The Cheapest Prize for a Sophisticated Present-Biased Agent</h3>
-<p>A worker finishes a project for $121 but walks away when offered $132. The larger prize makes a costly detour attractive tomorrow. Seeing that coming, the worker quits today.</p>
-<p>Checking a single prize takes one backward pass. Finding the cheapest one that works is <strong>NP-hard</strong>, even with only two choices at each step. The paper gives the sharp approximation factor and answers <a href="https://arxiv.org/pdf/1603.08177#page=15">Kleinberg, Oren and Raghavan’s question</a>.</p>
+<div><span class="kicker">Present bias and incentives</span><h3>The Cheapest Prize for a Sophisticated Present-Biased Agent</h3>
+<p>Finding the minimum completion reward for a sophisticated present-biased agent is <strong>NP-hard</strong>. The optimal polynomial-time approximation factor equals the present-bias factor <em>b</em> unless P = NP. This resolves the first question in <a href="https://arxiv.org/pdf/1603.08177#page=15">Kleinberg, Oren and Raghavan, §3.3</a>.</p>
+<p>A higher reward can induce a costly detour later in the project. In this example the worker finishes for $121, declines to start at $132 and finishes again at $139.</p>
 <div class="mini"><div class="row"><label for="prizeAmount">Completion prize</label><output for="prizeAmount" id="quote">$132.00</output></div>
 <input id="prizeAmount" type="range" min="1180" max="1450" value="1320" step="1">
 <div class="strip" aria-hidden="true"><i></i></div>
@@ -114,54 +115,87 @@
 <small id="detour">The detour is available. Finishing now requires at least $138.60.</small></div>
 <div class="actions"><a class="paper" href="papers/prize.pdf">Read paper · 21 pp.</a><a href="papers/prize.pdf#page=2">The five-edge project</a><a href="evidence/prize/README.md" data-source>Code and proofs ↗</a></div></div>
 </article>
+</section>
+<section class="topic-group" id="cooperation-and-game-theory" aria-labelledby="cooperation-and-game-theory-label">
+<div class="bar"><h2 id="cooperation-and-game-theory-label">Cooperation and game theory</h2><a href="#papers">All papers ↑</a></div>
 <article id="dilemma">
 <a class="cover" href="papers/dilemma.pdf"><img loading="lazy" src="preview/dilemma.png" width="949" height="1228" alt="First page of Equilibrium Payoffs and Memory in the Repeated Prisoner’s Dilemma"></a>
-<div><span class="kicker">10 · Repeated games</span><h3>Equilibrium Payoffs and Memory in the Repeated Prisoner’s Dilemma</h3>
-<p>Two partners want the best deal that treats them equally. They see every action, can draw lots together and can randomize privately. How many instructions must they remember, including what to do if one of them cheats?</p>
-<p>For the classic 3, 0, 5, 1 payoffs we determine all equilibrium payoffs at every discount factor. The minimum instructions for the best equal deal grow without bound just below a critical value. At that value the count drops to <strong>six</strong>.</p>
+<div><span class="kicker">Repeated games</span><h3>Equilibrium Payoffs and Memory in the Repeated Prisoner’s Dilemma</h3>
+<p>We characterize the full set of subgame-perfect equilibrium payoffs for the classic prisoner’s dilemma at every discount factor, with public randomization followed by independent private mixing.</p>
+<p>The minimum number of public instructions needed to attain the best equal payoff <strong>grows without bound, then drops to six</strong> at a critical discount factor. The payoff itself is continuous. The count includes punishments.</p>
 <div class="mini"><label for="patiencePoint">Weight on the next round</label>
 <select id="patiencePoint"><option value="0">0.48</option><option value="1" selected>0.498688</option><option value="2">0.4986886959</option><option value="3">Critical value ≈ 0.4986886959134</option></select>
 <div class="row"><span>Minimum public instructions</span><output for="patiencePoint" id="instructions" aria-live="polite">93</output></div>
 <div class="dots" id="instructionGrid" aria-hidden="true"></div><small id="memoryNote">Each square is one instruction for playing and responding to what happens next.</small></div>
 <div class="actions"><a class="paper" href="papers/dilemma.pdf">Read paper · 17 pp.</a><a href="papers/dilemma.pdf#page=13">Memory counts</a><a href="evidence/dilemma/README.md" data-source>Code and proofs ↗</a></div></div>
 </article>
-<article id="forecasts">
-<a class="cover" href="papers/forecasts.pdf"><img loading="lazy" src="preview/forecasts.png" width="949" height="1228" alt="First page of What Did the Household Expect to Save?"></a>
-<div><span class="kicker">11 · Behavioral economics</span><h3>What Did the Household Expect to Save?</h3>
-<p>A household spends 104 today and puts aside enough to have 154 tomorrow. Tomorrow it spends 153. The one unit left grows to 1.04. What did the household expect to have left when it made its first purchase?</p>
-<p>In the <a href="https://sites.duke.edu/toddsarver/files/2021/07/Ahn-Iijima-Sarver-naive-self-control.pdf#page=46">Ahn, Iijima and Sarver model</a>, two purchases can reveal a forecasting mistake. With a 2% return followed by 4%, every compatible forecast exceeds <strong>17⅓</strong>. The interest rates were known all along.</p>
-<div class="mini"><label for="deposit">Interest rates known at the start</label><select id="deposit"><option value="0">First 2%, then 4%</option><option value="1">4% both times</option></select>
-<div class="cells" aria-live="polite"><div>Expected balance<b id="expectedBalance">Above 17⅓</b></div><div>Actual balance<b>1.04</b></div></div>
-<small id="forecastNote">Two different initial deposits can leave 154 for the second purchase.</small></div>
-<div class="actions"><a class="paper" href="papers/forecasts.pdf">Read paper · 33 pp.</a><a href="papers/forecasts.pdf#page=4">The forecast test</a><a href="evidence/forecasts/README.md" data-source>Code and proofs ↗</a></div></div>
+<article id="games">
+<a class="cover" href="papers/games.pdf"><img src="preview/games.png" width="949" height="1228" alt="First page of the repeated-games paper"></a>
+<div><span class="kicker">Game theory</span><h3>Computing Optimal Equilibrium Payoffs in Two-Player Repeated Games</h3>
+<p>No algorithm can uniformly approximate a player’s best subgame-perfect equilibrium payoff to within <strong>0.02</strong> in two-player repeated games with perfect monitoring and private randomization. The discount factor and finite action sets can be fixed.</p>
+<p>Only two entries in one player’s payoff matrix vary. Distinguishing an optimum of 0.65 from one at most 0.60 would solve the halting problem.</p>
+<div class="actions"><a class="paper" href="papers/games.pdf">Read paper · 18 pp.</a><a href="papers/games.pdf#page=2">Theorems 1–2</a><a href="evidence/games/README.md" data-source>Verifier ↗</a></div></div>
 </article>
-<article id="prices">
-<a class="cover" href="papers/prices.pdf"><img loading="lazy" src="preview/prices.png" width="949" height="1228" alt="First page of How Much Is Another Price Worth?"></a>
-<div><span class="kicker">12 · Auctions and market design</span><h3>How Much Is Another Price Worth?</h3>
-<p>A seller has a limited stock. Buyers can receive different offers, but the seller must choose from a short list of prices. How much of the best possible auction revenue can the seller guarantee?</p>
-<p><a href="https://arxiv.org/pdf/2611.29933#page=23">Jin and Li</a> found the exact guarantees for one and two prices. We derive the answer for every fixed list size in their large-market limit. Three prices guarantee <strong>82.3657%</strong>, up from a lower bound of 80%.</p>
-<div class="mini"><div class="row"><label for="priceCount">Number of distinct prices</label><output id="priceLabel" for="priceCount">3</output></div>
-<input id="priceCount" type="range" min="1" max="10" step="1" value="3">
-<div class="meter"><span id="revenueBar"></span></div><div class="row"><span>Guaranteed revenue share</span><output for="priceCount" id="revenue" aria-live="polite">82.3657%</output></div>
-<small id="marginal">The third price adds 9.26 percentage points.</small></div>
-<div class="actions"><a class="paper" href="papers/prices.pdf">Read paper · 27 pp.</a><a href="papers/prices.pdf#page=2">Revenue table</a><a href="evidence/prices/README.md" data-source>Code and proofs ↗</a></div></div>
+</section>
+<section class="topic-group" id="market-design-and-online-decisions" aria-labelledby="market-design-and-online-decisions-label">
+<div class="bar"><h2 id="market-design-and-online-decisions-label">Market design and online decisions</h2><a href="#papers">All papers ↑</a></div>
+<article id="gains">
+<a class="cover" href="papers/gains.pdf"><img src="preview/gains.png" width="949" height="1228" alt="First page of The Price of Equal Gains"></a>
+<div><span class="kicker">Fair division</span><h3>The Price of Equal Gains</h3>
+<p>For two agents with normalized additive valuations, the sharp truthful welfare guarantee across all numbers of divisible goods is <strong>2(√2 − 1) ≈ 82.84%</strong>. The rule allocates every good and gives both agents equal gains over an even split. This answers <a href="https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf#page=3">Han et al., Question 2</a>.</p>
+<p>Two people share a studio. One prefers Monday and the other Friday. Vary the intensity of their preferences to compare the rule with a half share of each day.</p>
+<div class="mini">
+<div class="row"><label for="preferred">Value of each person’s favorite day</label><output id="day" for="preferred">70.7%</output></div>
+<input type="range" min="500" max="1000" step="1" value="707" id="preferred">
+<div class="cells" aria-live="polite"><div>Split each day in half<b id="equalSplit">70.72%</b></div><div class="win">Equal gains rule<b id="equalGains">82.84%</b></div></div>
+<small id="divisionNote">Each percentage compares total value to the best possible allocation. Each person values the other day at 29.3%.</small>
+</div>
+<div class="actions"><a class="paper" href="papers/gains.pdf">Read paper · 44 pp.</a><a href="papers/gains.pdf#page=2">Theorem 1</a><a href="evidence/gains/README.md" data-source>Proof files ↗</a></div></div>
+</article>
+<article id="selection">
+<a class="cover" href="papers/selection.pdf"><img src="preview/selection.png" width="949" height="1228" alt="First page of the selection preprint"></a>
+<div><span class="kicker">Optimal stopping</span><h3>A Uniform Horizon Bound for Multi-Choice Prophet Inequalities</h3>
+<p>For every capacity <em>k</em>, the worst-case ratio to the expected value of the best <em>k</em> offers in hindsight approaches its infimum only in the limit. At any finite horizon <em>n</em> ≥ <em>k</em>, the gap is at least <strong>0.004√k / n</strong>.</p>
+<p>This resolves the horizon question in <a href="https://arxiv.org/pdf/2205.00588#page=6">Jiang, Ma and Zhang, §1.2</a> for independent offers from a common known distribution. For a committee filling three positions, for instance, no finite applicant pool yields the worst guarantee against hindsight.</p>
+<div class="actions"><a class="paper" href="papers/selection.pdf">Read paper · 24 pp.</a><a href="papers/selection.pdf#page=2">Theorem 1</a><a href="evidence/selection/README.md" data-source>Proof files ↗</a></div></div>
 </article>
 <article id="order">
 <a class="cover" href="papers/order.pdf"><img loading="lazy" src="preview/order.png" width="949" height="1228" alt="First page of Changing the Cutoff in Random-Order Selection"></a>
-<div><span class="kicker">13 · Optimal stopping</span><h3>Changing the Cutoff in Random-Order Selection</h3>
-<p>Offers arrive in random order. You know their distributions, which may differ, and can accept two. Start with a high cutoff and lower it once at a time chosen in advance.</p>
-<p>This one change raises the guarantee from <a href="https://arxiv.org/pdf/2108.12893#page=5">72.93% with a fixed cutoff</a> to <strong>at least 75%</strong> of the expected value of the best two offers. The improvement over a fixed cutoff extends to every capacity above one.</p>
+<div><span class="kicker">Optimal stopping</span><h3>Changing the Cutoff in Random-Order Selection</h3>
+<p>One scheduled reduction in the acceptance threshold improves on the best fixed threshold for every capacity above one. With two places the guarantee rises from <a href="https://arxiv.org/pdf/2108.12893#page=5">72.93%</a> to <strong>at least 75%</strong> of hindsight.</p>
+<p>Offers are independent, with known distributions that can differ, and arrive in random order. The forty-offer example compares a fixed cutoff, a preset schedule and an adaptive rule.</p>
 <div class="mini"><label for="selectionRule">Try one market with 40 offers and two places</label>
 <select id="selectionRule"><option value="0">One fixed cutoff</option><option value="1" selected>Best preset schedule</option><option value="2">Adapt after each offer</option></select>
 <div class="row"><span>Share of hindsight in this example</span><output id="orderShare" for="selectionRule" aria-live="polite">84.17%</output></div>
 <small id="orderNote">Start accepting one-unit offers with offer 23.</small></div>
 <div class="actions"><a class="paper" href="papers/order.pdf">Read paper · 24 pp.</a><a href="papers/order.pdf#page=1">The one-change rule</a><a href="evidence/order/README.md" data-source>Code and proofs ↗</a></div></div>
 </article>
+<article id="prices">
+<a class="cover" href="papers/prices.pdf"><img loading="lazy" src="preview/prices.png" width="949" height="1228" alt="First page of How Much Is Another Price Worth?"></a>
+<div><span class="kicker">Auctions and market design</span><h3>How Much Is Another Price Worth?</h3>
+<p>We derive the sharp revenue guarantee for every fixed number of prices in <a href="https://arxiv.org/pdf/2611.29933#page=23">Jin and Li’s large-market model</a>. With three prices, the guarantee is <strong>82.3657%</strong> of optimal auction revenue, up from a lower bound of 80%.</p>
+<p>A seller can assign different offers to different buyers but must use a common list of prices. The third price adds 9.26 percentage points to the two-price guarantee.</p>
+<div class="mini"><div class="row"><label for="priceCount">Number of distinct prices</label><output id="priceLabel" for="priceCount">3</output></div>
+<input id="priceCount" type="range" min="1" max="10" step="1" value="3">
+<div class="meter"><span id="revenueBar"></span></div><div class="row"><span>Guaranteed revenue share</span><output for="priceCount" id="revenue" aria-live="polite">82.3657%</output></div>
+<small id="marginal">The third price adds 9.26 percentage points.</small></div>
+<div class="actions"><a class="paper" href="papers/prices.pdf">Read paper · 27 pp.</a><a href="papers/prices.pdf#page=2">Revenue table</a><a href="evidence/prices/README.md" data-source>Code and proofs ↗</a></div></div>
+</article>
+</section>
+<section class="topic-group" id="mathematics" aria-labelledby="mathematics-label">
+<div class="bar"><h2 id="mathematics-label">Mathematics</h2><a href="#papers">All papers ↑</a></div>
+<article id="bitrades">
+<a class="cover" href="papers/bitrades.pdf"><img src="preview/bitrades.png" width="949" height="1228" alt="First page of the bitrade preprint"></a>
+<div><span class="kicker">Coding theory</span><h3>The Size and Structure of Minimum 1-Perfect Bitrades in Hamming Graphs</h3>
+<p>We prove that the <a href="https://arxiv.org/abs/1912.09089">known construction</a> is optimal for every admissible length, resolving <a href="https://arxiv.org/pdf/2102.11142#page=17">Sotnikova and Valyuzhenich’s Problem 4</a> (5.6 in the published survey). For alphabet size <em>q</em> and length <em>qr</em> + 1, the minimum total size is <strong>2(q!)<sup>r</sup></strong>.</p>
+<p>A 1-perfect bitrade consists of two disjoint nonempty word lists. Every search allowing one letter to differ must return one word from each list or none from either. For 11 positions and five letters, the minimum is <strong>28,800 words</strong>.</p>
+<div class="actions"><a class="paper" href="papers/bitrades.pdf">Read paper · 9 pp.</a><a href="evidence/bitrades/README.md" data-source>Proof files ↗</a></div></div>
+</article>
 <article id="walks">
 <a class="cover" href="papers/walks.pdf"><img loading="lazy" src="preview/walks.png" width="949" height="1228" alt="First page of Sign Alternation for Self-Avoiding Walk in High Dimensions"></a>
-<div><span class="kicker">14 · Probability</span><h3>Sign Alternation for Self-Avoiding Walk in High Dimensions</h3>
-<p>Count the paths on a grid that never visit the same point twice. Turning those counts into a power series and taking one minus its reciprocal reveals a striking pattern. After the first step, the signs alternate.</p>
-<p><a href="https://personal.math.ubc.ca/~slade/clisby_slade.pdf#page=19">Clisby and Slade</a> asked whether this continues forever. The answer is <strong>yes at every length in sufficiently high dimensions</strong>. A simple closed path controls the even terms. Three ways of adding an extra step control the odd ones.</p>
+<div><span class="kicker">Probability</span><h3>Sign Alternation for Self-Avoiding Walk in High Dimensions</h3>
+<p>The lace coefficients of nearest-neighbor self-avoiding walk alternate strictly in sign at every length from two onward in all sufficiently high dimensions. This answers the high-dimensional case of <a href="https://personal.math.ubc.ca/~slade/clisby_slade.pdf#page=19">Clisby and Slade’s sign question</a>.</p>
+<p>Form the power series of the counts of paths that never revisit a site. Subtract its reciprocal from one. The example shows the coefficients for lengths two through twelve in three dimensions.</p>
 <div class="mini"><div class="row"><label for="walkLength">Steps on a three-dimensional grid</label><output for="walkLength" id="stepCount">6</output></div>
 <input type="range" id="walkLength" min="2" max="12" step="1" value="6">
 <div id="signs" aria-hidden="true"></div><div class="row"><span>Coefficient at this length</span><output id="coefficient" for="walkLength" aria-live="polite"></output></div>

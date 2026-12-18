@@ -34,3 +34,17 @@ select{display:block;font:inherit;color:var(--ink);width:100%;border:1px solid #
 #signs b.current:nth-child(odd){background:#934020}
 .mini select{max-width:100%;font-size:15px}
 @media(max-width:500px){.dots{gap:3px}.dots i{width:6px;height:6px}.cells b{font-size:18px}.mini{padding:12px}.contents a{padding:3px 0}.mini .row{gap:5px}}
+
+.contents{align-items:start}
+.contents .topic-title{font:normal 21px/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);min-height:2.3em;margin:7px 0 13px}
+.contents a{display:block;width:fit-content;line-height:1.35;margin:9px 0}
+.topic-group>.bar{border:0;padding:36px 0 0}
+.topic-group>.bar h2{font-size:clamp(27px,3vw,34px)}
+.topic-group>.bar a{font-size:14px}
+.topic-group article{padding:32px 0}
+.topic-group:target,.topic-group article:target,#the-divided-self:target{scroll-margin-top:8px}
+@media(max-width:730px){.contents .topic-title{font-size:19px}.contents a{margin:5px 0}.topic-group>.bar{padding-top:28px;gap:8px}.topic-group article{padding:25px 0}.topic-group>.bar a{font-size:13px}}
+@media(max-width:390px){.contents .topic-title{font-size:18px}.contents a{font-size:13px}.contents{gap:10px 16px}}
+@media(min-width:1000px){.contents{gap:14px 26px}}
+@media(max-width:730px){.contents>div:nth-child(3){order:2}.contents>div:nth-child(2){order:3}.contents>div:nth-child(4){order:4}.contents>div:first-child{order:1}.contents a{line-height:1.3}.contents .topic-title{min-height:2.3em}}
+@media(max-width:440px){.contents>div:nth-child(odd) .topic-title{min-height:3.45em}}
