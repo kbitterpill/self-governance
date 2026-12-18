@@ -1,0 +1,19 @@
+\section{How much more can a calendar buy?}\label{sec:calendar}
+
+For each $k$ let $S^{(2)}_k$ denote the guarantee from at most two common cutoffs in succession and $S_k$ the guarantee with arbitrary preassigned tests. Take the infimum over all finite instances. Use $a=1/\sqrt{2\pi}$ from here on.
+
+\begin{theorem}[The first gain from scheduling]\label{thm:sched}
+In each of the random-order, free-order and i.i.d.\ problems, both $S^{(2)}_k$ and $S_k$ equal
+\[
+          \boxed{\displaystyle c_k+\frac{1}{2\sqrt{2\pi}}
+                                      \frac{\sqrt{\log k}}{k}
+                      + O(1/k).}                                 \tag{3}\label{eq:sched}
+\]
+The lower bound holds in random order with one anonymous relaxation. The upper bound holds on i.i.d.\ instances for arbitrary preassigned tests.
+\end{theorem}
+
+The first threshold stays in place for most of the horizon. Offers considered good enough in the short final period are much more numerous. The upper bound comes from a law like the one in Section~\ref{sec:example}, with only two positive values, one very rare. The proof is independent of Theorem~\ref{thm:one}.
+
+\lead{What the schedule tries to accomplish.} Suppose for a moment that the number of proposals has a Poisson law of mean $k$. Expected excess demand and expected unused capacity both equal $k p_k$, of order $\sqrt k$. An extra expected proposal is roughly as likely to add a sale as to arrive too late. The effect of that late arrival on a rare high offer depends on how much time is lost when the last place is filled. Putting extra demand near the end makes it possible to raise the number taken without spending as much time full.
+
+How far can the late threshold fall? Add a marginal offer that only barely passes it. A decision maker who waits to take it risks losing it. A prophet who rarely needs it faces little such risk. The comparison we need is between the number the decision maker passes up and the number of places the prophet still cannot fill even from this larger pool. The change in that last number at a distance of order $\sqrt{k\log k}$ from expected capacity determines the gain.

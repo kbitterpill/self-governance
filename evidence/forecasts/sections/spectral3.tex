@@ -1,0 +1,23 @@
+\lead{Connecting the comparison to the observed account.} Split the price problem at the wealth $z$ and take suprema on both sides:
+\[
+ \mathcal P_-(v)=\sup_{0\le w<z}[W(w)-vw],\qquad
+ \mathcal P_+(v)=\sup_{w\ge z}[W(w)-vw].
+\]
+Both are finite convex functions, hence continuous at every positive price. For high prices the upper side loses, since $W(w)/w$ is bounded for $w\ge z$ and zero wealth is feasible below. For low positive prices the upper side wins, since $W(z+1)>W(z)$.
+
+At a price $p_0>0$ where the two values coincide, both equal $\mathcal P(p_0)$. From the upper side, for $t<p_0$ we have $\mathcal P(t)-\mathcal P(p_0)\ge(p_0-t)z$ by offering the same near-maximizers. Thus~\eqref{eq:surplus} holds with $H=z$. This step works whether or not $z$ is itself a maximizer.
+
+On the lower side take any $w<z$ and let $h$ be an optimizing forecast. By increasing differences $h\le T$. Evaluating the temptation at the same saving gives
+\[
+ W(w)\le u(w-h/R)+\delta W(h).
+\]
+Subtract $p_0w$, bound the two terms by their price suprema, and take the supremum over $w<z$. The result is
+\[
+ (R-D)\mathcal P(p_0)\le R\mathcal U(p_0)+(D-1)p_0 T .
+\]
+Comparison with~\eqref{eq:surplus} proves~\eqref{eq:global}.
+\end{proof}
+
+The strict split on the lower side matters. It ensures that every optimizer used there carries at most $T$, even when maximizing choices at $z$ disagree. We have not assumed a supporting price at the reported budget.
+
+\lead{When the premise matters.} Theorem~\ref{thm:global} is conditional on a parameter inequality. The next argument starts with a single observed transfer. It shows why a fit that predicts too little subsequent saving must enter the parameter region where the global inequality is most restrictive.

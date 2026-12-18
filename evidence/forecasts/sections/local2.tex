@@ -1,0 +1,34 @@
+Put $u_0=4T/R$ and $w=z+u_0$. The first self can buy this balance while keeping at least $T$ today. Consequently $W(w)-W(z)\le Rp M u_0/a$. The forecast at $w$ can keep the purchase $Y$ and carry $T+R u_0=5T\le x$. Since $W-u$ is nondecreasing,
+\[
+          F_e(w)-F_e(z)\ge (A/R)[W(5T)-W(T)]\ge A M u_0.
+\]
+Subtracting gives
+\[
+ g[P(w)-P(z)]\le K M u_0,\qquad
+ K=Rp/a-A\le (1/a+1)E\le kE.                       \tag{16}\label{eq:upper}
+\]
+
+Here $k=15/7$ since $a>7/8$. The initial cost uses the secant from $x-pu_0$ to $x$, at most $M$. The forecast gain uses the secant from $T$ to $5T$, at least $M$.
+
+Take any tempting balance $H$ at $w$. Offer $H$ in $F_e(w)$ and $T$ in $F_l(z)$ to obtain
+\[
+         \frac{D-A}{R}[W(H)-W(T)]\le g[P(w)-P(z)].
+\]
+If $H>T$, the left side is at least $(D-A)M[\min(H,x)-T]/R$. By the first part of~\eqref{eq:local} and~\eqref{eq:upper},
+\[
+           \min(H,x)\le T(1+4k\Lambda)<5T\le x .
+\]
+This bound applies also for $H\le T$. Thus $H\le T(1+4k\Lambda)$.
+
+Holding $H$ fixed at the smaller budget $z$ is feasible. Indeed $z-H/R\ge Y-4k\Lambda^2j>x$. At most the fraction $\omega=1/4+k\Lambda$ of the interval from $z-H/R$ to $w-H/R$ lies below $z$. Secants on the lower portion are at most $M$, and on the upper portion at most $N$. Hence
+\[
+ F_l(w)-F_l(z)\le[\omega M+(1-\omega)N]u_0.
+\]
+Combine with~\eqref{eq:upper} and the lower bound for $F_e(w)-F_e(z)$:
+\[
+ (1-\omega)g(M-N)\le [K+g(1-A)]M\le(k+g)EM .
+\]
+Inserting~\eqref{eq:lower} gives $(1-\omega)/\Lambda<k+g$ since $A\ge a$. This proves the second inequality of~\eqref{eq:local}.
+\end{proof}
+
+A high intensity alone cannot avoid the test. To make $\Lambda$ very small, $a$ must approach one and the weights on future wealth in the two predicted objectives must approach each other. These restrictions permit a common choice of exponent in Theorem~\ref{thm:global}.

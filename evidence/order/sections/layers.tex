@@ -1,0 +1,23 @@
+Combining these estimates, the error relative to $\sigma B_1+M^{-1}\sum_b(q_b-k)$ in the centered count $S-k$ is $O(\sqrt\sigma)$ in mean absolute value. Replacing $r_b$ by $q_b$ in this last sum can raise the average by at most
+\[
+ \sigma\,\E(-\sqrt\sigma-Z_I^*)_+\le\sqrt\sigma
+\]
+in expectation, by the second moment. This proves~\eqref{eq:S} using~\eqref{eq:delay}.
+
+\subsection{Most value layers}\label{sec:layers}
+
+For the full list, fix $k-\sigma^{3/2}\le q\le n$. The expected number of proposals that also qualify at $q$ equals
+\[
+ \E\sum_i x_i\big(\min(q,q_{b(i)})\big)
+       =\E\min(q,q_I)\ge \E\min(q,k+\sigma G).                  \tag{11}\label{eq:middle}
+\]
+Use the independence of the current values from their block's test conditional on placement, then the independence of cutoff vector and placement, then convex order. Clipping below helps, and clipping above at $n$ leaves this minimum unchanged.
+
+If $|q-k|\le\sigma^{3/2}$, the variance of the total qualifying count at $q$ differs from $\sigma^2$ by at most $|q-k|$. Its standard deviation therefore differs by at most $\sqrt\sigma$. Lemma~\ref{lem:normal} gives
+\[
+         H(q)\le\E\min(k,q+\sigma G)+O(\sqrt\sigma)
+              =\E\min(q,k+\sigma G)+O(\sqrt\sigma),
+\]
+where the equality uses symmetry and the zero mean. Above this interval, the last expectation is at least $k-O(\sqrt\sigma)$ by the second moment. Thus the proposal count at every such layer is at least $H(q)-O(\sqrt\sigma)$. At most $(S-k)_+$ proposals are lost.
+
+Finally $H(q)\ge k-\sigma^{3/2}-\sigma$ by monotonicity, using a comparison at $k$ and the 1-Lipschitz bound. As $k\ge\sigma^2$, this converts the additive estimate to~\eqref{eq:fb}. For the remaining layers $H(q)$ can be arbitrarily close to zero. A bound on the total number lost would be insufficient there.

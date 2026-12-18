@@ -1,0 +1,8 @@
+Alternate-cycle incidences and nonzero-endpoint ears verified for 2 <= r <= 100
+d=2 M=2, p_M=4, memory inverse last coefficients [-4, 4, -4, 4]
+d=2 M=4, p_M=8, memory inverse last coefficients [-12, 28, -44, 68]
+d=2 M=6, p_M=24, memory inverse last coefficients [-68, 156, -292, 540]
+d=2 M=8, p_M=112, memory inverse last coefficients [-404, 972, -1884, 3716]
+d=2 M=10, p_M=560, memory inverse last coefficients [-2444, 5892, -11852, 24732]
+d=3 M=4, p_M=24, memory inverse last coefficients [-30, 78, -126, 246]
+d=3 M=6, p_M=264, memory inverse last coefficients [-390, 1182, -2022, 4782]

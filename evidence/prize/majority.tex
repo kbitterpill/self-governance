@@ -1,0 +1,86 @@
+\section{What an exact target can encode}\label{sec:lower}
+We complete the proof of Theorem \ref{th:fraction}. Two constructions do different work. The first hides a count inside a single offer. For the second, the sponsor chooses how far to move the upper end of the price range. That endpoint identifies one proposed assignment. The integral up to it checks whether the assignment passes a majority test. The construction resets the integral after each candidate so no earlier candidate affects the next one.
+
+\subsection{The cost of testing one quote}
+Given a Boolean formula with $n\ge1$ variables, put $M=2^n$ and $a=M/2-1/2$. Deciding whether at least half of the assignments satisfy the formula is $\PP$-complete. We use CNF formulas allowing long clauses \cite[Theorem 7.1]{aw}. Let $k$ be the number satisfying it, so $k>a$ is the test.
+
+Use Lemma \ref{lem:place} with its \emph{nearby} fallback $B<E<(1+\tau)B$, where $1+\tau<h$. Between $B$ and $E$, accept just the satisfying unit cells in $[B,B+M)$. This uses the formula on a counter starting at $B$ together with the threshold for $B+M$. Take $B$ large enough relative to $M$ that $B+M<E$. To ensure this last inequality with the nearby fallback, fix the inversion count first. The proof gives $D_1-L=(\Gamma-1)\ell-\zeta\ge(\Gamma-1)\ell/2$, a fixed positive fraction of $L$. Increasing $A$ therefore suffices.
+
+Offer
+\[
+                              x=(E-a)/h .
+\]
+Here $x<B$ and $cx>E$ since $c>h$ and $B/M$ can be arbitrarily large. Total successful length is $k+cx-E$. It reaches $(c-h)x$ exactly when $k\ge a$. Moreover, no smaller quote helps if $k<a$. For $cy\ge E$ the same expression at $y\le x$ requires $k\ge E-hy\ge a$. For $cy<E$, any quote with a chance of success must have $y\ge B/c$, and $M<(c-h)B/c$ leaves too little successful length. This proves $\PP$-hardness of both tests for all $b,c,p$.
+
+\subsection{Assigning one majority test to each possible choice}
+Assume $c<bh$. We will prove a price gap for each fixed rational $1<r<\rho$. We reduce from the existential majority problem \cite[Theorem 15]{lgm}. Use its weak-majority CNF version \cite[Theorem D.1]{aw}. Given $F(X,Y)$ with $m$ choice bits and $n\ge1$ averaging bits, does some $X$ make at least half the $Y$ assignments satisfy $F$? A dummy averaging bit ensures $n\ge1$. Allow arbitrary clause length. The distinction matters because bounded clause width changes the complexity of majority tests.
+
+Write $M=2^n$, $a=M/2-1/2$, and let $k_i$ count satisfying $Y$ when $X$ represents $i=0,\ldots,2^m-1$. Define
+\[
+ s_0=\frac{c-h}{c},\qquad P_0=2uM,\qquad W_0=2^m P_0 ,
+\]
+where $u$ is a positive integer constant chosen so $s_0u$ is integral and $s_0(1-s_0)u\ge3$. Put $B=L+1$ as in Lemma \ref{lem:place}, with a distant fallback $E>(b-\tau)B$. The price scale and the start and end of the coded region are
+\begin{equation}\label{eq:time}
+       T=\frac{B-M-a}{h},\qquad U=cT,\qquad V=U+W_0 .
+\end{equation}
+The budget is $X_0=V/c$. We will have
+\begin{equation}\label{eq:ordering}
+       0<T<X_0<B<U<V<E .
+\end{equation}
+Indeed $B/T$ approaches $h$ and $V/T$ approaches $c$ as $B/W_0$ grows. Since $1<h<c<bh$, take $\tau$ sufficiently small first and $B/W_0$ sufficiently large next. The parameters can be chosen uniformly over the input dimensions, as detailed below.
+
+Accept everywhere on $[B,U)$, use the pattern below on $[U,V)$ and fail everywhere on $[V,E)$. As usual all rewards below $B$ fail and all at or above $E$ succeed. For any quote $0<x\le X_0$, the lower endpoint lies below $B$. Thus to test the target it suffices to test
+\[
+        H(t)=|S\cap[0,t]|-s_0t\ \ge 0,\qquad t=cx .
+\]
+For $0<t<U$ the function is strictly negative. It decreases to $B$, then increases to $H(U)=(1-s_0)U-B=-M-a$.
+
+\lead{One block per choice.} For each $i$ in increasing order use a block of length $P_0$. The two halves each have length $uM$. Each row below consists of a zero segment, a sequence of $M$ unit tests in numerical order of $Y$, and a one segment. A zero denotes failure, a one success.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & Initial zeros, length & Unit tests & Final ones, length\\
+\midrule
+First half & $\big((1-s_0)u-2\big)M$ & $F(i,Y)$ & $(s_0u+1)M$\\
+Second half & $\big((1-s_0)u+1\big)M$ & $\neg F(i,Y)$ & $(s_0u-2)M$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the midpoint of the block, $H$ has gained $k_i+M$ and equals $k_i-a$. In the second half it loses exactly that gain, returning to $-M-a$. Thus a successful choice reaches the target at its midpoint. Suppose all choices fail. Throughout the first run of tests $H$ can rise by at most $M$, starting below $-M$. In the second half, the initial zeros cost at least $s_0(1-s_0)u M\ge3M$, so even the whole complement run cannot raise $H$ to zero. On the remaining constant segments $H$ is monotone. This controls \emph{every real endpoint}, including the inside of each unit cell. No quote within budget can succeed.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.98\linewidth]{blocks.pdf}\caption{Two blocks with $s_0=1/4$, $u=16$ and $M=4$. A single extra successful unit in the first half moves the midpoint from $-1/2$ to $+1/2$. The complement tests restore the same deficit before each new choice.}\end{figure}
+
+\subsection{Writing the blocks with polynomially many actions}
+A list of all blocks would be exponentially long. Each price instead goes through the following Boolean tests, implemented by Lemma \ref{lem:place}.
+\begin{enumerate}
+\item Test $R\ge U$ and $R\ge V$. Use the interior formula only on $[U,V)$.
+\item On that interval, the block number $i=\lfloor(R-U)/P_0\rfloor$ is read by a counter of step $P_0$ with $\max\{m,1\}$ bits. The low $n$ bits of $\lfloor R-U\rfloor$ give $Y$ during either test run, since every segment length is a multiple of $M$. Use a unit-step counter with $\lceil\log_2 W_0\rceil$ bits.
+\item To locate a boundary $d$ units inside a block, $0<d<P_0$, first check $R\ge U+d$. If so, compare the least significant bits of the block counter and of a counter with the same step and bit count starting at $U+d$. They agree exactly when the offset inside the current block is at least $d$. The shifted block number is then $i$, otherwise it is $i-1$. This handles the first block and exact boundaries. Only a constant number of boundaries is needed.
+\end{enumerate}
+Combining these tests with the given formula and its negation makes a polynomial-size formula, even with independent copies of each counter. A constant number of Boolean combinations of left-associated CNFs keeps pathwidth bounded. The largest span is at most $2W_0$ and each start is at most $V$. Thus $W=2W_0$ and $L=AW\alpha^{-m'}$ suffice, with $m'$ the largest bit count. The requirement $V\le b(L-3W)+1$ holds for large $A$ since $c<bh$. All lengths and prices keep polynomial bit length. No dyadic assumption on $s_0$ or $c$ is needed.
+
+\subsection{Why extra spending cannot rescue a failed test}
+In a no instance all quotes through $X_0=V/c$ fail. For $x>X_0$ with $cx\le E$, the available successful length is at most $|S\cap[0,V]|<s_0V$, still too small. For $cx>E$ and $x\le V$, the accepted portion below the high tail has length at most both $V-B$ and $V-x$. Hence the excess over target is at most
+\begin{equation}\label{eq:two}
+ \min\{V-B+hx-E,\quad V+(h-1)x-E\}.
+\end{equation}
+If $x>V$, only the high tail remains and the excess is at most $hx-E$ (using $cx-E$ as an upper bound on successful length). All three expressions increase with $x$.
+
+We can ensure the minimum in \eqref{eq:two} and the last bound are strictly negative at $x=rX_0$. To check this, divide by $T$, use $E>(b-\tau)B$ and first consider the limiting upper bounds as $\tau\to0$ and $W_0/T\to0$. They are
+\[
+       \min\{c-h+hr-bh,\ c+(h-1)r-bh\},\qquad hr-bh .
+\]
+The last is negative since $r<b$. The minimum is negative since $r$ is strictly below the larger of $b+1-c/h$ and $(bh-c)/(h-1)$. These are exactly the roots seen in the upper argument. The inequalities have fixed strict slack. One may choose rational $\tau>0$ small and then a rational constant $A$ large enough uniformly, using
+\[
+ 0< B/T-h=(M+a)/T\le2W_0/T,\qquad
+ 0<W_0/T\le h/(2A-2).
+\]
+These bounds also verify \eqref{eq:ordering} and the threshold restrictions above by increasing $A$ if needed. This finishes the reduction. A yes instance costs at most $X_0$. A no instance costs more than $rX_0$. A successful approximation with factor at most $r$ would distinguish these cases by its quote alone. Together with Section \ref{sec:upper}, this proves Theorem \ref{th:fraction}.
+
+\section{Interpretation and limits}
+One worker's correct forecast makes a proposed prize easy to check. The sponsor still has to search across distinct continuations. Our proof uses that distinction twice. An action's immediate cost enters its owner's comparison at the biased rate. A preceding self sees only the true cost. These two prices for the same action let a project read bits, test a condition and attach a large cost to getting it wrong.
+
+With a spread of valuations, a sponsor can cheaply estimate the fraction finishing. Yet a small error in this estimate can have a large price consequence when an exact requirement is binding. In the lower construction, changing one unit of accepted length changes the measured share by only $1/((c-1)x)$. If no block reaches the target, the sponsor may need to reach an entirely different set of workers. The distinction between a strict service guarantee and a tolerance measured in percentage points is economically consequential in the worst case.
+
+The hardness constructions use high-precision costs and exact choices. The five-edge example uses ordinary integer costs. Both assume that valuation is fixed and known to the worker before the first action. Learning it later would change the continuation problem. Typical-case complexity, errors in the worker's own comparisons and heterogeneity in $b$ remain outside the scope of these results.

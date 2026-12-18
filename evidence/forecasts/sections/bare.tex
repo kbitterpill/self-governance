@@ -1,0 +1,26 @@
+\appendix
+\section{If we assume only that the recursion has finite values}\label{sec:bare}
+Here the values at finite wealth and all required maxima exist. We drop~\eqref{eq:delay}. Some feasible but unchosen consumption streams may consequently have infinite discounted utility. We retain $r=R>1$, $u(0)=0$ and strict concavity. A forecast bound still follows purely from comparing choices at a few budgets.
+
+\begin{theorem}[A forecast from one purchase without a growth assumption]\label{thm:bare}
+Let $0<x<z$ and put $K=1-1/R$. For $Y\ge x$ define
+\[
+ \lambda=\tfrac12\min\{Y-x,(R-1)Y\},\qquad
+ \Phi_x(Y)=\min\left\{\frac{Y-x}{4},\frac{K Y}{4},
+                         \frac{R^2(Y-x)\lambda}{64Y}\right\}.
+\]
+There is a unique $T_*\in(0,R(z-x))$ with $T_*=\Phi_x(z-T_*/R)$. Every optimizing forecast satisfies $T>T_*$. Thus an observed $y>x$ with $0\le t\le\Phi_x(y)$ implies a forecast error strictly exceeding $T_*-t$ in next wealth.
+\end{theorem}
+
+\begin{proof}
+The right side defining $T_*$ is continuous and decreasing, from a positive value to zero. Indeed $(Y-x)^2/Y$ is increasing for $Y>x$. Suppose $T\le T_*$, put $Y=z-T/R$ and $j=Y-x$. Then $j>0$ and $T\le\Phi_x(Y)\le Y/4$. The initial wealth $m=x+z/R$ must be at least $z$ by increasing differences, since otherwise every forecast at $z$ saves at least $z$. Thus for $L=(z-T)/R$ we have $m-z=L-j$ and $0<j\le L\le Y/R$.
+
+Let $X=(x+Y)/2$, $s=X+T/R$, $m_1=m+\lambda$ and $m_0=m+\lambda/2$. Carrying $m_1$ from the initial budget leaves purchase
+\[
+              c=x-(m_1-z)/R=Km-\lambda/R\ge K Y/2>T .
+\]
+This is a feasible deviation. As before use $a=Rd,\ A=Re,\ b=Rl,\ D=R\delta$ and $P=F_e-F_l$. Set $V=u'_-(Y)>0$. Comparison at the forecast gives
+\[
+                    a u'_+(T)\le A u'_+(T)\le V.
+\]
+In particular $a\le A<1$, and every secant to the right of $T$ is at most $V/a$. An infinite right marginal at $T=0$ would contradict this comparison immediately.

@@ -1,0 +1,90 @@
+\section{Many pieces with a uniform bound at a specified endpoint}
+
+We use two elementary moment estimates. For $n\ge b d$,
+\begin{equation}\label{momentds}
+ (c_b d/n)^{d/2}\le M_n\le 2(Cd/n)^{d/2},\qquad
+ \frac{M_{n-j}}{M_n}\le \exp(C_b d j/n)\quad(0\le j\le n/2).
+\end{equation}
+The upper bound uses symmetry, $D^n\le\exp(-n(1-D))$ on $D\ge0$ and
+$1-D\ge c|k|^2/d$ in the principal cube. For the lower bound take all
+angles in $[-c_b'\sqrt{d/n},c_b'\sqrt{d/n}]$ with $c_b'$ small.
+Log-convexity gives the ratio estimate by the secant slope between
+$n/4$ and $n/2$. Also $M_j\le(C j/d)^{j/2}$ for every integer $j\ge1$
+by pairing the signed steps at an even return time and raising the moment
+order to the next even integer when necessary.
+
+For any partition of $n$ into at most $A d$ positive integer lengths
+$n_i$, with $A$ fixed,
+\begin{equation}\label{partition}
+       \sup_x(g_{n_1}*\cdots*g_{n_l})(x)\le C_A M_n .
+\end{equation}
+For $n\le16d$ drop all restrictions, at cost $(q\beta)^n=O(1)$ before
+the simple walk bound. For larger $n$ refine the partition by cutting
+at multiples of $\lfloor n/(8d)\rfloor$, increasing the convolution
+pointwise. Its pieces now have length at most $n/(8d)$ and number
+at most $(A+16)d$. Bound the convolution by the integral of the absolute
+product of transforms, using \eqref{approx1} with $r=1$.
+For a choice of $j$ errors with total length $L\le n/2$, integration
+costs at most
+\[
+                (C/d)^j M_{n-L}\le (C'/d)^j M_n
+\]
+by \eqref{momentds}. This sums to $O_A(M_n)$. If $L>n/2$ then
+$j>4d$ and concavity of $\log(1+\tau x)$ gives
+\[
+           \prod_{\rm errors}(1+\tau n_i)^{-1}
+                     \le(1+\tau n/(8d))^{-4d}.
+\]
+Its integral is at most $(C d/n)^{d/2}$ by symmetry and the same
+quadratic bound. For instance apply the gamma integral for the
+negative power and integrate a Gaussian on $\R^d$, using
+$\Gamma(4d-d/2)/\Gamma(4d)\le(C/d)^{d/2}$.
+The factor $(C/d)^{4d}$ pays for all subsets and the comparison with
+$M_n$. This proves \eqref{partition}.
+
+\paragraph{The nonzero endpoint.}
+At $n\ge d$ the ratio estimate in \eqref{momentds} with the larger
+index in the denominator gives $M_n\le C M_{2\lfloor n/2\rfloor+2}$,
+so \eqref{partition} proves the first inequality of \eqref{sup}
+there. For $1\le n\le d$ the cost of dropping all exclusions is
+at most $(q\beta)^n=O(1)$ and the target is necessarily nonzero.
+At odd length $n$ the largest simple walk atom is at a signed unit
+neighbor, of probability $M_{n+1}$. At even length the largest
+nonzero-target atom is at $e_1+e_2$, of probability at most
+$qM_{n+2}/(q-2)$ by the step recurrence at $e_1$.
+Indeed reducing a coordinate magnitude by two can only increase
+the probability by conditioning on the steps using that axis.
+Changing $(1,1)$ into $(0,0)$ or $(2,0)$ into $(1,1)$ can also
+only increase it. Conditional on the steps using those two axes,
+their sum and difference are two independent simple symmetric walks,
+so each change reduces a magnitude with the other unchanged.
+These comparisons and signed permutations reduce every nonzero
+target to the stated maximizer. This proves \eqref{sup}.
+The simple walk nonzero-target maximum is at least $M_{n+2}/2$
+at even $n\ge2$ for $d$ large. Indeed the two step recurrences give
+$M_{n+2}\le M_n/q+\sup_{x\ne0}P^{*n}(x)$ and
+$M_{n+2}/M_n\ge M_4/M_2=(3-3/q)/q$ by log-convexity.
+
+\paragraph{Products of two return moments.}
+For every fixed $s\ge0$, integer $j_0\ge1$, $n\ge2$ and all
+sufficiently large $d$ depending only on the fixed parameters, we have
+\begin{equation}\label{join}
+  \sum_{j_0\le j\le n/2}(1+j)^s R_{n,j}
+                      \le C_{s,j_0} \min(n,d)^{-j_0/2},
+                    \qquad R_{n,j}=\frac{M_j M_{n-j}}{M_n}.
+\end{equation}
+First let $n\ge d$. For $j\le\delta d$, apply \eqref{momentds} and
+the pairing upper bound to get $R_{n,j}\le(C j/d)^{j/2}$. On taking
+$\delta$ small depending on $s$, this gives a geometrically decreasing
+majorant even with the weight $(1+j)^s$. For
+$\delta d\le j\le A d$ use monotonicity of $R_{n,j}$ in $j\le n/2$
+by log-convexity. Above $A d$, use $2e^{C d}(C d/j)^{d/2}$ and take
+fixed $A$ large. The contribution beyond $\delta d$ is exponentially
+small with any fixed polynomial weight. For $2\le n\le d$ use
+$M_n^{1/n}\ge c\sqrt{n/d}$, by taking distinct paired axes at the
+preceding even order. At $2l\le d$ their contribution is
+$(d)_l(2l)!/(l!(2d)^{2l})$ with $(d)_l$ the falling factorial.
+Since $M_{n-j}\le M_n^{1-j/n}$ this gives the bound
+$R_{n,j}\le(Cj/n)^{j/2}$. Sum first to $\delta n$ and then apply
+monotonicity. In particular at $n\ge b d$ the right side of
+\eqref{join} is $O_{s,j_0,b}(d^{-j_0/2})$.

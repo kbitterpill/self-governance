@@ -1,0 +1,26 @@
+\section{One constant return is enough}\label{sec:stationary}
+
+Begin with $1<r\le R$, including $r=R$. A first purchase $x>0$ leaves next wealth $z>x$ out of initial wealth $x+pz$. The household has not yet made a second purchase. How much cash does it expect to carry on from $z$? Write $T$ for this forecast and $Y=z-T/R$ for the predicted purchase.
+
+We first impose a finiteness condition on potential commitment plans. Assume
+\[
+                    \sup_{j\ge0}\delta^j u(R^j)<\infty .          \tag{8}\label{eq:delay}
+\]
+It holds for bounded utility. It is necessary if every feasible discounted stream from unit wealth has finite utility. Otherwise take distinct dates with $\delta^{j_i}u(R^{j_i})\ge 4^i$ and allocate the fraction $2^{-i}$ of initial wealth to each such date, starting at $i=1$. The stream is feasible. By concavity the contribution at $j_i$ is at least $2^i$.
+
+\begin{theorem}[One purchase bounds the forecast]\label{thm:constant}
+Under~\eqref{eq:delay}, for every $1<r\le R$, each forecast from the first purchase satisfies
+\[
+         \boxed{\quad T>\min\left\{\frac{x}{5},\
+                              \frac{z-x}{8+1/R}\right\}. \quad} \tag{9}\label{eq:constant}
+\]
+Hence an actual second purchase $y>x$ leaving
+\[
+                 0\le t\le \min\{x/5,\ (y-x)/8\}               \tag{10}\label{eq:signal}
+\]
+forces a strict error, $T>t$, at every optimizing forecast. Correct beliefs are impossible. So is an ordinary exponential forecast. Both rejections hold with no restriction on temptation intensity or curvature beyond strict concavity.
+\end{theorem}
+
+This test applies when the first return is no better than the later return, including when they coincide. The equivalence between the two presentations uses $z=y+t/R$. For the opening quantities at 4\% throughout, the expected balance must exceed $1300/233$, about $5.58$. The actual 1.04 is too small. At a 2\% introductory rate, the earlier result gives $52/3$. The examples below realize the record under either price schedule.
+
+\lead{The mechanism.} To explain very little planned saving after saving so much today, a fit needs the weight on temptation and its intensity to offset each other quite precisely. Such parameters raise the value of carrying cash onward at \emph{all} wealth levels. A comparison across wealth levels rules out a forecast that is too small. The constants in~\eqref{eq:constant} are sufficient.

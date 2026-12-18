@@ -17,3 +17,6 @@ __pycache__/
 dist/
 
 build/
+
+# Reference outputs for the walk enumerations
+!evidence/walks/check_*.out

@@ -2,9 +2,9 @@
 
 [Back to the papers](README.md) · [Reproduce the examples](tools/check.py)
 
-## Claims and limits
+## Proofs and calculations
 
-| Paper | Statement to inspect | What remains outside the formal proof |
+| Paper | Statement to inspect | What the evidence covers |
 |---|---|---|
 | Saving | [Market definitions](evidence/saving/formal/GlobalStrictSaving.lean), [strict_switch](evidence/saving/formal/StepDeviation.lean), [stationary_signs](evidence/saving/formal/Signs.lean) and [all_detours](evidence/saving/formal/DelayPaths.lean) | Interpreting the published counterexample, general utility, higher curvature, mixing among tied actions and numerical cutoffs require separate arguments or calculations. The formal game uses a deterministic rule for every balance. |
 | Selection | [Selection.Horizons.adaptive_horizons](evidence/selection/src/Adaptive.lean) | The proof uses the discrete infimum over horizons. The equality with a marked Poisson problem is proved in the paper. The worst distribution may change with n. |
@@ -14,14 +14,20 @@
 | Repeated games | [Stage table](evidence/games/checks/two-people.json), [independent verifier](evidence/games/checks/verify_game.py) and [formal lemmas](evidence/games/lean/) | The reduction to the halting problem is a written argument. The worked example uses 193 rows and 136 columns. It illustrates the incentives in a smaller program. |
 | Equal gains | [Honest.lean](evidence/gains/lean/Honest.lean) and [the finite upper-bound calculation](evidence/gains/check_disposal.py) | Lean covers feasibility, truthfulness and welfare of the construction. The sharp upper bound across item counts uses a written argument. |
 | Temporary patience | [Duration](evidence/patience/duration_check.py), [calendar](evidence/patience/calendar_check.py) and [random expiry](evidence/patience/hazard_check.py) | Integer intervals verify numerical inputs. The existence and optimality arguments are in the paper. |
+| Completion prizes | [Two independent implementations and price checks](evidence/prize/README.md) | Both compute completion intervals. The graph reduction, complexity classifications and approximation bounds are written proofs. |
+| Prisoner’s dilemma | [Thresholds and equilibrium incentives](evidence/dilemma/README.md) | Exact algebra and rational intervals establish the numerical crossings. The frontier and minimum counts use the arguments in Sections 1–10. |
+| Saving forecasts | [Formal model](evidence/forecasts/formal/README.md) and [examples](evidence/forecasts/README.md) | Lean checks the forecast inequalities, numerical records, error bounds and several menu comparisons. The smooth examples and change in the direction of interest rates use written proofs. |
+| Auction prices | [Formal optimization](evidence/prices/formal/README.md) and [price calculator](evidence/prices/README.md) | Lean checks the extremal profile, renewal equation and price constants. The transfer to finite markets, stability and inventory asymptotics are written proofs. |
+| Random-order selection | [Policy calculations, exact inequalities and control bounds](evidence/order/README.md) | The code certifies the finite parts of the two-slot bound, independently enumerates five unequal offers, and bounds the control constant. The general policy guarantees use written proofs. |
+| Self-avoiding walks | [Enumeration and graph checks](evidence/walks/README.md) | Two calculations agree on the first twelve coefficients. The proof for all lengths in sufficiently high dimensions uses the uniform estimates in Sections 2–5. |
 
 ## Reproduction
 
-From the repository root, run `python3 -B tools/check.py`. This checks file integrity, cross-links, and numerical examples for all eight papers, including the full finite bitrade enumeration. It requires Python 3.11 or later and no third-party packages. The examples use constructed inputs.
+From the repository root, run `python3 -B tools/check.py`. This checks file integrity, cross-links, and numerical examples for all fourteen papers, including the full finite bitrade enumeration. It requires Python 3.11 or later and no third-party packages. The examples use constructed inputs.
 
-Lean replay is a separate step. The packages for [saving](evidence/saving/README.md), [selection](evidence/selection/README.md) and [bitrades](evidence/bitrades/README.md) give their exact instructions. They use Lean 4.33.0 and Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`. Formal claims draw on the original project checks. This edition reran the numerical checks and preserved the formal sources. It did not repeat every Lean build. In particular, the [saving log](evidence/saving/formal/verification.txt) and [selection log](evidence/selection/verification.txt) come from the original development.
+The [saving](evidence/saving/README.md), [selection](evidence/selection/README.md), [bitrade](evidence/bitrades/README.md), [pricing](evidence/prices/formal/README.md) and [forecast](evidence/forecasts/formal/README.md) packages include Lean replay instructions. They use Lean 4.33.0 and Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`. The pricing and forecast formalizations were replayed for this release. Earlier proofs retain their original verification records. The optional symbolic, optimization and C++ checks are described alongside each paper.
 
-The manuscript sources are [saving](evidence/saving/), [selection](manuscripts/selection/), [bitrades](evidence/bitrades/), [restrictions](evidence/restrictions/), [The Last Vice](evidence/vice/), [repeated games](evidence/games/), [equal gains](evidence/gains/) and [temporary patience](evidence/patience/). To compile a paper with Tectonic 0.17.0, run the corresponding command from the repository root. LaTeX dependencies must be available locally or through Tectonic. Use a temporary build directory so that the checked files stay unchanged.
+Build the papers with Tectonic 0.17.0 from the repository root. The commands below place the outputs in a separate build folder.
 
 ```sh
 mkdir -p build
@@ -33,10 +39,16 @@ mkdir -p build
 (cd evidence/games && tectonic --untrusted -o ../../build games.tex)
 (cd evidence/gains && tectonic --untrusted -o ../../build gains.tex)
 (cd evidence/patience && tectonic --untrusted -o ../../build patience.tex)
+(cd evidence/prize && tectonic --untrusted -o ../../build prize.tex)
+(cd evidence/dilemma && tectonic --untrusted -o ../../build dilemma.tex)
+(cd evidence/forecasts && tectonic --untrusted -o ../../build forecasts.tex)
+(cd evidence/prices && tectonic --untrusted -o ../../build prices.tex)
+(cd evidence/order && tectonic --untrusted -o ../../build order.tex)
+(cd evidence/walks && tectonic --untrusted -o ../../build walks.tex)
 ```
 
 ## Research process and attribution
 
-[@kbitterpill](https://x.com/kbitterpill) directed the questions, priorities and comparisons across the research program. GPT‑6.3 Astra, Claude and Gemini contributed across the program. AI agents proposed models, developed proofs and counterexamples, wrote software and manuscripts, and reviewed earlier drafts. Claude developed the original model of The Last Vice. Codex developed the repeated-game construction and prepared both manuscripts. See the individual preprints for the division of work.
+[@kbitterpill](https://x.com/kbitterpill) directed the questions, priorities and comparisons across the research program. GPT‑6.3 Astra, Claude and Gemini contributed across the program. AI agents proposed models, developed proofs and counterexamples, wrote software and manuscripts, and reviewed earlier drafts. Claude developed the original model of The Last Vice. Codex developed the repeated-game construction and prepared both manuscripts. Gemini’s earlier two-place comparison motivated the scheduled cutoff analysis. OpenAI Codex developed the formalizations for auction pricing and saving forecasts and prepared the six additional manuscripts for publication.
 
 An earlier selection calculation missed unused offers when exactly k successes had occurred. The current manuscript explains the correction and the formal sources account for the missing term. The restriction paper credits earlier work on harmful partial commitment and mistaken predictions of temptation frequency. Corrections should identify the affected version and statement so they can be checked against the original argument.

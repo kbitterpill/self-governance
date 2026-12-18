@@ -1,0 +1,17 @@
+Bernoulli-to-Poisson convex order now bounds the expectation by the case of a Poisson process of rate $W$ in reversed time. Taking a right-continuous version does not change the supremum almost surely, by approaching any jump from the left. The exponential of $2\epsilon$ times the process $(1-\epsilon)Wu-Y(u)$ is a nonnegative supermartingale starting at one, since
+\[
+                  2\epsilon(1-\epsilon)+e^{-2\epsilon}-1\le0.
+\]
+The probability of a supremum larger than $x>0$ is at most $e^{-2\epsilon x}$ by the maximal inequality. Integration proves the result.
+\end{proof}
+
+Consequently
+\[
+ (1-\epsilon)W\,\E(1-\tau)
+       \le C\sigma+O(\sqrt\sigma)+1/(2\epsilon).
+\]
+Take $\epsilon=\sigma^{-1/2}$. As $W\ge k-\sigma^{3/2}-1$ and $k\ge\sigma^2$, the probability of finding no place is at most $(C\sigma+O(\sqrt\sigma))/k$, uniformly in the omitted label. Every offer in every upper mass $q\le F$ is proposed. The probability estimate therefore proves~\eqref{eq:fb} on all these layers too. Integrating over heights completes the guarantee. If all rewards are at most one, $H\le k$ gives the additive statement.
+
+\lead{When the variance is bounded.} The estimates above apply for $\sigma$ larger than an absolute constant. To include smaller $\sigma$ in the worst-case result, simply use the fixed mass $k$. The expected excess is at most $\sigma$ by the second moment, also after deleting one label. Apply Lemma~\ref{lem:end} with $\epsilon=1/2$ and $W\ge k-1$. This gives $O((1+\sigma)/k)$ probability of a full list at each eligible arrival for $k\ge2$. On layers below the cutoff use the total taken, at least $k-\sigma$. Thus bounded variance costs at most $O(1/k)$ in the ratio.
+
+\lead{What has to be observed.} If the only value information is whether a posted cutoff was passed, then conditional on the label and this bit one can resample that offer and its tie breaker from their known conditional law. These simulated values have the right joint law with the observed decisions. Use a uniform tie breaker as part of that label's latent data if necessary. Since the next test uses only completed blocks, the guarantee needs no exact record of rejected values.

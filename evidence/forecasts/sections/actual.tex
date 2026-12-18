@@ -1,0 +1,24 @@
+\subsection{Why complete naivete fails}\label{sec:full}
+
+\begin{proof}[Completion of Theorem~\ref{thm:gap}]
+Suppose $W$ were concave. Take a small $h>0$ with $t+h\le z-h$ and $x+ph<y-qh$. Such a choice is possible since $z>t$ and $y>x$. An initial cut in saving and a subsequent increase give
+\begin{align*}
+ u(x+ph)-u(x)
+ &\le d[W(z)-W(z-h)]\\
+ &\le d[W(t+h)-W(t)]\\
+ &\le u(y)-u(y-qh).
+\end{align*}
+The first increment is strictly larger than the last by strict concavity and $p\ge q$.
+
+If $e=\delta$, equation~\eqref{eq:W} becomes $W=F_e$. For bounded $W$ this forces concavity. To see it, let $B$ be the supremum over $i,j\ge0$ and $0\le\lambda\le1$ of
+\[
+        \lambda W(i)+(1-\lambda)W(j)-W(\lambda i+(1-\lambda)j).
+\]
+Mix the two optimal allocations in the same proportions at the mixed budget. The current utility difference is nonpositive and the continuation difference is at most $e B$. Thus $0\le B\le eB$ and $B=0$. With unbounded utility, if $W$ is the finite value of ordinary discounted planning, mixing feasible streams gives concavity directly. This proves the remaining exclusion.
+\end{proof}
+
+\lead{What has been learned.} The argument rejects two different explanations. The two purchases alone rule out a concave continuation. A small enough remaining balance also forces a mistake in the forecast itself. A failure of concavity alone would leave open a sophisticated consumer facing costly self-control.
+
+We do not interpret arbitrary unbounded solutions of a Bellman equation as the ordinary value of an exponential consumption plan. The quantitative forecast bound is valid even for such finite-at-each-state solutions. Only the conclusion about complete naivete uses boundedness or the usual economic interpretation of the planning value.
+
+\lead{Data quality.} Weak inequalities at the test boundary still force a strict error. For data recorded in intervals, a robust application checks the inequalities at every feasible point in the intervals. The gap in the first example survives small errors. With constant prices, zero remaining saving cannot in general be inferred just by rounding.

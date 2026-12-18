@@ -1,0 +1,38 @@
+\subsection{Why a quadratic error can be enough for sophistication}\label{sec:counter}
+
+\begin{proof}[Matching examples for Theorem~\ref{thm:rate}]
+Fix $1<D<R$ and $0<\kappa<1/(32RD)$. For small $\epsilon>0$ put
+\[
+ a=A=1-\epsilon,\quad b=a-\epsilon/4,\quad
+ g=(D-a)/(a-b),\quad \delta=D/R .
+\]
+Here both short factors equal $b/D$ and both intensities equal $g$. The forecast is correct. Write
+\[
+ H=1+3\epsilon/4,\quad M=a+\epsilon^4,\quad j=\kappa\epsilon,
+ \qquad y=1,\quad x=1-j,\quad K=1-1/R.
+\]
+Prescribe
+\[
+ t=\frac{M-a+2R(1-M)j}{a(\delta H-1)+M K},\qquad z=1+t/R .        \tag{31}\label{eq:tstep}
+\]
+The denominator tends to $(D-1)/R$. Thus $t\sim2R^2\kappa\epsilon^2/(D-1)$ and $ty/(y-x)^2\to 2R^2/[\kappa(D-1)]$. Start with continuous utility having successive slopes $H,1,M$ on the intervals cut by $t$ and 1. Normalize at zero. For small $\epsilon$,
+\[
+                  a<M<b H<a H<1,\qquad b D>1 .
+\]
+Put $w_0=1-2j+z/R$, $w_1=x+z/R$ and $w_+=1+z/R$. These satisfy $z/R<1<z<w_0<w_1<w_+$. Define
+\[
+ W_0(w)=\begin{cases}
+ u(w),&w\le1,\\
+ u(1)+D H(w-1),&1\le w\le z,\\
+ W_0(z)+M(w-z),&w\ge z ,
+ \end{cases}
+\]
+\[
+ W(w)=W_0(w)+(1+g)(1-M)\min\{2j,(w-w_0)_+\}.
+\]
+
+For either coefficient $k/R$, $k=a,b$, the best feasible saving in $[0,t]$ is $s_*(w)=\min\{t,R(w-1)_+\}$, by $M<kH<1$. On $[t,1]$ the objective decreases because $k<M$. On $[1,z]$ it increases since $kDH>H$. For $s>z$ it suffices to compare to saving $z$. Indeed
+\[
+                         a[W(s)-W(z)]<M(s-z)
+\]
+holds up to $w_0$ and thereafter follows from $2a(1+g)(1-M)j<M(1-a)(w_0-z)$. Dividing by $\epsilon$, the left side tends to $8(D-1)\kappa<1/R$ and the right side to $1/R$.

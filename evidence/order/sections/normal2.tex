@@ -1,0 +1,24 @@
+Indeed the kernel is the upper-tail first moment divided by the density. At the right endpoint of cell $j$, that moment is
+\[
+ \E[(S-\mu)\one_{\{S>j\}}]
+     =\sum_i p_i(1-p_i)\PP(S-I_i=j)
+     =\E\left[\one_{\{S=j\}}\sum_i p_i(1-I_i)\right].
+\]
+Integration over the remaining part of the cell gives the other terms. The first term in the kernel has mean $v$ and variance at most $\sum_i p_i^2\mathrm{Var}(I_i)\le v$. The second has norm $\sqrt{v/3}$ and the third is bounded by $1/8$. At $v\ge1$ the displayed transport bound, followed by removal of $U$, gives the claimed constant. At $v<1$ use independent coupling. The Poisson assertion follows by binomial approximation and convergence of second moments. Increasing quantile coupling attains these transport bounds by rearrangement.
+\end{proof}
+
+\section{Feedback in random order}\label{sec:feedback}
+
+We measure the uncertainty in how many offers will qualify at one common cutoff. This gives a sharper conclusion than a bound based on the horizon alone. With $n>k$, put
+\[
+      p_i=x_i(k),\qquad \sigma^2=\sum_i p_i(1-p_i),\qquad
+      s^2=k(1-k/n).
+\]
+Here $\sigma^2$ is the variance of the number of offers in the upper mass $k$. We have $\sigma^2\le s^2$ by Cauchy--Schwarz, with equality when all $p_i=k/n$. Here we use the original labels without padding. If $\sigma=0$, taking the qualifying offers is optimal.
+
+\lead{The limiting decision problem.} Let $B_t$ be standard Brownian motion on $[0,1]$, with its natural filtration. For an independent uniform $T$ on this interval consider progressively measurable controls $Z_t$ such that $Z_T\preceq_{\rm cx}G$. This means zero mean and $\E(x-Z_T)_+\le\E(x-G)_+$ for all real $x$, equivalently domination in convex order. Put
+\[
+           C=\inf_{Z_T\preceq_{\rm cx}G}\E
+                  \left(B_1+\int_0^1 Z_t\,dt\right)_+.          \tag{7}\label{eq:br-control}
+\]
+Only the law at a random time is restricted. In particular $\E\int_0^1 Z_t^2\,dt\le1$. This is the same control problem as in our earlier i.i.d.\ analysis. All needed comparisons are proved here.

@@ -1,0 +1,16 @@
+\begin{theorem}[The cost of uncertainty]\label{thm:br}
+Uniformly as $\sigma\to\infty$, a rule in random order with identities obtains at least
+\[
+       \boxed{\displaystyle
+        \left(1-\frac{C\sigma+O(\sqrt\sigma)}{k}\right)H .}       \tag{8}\label{eq:fb}
+\]
+For values in $[0,1]$ its additive regret is at most $C\sigma+O(\sqrt\sigma)$. Both error bounds have matching worst cases up to $O(\sqrt\sigma)$ in the numerator for each feasible triple $(n,k,\sigma)$, as $\sigma\to\infty$. The hard instances may be taken to be identically distributed offers, zeros and at most one additional independent offer. Free order gives the same worst-case leading terms.
+
+In particular, uniformly over horizon and capacity pairs as $s\to\infty$, the i.i.d., free-order and random-order worst ratios all equal $1-(Cs+O(\sqrt s))/k$. Over all horizons they equal $1-C/\sqrt k+O(k^{-3/4})$. We have $.15632<C<.15696$.
+\end{theorem}
+
+The existence of a constant common to all three problems is analytic. The final numerical interval has a separate integer certificate in Appendix~\ref{sec:br-proof}. An elementary upper bound already shows the size of the improvement. Let $r(t)$ solve $-r-\frac12\log(1-2r)=t$ in $[0,1/2)$. Set $Z_t=-X_t/r(t)$ where $dX_t=dB_t+Z_t\,dt$, $X_0=0$. Since $r(t)\sim\sqrt t$ the linear coefficient is integrable. The variance of this centered Gaussian state equals $r^2(t)$ by $(r^2)'=1-2r$. Thus every $Z_t$ at positive time is standard normal, giving $C\le a r(1)<.190$.
+
+\lead{The information problem.} Cutoffs in the proof depend on what has arrived. An unusual number of strong offers in the first half can arise because more promising labels arrived early or because offers exceeded expectations for those labels. The order is irrelevant to the final count. We subtract the expected contribution of the actual labels as we see them.
+
+We first construct the rule, then show it protects even an arbitrarily rare offer, and finally prove that its leading constant cannot be lowered.

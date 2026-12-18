@@ -1,0 +1,110 @@
+\section{The price of raising a completion target}\label{sec:targets}
+For fixed rational $0<p<1$, define the share of workers who finish for quote $x$ and the minimum quote attaining $p$ by
+\begin{equation}\label{eq:measure}
+     P(x)=\frac{|S\cap[x,cx]|}{(c-1)x},\qquad
+     X(p)=\min\{x>0:P(x)\ge p\},\qquad h=c-p(c-1).
+\end{equation}
+Bars denote length. The function $P$ is continuous on positive prices. A successful worker must value the offer at least at $D$, and everyone valuing it at least at $bD$ finishes. Thus the minimum exists and
+\begin{equation}\label{eq:bounds}
+                            D/h\le X(p)\le bD/h .
+\end{equation}
+The next result is a price statement for a sponsor who can compute anything. It gives the worst cost of \emph{any} increase in the required fraction. Its small-change limit will turn out to be the computational approximation factor as well.
+
+\begin{theorem}[The price of a stricter requirement]\label{th:target}
+Let $0<p<q<1$ be rational and put $H=c-q(c-1)$, so $1<H<h<c$. Across all projects the exact supremum of $X(q)/X(p)$ equals $K=\max\{r_0,r_1,r_2\}$, where
+\begin{align}
+ r_0&=\frac{h}{H},\notag\\
+ r_1&=\min\left\{\frac{bh}{H},\
+        \max\left\{\frac{bh-c+h}{H},\frac{bh-c}{H-1}\right\}\right\},\label{eq:finite}\\
+ r_2&=\min\left\{\frac{h-1}{H-1},\frac{bh}{(b+1)H-b}\right\}.\notag
+\end{align}
+Multiplying \emph{any} quote attaining $p$ by $K$ suffices to attain $q$. Sharpness needs at most two intervals of successful reward values. In particular, when $c\le b$ the supremum is $bh/H$.
+\end{theorem}
+
+\begin{proof}
+Normalize reward units by a quote attaining $p$, so that quote is one. Write $z$ for the shortest-path cost in these units. Then $z\le h$, no rewards below $z$ work, and all rewards from $bz$ upward work. For any multiplier $r\ge1$,
+\begin{equation}\label{eq:move}
+ |S\cap[r,cr]|=|S\cap[1,c]|+|S\cap[c,cr]|-|S\cap[1,r]|.
+\end{equation}
+This integral identity holds even for disjoint original and new windows. The first term is at least $c-h$. The last is at most $(r-\max\{1,z\})_+$.
+
+Take $r=K$. If $Hr\ge bz$, the guaranteed high rewards alone suffice. This includes $r=bh/H$. For $c\le b$ we have $bh\ge cH$, so $r_1=bh/H$ and this case always applies. Assume henceforth $c>b$ and $Hr<bz$.
+
+If $bz\ge c$, the middle term in \eqref{eq:move} is at least $cr-bz$. Since $z>1$, subtracting the target $(c-H)r$ gives a surplus at least
+\begin{align*}
+ c-h+Hr-bz-(r-z)_+
+ &\ge c-h+Hr-bh-(r-h)_+\\
+ &=\min\{c-h+Hr-bh,\ c+(H-1)r-bh\}.
+\end{align*}
+The first line decreases in $z$ before substitution. The last line is nonnegative by $r\ge r_1$ and $r<bh/H$.
+
+If $bz<c$, the entire added interval succeeds. The surplus is at least
+\[
+ Hr-h-(r-\max\{1,z\})_+ .
+\]
+This is nonnegative for $r\le\max\{1,z\}$ by $r\ge r_0$. Otherwise we need $(H-1)r+\max\{1,z\}\ge h$. We have $z>Hr/b$. Substituting either $1$ or $Hr/b$ as a lower bound gives precisely the two sufficient multipliers in $r_2$. This proves the upper bound.
+
+\lead{Which success sets can a project realize?} Up to a common scale, a single edge realizes a high tail. For any positive rational endpoints
+\begin{equation}\label{eq:band}
+                    z<u<e<bz,
+\end{equation}
+a project realizes $[z,u)\cup[e,\infty)$. Indeed, rescale so $z$ becomes $B=L+1$ and use the single threshold $U=Bu/z$ in Lemma \ref{lem:place}, with its negation as the acceptance formula. Choose $\tau$ so $b-\tau>e/z$ and $L$ sufficiently large. The natural fallback is then above $Be/z$. Before translating, prepend a source offering a free step into the graph or a direct action to the goal of cost $(Be/z-1)/b$. This adds exactly the desired high tail in translated units. The positive-cost, equal-length transformation still applies. All graphs below can therefore be taken in the restricted class.
+
+\lead{Sharpness.} A high tail alone gives $r_0$. If $r_1>r_0$, then $bh>c$. Use the set $[h,c)\cup[e,\infty)$ with $e$ approaching $bh$ from below. Quote one attains $p$. No quote $y$ with $cy\le e$ attains $q$. For $y\le1$ this follows from the bound $(cy-h)_+$ on successful length. Above one it follows from the total low length $c-h$. When $cy>e$ and $y\le c$, surplus over $q$ is at most
+\[
+            \min\{c-h+Hy-e,\ c+(H-1)y-e\}.
+\]
+For $y>c$ with $cy>e$ it is at most $Hy-e$. Thus every multiplier strictly below $r_1$ fails for $e$ sufficiently close to $bh$.
+
+It remains to consider $r_2>\max\{r_0,r_1\}$. Then $Hr_2<c$. Otherwise $bh\ge(H+b(H-1))r_2$ would give $bh-c\ge b(H-1)r_2$, implying $r_1\ge r_2$. For a rational $r\in(r_0,r_2)$ set
+\[
+                    z=h-(H-1)r,\qquad u=r,\qquad e=Hr .
+\]
+We have $1<z<r<Hr<bz$ by the defining bounds on $r$, and $Hr<c$. Quote one attains $p$ since $r-z+c-Hr=c-h$. No $y<r$ attains $q$. When $cy\le Hr$, only the first interval is available. Its maximum share occurs at $y=r/c$ and equals $c(1-z/r)/(c-1)<q$ since $cz>Hr$. When $cy>Hr$, the surplus is at most $r-y+cy-Hr-(c-H)y=(H-1)(y-r)<0$. Letting $r$ rise to $r_2$ finishes the proof.
+\end{proof}
+
+\begin{corollary}[A price jump on one project]\label{cor:jump}
+The supremum over projects of the right-hand price jump at a given $p$ is
+\begin{equation}\label{eq:ratio}
+ \sup_G\lim_{\eta\downarrow0}\frac{X_G(p+\eta)}{X_G(p)}
+ =\rho=\min\left\{b,\ \max\left\{1,\ b+1-\frac{c}{h},\
+                         \frac{bh-c}{h-1}\right\}\right\}.
+\end{equation}
+Every project has a continuous price from the right at $p$ if $c\ge bh$. When $c<bh$, a single fixed project can have a jump as close to $\rho$ as desired.
+\end{corollary}
+\begin{proof}
+The upper bound follows by letting $H$ rise to $h$ in \eqref{eq:finite}. Monotonicity of $X$ in the required fraction ensures the right limit exists and allows rational approximating targets. If $\rho>1$, use the single project with success set $[h,c)\cup[e,\infty)$ above. For any fixed multiplier below $\rho$ but exceeding one, choose $e$ so close to $bh$ that the surplus bounds with $H=h$ are strictly negative up to that multiplier whenever $cy>e$. With $cy\le e$ the share never exceeds $p$. Thus the same graph separates $p$ from every strictly higher requirement. This justifies taking the limit inside the supremum.
+\end{proof}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.98\linewidth]{curve.pdf}\caption{For $b=2$ and $p=3/4$, a twofold spread retains the full jump of two. At a threefold spread the jump disappears. Section \ref{sec:fraction} gives the same curve a computational interpretation.}\end{figure}
+
+\subsection{When a prize becomes more valuable to every worker}\label{sec:better}
+The price jump has a second interpretation. Keep the required fraction fixed. Improve the cash value to workers by an arbitrarily small amount. The sponsor may now have to \emph{raise} the dollar offer by the same factor. Uniform valuation densities suffice.
+
+Write $\mu$ for the original uniform law on $[1,c]$ and $X_{G,\nu}(p)$ for the minimum quote for project $G$ at valuation law $\nu$ on positive, finite values. This minimum exists. Completion probability tends to zero and one at the two price extremes and is right-continuous by \eqref{eq:grid} and bounded convergence. Let $\|\nu-\mu\|_{\rm TV}=\sup_A|\nu(A)-\mu(A)|$, over measurable sets $A$.
+
+\begin{corollary}[More valuable prizes]\label{cor:better}
+For fixed $b,c,p$ as above,
+\[
+ \sup_G\lim_{\delta\downarrow0}
+ \ \sup_{\|\nu-\mu\|_{\rm TV}\le\delta}
+          \frac{X_{G,\nu}(p)}{X_{G,\mu}(p)}
+ =\rho.
+\]
+The same supremum holds when the new distribution must be uniform on a nearby interval with \emph{every} quantile strictly higher. The changes in the quantiles can be uniformly arbitrarily small.
+\end{corollary}
+\begin{proof}
+A quote attaining $p+\delta$ under $\mu$ attains $p$ under every law within $\delta$ in total variation. Corollary \ref{cor:jump} gives the upper bound. If $\rho=1$, an arbitrarily small common proportional increase in all valuations gives ratios tending to one.
+
+For $1<r<\rho$, fix the same project with success set $[h,c)\cup[e,\infty)$ as in Corollary \ref{cor:jump}, taking $e$ close enough to $bh$. Initially the cheapest quote is one. Increase the upper valuation to $c'>c$. For quotes $y$ with $c'y\le e$, the best share attainable from the first interval occurs at $y=c/c'$. It equals
+\[
+                    \frac{(c-h)c'}{c(c'-1)}<p.
+\]
+For $c'y>e$ and $y\le r$, the previous strict surplus bounds still hold for all sufficiently small increases. In those bounds the physical endpoints $h,c,e$ stay fixed, and the coefficient $H$ on $y$ changes continuously to $c'-p(c'-1)$. Thus no quote up to $r$ works. Finally multiply the new valuations by $1+(c'-c)^2$. This raises even the lowest valuation, divides the required quote by a factor tending to one and preserves convergence in total variation. Take $r$ arbitrarily close to $\rho$.
+\end{proof}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.98\linewidth]{market.pdf}\caption{In the five-edge project of Figure 1, the first peak is just high enough to serve $95\%$. Increasing the upper valuation lowers that peak. The least qualifying offer moves to the last rising branch.}\end{figure}
+
+\lead{A comparison away from equality.} Keep $b=1.2$, the same five costs and the $95\%$ requirement. Set $c$ first to 1.099 and then to 1.101. The worker at percentile $u\in[0,1]$ gains $0.002u$ cost units per dollar. The first peak occurs at $132/c$, with height $11.4c/(132(c-1))$. It drops from $95.87\%$ to $94.14\%$. In the first market the minimum is $120.6/(0.95+0.05c)$, about 120.006. In the second it is $138.6/(0.95+0.05c)$, about 137.904. In both markets the low peak is strictly separated from the target. For the second market, once $cx>138.6$ and $x\le132$, the excess over target is at most $132-138.6+(0.95+0.05c-1)x<0$. The large increase in the price therefore persists under small changes to these parameters.
+
+To give even the lowest valuation a strict gain, multiply all valuations in the second market by $1.0001$. Every worker now values the same dollar more. The new minimum is about 137.890. A sponsor restricted to cents pays 120.01 in the original market and 137.89 after the improvement. In either market the small upward rounding stays in the same successful interval.

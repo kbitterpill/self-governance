@@ -1,0 +1,27 @@
+\subsection{The three policies on the same forty offers}\label{sec:example}
+
+Here is a finite example in which both gains are visible. There are two places. Each of forty independent offers pays 256 with probability $1/4000$, pays one with probability $499/4000$, and pays zero otherwise. Hindsight earns about 4.513. The table shows the optimum for this particular law in each class.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Rule & Treatment of one-unit offers & Fraction of hindsight\\
+\midrule
+One cutoff & Randomize at the tie & $74.22\%$\\
+Best schedule & Take them from offer 23 & $84.17\%$\\
+Feedback & Use the rule below & $89.06\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With feedback, the buyer takes a one-unit offer on \emph{any} date if both places remain. With only one place, the buyer waits until the final nine offers before taking a one. This differs even on the first date from the best schedule. Seeing the first acceptance makes it possible to protect just the last place.
+
+To reproduce the calculation put $h=1/4000$, $p=1/8$, $w=255h$ and $B_{40}(q)=2-2(1-q)^{40}-40q(1-q)^{39}$. The benchmark is $B_{40}(p)+255 B_{40}(h)$. Since values are i.i.d., an upper-fraction test maximizes reward given its qualifying probability. Proposing zeros cannot help. Always proposing 256 is weakly better than passing it up, since at most one later acceptance worth at most 256 is displaced.
+
+At one fixed qualifying probability $h\le q\le p$, reward equals $B_{40}(q)(1+w/q)$. Its derivative has the sign of
+\[
+             q(q+w)B_{40}'(q)-w B_{40}(q).
+\]
+This expression starts at zero, rises and then falls. Its derivative has the sign on $(0,1)$ of $2(1-q)(1+38q)-39\cdot38q(q+w)$, a quadratic with one positive root. The maximizing $q$ lies between $.05008963085$ and $.05008963086$.
+
+With a schedule, expected payoff is affine in each acceptance probability at one-unit offers when the others are fixed. Thus each can be zero or one. Swapping two adjacent tests to put the stricter first helps weakly. It matters only if one place is left and both would propose, in which case the stricter proposal is worth 256. Checking the 41 possible splits gives 22 strict tests first. For feedback, with $j$ places, add $\E(X-d)_+$ to the previous value for $j$ places, where $d$ is the previous difference between the values for $j$ and $j-1$. Start at zero. The archive checks all entries with rational arithmetic.

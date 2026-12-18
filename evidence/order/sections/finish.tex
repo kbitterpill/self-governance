@@ -1,0 +1,25 @@
+Couple $M=M_{iv}$ to $N$ by reducing each probability by $v h_j$ and deleting $i$. The function $r(s)=(s+1-k)_+/(s+1)$ on nonnegative integers is nondecreasing and $1/(k+1)$-Lipschitz. Consequently
+\[
+ \E[A/(M+2)]=\E r(M+1)\ge 1-V-\frac{ve}{k+1}.
+\]
+With $A=(M-k+2)_+$ we also have $\E A^2\le\mathrm{Var}(M)+(\E M-k+2)_+^2\le k+3\eta+(2+3\eta)^2<3.01k$. By Cauchy--Schwarz,
+\[
+   \E\Phi(M,v)\ge\frac1{3.01}
+      \left(1-V-v\left(\frac1u+\frac e{k+1}\right)\right)_+^2.
+\]
+For $V<u$ we have $1-V>.38/\sqrt k$. Also $u>.72$ since $p_k$ decreases, and $e\le .4\sqrt k+2\eta$. Thus $1/u+e/(k+1)<1.60$. Integrating the square gives
+\[
+        D-V\ge \frac{.054\cdot .38^3}{3\cdot 3.01\cdot 1.60\,k}
+                        >.00020/k>3\eta/k .
+\]
+This proves $D\ge u$ by~\eqref{eq:cal}. Theorem~\ref{thm:one} follows at every capacity with $\eta=1/16000$. We sharpen the two-place case next.
+
+\section{A three-quarter guarantee with two places}\label{sec:two}
+
+Take $k=2$, $u=3/4$, $a=3/2$ and $\theta=3/7$. Here $B(z)=2-(2+z)e^{-z}$. Since $B(2.11)>1.501$, the calibration $U=a$ is attainable with $\lambda\in[1.5,2.11]$, requiring $b<2.57$.
+
+For $\lambda\le1.7$ set $q=\PP(N=0)$ and $p=\PP(N\ge2)=U-1+q$. We have $\PP(N=1)\ge\lambda q$ by summing over the possible single success. Hence $q\le(2-U)/(2+\lambda)$. Using $(j-1)/(j+1)\le1/3+(j-2)/6$ on integers $j\ge2$ gives
+\[
+          1-V\le p/3+(\lambda-U)/6<.246.
+\]
+For the last inequality substitute the bound on $q$ and use the increasing upper bound at $\lambda=1.7$. Thus $D\ge V>3/4$.

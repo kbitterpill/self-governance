@@ -1,0 +1,21 @@
+\section{A coupling for counts}\label{sec:normal}
+
+We record the normal approximation used above. Its quadratic form lets us add errors across time blocks. Write $G$ for a standard normal.
+
+\begin{lemma}[Counts and ranks]\label{lem:normal}
+A sum of independent Bernoulli variables of mean $\mu$ and variance $v$ can be coupled to $\mu+\sqrt v\,G$ with root mean squared error at most three. The same holds for a Poisson variable. If $Y$ has the $\mathrm{Beta}(k,n-k)$ law with $0<k<n$ and $s^2=k(1-k/n)$, then $nY$ can be coupled to $k+sG$ with root mean squared error at most one.
+\end{lemma}
+
+\begin{proof}
+For a bounded centered variable $X$ with Stein kernel $\tau$, meaning $\E Xf(X)=\E\tau(X) f'(X)$ for smooth $f$, its quadratic transport distance to $\sqrt v\,G$ is at most $\|\tau(X)-v\|_2/\sqrt v$ for $v>0$. This is the one-dimensional Stein discrepancy bound of \href{https://arxiv.org/pdf/1403.5855\#page=4}{Ledoux, Nourdin and Peccati}. To see it, take an independent $G$ and set $X_t=X\cos t+\sqrt v\,G\sin t$. The quantile velocity at $X_t$ is $\E[\dot X_t\mid X_t]$ by differentiation of the Gaussian mixture distribution for $0<t<\pi/2$. The two integration-by-parts identities make this velocity
+\[
+       \frac{\cos t}{\sqrt v}\,\E[(v-\tau(X))G\mid X_t].
+\]
+Integrate the norm in $t$ and pass to the endpoints by mean square continuity. For $X=nY-k$ use $\tau(X)=nY(1-Y)$ by integration by parts. The function $y(1-y)$ is 1-Lipschitz on $[0,1]$, so
+$\|\tau(X)-s^2\|_2\le n\|Y-k/n\|_2\le s$.
+
+For a Bernoulli sum $S=\sum I_i$, $p_i=\E I_i$, set $U\sim\mathrm{Unif}[-1/2,1/2]$ independently. When $S=j$, a kernel for $S-\mu+U$ is
+\[
+  \E\left[\sum_i p_i(1-I_i)\mid S=j\right]
+          +(j-\mu)(1/2-U)+(1/4-U^2)/2 .
+\]

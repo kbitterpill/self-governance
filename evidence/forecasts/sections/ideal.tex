@@ -1,0 +1,29 @@
+\subsection{A bounded auxiliary utility}
+
+Use both short factors zero, $g=D/A-1$ and actual intensity $D/a-1$. For $0<a<A<D<R$, the forecast operator on bounded functions with $W(0)=0$ is
+\[
+ \mathcal B_u W(w)=u(w)+\frac DA
+        \max_{0\le h\le Rw}\{u(w-h/R)-u(w)+(A/R)W(h)\}.             \tag{22}\label{eq:operator}
+\]
+It is a contraction of modulus $\delta=D/R$ on bounded continuous functions vanishing at zero. Its fixed point is increasing by Lemma~\ref{lem:lattice} and lies between $u$ and $B=3/(1-\delta)$ when $0\le u\le3$. The upper bound follows by evaluating the tempting objective at the forecast choice. The fixed point depends continuously in uniform norm on the bounded utility, since the operator does.
+
+\lead{Parameters for the two positive balances.} In the normalized units, let $j_*=153.5/104$, $\tau=.99$ and
+\[
+ D=1.035,\quad A=10^{-5},\quad a=10^{-11},\quad
+ 1.014\le\sigma\le1.01505 .
+\]
+For $r=1.02$, take the marginal of $u$ to be
+\[
+ \begin{array}{c|cccc}
+ c&(0,1)&(1,y)&(y,j_*)&(j_*,\infty)\\ \hline
+ u'(c)&1&\sigma a&\tau a&0 .
+ \end{array}                                                       \tag{23}\label{eq:PL}
+\]
+For $r=1.04$ keep $D,A,a$ and take $\sigma=1.014$, with zero marginal everywhere above $y$. In both cases $AB<1/(32R)$ and
+\[
+           1<\sigma,\qquad \sigma a<A,\qquad
+           r(D-g\sigma a)>R\sigma.                               \tag{24}\label{eq:slope}
+\]
+Although the auxiliary utility is only weakly increasing and concave, formula~\eqref{eq:operator} and the comparisons below are valid directly. The final utility has strict signs.
+
+\lead{The exhaustion example.} For $r=R$ arbitrary, put $D=R-(R-1)/4$ and $\sigma=1+(R-1)/(4R)$. Choose $A$ sufficiently small, then $a$ sufficiently small that the same bounds hold. Take marginal one up to 1, $\sigma a$ through a point $j_*>z$ close to $z$, and zero thereafter. We require $u\le 3$. Here $y=z$, and the small extra interval past $z$ makes spending all the cash robust to smoothing.

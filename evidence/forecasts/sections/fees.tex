@@ -1,0 +1,22 @@
+\subsection{Who would pay more?}\label{sec:fee}
+The two gains use different preferences over schedules and menus. To compare willingness to pay in the same units, deduct an identical fee $f\in[0,m]$ from the first budget only when the right is kept. Write $\Delta_j(f)=V_j(m-f)-J_j(m)$.
+
+\begin{proposition}[Fees in current money]\label{prop:fee}
+For every fee,
+\[
+ (1+g)\Delta_e(f)-g\Delta_l(f)\ \ge\ \frac{\delta}{d}\Delta_d(f).
+\]
+Consequently the largest earlier fee is at least the largest acting fee whenever the thresholds exist. For the records in Theorem~\ref{thm:gap} with $d<e$, continuous $W$ and differentiable $u$ at positive consumption, the earlier threshold is strictly larger.
+\end{proposition}
+
+\begin{proof}
+For $k>j>0$, $\Delta_k(f)/k\ge\Delta_j(f)/j$. In purchase coordinates, take $c$ maximizing the free objective at $j$ and $b$ the restricted one at $k$. If $c\le b$, offering the same purchases to the opposite coefficients within their own menus gives the lower bound $(1/j-1/k)[u(b)-u(c)]$ on the difference. If $c>b$, both purchases are feasible under both menus. Exchange them at their own coefficients to obtain the lower bound $H(b)-H(c)$, where
+\[
+ H(v)=W((m-f-v)/p)-u((m-v)/p).
+\]
+This function is nonincreasing since $W-u$ is nondecreasing and $u$ concave. Thus the earlier gain is at least $\delta\Delta_e(f)/e\ge\delta\Delta_d(f)/d$. If $l=0$, use $\Delta_0(f)\le0$.
+
+At a positive acting threshold, the free purchase at $d$ is at most the restricted purchase at the same reduced budget by monotonicity of $W-u$. The restricted purchase rises strictly with wealth. Indeed $d<p$ assures a positive current purchase. If it did not rise, the larger future balance would reduce its marginal value strictly, contradicting first-order optimality, including a possible zero original balance by the one-sided comparison. The restricted purchase at $m$ is therefore strictly larger than $c$. By uniqueness and continuity this remains true at $k>d$ close to $d$. The first comparison above is strict there. Monotonicity up to $e$ then gives a positive earlier gain at the acting threshold. At a zero acting threshold use Theorem~\ref{thm:right}. Strictly increasing continuous menu values follow from holding a saving fixed and the monotone premium comparison of Lemma~\ref{lem:lattice}. Thus a larger earlier fee is possible.
+\end{proof}
+
+The strict ranking alone need not reveal an error. Take correct forecasts, $R=r=2$, $d=e=1/4$, $g=1$, $l=0$, $u(c)=1-e^{-c}$ and $m=3/2+\log 2$. The restricted optimum carries one. At wealth one the forecast wants positive saving since $e>q u'(1)$ and $W\ge u$. Hence $W(1)>u(1)$ and the acting fee $f$ is positive. At this fee the earlier gain is $-\Delta_0(f)=u(m)-u(m-f)>0$.

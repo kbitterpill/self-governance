@@ -1,0 +1,111 @@
+\section{The endpoint near the origin}
+
+Take $m\ge b d$ for any fixed $b>0$. Write $m=n+1$ even and fix a unit vector $e$. Then
+$\beta^m p_m^\circ=q\beta g_n(e)$. For small fixed $\eps>0$, less than
+$\min(1,b/8)$, split $n$ into $p=\lceil\eps d\rceil$ pieces as equal
+as possible. Denote the resulting convolution by $K$.
+All estimates here are uniform for $m\ge b d$.
+We claim
+\begin{equation}\label{seams}
+    0\le K(e)-g_n(e)\le C_b(\eps+d^{-1/2})M_n.
+\end{equation}
+A new return must cross a cut. For an interval of length $j\le n/2$
+there are at most $p j$ choices. For $j>n/2$ there are at most
+$n-j+1$ choices in total and $n-j\ge1$ since $e\ne0$.
+Split at both ends and use \eqref{partition} on the interval and
+its complement, with $A=3$, obtaining $C M_j M_{n-j}$. Now use
+\eqref{join} and $j\ge2$. This proves \eqref{seams}.
+
+By symmetry $K(e)=\int D\prod_i\hu g_{n_i}(k)\dd k$.
+In this integral replace all transforms by the $Q_{n_i}(D)$ of
+\eqref{approx2}, at total cost $O_{\eps,b}(M_n/d)$.
+For precision, telescope the replacement, using \eqref{approx2} on one
+piece and \eqref{approx1} or its analogue for $Q$ on all others, with
+fixed $r>8/\eps$. An error subset of size $j$ has total length
+$L\le2nj/(\eps d)$ and a bound $(C_r/d)^j j/d$ including the choice of
+the telescoping factor. For $L\le n/2$ use \eqref{momentds}, as before.
+For $L>n/2$ one has $j>\eps d/4$ and the decay of the errors is at least
+$(1+2\tau n/(\eps d))^{-r\eps d/4}$. The gamma bound as before costs
+$C_{\eps,b}^d M_n$ and is paid for by $d^{-\eps d/4}$. All constants
+in this replacement may depend on fixed $\eps$.
+
+Fix a sufficiently small $a_0=a_0(b)>0$. The part with $|D|\le a_0$
+is negligible after replacement, since the quadratic recurrence gives
+$|Q_l(D)|\le(2a_0)^l$ there for large $d$, and
+$\inf_{n\ge b d/2}M_n^{1/n}\ge c_b>0$. By parity the remaining
+integrand can be evaluated at $v=|D|$. The larger root $\lambda$
+of $\lambda^2-qv\lambda/(q-1)+1/(q-1)=0$ satisfies
+\[
+   \log(\lambda/v)= -q^{-1}(v^{-2}-1)+O_b((1-v)/q^2),\qquad
+       Q_l(v)=\lambda^l(1+O_b(1/q)).
+\]
+The other root divided by $\lambda$ is $O_b(q^{-1})$.
+The first expansion follows by Taylor expansion with uniform first
+derivative in $v$ on $[a_0,1]$, and exact equality at $v=1$.
+Consequently
+\[
+  \frac{g_n(e)}{M_m}
+       =\E_m\exp(-m(v^{-2}-1)/q)+O_b(\eps)+o_{\eps,b}(1),\qquad
+  \E_m f=\int |D|^m f(|D|)\dd k/M_m .
+\]
+Here $M_n/M_m=O_b(1)$ by \eqref{momentds}. Even when $n/d$ is arbitrarily
+large the exponent error causes only an absolute $O_b(1/d)$ change to
+the exponential, since it is $O_b(1/d)$ relative to the nonpositive
+main exponent and $y e^{-y/2}$ is bounded on $y\ge0$. The product of
+$p$ prefactors is $\exp(O_b(\eps+1/d))$.
+
+\paragraph{Uniform concentration of the tilted cosine.}
+Set $t=m/q$, $a u=t$ as in the statement. The tilt on a single angle
+proportional to $\exp(2a\cos k)$ has mean cosine $u$ increasing from
+zero to one, with $1-u\sim1/(4a)$ and variance at most $C/(1+a)^2$.
+These follow directly by scaling the angle by $\sqrt a$ and using
+$1-\cos k\asymp k^2$ in the principal interval. Thus $u\ge c_b$ and
+$a\asymp_b t$. Under the independent product tilt let $X=D$.
+The law in $\E_m$ is the product-tilted law of $X$ reweighted by
+\[
+ L(X)=\mathbf1_{\{X>0\}}\exp\{m(\log(X/u)-(X-u)/u)\}.
+\]
+Indeed $q a=m/u$ and the original absolute moment uses symmetry.
+Now $0\le L\le1$ and its tilted mean is bounded below by $c_b>0$,
+since $|X-u|\le C/((1+a)\sqrt d)$ with probability at least $3/4$
+and $m/(d(1+a)^2)$ is bounded. It follows that
+$t(v-u)\to0$ in probability uniformly and the last display for
+$g_n(e)$ has main term $H(t)+o_b(1)$. Send $\eps$ down to zero.
+This proves the polygon formula. Since $t\sim a$ at infinity,
+$H(t)\to e^{-1/2}$. In particular $H$ stays bounded away from zero
+on $[b/2,\infty)$.
+
+\paragraph{Short polygons.}
+When $m\to\infty$ and $m/d\to0$ we instead have
+\begin{equation}\label{short}
+                  \frac{\beta^m p_m^\circ}{M_m}\to e^{-1}.
+\end{equation}
+Condition an $m$-step simple walk on return. The chance of a
+coincidence at cyclic separation between $4$ and $m-4$ is $O(1/m)$
+in the regime of \eqref{short}, by \eqref{join} and a union
+bound over starting indices. The remaining obstruction is an immediate
+reversal, counting also the join of the two ends. For each fixed $k$,
+a choice of $k$ disjoint neighboring pairs has conditional probability
+$q^{-k}M_{m-2k}/M_m\sim m^{-k}$ of $k$ reversals, with $q=2d$.
+Indeed $q^2 M_r/M_{r-2}$ lies between $(r-1)(q-r+2)$ and $(r-1)q$
+at even $r\le d$. Choose an opposite mate for the first step and
+a return of the remaining $r-2$ steps. For the lower bound require
+the chosen axis to be absent in those steps, giving a unique mate.
+For overlapping choices of $k$ neighboring pairs, the required
+successive alternating runs have total length at most $2k$.
+Their unconditioned probability is $q^{-k}$, after which the
+remaining steps have a prescribed displacement at cost at most
+$M_{m-2k}$. Thus the $O_k(m^{k-1})$ overlapping choices contribute
+$o(1)$ to the factorial moment. The reversal count converges
+to a Poisson variable of mean one, or use the finite Bonferroni
+bounds at zero. Also $(q\beta_d)^m\to1$, proving \eqref{short}.
+For bounded even $m\ge4$, the return words on $m/2$ distinct
+paired axes have asymptotically full mass as $d\to\infty$.
+A positive fraction form simple polygons, for example the pairing
+of positions half a cycle apart. Indeed, no interval of
+length at most half can contain both members of any pair, and
+the complement deals with longer proper intervals. For $m=2$ every
+return is a polygon by convention. The nonvanishing of $H$ and
+the preceding estimates prove \eqref{both} uniformly by contradiction
+along subsequences, and prove \eqref{mainm}. This completes the proofs
+of Theorems~\ref{main} and~\ref{sharpreturn}.

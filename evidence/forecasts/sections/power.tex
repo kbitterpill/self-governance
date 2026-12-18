@@ -1,0 +1,21 @@
+\section{What the tail of the utility function changes}\label{sec:power}
+For a fixed $R>1$ consider all finite-valued stationary recursions with $u(w)=O(1+w^{1-\eta})$, where $0<\eta\le1$. We allow different constants in the growth bound. For each record with $0<x<Y$ consider the ratio $T/(Y-x)$. If the first budget were below $z$, we would have $T\ge z$ by ordering. We focus on the informative region $x+z/R\ge z$.
+
+\begin{theorem}[The order of the guarantee]\label{thm:rate}
+As $\eta$ decreases to zero, the infimum of $T/(Y-x)$ over these models, observations and forecasts has order $\eta\log(1/\eta)$. For all $\eta$ every such forecast satisfies
+\[
+ T>\min\{x/5,\ c_\eta (Y-x)\},\qquad
+              c_\eta=\eta\log(\mathrm e/\eta)/64 .               \tag{30}\label{eq:rate}
+\]
+The matching examples are sophisticated, have smooth strictly curved utility, and can have bounded realized consumption paths. They violate~\eqref{eq:delay}. They also attain the quadratic order of Theorem~\ref{thm:bare} when the purchase gap shrinks.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Suppose the bound fails. Put $J=\log(\mathrm e/\eta)$, $B=D-A$, $\Lambda=T/[R(Y-x)]$. Then $\Lambda\le1/(64R)$. Lemma~\ref{lem:intensity} gives $g>1/(3\Lambda)$, $1-b\le4\Lambda B$. Put $n=2R/(\eta B)$. Then $n(1-b)\le J/8$ and $b>15/16$. Thus $b^n\ge\exp(-J/4)$ by $\log b\ge-2(1-b)$, and
+\[
+ f(n)\ge n B b^{n-1}\ge(2R/\eta)e^{-J/4}>R .
+\]
+Here $D>1$. The growth argument of Theorem~\ref{thm:global} gives $W(w)=O((1+\log w)w^\rho)$ at infinity, with $\rho=\max\{1-\eta,-\log\delta/\log R\}$. Indeed substitute the assumed utility bound in the finite geometric sum. Both exponents are below $1-1/n$.
+
+By~\eqref{eq:global}, $T/z\ge [B/(D-1)](e^{-J/4}-\eta/2)>\eta^{1/4}/4$. This contradicts $T/z\le\eta J/64$, since $\eta^{3/4}J\le4/3$. Finally $x\ge(1-1/R)z$ implies $x/(Y-x)\ge R-1$, so for fixed $R$ the second term in the minimum determines the lower order.
+\end{proof}

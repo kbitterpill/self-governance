@@ -1,0 +1,23 @@
+\section{One rule for every capacity}\label{sec:start}
+
+For two places the rule initially qualifies the top 1.5 offers in expectation over the market. With probability $3/7$ an offer arrives in the early part. Choose the later cutoff so that 1.5 offers are actually taken on average across both parts. Under the law in Section~\ref{sec:example} both cutoffs lie at one. The early and late tie probabilities are about $.299$ and $.498$, giving $76.41\%$ of hindsight. That is below the best schedule fitted to that law and above the uniform guarantee.
+
+Fix a target $0<u<1$. Pad to $n\ge2k$ if necessary. Use upper mass $a=ku$ before time $\theta=u/(1+u)$ and upper mass $b\ge a$ after it. Choose $b$ so the total number $N$ of proposals, including those made after exhaustion, satisfies
+\[
+                               U=\E\min(k,N)=a.
+\]
+We establish feasibility below. For label $i$ put
+\[
+ a_i=x_i(a),\quad b_i=x_i(b),\quad
+ x_i=\theta a_i+(1-\theta)b_i,\quad h_i=x_i-a_i .
+\]
+The $x_i$ without argument are the proposal probabilities. Thus $N$ is a sum of independent Bernoulli variables, $\lambda=\E N=\theta a+(1-\theta)b$, and $e=\sum h_i=\lambda-U=\E(N-k)_+$.
+
+Let $N(t)$ be the number proposed by time $t$, $Q(t)=\PP(N(t)<k)$ and $D=\int_0^1 Q(t)dt$. We claim that \emph{it suffices to prove $D\ge u$}. A value in the top mass $a$ is accepted with probability at least $D$ conditional on its value and tie breaker, since its competitors omit its own label. Any layer containing the whole late set gets $U=ku$, while the prophet gets at most $k$.
+
+For an intermediate layer of mass $s\in[a,b]$ the prophet's expected count is at most $U+\theta(s-a)$. Indeed only qualifying offers between the early cutoff and this layer arriving before the switch can add to the capped proposal count. The buyer's expected coverage is at least
+\[
+ aD+(s-a)\int_\theta^1 Q(t)dt
+       \ge au+(s-a)(u-\theta)=u[U+\theta(s-a)] .
+\]
+The equality uses $a=U$ and $u-\theta=u\theta$. This explains the switch time. Integrating over value heights now gives the reward guarantee. This step uses the actual hindsight count. Against an ex ante relaxation the discarded offers need not provide the same margin.

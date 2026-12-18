@@ -1,0 +1,18 @@
+This rearrangement follows from exchanging inverted pairs for equally weighted atoms and approximation in $L^1$. Integrating the decreasing multiplier by its levels, the display is at most the largest prefix integral of $Q_Y-Q_Z$. Every such integral is at most $d$, since
+\[
+                  \int_0^p Q_X(u)\,du=\sup_x\{px-\E(x-X)_+\}
+\]
+for every integrable $X$. A minimizing conditional mean works by Jensen's inequality. This is a one-sided form of weak transport.
+\end{proof}
+
+\subsection{Returning to a Brownian path}
+
+Lemma~\ref{lem:normal} allows replacement of $Y^*$ by $G$ in the put inequalities at cost $1/s$. Apply Lemma~\ref{lem:br-weak} to the finitely supported $Z_I$ and denote the result at date $i$ by $Z_i'=m(Z_i)$. Use the original simulated ranks and original policy to form these variables. Thus they are predictable and $Z_I'\preceq_{\rm cx}G$. By~\eqref{eq:exact},
+\[
+    \E\left(X+\frac1n\sum_i Z_i'\right)_+
+             \le A_{k,n}/s+O(s^{-1/2}).
+\]
+
+Regard each action as constant on its date's interval of length $1/n$. Form $M=\lceil s\rceil$ blocks each with $\lfloor n/M\rfloor$ dates and one possible remainder. On these same time intervals couple the centered reference counts divided by $s$ to Brownian increments. They have equal variances block by block. Use Lemma~\ref{lem:normal} and independent couplings, filling in the paths by their conditional laws. Thus $\|X-B_1\|_2\le3\sqrt{M+1}/s$.
+
+On each full block after the first take the mean of the preceding block's actions $Z_i'$, conditioned on the Brownian history through that preceding block. This is also the conditional mean given the whole Brownian path by independence of future block pairs. For the first block and remainder use the unconditional mean over the last full block and remainder, of combined length $\ell\le 1/M+M/n$. Jensen gives convex order at a uniform time. Relative to conditioning the full action integral on the Brownian path, this replacement costs at most $2\sqrt\ell$ by the second moment. Since $n\ge4s^2$, Jensen on the terminal positive part gives $C\le A_{k,n}/s+O(s^{-1/2})$.

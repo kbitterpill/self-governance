@@ -1,0 +1,23 @@
+\subsection{A better first return removes the test}\label{sec:higher}
+The direction of the price difference has a sharp interpretation for two observations. Any advantage for saving at the first date, however small, lets the following two accounts fit \emph{every} record in this class.
+
+\begin{theorem}[A reversal at equal returns]\label{thm:opposite}
+Let $r>R>1$. For every $0<x<y$, $t\ge0$ with $t<z=y+t/R$, the record is generated both by an exponential consumer with correct forecasts and by a genuinely fully naive consumer. Both utilities can be bounded and real analytic with strictly decreasing absolute risk aversion. Every observed decision is unique.
+\end{theorem}
+
+\begin{proof}
+For the exponential fit take $T=t$. For the fully naive fit take $T>t$ close enough that $T<z$ and $Y=z-T/R>x$. Define $K=1-1/R$, $H(c)=c+1-e^{-c}$ and
+\[
+    L_B(s)=\sum_{i\ge0} R^{-i}H^{-1}\big((H(s)-i B)_+\big).
+\]
+Choose $0<B\le H(Y)$ with $L_B(Y)=z$. Such a choice exists because $Y\le z<Y/K$ and the sum decreases continuously from $Y/K$ to $Y$ as $B$ increases from zero to $H(Y)$. Domination by $R^{-i}Y$ suffices. For fixed $B$, $L_B$ increases continuously from zero onto the nonnegative half-line. Write $C=L_B^{-1}(t)$. Then $H(C)\le H(Y)-B$, with equality exactly when $T=t$, by shifting the sum one date.
+
+Set
+\[
+ h=\frac{\log(r/R)}{H(y)-H(C)+H(Y)-H(x)},\quad v(c)=e^{-h H(c)},
+ \quad a=\frac{v(y)}{v(C)},\quad D=e^{-h B}.
+\]
+Then $h>0$, $0<a\le D<1$, with equality $a=D$ exactly for $T=t$. Integrate $v$ to obtain $u$. Its absolute risk aversion is $h(1+e^{-c})$.
+
+Take $g=0$, $\delta=D/R$, $d=a/R$. At wealth $L_B(s)$ the quantities in the sum before pricing form the exponential optimum. Their discounted marginal utilities equal $R^{-i}v(s)$ at positive purchases and are at most this at zero purchases. The tangent inequalities sum to a global proof and give a supporting slope $v(s)$ for the value there. Continuity of that slope yields $W'(L_B(s))=v(s)$, from the right at zero. Thus $v(x)=(r/R)a v(Y)$ and $v(y)=a v(C)$ give the actual optima by concavity.
+\end{proof}

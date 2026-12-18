@@ -1,0 +1,33 @@
+\subsection{The gain from deferring some proposals}
+
+By time $t$ each label has proposed with probability
+\[
+                   t x_i-\min(t,u(1-t))h_i ,
+\]
+independently. Replacing these probabilities by $t x_i$ gives integral $V$ by conditioning on $N$ and averaging the fraction of time before the $k$th of $N$ uniform points. Thus $D\ge V$. If $V<u$ then
+\[
+  1-V\le\frac{\PP(N\ge k)+\E(N-k)_+}{k+1}\le\frac{u+e}{k+1},
+\]
+so we have a substantial number of deferred proposals. Specifically
+\[
+ \frac e{\sqrt k}>
+ \frac{(k+2)p_k-1-(k+2)\eta/k}{\sqrt k}
+ \ge .382-\frac{1}{8\cdot.382}-2\eta>.054 ,
+\]
+where we minimized $.382(1+2/k)-1/\sqrt k$ as a quadratic.
+
+For each $t>0$ interpolate in $v$ from zero to $\min(1,u(1-t)/t)$ in the vector $t(x_i-vh_i)$. The derivative of the lower tail is the sum over labels $i$ of $t h_i$ times the probability of exactly $k-1$ other successes. Let $M_{iv}$ sum independent Bernoulli variables with means $x_j-vh_j$, $j\ne i$. By thinning and interchanging nonnegative integrals,
+\begin{align*}
+ D-V&=\sum_i h_i\int_0^1 \E\Phi(M_{iv},v)\,dv,\\
+ \Phi(m,v)&=\int_0^{u/(u+v)} t\PP(\mathrm{Bin}(m,t)=k-1)\,dt .
+\end{align*}
+For $m\ge k-1$ the beta integral gives
+\[
+ \Phi(m,v)=\frac{k}{(m+1)(m+2)}
+  \PP\left(\mathrm{Bin}\left(m+2,\frac{v}{u+v}\right)\le m-k+1\right).
+\]
+For lower $m$ the integral is zero. With $A=(m-k+2)_+$, Markov's inequality bounds the last probability for $A>0$ below by $(1-(m+2)v/(Au))_+$, which dominates its own square. Hence
+\[
+     \Phi(m,v)\ge \frac{k}{A^2}\left(\frac{A}{m+2}-\frac vu\right)_+^2 ,
+\]
+using zero at $A=0$.

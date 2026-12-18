@@ -1,0 +1,20 @@
+\subsection{Why the account becomes more valuable}\label{sec:order}
+
+The two maxima in~\eqref{eq:W} enter with opposite signs. We cannot simply treat $W$ as a concave value function. Two order properties will take its place.
+
+\begin{lemma}[Comparing budgets]\label{lem:lattice}
+For $j\ge i\ge0$ for which the maxima exist, $F_j-F_i$ is nondecreasing. In particular $W-u$ is nonnegative and nondecreasing, and $W$ is strictly increasing. Higher wealth weakly increases every choice of saving at a given coefficient. A strictly higher coefficient also weakly increases every such choice at the same wealth.
+\end{lemma}
+\begin{proof}
+At a strictly larger wealth the gain from choosing a higher saving rather than a lower one is strictly larger, because the utility cost of spending less today decreases. If savings crossed, both choices would be feasible at both budgets, a contradiction.
+
+Take $w<w'$ and a maximizer $s$ of $F_j(w)$ and $h$ of $F_i(w')$. If $h\le s$, holding both choices fixed at the other wealth gives the desired inequality. The increase in current utility from adding $w'-w$ is weakly larger at the smaller current purchase $w-qs$. If $h>s$, the low-coefficient optimum at $w'$ requires $W(h)>W(s)$, since its purchase is smaller. Offer $h$ to $F_j$ at $w'$ and $s$ to $F_i$ at $w$. The difference $F_j-F_i$ is at least $(j-i)W(h)$ at $w'$ and at most $(j-i)W(s)$ at $w$.
+
+Since $F_0=u$,~\eqref{eq:W} gives the result for $W-u$. It vanishes at zero. Now $W$ is strictly increasing, so raising the coefficient strictly increases the advantage of every higher saving. This proves the final claim.
+\end{proof}
+
+\lead{What the second choice says about the discount.} If a maximizer at coefficient $j$ buys $b$ and carries $h<b$ forward, then $j<q$. Otherwise, by increasing next wealth from $h$ to $b$, the household would gain at least $j[u(b)-u(h)]$ in continuation utility. Its immediate purchase becomes $(1-q)b+qh$. Strict concavity makes the immediate loss strictly smaller than $q[u(b)-u(h)]$. In particular the second purchase gives
+\[
+                              d<q.                              \tag{5}\label{eq:dsmall}
+\]
+This finite comparison permits an infinite marginal at zero. The same reasoning with a small increase of saving gives $j u'_+(h)\le q u'_-(b)$ for $b>0$, whether or not $h<b$.

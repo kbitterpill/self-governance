@@ -1,0 +1,6 @@
+b=12/11, eps=1/12, largest graph=12200, reward intervals=744, continuing action ties=609
+b=29/17, eps=1/32, largest graph=1170, reward intervals=293, continuing action ties=221
+b=2, eps=1/1000, largest graph=1658, reward intervals=374, continuing action ties=285
+b=13/3, eps=997/300, largest graph=436, reward intervals=185, continuing action ties=128
+b=9, eps=4, largest graph=2685, reward intervals=326, continuing action ties=241
+Independent checks passed.

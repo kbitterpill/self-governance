@@ -1,0 +1,136 @@
+\section{One offer and a choice of offers}\label{sec:model}
+A finite directed acyclic graph has a source $s$, goal $t$ and nonnegative edge costs $a_e$. There is an $s$--$t$ path. Assume distinct terminals and positive integer costs for the decision problems, encoded in binary along with a rational budget. Work in rational costs during constructions. The goal pays $R$ upon arrival. There are no interim payments and no exponential discount. The same $b>1$ multiplies the immediate cost at every date.
+
+\lead{The decision rule.} Write $C_R(v)$ for the actual cost of the path the worker would take from $v$, with $C_R(t)=0$ and $C_R(v)=\infty$ on abandonment. Discard edges to abandoning successors. The perceived cost of $(v,u)$ is
+\[
+                         b a_{vu}+C_R(u).
+\]
+If no such cost is at most $R$, the worker quits. Otherwise the worker takes a minimizing edge, breaking action ties in a fixed, efficiently computable order independent of $R$. The reported cost is $a_{vu}+C_R(u)$. Thus the worker continues at equality with the prize. This is the backward reasoning of \cite[Claim 3.1]{kor}. Our hard instances do not depend on the action order.
+
+\lead{Testing.} Write $b=P/Q$ in lowest terms. With integer costs all finite perceived costs are multiples of $1/Q$. Each $C_R(v)$ is constant on every cell
+\begin{equation}\label{eq:grid}
+                    [j/Q,(j+1)/Q),\qquad j=0,1,\ldots .
+\end{equation}
+Indeed, once successors are constant on the cell, all comparisons at $v$ are constant. Rounding a successful reward down to its cell's left edge supplies a polynomial-bit witness under the budget. An ordinary backward pass verifies it. This proves membership in NP. The cells also explain the pseudo-polynomial algorithm in \cite[\S3.3]{kor}.
+
+\lead{A safe upper bound.} Let $\cost(v)$ denote the shortest path cost to $t$ and put $D=\cost(s)$. A successful prize is at least $D$. Every $R\ge bD$ succeeds \cite[Theorem 3.2]{kor}. To see the latter, induct backward on vertices with $b\cost(v)\le R$. A shortest-path successor $u$ has $C_R(u)\le b\cost(u)$ by induction. Its incoming action thus looks no more expensive than $b\cost(v)$. The chosen action is affordable and its actual total cost also meets that bound. This gives the factor $b$. For integer prizes return $\lceil bD\rceil$. A positive first cost forces any successful integer prize to be at least $D+1$, so rounding preserves the factor.
+
+\section{Encoding an assignment in a price}\label{sec:code}
+We prove the lower bound for any fixed rational $0<\ee<b-1$. This suffices for every constant improvement by decreasing $\ee$ if necessary. Take an $n$-variable Boolean formula, $n\ge1$, written with unary and binary $\nor$ gates. Unary $\nor$ negates. Binary $\nor$ is true when both inputs are false. The usual 3-SAT formulas translate with linear growth by negating an OR to form a NOR and representing AND by a NOR of negations.
+
+\subsection{Reading the bits}
+Set
+\[
+ \alpha=1-1/b,\quad \gamma=1+\frac{b-1}{2(b+1)},\quad
+ W=2^n,\quad L=A W\alpha^{-n}.
+\]
+Then $1<\gamma<2b/(b+1)$ and $\gamma^2<b$. Choose a rational constant
+\begin{equation}\label{eq:A}
+ A>\max\left\{\frac4\alpha,\ b-1+\frac{b}{b-1},\
+              \frac{2b-\gamma}{b-\gamma},\ \frac{8b}{\ee}\right\}.
+\end{equation}
+For $R\ge L$ we want the bits of
+\[
+            z=\min\{W-1,\lfloor R-L\rfloor\}.
+\]
+Write $z_j$ for bit $j$, starting at zero with the least significant bit. The following variation on the counter in \cite[Theorem 3.4]{kor} works for every $b>1$ and exposes each bit for further comparisons.
+
+Let $v_n=t$ and $B_n=0$. Working backward from $j=n-1$ to zero, put
+\[
+ w_j=2^j,\qquad
+ a_j=\frac{L-B_{j+1}-(b-1)w_j}{b},\qquad B_j=B_{j+1}+a_j .
+\]
+From $v_j$ go directly to $v_{j+1}$ for $a_j$ or move for free to $u_j$, where the only action costs $a_j+w_j$ and leads to $v_{j+1}$. The identity $L-B_j=\alpha(L-B_{j+1}+w_j)$ gives $L-B_j\ge AW$ at every level. Consequently $(b-1)a_j> W$ by \eqref{eq:A}.
+
+\begin{lemma}\label{lem:bit}
+For every $R\ge L$, the vertex $u_j$ is available precisely when $z_j=1$, and
+\[
+                 C_R(v_j)=B_j+\sum_{i\ge j}w_i z_i.
+\]
+An available $u_j$ has actual cost in $[L/b,L-2W)$. Every path from $u_j$ costs at least $L/b$, even without any restrictions on choices.
+\end{lemma}
+\begin{proof}
+Induct from the goal. If $y=\sum_{i>j}w_i z_i$, the perceived cost at $u_j$ is $b(a_j+w_j)+B_{j+1}+y=L+w_j+y$. This tests the bit, including saturation after the last code. The direct action at $v_j$ costs $L-(b-1)w_j+y$ in perception and is affordable. When the detour is available it wins strictly since $a_j+w_j<ba_j$. The resulting actual cost gives the identity.
+
+The shortest suffix from $v_{j+1}$ costs $B_{j+1}$. Even with this suffix, $a_j+w_j+B_{j+1}=L/b+\alpha B_{j+1}+w_j/b\ge L/b$. The upper bound follows from $B_j+W\le L-(A-1)W$.
+\end{proof}
+
+\subsection{Turning the bits into a decision}
+A selector with fallback $d$ offers a direct action of cost $d$ to $t$ and a free step toward an input. For two inputs, that step leads to a vertex with two free actions, one to each input. It returns the smaller available cost, with infinity for a missing input. A finite continuation cost never exceeds $R$. Thus when $bd\le R$, an input cheaper than $bd$ wins and returns its actual cost. A more expensive or unavailable input loses, and the selector returns $d$. Charging the present self $d$ creates a comparison threshold $bd$ for that self but passes only $d$ to its predecessor.
+\begin{figure}[!htb]\centering\includegraphics[width=.98\linewidth]{gates.pdf}\caption{The delayed step in the counter becomes available at a bit threshold. The gate reads low cost as true. Its fallback is selected only when both inputs are high. Edge labels are immediate costs.}\end{figure}
+
+Feed $u_j$ to a selector with fallback $d_0$, then feed that result to one with fallback $d_1$, where
+\[
+               d_0=(L-2W)/b,\qquad d_1=(L-W)/b^2 .
+\]
+The first reports $d_0$ on zero and at least $L/b$ on one. Since $d_0<bd_1<L/b$, the second reports $d_1$ on one and $d_0$ on zero. Inequality \eqref{eq:A} gives $d_0>\gamma d_1$. We now represent true by a low cost $\ell=d_1$ and false by a high cost strictly above $\gamma\ell$.
+
+A selector with fallback $d=\gamma\ell/b$ reverses this encoding. A high input selects the fallback and a low input passes through. The new low is $d$, with $\ell>\gamma d$ since $\gamma^2<b$. This selector is affordable from the first use since $\gamma d_1<L$. Apply a fixed even number of these inversions, at least two, to every input. Choose this number using $d_1\le L/b^2$, so the common low satisfies
+\begin{equation}\label{eq:small}
+               0<\ell\le \min\left\{\frac{L}{b+1},\frac{\ee L}{8b}\right\}.
+\end{equation}
+For fixed $b,\ee$, $\ell/L$ also has a positive lower bound independent of $n$.
+
+\lead{A reusable NOR gate.} Take a selector of fallback $d=\gamma\ell/b$ with one or two inputs. Prepend one compulsory edge of cost $\ell-d$. When all inputs are high, the result costs $\ell$. When any input is low, it costs $(2-\gamma/b)\ell>\gamma\ell$. Both cases are affordable, since the largest perceived cost at the predecessor is $(b+1-\gamma)\ell<L$. The gate therefore restores the same low and separation regardless of depth.
+
+All edges point from gates toward their inputs. The output $s_0$ has cost $\ell$ if the formula is true on $z$ and above $\gamma\ell$ otherwise. At any reward whatsoever, every path from $s_0$ costs at least $\ell$. This follows by induction on the minimum path costs, starting at Lemma \ref{lem:bit}. In particular an anomalous decision below $L$ cannot produce a cheaper path.
+
+\subsection{Making rejection expensive}\label{sec:amp}
+A gate tests assignments but its two costs need not be very far apart. To enlarge the gap, prepend $K$ choices. A direct action will look just affordable on acceptance. The alternative starts free, then spreads a larger total cost over many dates. It attracts a rejecting worker before the direct action can become affordable.
+
+Let $C_0=\ell$, $D_0=\gamma\ell$. Take $K\ge1$ with $\alpha^K\le\ee/(8b)$ and put
+\[
+ \zeta=\min\{(D_0-C_0)/(2K),\ee L/(8K)\}.
+\]
+For $i=1,\ldots,K$ use the recursion
+\begin{equation}\label{eq:amp}
+ a'_i=(L-C_{i-1})/b,\qquad C_i=C_{i-1}+a'_i,\qquad
+ D_i=D_{i-1}+ba'_i-\zeta .
+\end{equation}
+From $s_i$ one option costs $a'_i$ and leads to $s_{i-1}$. The other starts with a free step to a private chain of total cost $D_i$. We have
+\[
+ C_i=L-\alpha^i(L-\ell)<L,\quad
+ D_i-C_i\ge D_0-C_0-i\zeta>0,\quad
+ D_i=L+(D_{i-1}-C_{i-1})-\zeta>L .
+\]
+
+Choose $k_i$ large enough that $E_i=D_i/(1-\alpha^{k_i})<D_i+\zeta$. Give the chain the successive costs
+\[
+                    \frac{E_i}{b}\alpha^{k_i-j},
+                    \qquad j=1,\ldots,k_i.
+\]
+This is the equal-perceived-cost split of Halpern and Saraf \cite[Theorem 1]{hs}. A geometric sum gives actual total $D_i$ and perceived cost $E_i$ at every internal decision, including the last one. Thus the free first step offers a continuation worth $D_i$ in cost exactly when $R\ge E_i$.
+
+\begin{lemma}\label{lem:amp}
+For $R\ge L$, an accepting input gives actual cost $C_i$ at stage $i\ge1$. A rejecting input gives infinity for $R<E_i$ and $D_i$ for $R\ge E_i$. No $R<L$ works at any positive stage.
+\end{lemma}
+\begin{proof}
+On acceptance the direct option has perceived cost $L$ by induction and strictly beats the chain. On rejection it is missing or costs at least $ba'_i+D_{i-1}=D_i+\zeta>E_i$ in perception. The chain is already available if the direct option is affordable and then wins strictly. For $R<L$ the first direct option costs at least $ba'_1+\ell=L$ in perception. Every chain costs more than $L$. The impossibility propagates backward.
+\end{proof}
+
+\lead{The gap.} Use $s_K$ as the source. A satisfying $z$ works at $R=L+z<L+W$. For an unsatisfiable formula, no prize below $E_K$ works. The recursion gives
+\begin{align}
+ D_K&=bL-b\alpha^K(L-\ell)-(b-\gamma)\ell-K\zeta \notag\\
+    &\ge (b-3\ee/8)L,\qquad
+ D_K+1>(b-\ee)(L+W+1).\label{eq:gap}
+\end{align}
+Each error in the first line is at most $\ee L/8$. For the strict inequality use $5\ee L/8>b(W+1)$ from \eqref{eq:A}. This leaves room to make every action strictly costly.
+
+\section{Keeping the project simple}\label{sec:constraints}
+\lead{Topology.} Start with a formula. Give each variable occurrence a fresh copy of the required counter suffix and selectors. The common reward reads the same bit in every copy. This takes $O(n)$ vertices per occurrence. Each counter is a series of two-route branches. A two-input merge places disjoint child networks, except for $t$, in parallel with one initial edge each. A selector adds a parallel direct route. The gate predecessor is a series extension. Each amplification adds a parallel chain to a series extension. These operations give a two-terminal series-parallel graph of out-degree at most two.
+
+\lead{Width.} Write the disjunction within each clause and the conjunction across clauses in left-associated order. List $t$ first, then list subformulas in postorder with the accumulated left input before the new right one. Count listed vertices with unlisted neighbors, setting $t$ aside. A counter needs at most two, by building backward and listing each detour vertex just before its branch. A unary operation replaces one live root by another. A binary gate holds the first root while listing the second input, then replaces both by a single merge. Thus even a long clause needs at most three live vertices, and the conjunction at most four. Each amplification holds at most the preceding root and one chain vertex. With $t$ restored there are at most five. Those vertices together with the next vertex form consecutive bags of a path decomposition of width at most five.
+
+\lead{Costs and lengths.} Discard unreachable vertices. Assign each remaining vertex level $j$ equal to the longest route length from it to $t$. Subdivide any edge skipping levels with free steps \emph{after} its original action, so every step decreases the level by one. This preserves the continuation because a finite reported cost never exceeds the prize. In a bag containing both endpoints of a subdivided edge, insert copies of the bag and follow the subdivision with at most two extra vertices per bag. This gives width at most seven. Series-parallel structure persists.
+
+Add $\alpha^{j-1}/b$ to every edge leaving level $j\ge1$ and increase the prize by one. Every actual route from level $j$ costs an extra $1-\alpha^j$. Every perceived cost increases by exactly
+\[
+                    b\frac{\alpha^{j-1}}b + (1-\alpha^{j-1})=1.
+\]
+Backward induction preserves every choice at the translated prize. Below one, no last edge is affordable. The only relevant ties among available alternatives are at free merges of equal actual costs, which still have equal actual costs after translation.
+
+\lead{Encoding size.} The numbers of inversions, amplifiers and chain steps depend only on $b,\ee$. For the chains use $\zeta/L$ bounded away from zero and $D_i/L$ bounded above. Each counter has polynomial-bit rational data because $L$ has $O(n)$ bits and the recurrence uses fixed rational multipliers. Subdivision adds at most a polynomial number of steps. The positivity adjustment uses powers with polynomial exponents. Clearing all denominators by their product costs polynomially many bits. Include $L+1$ and the budget among these numbers. Scaling prices and costs by the same integer preserves decisions and ratios.
+
+\lead{Conclusion of Theorem \ref{th:core}.} In translated units take budget $L+W+1$, then scale. On yes instances the successful translated prize $L+z+1$ is integral after scaling. On no instances \eqref{eq:gap} excludes even real prizes up to $b-\ee$ times the budget. Comparing the output of an approximation algorithm with that higher cutoff would decide satisfiability. Together with Section \ref{sec:model}, this proves the theorem. A bounded-error randomized algorithm beating the factor would put NP in BPP.
+
+\lead{A first counting consequence.} On $[L+1,L+W+1)$ the fraction of rewards that work equals the fraction of satisfying assignments. Every assignment receives exactly one unit of length and the fallback never activates. The same holds on the corresponding half-open integer grid after scaling. Thus exact evaluation of this fraction recovers the number of satisfying assignments. The interval's relative width is at most $\alpha^n/A$. The results below let the spread be a fixed percentage instead.

@@ -1,0 +1,15 @@
+For a new budget $w\ge B$, let $s$ be a candidate saving at which the proposed upper bound holds and put $v=s/w$. For either $k=a,b$ concavity and the preceding estimates give
+\begin{align*}
+ u(w-s/R)+(k/R)W(s)-u(w)
+ &\le\frac{1}{R}\left[
+ a(CC_1+C_2)+M B^\eta w^{1-\eta}
+ \left(\frac{B_0 v^{1-\eta}}{1-\eta}-v\right)\right].
+\end{align*}
+For $v\ge1/2$ the parenthesis is at most $-\epsilon v/2\le-\epsilon/4$. Its maximum over $v\ge0$ is $\eta B_0^{1/\eta}/(1-\eta)\le\eta\epsilon^2/(1-\eta)$. Even after multiplication by $1+g=O(1/\epsilon)$ this is $o(\epsilon)$. Take $\epsilon$ small and $B$ large enough that the fixed term divided by $MB$ is negligible even after that multiplication. The displayed gain is then negative at every $s\ge w/2$ and is everywhere at most $(C-1)u(w)/(1+g)$.
+
+Compute the two maxima for $w\ge B$ initially using only $s\le w/2$. This defines $W$ successively on $[B,2B]$, $[2B,4B]$ and so on. At $B$ the restricted rule gives $W_0(B)$ since all original maximizing savings are below $B/2$. On each new interval the restricted maxima are continuous and $F_e\ge F_l\ge u$, so the previous bound gives $u\le W\le u+(1+g)(F_e-u)\le Cu$. The omitted choices are now ruled out by the same inequality. At $w\le B$ deviations to $s>B$ cannot help either. Their utility cost is at least $Ms/R$ and $aW(s)\le a C(Ms+C_1)<Ms$ for large $B$.
+
+This proves the unrestricted recursion exactly. All old observations remain unchanged. All optimizing trajectories enter the bounded original region. Both $u$ and $W$ grow on the order of $w^{1-\eta}$. The ratio $T/(Y-x)$ is asymptotic to $2R^2\epsilon/(D-1)$, and $\epsilon\sim4\eta\log(1/\eta)$. Every sufficiently small $\eta$ occurs as $\epsilon$ varies. This proves the matching order.
+\end{proof}
+
+Here $\delta R^{1-\eta}=D R^{-\eta}>1$ eventually. This is precisely where finite values on the chosen trajectories cease to guarantee finite values for all feasible commitment streams. These examples do not contradict Theorem~\ref{thm:constant}.

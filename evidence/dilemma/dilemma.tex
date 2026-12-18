@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Equilibrium Payoffs and Memory in the Repeated Prisoner's Dilemma}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the full set of subgame-perfect equilibrium payoffs for the infinitely repeated prisoner's dilemma with stage payoffs $3,0,5,1$ at every discount factor. Players observe past actions and may draw lots publicly before choosing independently randomized actions. We derive the minimum number of public instructions needed to attain the best equal payoff, including the instructions used to punish deviations. Four suffice at a discount factor of $0.48$. The minimum rises to 93 at $0.498688$ and grows without bound as the discount approaches a critical value from below. At the critical value six suffice. The value of the agreement is continuous there. The proof constructs the payoff frontier from successive promises and identifies the continuation values that any optimal implementation must use.
+\meta{repeated games, prisoner’s dilemma, public randomization, finite automata}{JEL classification: C72, C73}
+\end{abstract}
+
+
+
+\section*{Introduction}
+
+How many instructions do two players need to sustain the best agreement that treats them equally? The answer depends sharply on how much they value the future. In the familiar game studied by Axelrod, four instructions deliver a payoff of 2.82 each at discount $0.48$. At $0.4986886959$, the best equal agreement requires 217 instructions. A tiny increase to the critical discount brings that number down to six.
+
+Both players observe all past actions. They can draw lots publicly before each move, then privately randomize their own actions. Strategies can depend on the entire observed history. We first determine the set of equilibrium payoffs at each discount and then ask how many public instructions are needed to support its highest equal point. An instruction specifies the probabilities of cooperation and how play continues after each realized pair of actions.
+
+Why should greater patience make a good deal harder to run? In the difficult range an optimal equal bargain starts by favoring one partner. Each time both cooperate, the agreement has to remember which earlier promise is due. Just below the critical discount this sequence gets arbitrarily long. At the threshold the best bargain can instead renew the same equal promise after every mutual cooperation.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.94\linewidth]{values.pdf}\caption{The best equal payoff, in original units. Pure prescriptions also reach 3 at discount 0.5. Section 10 explains the delegation bound.}\end{figure}
+
+\section{Answer}
+
+With payoffs $(3,3),(5,0),(0,5),(1,1)$ at $CC,DC,CD,DD$, subtract one from each player's payoff and divide by two. The resulting stage vectors are $(1,1),(2,-1/2),(-1/2,2),(0,0)$. Use normalized discounted averages with weights $(1-d)d^t$, $0\le d<1$. Write $K$ for the set of subgame-perfect payoffs, $O=(0,0)$, $G=3/2$ and $T$ for the triangle with vertices $O,(G,0),(0,G)$.
+
+\marktitle{Theorem.} For $d<1/4$ the set is $\{O\}$. For $1/4\le d\le d_1$ it is $T$. For $d\ge1/2$ it is the feasible individually rational quadrilateral with vertices $O,(5/3,0),(1,1),(0,5/3)$. The first gain from independent private randomization occurs immediately above
+
+\[d_1=(3\sqrt{33}-11)/16=0.389605496\ldots.\]
+
+For the entire missing range $d_1<d<1/2$, put
+
+\[a=(1-d)/d,\quad b=a/2,\quad L=2(1-d),\quad
+ a_1=\sqrt{27/11},\quad a_2=(\sqrt{465}-3)/12.\]
+
+Let $a_3$ be the unique positive root of $a^5+3a^4+2a^3+14a^2+5a-41=0$. Write $d_i=1/(1+a_i)$, so $d_2\simeq0.392621$ and $d_3\simeq0.447784$.
+
+The only number to find first is the largest individual payoff $X$. For each trial $X$ use
+
+\[D=X-b,\quad Q=X+b,\quad A=X-a,\quad E=X-L,\quad
+ F(z)=\frac{LD}{Q-z},\quad R=4-2X .\]
+
+If $X\le a$, set $P_0=(X,0)$ and $P_1=(x_1,Y)=(F(X),F(0))$. If $X\ge a$, set $x_1=L$ and take the unique $Y\in(0,L)$ solving
+
+\[Y(Q-AY/E)=LD.\]
+
+Set $P_0=(a,AY/E)$ and $P_1=(L,Y)$. The two conventions coincide at $X=a$. The following scalar problems have unique solutions within the indicated ranges.
+
+\begin{table}[!htb]\centering\caption{Equations for the largest individual payoff}\small\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Discount} & \textbf{Which $X$} & \textbf{Equation}\\
+\midrule
+$d_1<d<d_2$ & $G<X<a$ & $X=L+d(x_1+Y-b)$\\
+$d_2\le d\le d_3$ & $a_2\le X\le5/3,\ X\ge a$ & $X=L+d(L+Y-b)$\\
+$d_3\le d<1/2$ & $a_2\le X\le5/3,\ X\ge a$ & $E/Y=R$\\
+\bottomrule\end{tabular}\end{table}
+
+At $d_2$ one has $X=a_2$. At $d_3$ the two applicable equations agree. In the last line the equation is equivalently the cubic
+
+\[P(a,X)=-(10a+2)X^3+(3a^2+38a+3)X^2
+          -(11a^2+35a)X+10a^2=0.\]
+
+Write $P_n=(x_n,y_n)=(F^n(x_0),F^n(y_0))$, $B=(X,0)$ and let $t<t'$ be the two roots of $z^2-Qz+LD=0$. The set $K$ is exactly the convex hull of
+
+\[O,\quad B,\quad P_n\ (n\ge1),\quad P_\infty=(t,t)\]
+
+and their coordinate reflections. Every payoff has a finite public implementation. This conclusion also applies to points on a frontier with infinitely many corners.
+
+Here is the exact rule for omitting redundant points. Put $s_n=(x_n-x_{n+1})/(y_{n+1}-y_n)$ for $n\ge0$. These numbers increase strictly with $n$, starting below one. If $N$ is the first $n\ge1$ with $s_n\ge1$, the positive corners are exactly $P_1,\ldots,P_N$ and their reflections. At equality $P_{N+1}$ lies on the exposed line segment. If there is no such $n$, every $P_n$ with $n\ge1$ and the limit are exposed. Equivalently the latter case occurs precisely if
+
+\[Q(x_0+y_0)-2(x_0y_0+LD)\le0 .\]
+
+The best equal payoff in the original units is $1+x_N+y_N$ or $1+2t$, respectively. Thus a finite number of scalar comparisons, or a single limiting comparison followed by iteration, characterizes the whole set at every real discount.
+
+The candidate map and the small-discount threshold are due to the earlier analysis \emph{How patient must prisoners be}. The approach near $1/2$, the use of a supporting price and the key refinement for an oversized promise are due to \emph{Every deal has a finite agreement}. The argument here uses the \marktitle{actual axis intercept} to price asymmetric promises, even when the continuation used on the axis lies beyond the first edge. There is a second price for the sum in that case. This makes the argument work when neither price alone closes the recursion.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.94\linewidth]{sets.pdf}\caption{Normalized equilibrium payoffs. Shading shows the attainable set. The orange line is the bound for public lotteries over pure prescriptions. The upper dashed line is the stage feasibility bound.}\end{figure}
+
+\section{Basic facts and a starting agreement}
+
+A prescription fixes cooperation probabilities $p,q$ and four continuation means, one after each observed pair. Require each supported action to be optimal. The equilibrium set is compact, convex and symmetric. One direct proof iterates the operator that takes the convex hull of all prescription payoffs with continuation means in the preceding set, starting with the stage-payoff box. The compact sets decrease. Three prescriptions suffice in each convex combination, so subsequences of decomposition data give decompositions in the intersection. Recursing and using discounting to bound the remainder proves subgame perfection. This also proves that an extreme point can be generated by one prescription, and that any set admitting such decompositions within itself is attainable. Perpetual defection implements $O$, the common worst punishment, since a player can always secure zero. Feasibility gives $x+y\le2$ and $x+2y/3\le5/3$ and its reflection. In particular $X=\max_K x\le5/3$.
+
+With public draws the sets are nested as patience increases, even with mixing. For $0<d<d'<1$ replace each continuation $w$ of a prescription paying $V$ by $\lambda w+(1-\lambda)V$ with $\lambda=d(1-d')/[d'(1-d)]$. The payoff stays $V$ and all action differences scale by $(1-d')/(1-d)$. Apply self-generation. This observation will allow us to prove the middle first.
+
+For $d\ge1/4$, $b\le G$. At $(G,0)$ play $DC$ with continuation $(G-b,b)$ and use $O$ after any change. Together with the reflection and $O$ this implements $T$. For $d\ge1/2$ use $CC$ forever to implement $(1,1)$. At $(5/3,0)$ play $DC$ and continue at $(5/3-2b/3,b)$, on the segment toward $(1,1)$. These prescriptions and their reflections implement the stated quadrilateral. When $d<1/2$ a pure $CC$ prescription would require both continuation coordinates at least $a>1$, violating feasibility.
+
+A useful construction applies whenever $B,B'$ and $O$ are available, $D>0$ and $(u,z)\in K$ satisfies $u,z\le a$. Use continuations
+
+\[CC:(u,z),\qquad CD:B,\qquad DC:B',\qquad DD:O,
+ \qquad p=\frac D{Q-z},\quad q=\frac D{Q-u}.\]
+
+Both players tie their actions and the payoff is $(F(u),F(z))$. The construction also works as part of a self-generating set and with any proposed axis payoff in place of $X$. A prime on a point denotes its coordinate reflection.
+
+At $d=d_2$, the trial axis payoff $X=a_2$ can be reached. Use this construction with $CC:B$, yielding $(L,L/3)$ since $D=b$. At $B$ play $DC$ with continuation $(4L/3-b,b)$ on the line between $(L,L/3)$ and its reflection. Here $L/3<b<L$ and $L+d(4L/3-b)=a_2$ by $6a_2^2+3a_2-19=0$. Deviations at the pure prescription lead to $O$. Include the reflected prescriptions. Consequently $X\ge a_2>1.54$ throughout $[d_2,1/2)$.
+
+\section{The axis and the first supporting line}
+
+Work first at $d_2\le d<1/2$ and later at $d_1<d<d_2$. In either application $X>G$ and $D>0$. Define $f(y)=\max\{x:(x,y)\in K\}$. We claim
+
+\[B\in K,\qquad X=L+d f(b).                                      \tag{1}\]
+
+Indeed at a prescription attaining $X$, if player 1 uses $C$ her payoff is at most $1-d+dX<X$. She must defect. If the other uses $C$, her continuation after $DC$ has second coordinate at least $b$. For any such continuation the first coordinate is at most $f(b)$, since at a greater height the stage bound gives $x\le5/3-2b/3<G$ and a draw with $(G,0)$ can bring the height down to $b$. A $DD$ outcome gives at most $dX<X$. Thus $X\le L+d f(b)$. The reverse follows by prescribing $DC$ and using the continuation at height $b$ with $O$ after deviations. This also supplies $B$.
+
+The two axes, convexity and $O$ imply downward closure in the nonnegative quadrant. With any feasible equilibrium point we can include all points in the rectangle between it and the origin. A positive extreme point, meaning one with both coordinates positive, must use $p,q>0$. To see this, if one player always defects, each action used by the other can be prescribed separately with the same continuation on the realized branch, using zero after deviations. The defector prefers defection with a nonnegative continuation and the other player's supported comparisons still hold. Extremality therefore allows a pure prescription. A pure $DD$ payoff lies between its continuation and zero. At $DC$ with positive second payoff the second continuation coordinate exceeds $b$ and strictly exceeds the current one. Move that continuation slightly toward the current payoff. The new pure prescription stays incentive compatible and the old payoff lies strictly between the new one and the old continuation. Reflection handles $CD$.
+
+All positive extremes satisfy $x,y\le C(X)=1-d+dX<X$. Let
+
+\[r=\inf_{(x,y)\in K,\ y>0}\frac{X-x}{y}.\]
+
+The ratio of a convex combination is bounded below by the infimum over extreme points of positive height. The bound $C(X)<X$ ensures $r>0$, and keeps a minimizing sequence of positive extremes away from the horizontal axis. By (1), $r\le (X-f(b))/b=R<1$. Thus the infimum is attained on a positive extreme, by taking the highest point of the supporting face. We have
+
+\[x+ry\le X,\qquad rx+y\le X.                                     \tag{2}\]
+
+The helper’s required continuation price $R$ bounds the slope $r$ from above. We will see a whole interval where $r<R$.
+
+If $p,q>0$ write $(u,z)$ for the continuation at $CC$. Player 1's payoff satisfies
+
+\[Lq\le x\le q C(u)+(1-q)dD,\quad C(u)=L+d(u-a).\]
+
+When $u\le a$ this gives $q\le D/(Q-u)$ and $x\le\max\{dD,F(u)\}$. Apply the reflected statements to $y$.
+
+\section{Pricing all mixtures from the second cutoff}
+
+We now use $d_2\le d<1/2$, so $1<a\le a_2\le X\le5/3$. The proposed $Y$ is well defined. The concave polynomial $y(Q-Ay/E)-LD$ is negative at zero and positive at $L$ since $A<E$ and $L<a$. It has exactly one root between them. Put $\lambda=E/Y$. The construction in \S{}2 attains $P_1=(L,Y)$ using $P_0=(a,AY/E)$ at $CC$, since $P_0$ is on the segment between $B$ and $P_1$. This augments the known set by a self-generating prescription and a lottery. In particular $r\le\lambda$.
+
+Use the auxiliary polynomials
+
+\[H(m)=E(Qm-A)-LDm^2,\qquad
+ J(m)=a(X-1)+(X-1-2m)(D-mA).\]
+
+We have $H(\lambda)=0$. If $A>0$, $H(A/a)>0$ since $E-AL/a>0$, and $H(1)=a(3Xa-X-4a)/(2(1+a))<0$. At $A=0$ the lower root is zero. The larger root corresponds to $\lambda$ because $Y$ is the smaller positive solution, with the linear case $A=0$ giving the sole positive solution. In either case $A/a<\lambda<1$ and $H(m)>0$ for $A/a<m<\lambda$.
+
+\marktitle{Endpoint inequality.} For $A>0$ and $0\le m\le\lambda$ we have $J(m)>0$. First $J$ is decreasing up to 1 because it is convex and $J'(1)=-(2-X)^2-(a-1)(4-X)<0$. At $m=A/a$, $D-mA=a/2+A(1-A/a)\le3a/4$ and $m<X-1$. Thus $J(A/a)>0$, proving positivity at the smaller root of $H$. For completeness the following small rational polynomial certificate proves positivity at the larger root. Form
+
+\[Z(X,a)=\operatorname{Res}_{m}(2(1+a)H(m),\,2J(m))/(a(X-a)).\]
+
+This is a polynomial of degrees $(5,4)$. Substitute $X=(77/50+(5/3)u)/(1+u)$ and $a=(1+(157/100)v)/(1+v)$ and multiply by $(1+u)^5(1+v)^4$. All 30 coefficients are positive, with minimum $1548952197/976562500$. This identity is checked by exact expansion in the accompanying script. It covers the closed rectangle including the boundary at infinity in either variable. The resultant is therefore positive when $A>0$. It has the sign of the product of $J$ at the two roots of $H$, proving the assertion.
+
+\marktitle{Proof that $r=\lambda$.} Take a positive extreme on $x+ry=X$. If $u,z\le a$ and $r\le A/a$, each coordinate is at most $L$ since $dD<L$, so the price is at most $(1+r)L<X$. If $r>A/a$ put $v=A/r<a$. The upper boundary of (2) clipped at $a$ in each coordinate runs through $(a,v)$, the diagonal point $(X/(1+r),X/(1+r))$ and $(v,a)$. For $F(u)+rF(z)$ the first of these is best. This follows from monotonicity and convexity, since Jensen with weights $1,r$ bounds the value at the diagonal by $F(a)+rF(v)$. If either bound uses $dD$ instead, the price is at most $L+rdD<L+rF(v)$, since $v\ge A$ and $Q-v\le3a/2<2a$. Finally $L+rF(v)\le X$ is $H(r)\ge0$, strict for $r<\lambda$.
+
+It remains to exclude $u>a$, the step where an unconditional bound on the two coordinates separately would lose incentives. Then $z<a$, so $p<1$. Both of player 1's actions are used. Write $(s,j)$ for the continuation after $DC$ and put $w=\min\{u-a,s\}\in[0,A]$. The cooperation payoff is at most $L+d(u-a)$, and the defection payoff at most $L+ds$ since $dX<L$. Consequently
+
+\[x\le L+dw,\quad j\le X-rw,\quad z\le(A-w)/r,\qquad
+ y\le\max\left\{d(D-rw),\frac{L(D-rw)}{D-rw+a-z}\right\}.          \tag{3}\]
+
+For the second bound repeat the calculation of \S{}3 with $X-rw$ in place of the reward ceiling at $DC$. Here $D-rw\ge b>0$. Both candidates for the second coordinate are below $L$. These bounds therefore also control the reflected price when the players are interchanged.
+
+For $w\le w_0=A-ra$ when $w_0\ge0$, the bound $x+ry\le L+dw_0+rL<X$ follows from $r\le A/a<X-1$. On $\max\{0,w_0\}\le w\le A$, insert $z\le(A-w)/r$ in the fraction. The difference between the price ceiling and this bound, multiplied by the denominator, is
+
+\[(E-dw)\big[D-rw+a-(A-w)/r\big]-rL(D-rw).\]
+
+It is strictly concave in $w$, with quadratic coefficient $-d(1/r-r)$. At $A$ it equals $(1-d)J(r)>0$. At $w_0\ge0$ the preceding strict bound applies. When $w_0<0$ its value at zero is $H(r)/r\ge0$ and equality there cannot matter, since $u>a$ makes the bound on $z$ strict if $w=0$.
+
+For the other candidate in (3), $L+dw+rd(D-rw)$ increases in $w$. At $A$, if $r\ge A/a$, then $D-rA\le3a/4$, so the fraction at $z=0$ already gives a strictly larger upper bound. If $r<A/a$, use that $m(D-mA)$ increases up to $A/a$ since $A/a\le2/3$ and $D-2A^2/a>0$. Thus $r(D-rA)<a(X-1)$, which is the desired strict inequality at $A$. This excludes both oversized-coordinate cases. It follows that $r<\lambda$ would preclude every positive extreme on the supporting face. Hence $r=\lambda$.
+
+\section{Exhaustion and the corner rule}
+
+For $X\ge a$, any positive extreme with either coordinate at least $L$ is on the first edge or its reflection by (2) and downward closure. This contributes only $P_1$ and its reflection. Any prescription with $p,q>0$ and $u>a$ is strictly below the supporting line and weakly dominated by a point on the first edge by (3), since $L+dw\le C(X)<X$. Likewise for $z>a$. If $u,z\le a$, a point using $dD$ in either coordinate is dominated by $P_1$ or its reflection since $dD<Y$. Otherwise the attainable $(F(u),F(z))$ dominates the prescription. A positive extreme cannot be dominated with one strict coordinate, since downward closure then lets us vary its smaller coordinate in both directions. Therefore it must equal the transformed pair. Its child must be extreme in $K\cap[0,a]^2$, since applying strictly convex $F$ coordinate by coordinate to a nontrivial decomposition yields an attainable mixture that strictly improves at least one coordinate. A child on the cut $u=a$ can only contribute $P_0$ by (2) and the attainable first edge, and likewise for the reflected cut. Any other undominated child is a positive extreme of $K$.
+
+When the case $G<X<a$ arises below, $D<a$ so $dD<F(0)$, and no clipping or oversized case occurs. $P_1=(F(X),F(0))$ is attainable using $B$ after $CC$. All positive extremes are transformed pairs and the same strict-convexity argument applies directly to $K$. To identify the first price, maximize $F(u)+rF(z)$ over (2). The maximum is at $B$ by the same Jensen argument, now using $(X,0)$ instead of $(a,v)$. Since the price must be attained, $r=(X-x_1)/Y$.
+
+In both cases recursive descent gives the listed points or their reflections unless it continues forever. On $[0,x_0]$ we have $F(0)>0$, $F(x_0)<x_0$ and $F$ strictly increasing. The quadratic fixed-point equation gives $0<t<x_0<t'$. Thus the iterates on the whole interval converge uniformly to $t$, by squeezing between the iterates of the two endpoints. This step does not require $F$ to be a contraction on the full interval. Infinite descent contributes only $(t,t)$. Conversely, each finite iterate is implemented by \S{}2, and the fixed point uses itself after $CC$. The list with its limit is compact, so its convex hull gives exactly $K$.
+
+Write $\alpha=(x_0-t)/(t'-x_0)$, $\beta=(t-y_0)/(t'-y_0)$ and $\rho=t/t'$. Both $\alpha,\beta$ are positive since $F(y_0)>y_0$. The map $z\mapsto(z-t)/(t'-z)$ conjugates $F$ to multiplication by $\rho$. Consequently
+
+\[s_n=\frac{\alpha}{\beta}
+ \frac{(1-\beta\rho^n)(1-\beta\rho^{n+1})}
+ {(1+\alpha\rho^n)(1+\alpha\rho^{n+1})}.\]
+
+These slopes increase strictly from $s_0=r<1$ to $\alpha/\beta$. The criterion $\alpha\le\beta$ gives the theorem's quadratic test. When the slopes cross 1, every later pair lies between the last pair in each coordinate and has weakly smaller sum. Downward closure puts it under their chord. Earlier points uniquely maximize $x+m y$ for weights between successive slopes and below 1. If no crossing occurs, all finite points are exposed and the limit uniquely maximizes the sum. Each listed point has a finite construction once the axis is implemented, as shown next.
+
+\section{Where the axis gets its continuation}
+
+One useful identity, by subtraction in the fractional map, is
+
+\[s_1=r\,\frac{x_1}{Y}\,\frac{Q-Y}{Q-x_1}.\]
+
+For $X\ge a$, if $Y\le b$ then $a>1.1$. Indeed for $a\le1.1$ use $v=A/r\ge A$ to get $Y\ge LD/(3a/2)\ge0.99/1.65>0.55$. For $a\ge1.1$ one has $r>2/3$. To check this, $H(2/3)>0$ at $X=77/50$ because its numerator over $22500(1+a)$ is $-3800a^2+20713a-17787>0$ on $[1.1,1.55]$. Its derivative in $X$ is $(2/3)(2a-X-L/6)>0$. Thus $s_1>r L/b>1$ since $L/b=4/(1+a)$. For $X<a$ we will have $a_2<a<a_1<1.57$, giving $Y<L/3<b$, $x_1>1>b$ and $r>(G-L)/(L/3)>2/3$. Hence $s_1>1$ there as well.
+
+It follows that $f(b)=X-rb$ if $Y\ge b$, and $f(b)=x_1+Y-b$ if $Y\le b$. The former uses the first edge. In the latter case $s_1>1$, so it uses the top segment between $P_1$ and its reflection. In particular (1) implements $B$ by a lottery over $B,P_1$ or over $P_1,P_1'$ as appropriate. The base list consists of $O,B,B',P_1,P_1'$ with all deviations at pure prescriptions punished by $O$. The recursion in \S{}2 then uses one extra instruction per additional step or one for the constant fixed-point prescription. This proves finite implementation for every point by convexity.
+
+For $X\ge a$ define
+
+\[W=(1+a)(X-L)+b-L,\qquad M=2(1-d^2).\]
+
+The formulas for $f(b)$ together say $f(b)=\min\{X-rb,L+Y-b\}$, since $r<1$. Thus (1) is equivalent to
+
+\[Y-W\ge0,\qquad R-r\ge0,\quad\text{with equality in at least one.} \tag{4}\]
+
+We show both left sides strictly decrease in the trial $X$ on $[\max\{a,a_2\},5/3]$, using now $r=\lambda(X)$ from the larger root of $H$. First $r>b/L=(1+a)/4$. This is immediate if $A/a\ge b/L$, which covers $a\le1.01$ since $X\ge1.54$. Otherwise $H(b/L)>0$ follows by concavity in $X$ between $77/50$ and $a(1+b/L)$. At the upper endpoint use $A/a=b/L$. At the lower endpoint the numerator over $10000(1+a)$ is $625a^4-1250a^3-8246a^2+26642a-17787$, positive and increasing on $[1.01,1.55]$ by differentiation.
+
+At the larger root the derivative in $r$ of $H(r)/r$ is strictly negative and its partial derivative in $X$ is
+
+\[\frac{L(L-b)-(1-r)Y^2}{Y}>0.\]
+
+So $r_X>0$ and $Y_X<1/r<1+a$. This proves the claimed strict decrease. At $X=a$, $Y-W=-a(6a^2+3a-19)/(6(1+a))$. In particular at $a=a_2$ it vanishes, proving $X=a_2$ there given the lower construction. This upper bound used only $d\ge d_2$.
+
+At $X=M$ both $W=b$ and $E=Rb$. If this trial lies in the interval, the sign of $r-R$ is the sign of
+
+\[H(R)\big|_{X=M}=\frac{2a^2(a^5+3a^4+2a^3+14a^2+5a-41)}{(1+a)^7},\]
+
+since $R>A/a$ there. For $a>a_3$ the two inequalities in (4) fail at $M$ and the solution is smaller, with $Y<b$ because equality uses either $W$ or $E/R$, both increasing in $X$ and equal to $b$ at $M$. For $a<a_3$ the solution is larger with $Y>b$. At equality both formulas agree. If $M$ is outside the interval the same conclusion follows directly by comparison, since $M$ increases with $a$, $M\ge a$ here and $M(a_3)$ lies inside. This proves the last two rows and their uniqueness. The cubic there is $(1+a)H(R)$, and $R\ge2/3>A/a$ throughout $a>1$ and $X\le5/3$, so no smaller-root artifact occurs.
+
+For $d_1<d<d_2$, monotonicity now gives $X\le a_2<a$. Applying \S{}2 to the triangle at axis $G$ yields a point with total exceeding $G$, since
+
+\[\left.F(X)+F(0)-G\right|_{X=G}=
+ \frac{27-11a^2}{2(1+a)(3+a)}>0 .\]
+
+Mixing that point with one end of the triangle gives a point at height $b$ strictly above the triangle's boundary, so a pure $DC$ prescription gives $X>G$. The $X<a$ arguments of \S{}\S{}3,5,6 apply. For the first row the residual $L+d(x_1+Y-b)-X$ has derivative $4d^2+dLa/Q^2-1<0$ since $d<0.4$ and $a/Q<0.7$. This proves uniqueness and completes the middle range.
+
+\section{The low-discount check}
+
+The middle proof also gives a short argument for low discounts. Take $0<d\le d_1$. Then $X\le a_2<1.55<a_1\le a$. Let $S=\max_K(x+y)$. If $S>G$, then $X\ge G$ by the triangle for $d\ge1/4$. For $d<1/4$ any cooperation requires $X\ge b>G$, by comparing its payoff with defection and using $a>b$. Further,
+
+\[X\le G+d(S-G).\]
+
+Indeed at $X$ the first player cannot cooperate since $X>1$. A supported $DC$ outcome requires a second continuation of at least $b$ and hence a first continuation of at most $S-b$, while $DD$ pays at most $dX$.
+
+A prescription attaining $S>G$ must use cooperation by both with positive probability since the other stage totals are at most $G$. Thus $D>0$ by $u,z\le X<a$ and $Lq\le q C(u)+(1-q)dD$. Also $D<a$ so \S{}3 gives $S\le F(u)+F(z)\le F(X)+F(S-X)$ by convexity and monotonicity, using $S\le2$ and $X\ge G$.
+
+Write $h=X-G$ and $\sigma=S-G$. Here $a<2X<3.1$, $L<8/5$ and $d<0.39$. Viewing $F$ at the current axis as $F_X$, one has $F_X(X)=4d(X-b)$ and $\partial_X F_X(0)=La/(X+b)^2\le L/(2X)<8/15$. Moreover $LD<1$ because $2a(X-a/2)/(1+a)$ decreases in $a\ge1.56$ for $X\le1.55$, and at those two endpoint bounds its value is less than one. With $Q>2.28$ and $S-X\le1/2$ this gives
+
+\[F_X(S-X)-F_X(0)=\frac{LD(S-X)}{Q(Q-S+X)}\le\frac14(S-X).\]
+
+The displayed triangle comparison in \S{}6 is now nonpositive at $X=G$. This is an algebraic comparison even if $G-b<0$. Combining the bounds,
+
+\[\sigma\le (8/5+8/15)h+\tfrac14(\sigma-h)
+ \le (\tfrac14+\tfrac{113}{60}\cdot0.39)\sigma<\sigma.\]
+
+Therefore $S\le G$. The triangle fills this bound from $1/4$, and below $1/4$ the necessary $X\ge b$ for any cooperation fails. At $d=0$ defection is strictly dominant. This completes the proof.
+
+\section{Each new pair of corners has its own threshold}
+
+\marktitle{Theorem.} For every $n\ge1$ there is exactly one discount $\tau_n\in(d_3,1/2)$ at which $s_n=1$. The sequence increases strictly to $d_*$. There are infinitely many corners throughout $[d_*,1/2)$. If $a_*=(1-d_*)/d_*$, it is the unique root in $(1,1.01)$ of
+
+\[264a^5+99a^4-1992a^3-762a^2+2760a-353=0.\]
+
+\begin{table}[!htb]\centering\caption{Bounds on the switching discounts}\small\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Discount} & \textbf{Lower bound} & \textbf{Upper bound}\\
+\midrule
+$\tau_1$ & 0.48930501916465 & 0.48930501916466\\
+$\tau_2$ & 0.49463602141426 & 0.49463602141427\\
+$\tau_3$ & 0.49629987762164 & 0.49629987762165\\
+$\tau_9$ & 0.49827419733818 & 0.49827419733819\\
+$\tau_{19}$ & 0.49862882341862 & 0.49862882341864\\
+$\tau_{49}$ & 0.49868838713356 & 0.49868838713357\\
+$d_*$ & 0.49868869591341 & 0.49868869591342\\
+\bottomrule\end{tabular}\end{table}
+
+The proof uses a uniform derivative bound for all indices. Section 6 rules out a crossing up to $d_3$. Use $1<a<a_3$ thereafter. Here $P(a,X)=0$ and $r=R$. The functions are smooth. In particular $P_X,P_a>0$ on $1\le a\le1.24,\ 1.59\le X\le5/3$, by the positive coefficient test of \S{}4. The endpoint values of $P$ in $X$ bracket zero. Thus $X_a=-P_a/P_X<0$ and the root extends to $X(1)=5/3$.
+
+For $a\ge1.045$ in this range, $s_1$ cannot equal one. Indeed equality requires
+
+\[R L (RQ-E)-E(Q-L)=0 .\]
+
+Eliminating $X$ with $P$ would require a zero in $[1.045,1.24]$ of
+
+\[\begin{aligned}
+ &1056a^8+3376a^7-9535a^6-63106a^5-108345a^4\\
+ &\qquad -5708a^3+142975a^2+78014a-17671 .
+\end{aligned}\]
+
+There are none by a rational Sturm count. Since $s_1>1$ at $a_3$, this covers that interval. Likewise the limiting equation $Q(a+A/R)-2(aA/R+LD)=0$ eliminates to the displayed quintic after removing factors with no roots in $(1,1.045]$. There is just one root there.
+
+It remains to show unique crossings, including for arbitrarily large $n$. Use a dot for the derivative in $a$. On $1\le a\le1.045$, let $\Delta=(Q^2-4LD)^{1/2}$, $t=(Q-\Delta)/2$, $t'=(Q+\Delta)/2$, $v=A/r$. In \S{}5's notation we have $\dot\alpha>0,\ \dot\beta>0,\ \dot\rho<0$. For $n\ge1$, differentiating $\log(s_n/s_0)$ and using $s_0=r$ gives the uniform estimate
+
+\[\begin{aligned}
+ \frac{d\log s_n}{da}\ \ge\
+ &\frac{\dot r}{r}
+ +(1-\rho^2)\left[
+ \frac{\dot\alpha}{(1+\alpha)(1+\alpha\rho^2)}
+ +\frac{\dot\beta}{(1-\beta)(1-\beta\rho^2)}
+ \right]\\
+ &+\dot\rho\left[
+ \frac{\alpha}{1+\alpha\rho}
+ +\frac{\beta}{1-\beta\rho}
+ \right]>1.
+\end{aligned}\tag{5}\]
+
+To see the first inequality, put $g(z)=(1-\beta z)/(1+\alpha z)$. Then \[\frac{s_n}{s_0}=\frac{g(\rho^n)g(\rho^{n+1})}{g(1)g(\rho)}.\] In the derivative coming from $\alpha,\beta$, the negative terms are largest in magnitude at $n=1$, since $z/(1+\alpha z)$ and $z/(1-\beta z)$ increase with $z$. In the terms from $\rho$, drop only the nonnegative numerator contributions. The same estimate holds for $s_\infty=\alpha/\beta$ by replacing the two numerator factors by one.
+
+Here are details of the finite certificate for the strict signs in (5). They are included so the proof can be audited without any optimization solver. On a closed subinterval of $[1,209/200]$ enclose $X$ by bisecting the polynomial between $163/100$ and $5/3$ at the two endpoints, using monotonicity. Evaluate $X_a$ above and
+
+\[\begin{aligned}
+ \dot r &=-2\dot X,\qquad \dot v=(\dot X-1-\dot r v)/r,\\
+ \dot t &=\left[2D/(1+a)^2+L(\dot X-1/2)-(\dot X+1/2)t\right]/\Delta,\\
+ \dot t'&=\dot X+1/2-\dot t,\qquad
+ \dot\rho=(\dot t-\rho\dot t')/t',\\
+ \dot\alpha&=(1-\dot t-\alpha(\dot t'-1))/(t'-a),\\
+ \dot\beta&=(\dot t-\dot v-\beta(\dot t'-\dot v))/(t'-v).
+\end{aligned}\]
+
+Use interval arithmetic rounded out to multiples of $10^{-22}$, with square roots bounded by integer square roots after scaling. Bisect any interval on which a division is unresolved or the lower bounds for $\dot\alpha,\dot\beta,-\dot\rho$ and the last expression of (5) do not exceed $0,0,0,1$, respectively. The supplied checker covers the full interval in 257 pieces. The lower bounds exceed $8.62,0.27,0.09,1.51$. This is one certificate for all indices.
+
+As $a$ decreases to 1, $\alpha,\beta$ go to zero, $\rho\to6/7$ and $r\to2/3$. By the ratio formula every $s_n$, including $s_\infty$, tends to $2/3$. This proves all crossings exist and are unique. Strict order in $n$ gives the ordered thresholds. On either side of the limiting crossing, pointwise convergence to $s_\infty$ and monotonicity locate their limit. The table uses rational bisection with the sign of
+
+\[(\alpha-\beta)(1-\alpha\beta\rho q^2)-2\alpha\beta(1+\rho)q,
+ \qquad q=\rho^n.                                              \tag{6}\]
+
+This is the sign of $s_n-1$ and with $q=0$ it covers the limit.
+
+\section{The memory needed for equal treatment}
+
+Count the distinct post-lottery instructions in an equilibrium. An instruction gives both players' independent action probabilities and a distribution over next instructions for each of the four outcomes. The opening lottery is free. Include all punishment instructions and allow arbitrary real probabilities. The question is how many instructions are needed for the \marktitle{highest equal payoff}, with the same objective as patience changes.
+
+\marktitle{Theorem.} The exact minimum is as follows. In the third and fourth rows the cutoff definitions are those of \S{}\S{}1 and 8.
+
+\begin{table}[!htb]\centering\caption{Minimum instructions for the best equal payoff}\small\begin{tabular}{@{}ll@{}}\toprule
+\textbf{Discount} & \textbf{Minimum}\\
+\midrule
+$0\le d<1/4$ & $1$\\
+$1/4\le d\le d_1$ & $2$\\
+$d_1<d<d_2$ & $5$\\
+$d_2\le d\le\tau_1$ & $4$\\
+$\tau_{N-1}<d\le\tau_N,\ N\ge2$ & $2N+3$\\
+$d_*\le d<1/2$ & $6$\\
+$1/2\le d<1$ & $2$\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.76\linewidth]{memory.pdf}\caption{Public instructions needed to attain the best equal payoff. The count includes punishments.}\end{figure}
+
+One instruction can support only stationary defection because it has no continuation differences. The low triangular range uses a fair draw over its two nonzero vertices, with each unilateral deviation punished by the vertex paying that deviator zero. At $d\ge1/2$ use perpetual cooperation and perpetual defection.
+
+For $d_1<d<1/2$, let a prescription maximize the sum. It has $p,q>0$ since the sum is strictly above $G$. The strict bounds and domination arguments in \S{}\S{}4--5 apply to this prescription even if its payoff is not extreme. Equality in total requires the transformed pair $(F(u),F(z))$ and an undominated extreme child of the clipped set. Thus the only possible post-lottery payoffs on a finite top edge are $P_N$ and its reflection, plus $P_{N+1}$ and its reflection when $s_N=1$. In the infinite case only $P_\infty$ attains the maximum. In particular an equal optimum in the finite case needs a prescription of \marktitle{each} orientation.
+
+For $m\ge2$ at one of these maximizing points or at an exposed $P_m$, the two coordinates are below $L$ and exceed $dD$. Equality in \S{}3 forces $q=D/(Q-u)$ and $p=D/(Q-z)$, both strictly interior. The injectivity of $F$ pins the $CC$ mean to $P_{m-1}$. The exploited player's continuation must pay $X$, as the term using $dD$ is needed with positive probability. Each supported defection earns its current payoff alone, so the remaining defection continuation coordinates are zero. The four means are exactly
+
+\[CC:P_{m-1},\qquad CD:B,\qquad DC:B',\qquad DD:O .\]
+
+For the limit, replace $P_{m-1}$ by $P_\infty$. All these children are extreme, including $P_N$ when starting from the extra point $P_{N+1}$ at a tie. A lottery over instructions cannot avoid any of them. Hence in the finite case $N\ge2$ both chains through $P_N$ are needed together with $B,B',O$. Section 6 supplies this very list.
+
+For $N=1$ the same reasoning forces $P_1$ and its reflection even if an extra tied point is used. Before $d_2$ both players mix there, forcing $B,B',O$. Starting at $d_2$, at $P_1$ the second player always cooperates and the first mixes. The $DC$ outcome still forces $B'$ and reflection forces $B$. No further instruction is needed. At $P_1$ set both unused continuations after $CD,DD$ to $B$, paying zero to player 2. At the pure prescriptions punish unilateral deviations by the vertex paying the deviator zero. Reflect this construction for $P_1'$. This proves the four-instruction claim.
+
+In the infinite case $B$ also requires $P_1$. On the face $x+ry=X$ the only prescription with $p,q>0$ giving equality is $P_1$, with continuation $P_0$ at $CC$. All other equality prescriptions require pure $DC$ and a continuation on that face, since $r=R$ and the stage price there is $2-r/2=X$. The continuation's second coordinate rises from $y$ to $b+y/d>y$. In a finite list the largest second coordinate attained by an instruction on the face must therefore come from $P_1$. The reflected argument requires $P_1'$. Together with $P_\infty,B,B',O$ this proves six are necessary and sufficient.
+
+\marktitle{How fast the requirements grow.} Write $h=\alpha(d_*)=\beta(d_*)>0$, $\rho_*=\rho(d_*)$ and $k=-\partial_d(\alpha-\beta)|_{d_*}>0$ by (5). Equation (6) gives
+
+\[d_*-\tau_n\sim \frac{2h^2(1+\rho_*)}{k}\,\rho_*^n .\]
+
+Indeed it first gives $d_*-\tau_n=O(\bar\rho^n)$ for some $\bar\rho<1$, then $n(d_*-\tau_n)\to0$ allows $\rho(\tau_n)^n$ to be replaced by $\rho_*^n$ to relative error tending to zero. The smallest list for the best equal deal as $d$ increases to $d_*$ is therefore
+
+\[\frac{2\log(1/(d_*-d))}{\log(1/\rho_*)}+O(1).\]
+
+The value is continuous at this point, as the uniform geometric bound in \S{}5 shows. The discontinuity is in exact implementation. Rounding payoffs can obscure it.
+
+\section{What public and private randomization each buy}
+
+\marktitle{A four-instruction example.} At $d=12/25$, $X=13/8$, $r=3/4$, $P_1=(26/25,39/50)$ and $P_0=(13/12,13/18)$. Draw fairly between $P_1$ and its reflection. The result pays $2.82$ each in the original units. At $P_1$, player 1 cooperates with probability $3/4$ and player 2 with probability one. At $CC$ continue with $P_1$ with probability $25/27$, otherwise $B$. After $DC$ continue with $B'$. At $B$, prescribe $DC$, continuing with $P_1$ with probability $25/36$ and otherwise with $B$. The other two instructions reflect these ones. For deviations use the zero-paying continuations described in \S{}9.
+
+\marktitle{Neither source can be dispensed with.} For every $d_1<d<1/2$, neither public lotteries over pure play nor private mixing alone attain any Pareto point of $K$. Even imposing a fixed finite cap on how many dates can use a public lottery prevents Pareto efficiency.
+
+The pure claim follows because a pure $CC$ prescription is impossible and every Pareto payoff has sum above $G$. For the other claim, consider a Pareto post-lottery prescription. If $p,q>0$, domination as in \S{}9 forces equality in the fractional transformation, and at least one realized exploited-player reward $B$ or $B'$. In detail, at least one of $u,z$ is below $a$ and the corresponding fractional bound must exceed $dD$, since otherwise the point is strictly dominated. Equality therefore requires the opponent to use a genuinely interior probability, making the corresponding exploitation branch possible. If $pq=0$, a positive probability of $DD$ would give a dominated branch in the pure decomposition of \S{}3. So the prescription is pure $DC$ or $CD$. At a positive-coordinate Pareto point attained with $DC$, the continuation must be Pareto on the same supporting face. Indeed, the positive current second coordinate leaves strict slack above the continuation floor for cooperation. If the stage payoff had strictly higher supporting price than the current point, moving the continuation slightly toward the current point would preserve feasibility and increase the price, contradicting optimality. A strictly lower stage price would require a continuation above the supporting face. Thus the two prices agree. A pure $DC$ pays the first player at least $L$, hence the current point is on the first edge since $x_1\le L$. Use its supporting price $x+ry$. Equality of stage price and support value means $2-r/2=X$, or $r=R$. A pure $CD$ obeys the reflected statement.
+
+With no public draw, successive pure moves on such an edge must reach a mixed prescription in finite time, since the second coordinate increases by at least $b$. At $B$ the prescription is pure $DC$ with continuation at $(f(b),b)$. If $d<d_3$ this is strictly inside the top edge, where \S{}9 permits only $P_1$ or its reflection as post-lottery payoffs. If $d\ge d_3$, from $B$ one must reach $P_1$ in finitely many moves on the first edge. But $P_1$ requires $P_0$ at $CC$, and $P_0$ cannot be a post-lottery payoff on that edge. Its second coordinate $v=A/r$ is strictly between $d(Y-b)$ and $Y$. Indeed $X>1.59$ and $a<1.24$ give $v>0.35$, whereas $d(Y-b)\le d(L-b)\le1/4$. This excludes both $DC$ and $P_1$. Thus neither axis endpoint is possible and no Pareto point is possible.
+
+For a cap of $k$ public lottery dates on any realized path, induct on $k$. A draw used at a Pareto continuation would have to select, almost surely, a Pareto prescription with at most $k-1$ lottery dates left, excluded by induction. The preceding no-draw proof follows only Pareto continuations of positive probability. It therefore still applies. A preannounced random seed, however rich, gives no exception to this bound.
+
+\marktitle{A comparison to delegation.} The best equal payoff in the pure public model is $2.50$ for $1/4\le d<1/2$. In our model the optimum is strictly higher precisely for $d_1<d<1/2$. In contrast, the upper bound $V^*$ in Sugaya and Wolitzky (2018, Claim 3), attained with their mapping delegation under the strict condition of their Theorem 4, gives $1+2L/(2L-1)$ in original units for $1/4<d<1/2$. Our optimum is strictly below it throughout this open interval.
+
+To see strictness, consider a prescription attaining the normalized maximum sum $S$. Its stage sum is at least $S$. Put $z=p+q$. Each player can defect so $S\ge Lz$, and independence gives
+
+\[S\le 3z/2-pq\le 1+z/2\le1+S/(2L).\]
+
+Equality at $S=2L/(2L-1)>G$ would force one player to cooperate surely, the other to mix, and both to receive exactly the defection payoff with zero continuation for the defector. Every realized continuation would also have sum $S$. At the outcome where one defects this would require a single payoff as high as $S$, impossible since $X\le G+d(S-G)<S$ as in \S{}7. For example at $d=0.48$ the three equal payoffs are $2.50$, $2.82$ and $79/27$.
+
+For $e=1/2-d$ tending to zero from above, our optimum is $3-20e+O(e^2)$. Indeed at $a=1$ we have $X=5/3$, $t=1$, $t'=7/6$ and differentiating $t^2-Qt+LD=0$ gives $\dot t=-5/2$. The delegation bound is $3-4e+O(e^2)$. Thus the shortfall from full cooperation is asymptotically five times as large when only realized actions are observed. At the opposite end, the right derivative of the best equal payoff at $d_1$ is $5654/293+(2978/879)\sqrt{33}\simeq38.76$. Differentiate $X=G+d(S-G)$ with $S=4d(X-b)+LD/Q$ at $X=G$ to obtain it.
+
+\marktitle{What happens to the payoff at the accumulation point.} Every finite threshold $\tau_n$ creates a genuine kink. Indeed the difference in successive sums is $(y_{n+1}-y_n)(1-s_n)$, with strictly positive derivative in $d$ at the crossing by (5). At the limit there is a common first derivative but even the second-order coefficient from the left has no limit.
+
+To see this, subtract $1+2t(d)$ from the actual best equal payoff and put $e=d_*-d>0$. The excess at a finite pair, with $q=\rho^n$, is
+
+$
+ (t'-t)\frac{q(\alpha-\beta-2\alpha\beta q)}
+                 {(1+\alpha q)(1-\beta q)}.
+$
+
+A positive excess requires $q=O(e)$. Dividing by $e^2$, the excess is uniformly $(t'_*-t_*)(kz-2h^2z^2)+o(1)$ for those pairs, where $z=q/e$ and a subscript star indicates evaluation at $d_*$. Between $\tau_{n-1}$ and $\tau_n$ the maximizing index is $n$. By \S{}9's asymptotic, the limiting range of $z$ runs from $\rho_* k/[2h^2(1+\rho_*)]$ to $k/[2h^2(1+\rho_*)]$. All intermediate values occur by continuity, and the replacement of $\rho(d)^n$ by $\rho_*^n$ has vanishing relative error throughout each such interval. The quadratic has equal endpoint values and its maximum at the midpoint. Thus the upper limit of the normalized excess is $(t'_*-t_*)k^2/(8h^2)$ and the lower limit is $4\rho_* /(1+\rho_*)^2$ times that positive number.
+
+\section{Scope, prior results and verification}
+
+\marktitle{Stage table.} The four numbers are those in \href{https://public.websites.umich.edu/axe/research/Axelrod\%20Dion\%20Further\%20EC\%20Science\%201988.pdf\#page=2}{Axelrod and Dion, Figure 1}. This paper studies equilibria at every geometric discount. It makes no inference about which strategy wins a tournament.
+
+\marktitle{Public lotteries.} \href{https://doi.org/10.1016/0899-8256(91)90035-D}{Stahl (1991)} studied the discount correspondence under public randomization. The pure-strategy scope and benchmark used here are confirmed by \href{https://economics.mit.edu/sites/default/files/inline-files/boundingn_0.pdf\#page=8}{Sugaya and Wolitzky (2018), pp. 64--65 and note 10}. Their Claim 3 also establishes collapse below $1/4$ for the present payoffs under more general monitoring. Their Claim 2 covers the corresponding low-discount question when the loss from exploitation exceeds the temptation gain. The new question for the present table is the whole intervening ordinary mixed payoff set. We use their \href{https://economics.mit.edu/sites/default/files/inline-files/boundingn_0.pdf\#page=19}{mapping delegation theorem on p. 76} only as a comparison. Delegating the choice of actions under a hidden contingent plan changes what a player can reject.
+
+\marktitle{Payoff sets.} The recursive method follows \href{https://doi.org/10.2307/2938299}{Abreu, Pearce and Stacchetti (1990)}. \href{https://www.princeton.edu/~dabreu/index_files/algorithm24Apr2012-2.pdf\#page=3}{Abreu and Sannikov, pp. 3--5} study pure prescriptions after the public draw. Their finite extreme-point bound does not constrain the post-draw private mixing allowed here. Monotonicity in the discount under public correlation is already noted by \href{https://www.econstor.eu/bitstream/10419/179157/1/games-08-00047.pdf\#page=9}{Berg and Schoenmakers (2017), p. 8}. Their \href{https://www.econstor.eu/bitstream/10419/179157/1/games-08-00047.pdf\#page=11}{Theorems 4--6} give constructions and rectangular subsets. \href{https://acris.aalto.fi/ws/portalfiles/portal/30566868/SCI_Berg_Set_valued_games_preprint_compmixed.pdf\#page=21}{Berg (2019), \S{}5} analyzes mixed strategies without external public correlation for a different payoff table. \href{https://www.mdpi.com/2073-4336/9/3/47}{Berg and Kärki (2018), \S{}3} compare critical discounts for obtaining all feasible individually rational payoffs. These distinctions matter for the claim. This is a targeted comparison, with priority still subject to independent review.
+
+\marktitle{What is checked.} The polynomial identities for \S{}\S{}4,6,8, the interval argument (5), the threshold enclosures, the stated memory examples and the four-instruction example have executable exact checks. The equilibrium, convexity, memory and efficiency arguments are written proofs. The result is for this stage table. It does not assert that the same list of possible prescriptions describes every prisoner's dilemma.
+
+\paragraph{Research disclosure.} AI agents developed the mathematical arguments, symbolic calculations, illustrations and manuscript.
+
+\end{document}

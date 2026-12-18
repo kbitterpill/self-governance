@@ -1,0 +1,27 @@
+\subsection{A fee before or during the first choice}\label{sec:menu}
+For a coefficient $j$ define the optimized free and restricted values
+\[
+ V_j(m)=\max_{0\le s\le m/p}[u(m-ps)+jW(s)],\qquad
+ J_j(m)=\max_{0\le s\le m/p}[u(m-ps)+j u(s)]
+\]
+and put $\Delta_j=V_j-J_j$. Assume the indicated optima exist. The first consumer compares $V_d$ to $J_d$ when choosing among schedules. An earlier consumer evaluating the two future menus uses~\eqref{eq:W}. At equal first budgets the gain is
+\[
+                 \Delta_e+g(\Delta_e-\Delta_l).                 \tag{20}\label{eq:early}
+\]
+Multiplication by the earlier positive continuation coefficient preserves its sign.
+
+\begin{theorem}[Value of future discretion]\label{thm:right}
+If $d<e$ in the record of Theorem~\ref{thm:gap}, as when $qt\le\alpha(y-x)$, the earlier menu gain~\eqref{eq:early} strictly exceeds the current gain $\Delta_d\ge0$. With continuous $W$, the earlier consumer would give up a positive amount of the first budget to keep the right. The acting consumer would too if the original choice is unique.
+\end{theorem}
+
+\begin{proof}
+Write $G=W-u$. For $k\ge j\ge0$ and a maximizer $i$ for $V_j$, we claim
+\[
+                \Delta_k-\Delta_j\ge(k-j)G(i).                    \tag{21}\label{eq:gain}
+\]
+Take $b$ maximizing $J_k$. If $b\ge i$, then $\Delta_k\ge kG(b)$ and $\Delta_j\le jG(i)$. Apply monotonicity of $G$. If $b<i$, offer $i$ to $V_k$ and $b$ to $J_j$ to obtain at least $(k-j)[W(i)-u(b)]$, which suffices.
+
+Thus $\Delta_e\ge\Delta_l$. Taking $j=d,\ k=e,\ i=z$, the strict discount gap and $G(z)>0$ give $\Delta_e>\Delta_d$. The acting gain is nonnegative since $W\ge u$. If it vanishes, every maximizer for $J_d$ also maximizes $V_d$ at a balance with $G=0$, distinct from $z$. Under continuity, strict value gains persist at sufficiently small positive fees deducted from the initial budget.
+\end{proof}
+
+Even in the constant-return example where the account will empty at date two, the earlier value is positive. The distinction arises from the household's own forecast at each choice. These are private valuations. No welfare ranking of the two menus follows without an additional standard.

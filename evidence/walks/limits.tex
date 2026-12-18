@@ -1,0 +1,86 @@
+\section{The two critical points at fixed dimension}\label{limits}
+
+Fix $d$ large, including $d>14$, and let the constants in this section depend on $d$. The proof uses \eqref{approx1} only at $r=1$. We do not assume estimates at a Fourier decay order larger than $d/2$.
+
+\subsection{Diffusive frequencies}
+
+Let $A(v,k)$ be the first-hit kernel. Write $T(k)=1-A(1,k)$, $b_k=\partial_v A(1,k)$, and $b=b_0$. By the reflection and moment estimates, $T(k)/(1-D(k))\to a$ as $k\to0$, where $a=1+O(1/d)>0$. Indeed the signed spatial kernel has a finite second moment and isotropic covariance tensor by symmetry. Also $b_k\to b=1+O(1/d)>0$.
+
+For small real $k$ and $|v|\le1$, both $1-A(v,k)$ and $T(k)+b_k(1-v)$ have modulus at least $c(1-D(k)+|1-v|)$. For the former use the perturbation norm estimate in \eqref{norm}. For the latter use $\Re(1-v)\ge0$. Their difference is $O(|1-v|^2)$ by the absolute second length moment. Consequently
+\[
+R(v,k)=\frac1{1-A(v,k)}-\frac1{T(k)+b_k(1-v)}
+\]
+is uniformly bounded on the open unit disk. It has continuous boundary values away from $v=1$, jointly in $v,k$. By radial dominated convergence its Taylor coefficients are the Fourier coefficients of the boundary values. As $k_n\to0$ the boundary functions $R(\cdot,k_n)$ converge in $L^1$ to $R(\cdot,0)$, hence $[v^n]R(v,k_n)\to0$ by the Riemann--Lebesgue lemma. Extracting the other resolvent gives
+\[
+ \widehat g_n(k_n)\longrightarrow b^{-1}\exp[-a|\xi|^2/(2db)]
+ \quad\text{if }\sqrt n\, k_n\to\xi.
+\]
+Indeed its coefficient is $b_{k_n}^{-1}(1+T(k_n)/b_{k_n})^{-n-1}$.
+
+\subsection{Pinning two short end words without losing the Fourier decay}
+
+For fixed finite $A_0,B_0\subset\mathbb Z^d\setminus\{0\}$, write $g_n^{A_0,B_0}(x)$ for the strict mass from 0 to $x$ avoiding $A_0\cup(x+B_0)$ throughout, endpoints included. Let $f_j^{A_0}$ be the signed terminal measure for first-hit lists of total length $j$ whose first segment hits $A_0$ for the first time at its end. After that use the same first-hit rule as in Section 2. Give the list with $\ell$ segments sign $(-1)^\ell$, and $f_0^{A_0}=\delta_0$. If $w_j^{A_0}$ sums the absolute masses before all cancellations, then
+\[
+ \sum_j(1+j)^2 w_j^{A_0}\le 1+|A_0|h_3(\beta)/(1-h_3(\beta)).
+\]
+This follows by the predecessor length bound with $|A_0|$ choices for the first target. Enlarging the dimension threshold to have $h_3(\beta)<1/2$ is harmless.
+
+Peeling from the initial end gives $g_n^{A_0,\emptyset}=\sum_{j\le n} f_j^{A_0}*g_{n-j}$. With both traps present the same identity holds list by list, provided all removed vertices as well as the remainder avoid $x+B_0$. This follows at every subtraction, since the terminal condition on the whole path is kept unchanged. The contribution of lists with $j>n/4$ is $O_{A_0}(n^{-2})$ in spatial $\ell^1$, by the absolute list moment and the uniform total mass bound on the remainder. For $j\le n/4$, drop the terminal condition on the removed vertices only. A fixed list permits at most $(j+1)|B_0|$ locations $x$ where dropping this condition can matter, and the remaining mass at each is $O_d(n^{-d/2})$. Thus the total error in $\ell^1$ is $O_{A_0,B_0,d}(n^{-d/2})$. Now reverse the remainder and peel its only remaining trap $B_0$, again truncating at length $n/4$. We obtain uniformly in $k$
+\[
+ \widehat g_n^{A_0,B_0}(k)=
+ \sum_{i,j\le n/4}\widehat f_i^{A_0}(k)\widehat f_j^{B_0}(-k)
+             \widehat g_{n-i-j}(k)+O_{A_0,B_0,d}(n^{-2}).
+\]
+The order-one Fourier estimate now gives $O_{A_0,B_0,d}((1+n\tau)^{-1})$ for $D\ge0$. The diffusive limit in the preceding subsection holds multiplied by the two sums of the masses $\sum_i\widehat f_i^{A_0}(0)$ and $\sum_j\widehat f_j^{B_0}(0)$, by dominated convergence.
+
+For any fixed strict initial word of length $K$ and fixed strict terminal word of length $K$ read backwards, remove those two words. Translate the middle walk to 0. The two removed pre-terminal sets, centered at the two ends of the middle walk, are precisely two finite traps as above. One must check also for direct intersection of the removed pre-terminal sets. Such an intersection forces the middle displacement into their finite difference set, so that dropping this check costs $O_{K,d}(n^{-d/2})$ in $\ell^1$. The missing fixed displacement contributes a unit-modulus phase tending to one at diffusive frequencies, and the fixed words carry the factor $\beta^{2K}$. Thus both the order-one decay and existence of the diffusive limit apply to strict blocks with both end words prescribed.
+
+\subsection{The fixed endpoint with any finite forbidden set}
+
+For fixed $x\ne0$ and a finite set $S$, consider the mass $g_n^S(x)$ of strict walks from 0 to $x$ whose internal vertices avoid $S$. Endpoints may be removed from $S$ by strictness. We show $n^{d/2}g_n^S(x)$ has a finite limit along $n\equiv\|x\|_1\bmod2$.
+
+Cut into $d$ blocks as equal as possible, each strict but otherwise independent. For fixed $K$, keep just the following extra constraints. Exclude collisions between times of separation at most $K$ or at least $n-K$. Check $S$ only within $K$ steps of the initial and final times. Once every block has length $>2K$, all these checks depend only on $x$ and the prescribed first and last $K$ steps of each block. Indeed a short collision crosses at most one cut, and a near-full-length collision involves just the two outside words starting from known endpoints.
+
+For each permissible choice of the finitely many words, the approximation is a convolution of the pinned kernels at $x$. Fold its Fourier inversion to $D\ge0$ by endpoint parity, then put $k=y/\sqrt n$. After multiplication by $n^{d/2}$ the integrand converges by the preceding subsection, and is dominated by $C_{K,d}(1+|y|^2)^{-d}$ there. This is integrable for each fixed $d$. The resulting limit exists for each $K$.
+
+The difference from the desired mass, multiplied by $n^{d/2}$, is at most
+\[
+ C_{S,d}\sum_{\ell>K}(1+\ell) M_\ell.
+\]
+For a collision interval of length $j$ split at both ends and bound by $C M_jM_{n-j}$ as in Section 4. There are at most $dj$ starting points for $j\le n/2$, and $n-j+1$ for longer intervals. For a trap hit at time $j$ split at that time and use $|S|$ possible targets. In both cases $M_{\max(j,n-j)}=O_d(n^{-d/2})$, and the bound is independent of $K$. Since $d>4$, the tail tends to zero. This proves the claimed limit.
+
+\subsection{One long edge furnishes each parity constant}
+
+In the sign proof, fix $K$ and discard diagrams with $n-\lambda>K$, where $\lambda$ is the longest edge. Use \eqref{budget} with all endpoint shifts dropped. If $k_1\ge n/2$, then $v=n-k_1\ge(n-\lambda)/2>K/2$. By the renewal bound on the remaining paths, the total discarded mass in this case, multiplied by $n^{d/2}$, is at most
+\[
+ C_d\sum_{v>K/2}(1+v)^5 M_v,
+\]
+which vanishes with $K$. If $k_1<n/2$, the two balanced groups of Section~\ref{sign} give a bound $O_d(n^4 n (n^{1-d/2})^2)=O_d(n^{7-d})$ before rescaling, negligible since $d>14$. All bounds sum absolute weights.
+
+For $n>2K$ the retained diagrams have just one long edge, with all other lengths summing to at most $K$. There are finitely many marked templates independent of $n$, since at least $r+1$ edges have positive length for $r\ge2$. Removing any edge leaves the labelled graph connected because that edge lies on a cycle. Thus after choosing the short paths and anchoring the root, both endpoints of the long path are fixed. Use the exact first-hit lists here, before dropping avoidance constraints. Their encoding is one-to-one with the labelled, oriented subpaths passing the original constraints. The first two arms concatenate to the initial polygon, whose first step is the initial one-step walk. Every other split is determined by a designated first-hit site. The original checks are strictness of each walk and avoidance of the preceding pre-terminal sites up to its final hit. Equivalently, the pre-terminal site sets of each consecutive pair are disjoint, with the prescribed endpoint incidences and strictness imposed. For the initial polygon, every non-root site belongs to the pre-terminal set of the first hit, including the endpoint of the initial one-step walk. Hence all tests involving an interior point of the long edge amount to strictness and avoidance of a \emph{fixed finite set} of short-path sites. Tests involving just short paths and the two prescribed endpoints can be checked first. Zero-length $G$ edges simply identify their endpoints. Use the preceding subsection on the remaining long edge, translating its start to zero and retaining its parity. For $r=1$ use $P_n=q\beta g_{n-1}(e)$ at even length.
+
+For fixed $K$ each rescaled signed sum therefore converges along each parity. Sending $K\to\infty$ proves existence of the finite limits
+\[
+ L_e=\lim_{n\ {\rm even}} -n^{d/2}\beta^n\pi_n,\qquad
+ L_o=\lim_{n\ {\rm odd}} n^{d/2}\beta^n\pi_n.
+\]
+The all-length theorem and $M_n\asymp_d n^{-d/2}$ make both positive. Comparing each odd index to the preceding even index gives $L_o/L_e=3\beta(1+O(1/d))$. Therefore (61) holds for fixed sufficiently large $d$, with $c_+=(L_o-L_e)/2$, $c_-=-(L_e+L_o)/2$ and $|c_-|>|c_+|>0$.
+
+\subsection{The antiferromagnetic singularity}
+
+Let $\chi(z)=\sum c_n z^n$ and $J(v)=1/\chi(\beta v)$. By \eqref{norm}, $J(v)/(1-v)$ differs from one by $O(1/d)$ in absolute coefficient norm. Hence the reciprocal identity holds throughout the open unit disk and $J(-1)>0$. Put $p=(L_e-L_o)/2$, $h=(L_e+L_o)/2$ and $j=\lceil\alpha-1\rceil$. As $v\uparrow1$, all lower derivatives of $J(\pm v)$ in $v$ have finite limits, and
+\begin{align*}
+   \frac{\dd^j}{\dd v^j} J(v)&\sim p\,U(v),&
+   \frac{\dd^j}{\dd v^j} J(-v)&\sim h\,U(v),\\
+   U(v)&=
+    \begin{cases}
+        \log(1/(1-v))&j=\alpha-1,\\
+        \Gamma(j+1-\alpha)(1-v)^{\alpha-j-1}&j>\alpha-1.
+    \end{cases}
+\end{align*}
+Indeed the coefficients of $J(v)$ at large $n$ are $n^{-\alpha}(p+(-1)^n h+o(1))$. The alternating part after differentiation is bounded by the alternating-series estimate on $n^{j-\alpha}$ and a summable error for the falling factorial. The other part follows by the logarithm or a Riemann sum, with the little-oh remainder bounded by arbitrarily small multiples of the same positive sum beyond a fixed cutoff. The argument at $J(-v)$ interchanges $p$ and $h$. Differentiating the reciprocal therefore gives
+\[
+       \frac{\dd^j}{\dd v^j}\chi(-\beta v)
+                         \sim -h\,U(v)/J(-1)^2.
+\]
+This proves the singularity on the negative real axis without an assumption on analytic continuation beyond the disk. At the positive point the singular derivative of $J$ precludes a purely meromorphic simple pole for $\chi$.

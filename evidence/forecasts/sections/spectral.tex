@@ -1,0 +1,36 @@
+\subsection{A restriction on saving at every wealth}\label{sec:support}
+Use the parameters measured in units of the ongoing return,
+\[
+ a=Rd,\quad A=Re,\quad b=Rl,\quad D=R\delta=A+g(A-b).
+\]
+Here $g$ is the perceived intensity. The following argument concerns the forecast policy alone. For $n>1$ let $f(n)=(1+g)A^n-g b^n$.
+
+\begin{theorem}[Saving across wealth levels]\label{thm:global}
+Suppose $A<1$ and $f(n)>R$ for some $n>1$. If~\eqref{eq:delay} holds, then $D>1$ and every forecast at every $z>0$ satisfies
+\[
+                   \frac Tz\ge
+                  \frac{f(n)-R}{n A^{n-1}(D-1)}.                \tag{11}\label{eq:global}
+\]
+The same conclusion holds without~\eqref{eq:delay} if $W(w)=o(w^{1-1/n})$ at infinity. The test does not assume a differentiable or concave continuation, a unique value solution, or a continuous choice of saving.
+\end{theorem}
+
+\begin{proof}
+Convexity of the power function and $A=(D+gb)/(1+g)$ imply $D^n\ge f(n)>R$, so $1<D<R$. Also $b>0$, since at $b=0$ we would have $f(n)=D A^{n-1}<R$.
+
+First check the growth assumption. By offering all saving to $F_e(w)$ and bounding $F_l(w)$ by $u(w)+l W(Rw)$, we have
+\[
+                      W(w)\ge\delta W(Rw)-g u(w).
+\]
+Thus $\delta^jW(R^j)\le W(1)+g\sum_{i<j}\delta^i u(R^i)$. By monotonicity and~\eqref{eq:delay},
+\[
+ W(w)=O\!\left((1+\log w)\,w^{-\log\delta/\log R}\right)
+                                  =o(w^{1-1/n}).
+\]
+The strict last comparison follows from $D^n>R$. It holds even if the forecast value was not obtained by taking a limit of finite plans.
+
+For every price $p_0>0$ define
+\[
+ \mathcal P(p_0)=\sup_{w\ge0}\{W(w)-p_0w\},\quad
+ \mathcal U(p_0)=\sup_{w\ge0}\{u(w)-p_0w\}.
+\]
+These functions of price are finite, convex and nonincreasing since $0\le u\le W$ and $W$ is sublinear. The price $p_0$ is an instrument of proof. It is unrelated to the first transfer price $p$.

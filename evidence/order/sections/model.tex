@@ -1,0 +1,14 @@
+\section{Offers and the three comparisons}\label{sec:setup}
+
+The values $X_1,\ldots,X_n$ are independent, nonnegative and integrable. Write $H>0$ for the expected sum of the largest $\min(n,k)$ values. Distributions, capacity and horizon are known. An instance's ratio is the best expected reward within the stated class divided by $H$. Guarantees are infima of such ratios. The laws may vary with $n,k$.
+
+In random order a uniform permutation is independent of values. A scheduled rule fixes its proposal tests before any values are seen. It takes the first $k$ proposals, or all if fewer. For the upper bound on this class we allow a different test for each position and label, even conditional on a preannounced ordering, and a shared independent seed. Each proposal may use the current value. Earlier values and earlier successes cannot affect the test. A feedback rule can use the full observed past, including the identities of the offers so far. Free order allows a permutation chosen in advance using the known laws. A random-order lower bound transfers to free order by averaging.
+
+\lead{Ranks for different laws.} Give each value an independent uniform tie breaker. In the decreasing order of these pairs, call the top set of total probability $q$ the upper mass $q$. Equivalently, use a quantile of the mixture giving each label probability $1/n$, with an appropriate split of any atom. Let $x_i(q)$ be the probability that label $i$ qualifies. These functions are nondecreasing and continuous, $\sum_i x_i(q)=q$, and $0\le x_i(q)\le1$. The expected prophet count in this set is
+\[
+        H(q)=\E\min\{k,Y(q)\},\qquad
+        Y(q)=\sum_i\one_{\{i\ \mathrm{qualifies\ at}\ q\}} .
+\]
+Lower bounds on expected online counts relative to $H(q)$ for every $q$ integrate over value heights to give the reward guarantee. We may pad with independent dummy zeros, used only for defining ranks and simulating the procedure. Skipping zero proposals while tracking the original rule cannot lower the payoff.
+
+\lead{A continuous clock.} Assign each label an independent uniform time in $[0,1]$. One can generate the ordered times before play and attach them successively to the random permutation. Dummies can be interspersed by an independent random interleaving. Nothing about future labels is revealed. For a single switch only the number of real offers before it matters. That number is independent of the random order, so a fixed position works by averaging. Switch probabilities and either cutoff's tie probability are fixed in advance. Independent tie breakers are allowed. For a scheduled rule the entire random seed may also be fixed if position-dependent tie decisions are allowed.

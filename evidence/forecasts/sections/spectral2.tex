@@ -1,0 +1,28 @@
+\lead{A price comparison.} Maximizing also over the budget in~\eqref{eq:value} separates current and future purchases. For $i>0$,
+\[
+ \sup_w[F_i(w)-s w]=\mathcal U(s)+i\,\mathcal P(s/(Ri)).
+\]
+Taking the supremum of the difference in~\eqref{eq:W} bounds it below by the difference of suprema. Thus
+\[
+ R\mathcal P(s)\ge R\mathcal U(s)+(1+g)A\mathcal P(s/A)
+                                   -g b\mathcal P(s/b).             \tag{12}\label{eq:duality}
+\]
+
+Fix $p_0>0$ at which the supremum defining $\mathcal P$ is approached along wealths at least $H>0$. Maximize
+\[
+          t^{n-1}\,[\mathcal P(t)-\mathcal P(p_0)] \quad(0<t\le p_0).
+\]
+There is a positive maximum. Indeed $\mathcal P(t)-\mathcal P(p_0)\ge(p_0-t)H$. At the other end the product tends to zero. To see this, bound $W(w)$ by $C_\epsilon+\epsilon w^{1-1/n}$ for each $\epsilon>0$ and maximize that bound less $tw$. The limsup of the product is at most a constant times $\epsilon^n$.
+
+Write $t_0$ for a maximizing price and $\Delta=\mathcal P(t_0)-\mathcal P(p_0)$. Convexity implies that $[\mathcal P(t)-\mathcal P(p_0)]/(p_0-t)$ is nonincreasing. Since $t^{n-1}(p_0-t)$ decreases strictly beyond $(1-1/n)p_0$, we have $t_0\le(1-1/n)p_0$ and
+\[
+                           \Delta\ge p_0 H/n .
+\]
+Maximality bounds $\mathcal P(s)$ by $\mathcal P(p_0)+(t_0/s)^{n-1}\Delta$ at every $s>0$, including $s>p_0$ by monotonicity. In~\eqref{eq:duality} take $s=A t_0$, use the exact value at $s/A$ and these upper bounds at both $s$ and $s/b$. We obtain
+\begin{align*}
+ (R-D)\mathcal P(p_0)
+   &\ge R\mathcal U(s)+[f(n)-R]A^{1-n}\Delta\\
+   &\ge R\mathcal U(p_0)+\frac{f(n)-R}{n A^{n-1}}p_0 H.              \tag{13}\label{eq:surplus}
+\end{align*}
+
+The final term is the reason for choosing a maximizing price. It brings the size of a wealth level $H$ into an inequality that initially involved only values.

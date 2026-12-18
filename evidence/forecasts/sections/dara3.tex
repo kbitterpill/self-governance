@@ -1,0 +1,23 @@
+Choose $0<h'<h$ with $A(1+L)<e^{-h'}$. For sufficiently small $\epsilon$,
+\[
+ \sup_{s\ge h'} W_\epsilon(s)/B(s)\le M+o(1),\qquad
+ W_\epsilon=u_\epsilon\quad\mathrm{on}\ [0,h'] .
+\]
+For the first statement use $B(h')>0$. For the second apply the previous substitution argument. At $w\le h'$ the utility cost of saving $s\le h'$ is at least $e^{-h'}s/R$, while the replacement continuation is at most $(1+L)s$. For larger savings the first exponential alone costs $e^{-w} B(s)/R$, again deterring the deviation.
+
+At effective weight $a_0$ choose initial wealths tending to $m_0$ with unique first optima $(x_\epsilon,z_\epsilon)$. Strict increasing differences exclude at most countably many wealths. By uniform convergence and uniqueness of the limiting optimum, $x_\epsilon\to x_0$ and $z_\epsilon\to Z$. Define
+\[
+ a_*=\frac{v_\epsilon(z_\epsilon)}{1+L},\qquad
+ \frac{v_\epsilon(x_*)}{a_*}=\frac{v_\epsilon(x_\epsilon)}{a_0}.
+\]
+For small $\epsilon$, $a_0<a_*<A$. The target marginal tends to $\lambda e^{-K Z}/(1+L)<1$, so the second equation has a unique solution and
+\[
+         x_*\longrightarrow K Z+\log((1+L)/\lambda).
+\]
+The logarithm lies between zero and $j$. Fix one sufficiently small $\epsilon$, write $u,v,W$ for the resulting functions and put $z_*=z_\epsilon$, $m_*=x_*+z_*/R$. Then $K z_*<x_*<z_*$ and $x_*<x_\epsilon$.
+
+\lead{Keeping the original transfer optimal.} For any $l\ne0$ the normalized gain
+\[
+                         \frac{u(c+l)-u(c)}{v(c)}
+\]
+increases strictly with $c$ on its feasible domain. Integrate $v(c+s)/v(c)$ from zero to $l$ and use strict log convexity, reversing the sign and the limits when $l<0$. A competing balance $z'$ at $m_*$ was feasible at the reference wealth. Set $l=(z_*-z')/R$. The gain in the objective divided by the effective weight is strictly smaller at $x_*$ than at $x_\epsilon$, because the normalized marginals match. Thus $z_*$ remains uniquely optimal under the new actual weight $a_*$. Both short factors can be zero, with actual intensity $D/a_*-1$.

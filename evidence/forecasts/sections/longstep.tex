@@ -1,0 +1,34 @@
+\subsection{When a larger transfer gives a stronger test}\label{sec:longstep}
+One can compare the first choice with spending the entire predicted second purchase today. To control the utility cost of the extra transfer we use the marginal information in the second choice. Use $a=Rd,\ A=Re,\ D=R\delta$.
+
+\begin{proposition}\label{prop:sharper}
+Suppose $1<r\le R$, $r\ge R(R-1)$ and $x-(r-1)(z-x)\ge t$. Under the conditions of Theorem~\ref{thm:gap} we may replace $\alpha$ in~\eqref{eq:gap} by
+\[
+                            c=\frac{R-r}{R-1}.
+\]
+The restriction $r\ge R(R-1)$ holds for every $r>1$ if $R\le(1+\sqrt5)/2$.
+\end{proposition}
+
+\begin{proof}
+Only $Y>x$ and $r<R$ need attention. Put $b=Y-x$, $h=qT$, so $z=Y+h$. If $a<R-1$,~\eqref{eq:price} gives
+\[
+        h/b\ge\frac{R/r-a}{R-a}>\frac Rr-(R-1)\ge c.
+\]
+The last inequality reduces to $(r-1)[r-R(R-1)]\ge0$ after multiplication by $r(R-1)$.
+
+Otherwise $R-1\le a<1$. Suppose $h\le cb$. Set $X=Y-rb=x-(r-1)b\ge t$ and $s=X+h<Y$. Cutting the first saving by $rb$ raises the purchase to $Y$. Lemma~\ref{lem:loss} gives
+\[
+ R[u(Y)-u(x)]\le a[u(Y)-u(X)]+\frac aA(D-A)[u(s)-u(X)].
+\]
+Since $a(D-A)/A<R-a$, this implies
+\[
+               (R-a)[u(Y)-u(s)]\le R[u(x)-u(X)] .
+\]
+For $T\ge t$ we have $Y\le y$ and $a u'_+(t)\le u'_-(y)\le u'_-(Y)$. For $T<t$, the forecast comparison gives $a u'_+(T)\le A u'_+(T)\le u'_-(Y)$. Thus $u'_+(X)\le u'_-(Y)/a$ in both cases. Strict concavity on $[s,Y]$ yields
+\[
+         a(R-a)(rb-h)< R(r-1)b.
+\]
+But $a(R-a)\ge R-1$ by $R-1\le a\le1$. This forces $h>cb$.
+\end{proof}
+
+In the opening example $c=1/2$, so $T>1.04(154-104)/3=52/3$. The forecast purchase is below $137\frac13$. This prediction needs only $x,z$. Indeed if $T\le52/3$, we have $X\ge104-.02(154-104)>T$. The forecast choice itself gives $e<q$ and $A u'_+(T)\le u'_-(Y)$, all the bounds needed above.

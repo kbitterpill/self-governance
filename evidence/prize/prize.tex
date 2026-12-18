@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{The Cheapest Prize for a Sophisticated Present-Biased Agent}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sponsor offers a single prize for completing a project. The worker can quit at any stage and anticipates how future decisions will reflect present bias. Testing one prize takes a backward pass through the task graph. Finding the cheapest successful prize is NP-hard, even when all routes have the same number of steps and the worker faces at most two choices at a time. For any fixed rational present-bias factor $b>1$, a polynomial-time algorithm can guarantee a successful prize within a factor $b$ of the minimum. No smaller fixed factor is possible unless P equals NP. This answers the first question of Kleinberg, Oren and Raghavan (2016, Section 3.3). For workers who differ in how they value cash, we derive sharp bounds on the jump in the required prize when the sponsor raises the completion target.
+\meta{present bias, dynamic choice, incentives, computational complexity}{JEL classification: D91, D82, C61}
+\end{abstract}
+
+\section*{Introduction}
+A larger prize can discourage a worker from starting. It makes a costly detour attractive to a future self. Today the worker sees that detour coming and prefers to quit. Figure 1 gives a project where completion is possible at 120.6, fails at 132 and becomes possible again at 138.6. This reversal rules out binary search. We ask whether another efficient search procedure can always find the cheapest successful offer.
+
+\begin{theorem}[Single prize]\label{th:core}
+Fix any rational present bias $b>1$. Deciding whether some terminal reward within a given budget induces completion on the unchanged graph is NP-complete. A polynomial-time algorithm can offer a successful reward within a factor $b$ of the minimum. Every fixed factor strictly below $b$ is NP-hard. These statements hold for either real or integer prizes, even on layered two-terminal series-parallel graphs with positive binary-encoded integer costs, equal-length routes, out-degree at most two and undirected pathwidth at most seven.
+\end{theorem}
+
+\noindent Unless P equals NP, this gives a negative answer to the first question in \href{https://arxiv.org/pdf/1603.08177\#page=15}{Kleinberg, Oren and Raghavan} \cite[full version, \S3.3]{kor}. The approximation concerns the price of an actual successful offer. The hardness is weak in the numerical sense. Scanning all relevant prices is efficient when edge costs are small.
+\begin{figure}[!htb]\centering\includegraphics[width=.98\linewidth]{fork.pdf}\caption{With $b=1.2$, the worker starts at 120.6, refuses 132 and starts again at 138.6. The fork adapts \cite[Example 3.3]{kor} with positive costs and equal lengths.}\end{figure}
+\noindent At 120.6, the future self cannot take the route ending in 110. The available continuation costs $92+1=93$, so the first self sees $1.2\cdot23+93=120.6$. At 132 the route ending in 110 becomes available. At the fork it looks cheaper, $1.2\cdot1+110<1.2\cdot92+1$, yet its actual cost is 111. The first self sees 138.6 and refuses.
+
+Nonmonotonicity alone still leaves room for efficient search. We show how a single reward can specify all the bits of a proposed solution to a Boolean formula. Local comparisons check the formula. A final set of choices then makes every rejected solution almost $b$ times as expensive.
+
+\lead{The price of a stricter target.} The same graph gives an economic result even when search is free. If each dollar is worth between 1 and 1.10 cost units, uniformly across workers, a prize of 120 gets exactly $95\%$ to finish. For \emph{any} higher target the sponsor must offer more than 137.91. Even with the target fixed, making the prize slightly more valuable to every worker can force almost the same increase.
+
+\section{Whose completion does the offer buy?}\label{sec:map}
+The coded rewards can be exponentially close in relative terms. A natural objection is that a small spread in how workers value a dollar should wash out the difficulty. We give two answers. The sponsor can guarantee completion for every valuation in an interval. Or the sponsor can require a given fraction, say $95\%$, to finish. The distinction changes both the computational question and the return to precision.
+
+Let the posted cash price be $x>0$. The worker values it at $R=vx$ in cost units, knows $v$ before work and keeps that valuation throughout. The sponsor knows $v\in[1,c]$, with fixed rational $c>1$. For a fraction target, $v$ is uniform on this interval. All workers share the same $b$ and costs. Equivalently, a realized reward is drawn uniformly from $[x,cx]$ and announced before work. We minimize the quote per completion. Expected spending across all potential workers is a different objective.
+
+\lead{The jump in Figure 1.} The quote 120 covers reward values $[120,132]$. Successful length is 11.4 out of 12. Lower quotes cannot reach $95\%$. As the quote rises, the first success interval alone falls short. Even counting the high tail, for $126<x\le132$ the total successful length is at most $132-x+1.10x-138.6<0.095x$. Above 132 only the high tail remains. To hit a fraction $p>0.95$ therefore costs $138.6/(1.10-0.10p)$. As $p$ falls toward $0.95$, the price approaches $77/67$ times 120, an increase of $14.93\%$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Objective & Test one quote & Stay within budget & Price factor\\
+\midrule
+One known valuation & $\mathrm{P}$ & $\NP$ & $b$\\
+Every valuation & $\coNP$ & $\coNP$ & $b$\\
+Fraction $p$, $c<bh$ & $\PP$ & $\NPPP$ & $\rho$\\
+Fraction $p$, $c\ge bh$ & $\PP$ & $\PP$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\noindent\small\textbf{Table 1.} All decision entries outside the first cell give completeness. The budget test asks whether \emph{some} quote at or below the cap works. The price factor is a sharp infimum with high-confidence algorithms allowed, under the hardness qualifications in Theorems \ref{th:core}, \ref{th:robust} and \ref{th:fraction}.}
+\noindent For rational $0<p<1$ write
+\[
+ h=c-p(c-1),\qquad
+ \rho=\min\left\{b,\ \max\left\{1,\ b+1-\frac{c}{h},\
+                                  \frac{bh-c}{h-1}\right\}\right\}.
+\]
+Here $h$ is the valuation exceeded by fraction $p$ of workers. For a modest spread $c\le b$, the factor remains $b$. For $c\ge bh$, a randomized algorithm meets the target with arbitrarily small relative overpayment. The interval between these cases has a sharp intermediate price. At \emph{every} positive spread, permitting an arbitrarily small additive shortfall in the required fraction allows a randomized algorithm to quote no more than the exact optimum.
+
+\lead{Reading guide.} Sections \ref{sec:model}--\ref{sec:constraints} prove Theorem \ref{th:core} independently of the population results. Section \ref{sec:robust} covers a guarantee. Section \ref{sec:targets} prices stricter targets with unlimited computation. Sections \ref{sec:fraction}--\ref{sec:lower} explain the corresponding limits on efficient algorithms.
+\input{single}
+\input{spread}
+\input{majority}
+\input{references}
+\end{document}

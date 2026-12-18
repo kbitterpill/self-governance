@@ -1,0 +1,28 @@
+\subsection{The forecast inequality}
+
+\begin{proof}[Proof of the quantitative claim in Theorem~\ref{thm:gap}]
+If $Y\le x$, then $z>x$ gives $z-Y>\alpha(Y-x)$. Otherwise put $b=Y-x>0$ and $s=x+qT=z-b$. The first consumer could carry $s$ instead of $z$ and spend $pb$ more. Optimality, Lemma~\ref{lem:loss} and $\delta d/e<1$ give
+\begin{align*}
+ u(x+pb)-u(x)&\le d[W(z)-W(s)]\\
+ &\le d[u(Y)-u(x)]+\tfrac{d}{e}(\delta-e)[u(s)-u(x)]\\
+ &\le d[u(Y)-u(x)]+(1-d)[u(s)-u(x)] .
+\end{align*}
+Concavity gives $x+pb\le dY+(1-d)s$. Since $d<q$ and $p<1$,
+\[
+ qT=z-Y\ \ge\ \frac{p-d}{1-d}(Y-x)
+          \ >\ \frac{p-q}{1-q}(Y-x).                              \tag{7}\label{eq:price}
+\]
+Substitute $z=Y+qT=y+qt$ to obtain both inequalities in~\eqref{eq:gap}. If the test holds, then every $T>t$. Correct forecasts would make $t$ itself optimal in $F_e(z)$.
+\end{proof}
+
+\lead{A prediction before the second purchase.} The same balance bound needs only $x,z$ if
+\[
+                        (1-q)z\le x<z.
+\]
+Indeed if $T<Y$, the forecast choice gives $e<q$, so the proof goes through with $d\le e$. If $T\ge Y$, then $T\ge z/(1+q)>z/2$, while the bound in~\eqref{eq:gap} is at most $z/2$ since $R(z-x)\le z$ and $\alpha\le1$.
+
+This condition on $x$ is automatic for a record in Theorem~\ref{thm:gap}. Compare saving $t$ rather than $z$ initially and $z$ rather than $t$ at the second date. Both are feasible, and
+\[
+ u(x+p(z-t))-u(x)\le d[W(z)-W(t)]\le u(y)-u((1-q)z).
+\]
+The left interval has length $p(z-t)\ge q(z-t)$, the length of the right interval. It cannot start further left. This last check can reject \emph{every} account in the model.

@@ -1,0 +1,24 @@
+\subsection{Splitting a label into independent copies}
+
+For $\lambda\ge1.7$ we compare with a Poisson process. The time of each proposal conditional on occurring has distribution function $F_i(t)=w_i t+(1-w_i)g(t)$ where $w_i=a_i/x_i$ and $g(t)=(t-\theta)_+/(1-\theta)$. Ignore zero probabilities. Thus its time is either uniform on the whole interval or uniform on the late interval.
+
+Split one label with probability $x$ and conditional distribution $F$ into independent labels with probabilities $x',x''$ summing to $x$, both with time law $F$. Write $M_t$ for the count of other proposals by $t$, $M=M_1$ and $p_j=\PP(M=j)$. Second differences give
+\[
+\begin{split}
+ U_{\rm old}-U_{\rm new}&=x'x'' p_1,\\
+ D_{\rm new}-D_{\rm old}&=x'x'' I,\\
+ I&=\int_0^1 F(t)^2[\PP(M_t=1)-\PP(M_t=0)]\,dt .
+\end{split}
+\]
+The first identity implies $\E\min(M,2)\le3/2$ throughout the splitting procedure. We will show
+\[
+                             I\le\tfrac7{30}p_1 .                \tag{2}\label{eq:split}
+\]
+Hence any increase in the chance of keeping a place available through splitting is paid for by the decrease in the expected number taken.
+
+Condition on the other active labels and the kind of time drawn for each. If there are $m$ such labels, let $r$ have the whole-interval uniform time. Replace $F(t)^2$ in $I$ by any of the three weights $w(t)=t^2,tg(t),g(t)^2$, since it is a convex combination of them. Put $J_w=\int_0^1 w(t)\,dt$. The conditional integral equals $-J_w$ at $m=0$. It is at most $1/6$ at $m=1$ and at most $\min(1/15,J_w/3)$ at $m\ge2$.
+
+To verify these statements, fix $r$. Before the switch the conditional integrand depends only on $r$. After it put $z=g(t)$ and let $a_0,a_1$ be the probabilities of zero and one arrival by $\theta$ given the kinds of time. For $m\ge1$ the probability difference after the switch is
+\[
+             (1-z)^{m-1}\{a_0[(m+1)z-1]+a_1\}.
+\]

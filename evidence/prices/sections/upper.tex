@@ -1,0 +1,203 @@
+\section{A linear finite-market bound}\label{sec:upper}
+
+Consider $k\ge1$ units, finitely many independent buyers with regular nonnegative values and finite means, and positive optimal revenue $R^*$. Write $R_i(x)$ for buyer $i$'s revenue at quantile $x$, with $R_i(0)=0$. Regularity means concavity of the revenue curve. The demand probability at price $p$ is $D_i(p)=\Pr(V_i\ge p)$. Write $Y_i=\max(0,R_i'(U_i))$ for positive marginal revenue with independent uniform $U_i$, defining derivatives almost everywhere. Let $\Delta_i$ be the loss in optimal expected revenue from removing buyer $i$ and assume $\Delta_i\le\varepsilon R^*$ for all $i$.
+
+We use the \href{https://arxiv.org/pdf/2611.29933#page=18}{marginal-revenue representation and atom conventions of Jin and Li, Section 5 and Appendix B}. Optimal revenue equals the expected sum of the highest $k$ of the $Y_i$, padding with zeros. If $T_i$ denotes the $k$th highest among the others with the same padding, $\Delta_i=E(Y_i-T_i)_+$. Their auxiliary-market method converts chosen quantiles into budgets at reference prices. We change how these quantiles are chosen and how much revenue a price change can cost.
+
+\subsection{A bound at the price that clears expected supply}
+
+Choose $a\ge0$ with
+\[
+        \sum_i\Pr(Y_i>a)\le k,\qquad
+        a=0\quad\text{or}\quad \sum_i\Pr(Y_i\ge a)\ge k.
+\]
+Such a level exists by monotonicity and the two one-sided limits of the tail counts. Use zero if feasible. Let $\Delta=\max_i\Delta_i$.
+
+Write $p_i=\Pr(Y_i>a)$, $\mu=\sum_i p_i$ and use $n$ buyers, padding the market with zero buyers if necessary so $k\le n$. Fix an index $h$ maximizing $p_i$. Define
+\[
+ m_i=E(Y_i-a)_+,\qquad D=\max_i m_i,\qquad
+ S=\Pr\!\left(\sum_{j\ne h}\mathbf1_{\{Y_j>a\}}<k\right).
+\]
+For $0\le z\le k$ write
+\[
+ G(z)=E\min\{k,\operatorname{Bin}(n,z/n)\},\quad
+ \theta(z)=\Pr(\operatorname{Bin}(n-1,z/n)<k),\quad
+ c=G(k)/k .
+\]
+In particular $G'(z)=\theta(z)$ by differentiation, with one-sided derivatives at the endpoints.
+
+\begin{theorem}[Excess revenue and removal losses]\label{thm:localized}
+For any charge $a\ge0$ with $\mu\le k$,
+\[
+               \Delta\ge S D\ge \theta(\mu)D\ge \theta(k)D.\tag{5}\label{eq:markup}
+\]
+For each nonzero vector of strict exceedance probabilities, the first coefficient is sharp across instances and clearing charges. The second is sharp for each fixed $n,k$ and $0<\mu\le k$. Over arbitrary $n$, the sharp coefficient at stock $k$ is
+\[
+                \theta_k=\Pr(\operatorname{Pois}(k)<k).
+\]
+It increases strictly from $1/e$ to $1/2$.
+\end{theorem}
+
+\begin{proof}
+Write $p_i(t)=\Pr(Y_i>t)$ and $s_i(t)=\Pr(\sum_{j\ne i}\mathbf1_{\{Y_j>t\}}<k)$. The increase in the top-$k$ sum from adding buyer $i$ gives
+\[
+                    \Delta_i=\int_0^\infty p_i(t)s_i(t)\,dt .
+\]
+
+\lead{Exchange two buyers.} Choose $i$ with $m_i=D>0$. If $i=h$, monotonicity of $s_h$ gives the claim. Otherwise freeze the rivals other than $i,h$ at their probabilities at $a$. Call their count $W$, and put $A=\Pr(W<k)$, $B=\Pr(W=k-1)$. For $t\ge a$ these rivals can only become less likely to exceed $t$. Thus
+\[
+ s_i(t)\ge A-Bp_h(t),\qquad
+ \int_a^\infty p_i(t)p_h(t)\,dt\le p_i m_h\le p_i D.
+\]
+Consequently $\Delta_i\ge D(A-Bp_i)=D s_h(a)$, as required. The buyer with the largest expected excess need not be the most likely to exceed the charge.
+
+\lead{Equalizing probabilities.} We prove that the probability of strictly fewer than $k$ successes after deleting a largest probability is minimized by the uniform vector at fixed sum $\mu\le k$. Assume all probabilities are below one by continuity, scaling them up to their stated values at the end. If the largest $m<n$ entries are tied at $p$, take a largest remaining entry $q<p$. Decrease each tied entry at rate $1/m$ and increase $q$ at rate one until they meet. This increases the size of the top tie. At $m=1$ the deletion probability weakly decreases. At $m\ge2$ remove from consideration two entries at $p$ and the selected $q$, and let $W$ be the resulting count. Write $A=\Pr(W=k-1)$ and $B=\Pr(W=k-2)$, with negative indices assigned zero mass. Differentiation in the direction just described gives
+\[
+          m\,S'=-A+[mp-(m-1)q](A-B).
+\]
+Indeed changing one surviving probability has derivative minus the probability of exactly $k-1$ successes among all the others still counted.
+
+If $A\le B$ this derivative is nonpositive. Otherwise we show $k(A-B)\le A$, which suffices since $mp\le k$. The case $k=1$ is immediate. For $k\ge2$ denote the probabilities in $W$ by $r_j$, and write $c_j,d_j$ for the masses at $k-2,k-3$ after deleting $r_j$. We have $c_j\ge d_j$ for every $j$. Otherwise log concavity would force the next mass to be no larger than $c_j$, and convolution with the deleted Bernoulli could not yield $A>B$. These count laws are log concave by repeated convolution with Bernoulli masses, as follows directly by expanding the three-term inequalities for successive probabilities.
+
+Put $\nu=E W=\mu-2p-q$. Using $(k-1)A=\sum_j r_j c_j$, $(k-2)B=\sum_j r_j d_j$ and $B=(1-r_j)c_j+r_j d_j$ gives
+\[
+ \begin{aligned}
+ (k-1)A-\nu B
+   &=\sum_j r_j^2(c_j-d_j)\\
+   &\le p[(k-1)A-(k-2)B].
+ \end{aligned}
+\]
+Since $\nu\le k-2p$, this implies $(k-1)(1-p)A\le k(1-p)B$. This proves $S'\le0$ throughout the transfer. Iterating reaches the uniform vector and gives $S\ge\theta(\mu)$. Appending a zero probability and equalizing again shows that at fixed $\mu$ the minimum weakly decreases with $n$, to the Poisson limit.
+
+\lead{Attainment.} At $a=0$ use regular revenue curves $R_i(q)=q$ for $q\le p_i$ and $R_i(q)=p_i(1-q)/(1-p_i)$ thereafter. At $p_i=1$ use $R_i(q)=q$ throughout. At $p_i=0$ use the zero curve. These are bounded value distributions with virtual values $Y_i=\mathbf1_{\{U_i\le p_i\}}$ for independent uniform quantiles $U_i$. Then $D=p_h$ and $\Delta_i=p_i s_i(0)$. Both factors are maximized at $h$, so $\Delta=p_h S$. Taking $p_i=\mu/n$ attains the second coefficient. Finally
+\[
+ \theta_{k+1}-\theta_k
+   =\Pr(\operatorname{Pois}(k)=k)
+      -\int_k^{k+1}\Pr(\operatorname{Pois}(t)=k)\,dt>0,
+\]
+and the Poisson central limit theorem gives $\theta_k\to1/2$.
+\end{proof}
+
+\subsection{Turning a plan into prices}
+
+Choose $x_i$ maximizing $R_i(x)-a x$ on $[0,1]$. For $a>0$ fill the marginal ties so that $\sum x_i=k$. For $a=0$ one may use the smallest maximizers, giving $\sum x_i\le k$. Indeed the marginal revenues exceeding $a$ occupy an initial quantile interval and ties can be filled continuously. Let $r_i=R_i(x_i)$, $K=\sum x_i$, $B=\sum r_i$, omitting zero-revenue entries when creating the auxiliary instance. Then
+\[
+      r_i-a x_i=m_i,\quad
+      B=ak+\sum_i m_i\ge R^*,\qquad
+      w_i=r_i/x_i\ge a\quad(r_i>0).
+\]
+The inequality follows by bounding the sum of the highest $k$ marginal revenues by $ak+\sum_i(Y_i-a)_+$. All budgets $r_i$ can be spent at values $w_i$ with capacity $K$. Every price in the canonical plan for this instance is at least $a$.
+
+Consider an eligible positive price $a\le p\le w_i$ and put $y=D_i(p)\ge x_i$. When $y<1$, every $v>y$ has $R_i(v)\le pv$, so continuity at $y$ gives $p y\ge R_i(y)$. Concavity yields
+\[
+    p y\ \ge\ r_i\frac{1-y}{1-x_i}
+                  \qquad (x_i<1),
+\]
+also immediate when $y=1$. For $x_i=1$ use $y=1$ directly. Rearranging gives
+\[
+       (r_i-pD_i(p))_+
+         \le \frac{r_i(r_i-px_i)}{p(1-x_i)+r_i}
+         \le \frac{r_i}{p}m_i .                          \tag{6}\label{eq:error}
+\]
+The key factor is the individual excess $m_i$, multiplied by the inventory used by this budget. Summing the two factors together avoids a square-root loss.
+
+For a plan let $\gamma_{ij}$ be the fraction of budget $i$ used at its $j$th price $p_j$, with $\sum_j\gamma_{ij}\le1$. For revenue $b$ the plan's inventory is $N=\sum_{ij}\gamma_{ij} r_i/p_j\le K$. Offer each buyer at most one price independently, assigning $p_j$ with probability $\gamma_{ij}$. For comparison only, independently retain enough acceptances at this price to have conditional probability $\min(D_i(p_j),r_i/p_j)$ of a positive payment. The expected number of comparison sales is at most $N$. Their expected receipts are at least
+\[
+                    b-\sum_{ij}\gamma_{ij}(r_i/p_j)m_i
+                       \ge b-e k\varepsilon R^* .
+\]
+In decreasing price order the actual receipts dominate those of the retained sales for every realization. The independent-payment inventory bound of \href{https://arxiv.org/pdf/2611.29933#page=20}{Jin and Li, Lemma B.4} gives the factor $c_k=1-e^{-k}k^k/k!$. For clarity, integrate over price thresholds. At each threshold the number of comparison payments above it is a sum of independent indicators of mean $u\le k$. Its expectation capped at $k$ is at least that for a Poisson variable of mean $u$, by splitting each indicator into independent indicators of smaller equal probabilities with the same total mean. Each split weakly decreases the expectation of the concave cap. The Poisson capped expectation is concave in $u$ since its derivative is $\Pr(\mathrm{Pois}(u)<k)$. At $k$ its value is $k c_k$ by summation. Integrating proves the factor.
+
+Some deterministic assignment does at least as well as the assignment lottery. Using an optimal auxiliary plan, $b\ge B/C_L\ge R^*/C_L$, gives
+\[
+             \frac{\mathrm{LP}_L}{R^*}
+               \ge c_k\left(\frac1{C_L}-e k\varepsilon\right).
+                        \tag{7}\label{eq:finite}
+\]
+The factor $e$ uses the worst value of $1/\theta_k$. A sharper positive guarantee follows below, including when the right side is negative.
+
+\subsection{A positive bound for any removal loss}
+
+In this subsection $G,c,S,\theta$ are as defined for Theorem~\ref{thm:localized}.
+\begin{theorem}[Finite transfer]\label{thm:linearcompetition}
+A feasible auxiliary block plan with endpoint prices and revenue $b>0$, inventory requirement $N$ and at most $L$ prices yields a deterministic posted-price plan with at most $L$ prices earning at least
+\[
+                   \frac bN\,G\left(\frac N{1+ND/b}\right).
+                         \tag{P}\label{eq:load}
+\]
+In particular, with $t=C_L k\varepsilon/S$,
+\[
+ \frac{R^*}{\mathrm{LP}_L}
+    \le C_L\frac{k}{G(k/(1+t))}
+    \le \frac{C_L}{c}+\frac{C_L^2}{S}\,k\varepsilon
+    \le \frac{C_L}{c}+\frac{C_L^2}{\theta(k)}\,k\varepsilon .
+                         \tag{Q}\label{eq:linear}
+\]
+For fixed $k,n$ the first bound, with $\theta(k)$ replacing $S$ in the definition of $t$, has expansion
+\[
+       C_L/c+(C_L^2/c^2)k\varepsilon+O_{k,n,L}((k\varepsilon)^2).
+\]
+\end{theorem}
+
+\begin{proof}
+At any plan price $a\le p\le r_i/x_i$, the chord to $(1,0)$ gives
+\[
+ \Pr(v_i\ge p)\ge\frac{r_i}{p+r_i-px_i}
+                  \ge\frac{r_i}{p+D}.
+\]
+The first inequality follows by evaluating the revenue curve at the displayed fraction, using the weak-tail convention. The case $x_i=1$ is direct.
+
+Use the independent categorical assignments of Jin and Li with $\lambda_{ip}$ the fraction of $i$'s budget assigned at $p$. Each original buyer still receives at most one offer. Thin each assigned acceptance independently to conditional probability $r_i/(p+D)$. The resulting comparison payments have total expected demand $m$ and expected revenue $\widetilde b$ satisfying
+\[
+ m=\sum_{i,p}\frac{\lambda_{ip}r_i}{p+D},\qquad
+ \widetilde b=b-Dm,\qquad
+ m\le\frac{N}{1+ND/b}.
+\]
+The last inequality is Jensen for $z/(1+Dz)$ applied to $z=1/p$ under weights $\lambda_{ip}r_i/b$.
+
+For a sum of $n$ independent Bernoulli variables with mean $z$, the expected minimum of the sum and $k$ is at least $G(z)$. Indeed holding two probabilities' sum fixed, the coefficient on their product is the expected second difference of the concave truncation and hence nonpositive. Averaging the two probabilities weakly reduces the expectation. Iterating on the largest and smallest entries gives the uniform vector. Integrating this comparison over payment thresholds gives expected revenue at least $[G(m)/m](b-Dm)$, since every threshold has comparison mean at most $m$ and $G(z)/z$ decreases by concavity. Actual sorted payments dominate the comparison payments and some fixed price assignment attains at least the lottery mean. Substituting the upper bound on $m$ proves~\eqref{eq:load}. For fixed $b$ the bound decreases with $N$, since it is $b$ times the product of $G(m_0)/m_0$ and $1/(1+ND/b)$ at $m_0=N/(1+ND/b)$. It increases in $b$ for fixed $N$. Use $N\le k$, $b\ge B/C_L\ge R^*/C_L$ for an optimal auxiliary plan and Theorem~\ref{thm:localized}.
+
+To verify the linear bound put $z=k/(1+t)$ and $f(t)=k/G(z)$. Differentiation gives
+\[
+              f'(t)=\frac{\theta(z)}{[G(z)/z]^2}\le1.
+\]
+Indeed $\theta$ is log concave. This is immediate for $k=n$ and otherwise
+\[
+ \frac{-\theta'(z)}{\theta(z)}
+    =\frac{n-k}{n-z}
+       \Pr\big(\operatorname{Bin}(n-1,z/n)=k-1\mid
+                          \operatorname{Bin}(n-1,z/n)<k\big)
+\]
+is increasing by the likelihood ratio. Hence $G(z)/z=\int_0^1\theta(uz)\,du\ge\int_0^1\theta(z)^u\,du\ge\sqrt{\theta(z)}$. Since $f(0)=1/c$ and $f'(0)=\theta(k)/c^2$, the conclusions follow.
+\end{proof}
+
+For a bound independent of $n$, one may use $G(z)=E\min(k,\operatorname{Pois}(z))$ throughout the transfer. The binomial comparison dominates this Poisson version by adding zero probabilities and re-equalizing. Its derivative is $\Pr(\operatorname{Pois}(z)<k)$ and is log concave by the same likelihood ratio argument or by taking limits. Thus~\eqref{eq:linear} and the expansion hold also with $c=c_k=1-e^{-k}k^k/k!$ and $\theta(k)=\theta_k$. In particular $R^*/\mathrm{LP}_L\le C_L/c_k+e C_L^2 k\varepsilon$ for all removal losses.
+
+The coefficient in Theorem~\ref{thm:localized} is sharp. The examples attaining that coefficient need not attain the full revenue bound. Section~\ref{sec:inventory} improves its inventory term.
+
+\subsection{Immediate sales in an externally chosen order}\label{sec:arrival}
+
+Suppose every acceptance must be honored immediately while stock remains. The seller may still assign prices or withhold an offer in advance. The order can be arbitrary. To compare guarantees across orders we use the least expected receipts over orders for a fixed assignment, then optimize the assignment. We can even allow the order to be chosen after values are drawn.
+
+\begin{proposition}[Immediate allocation]\label{prop:arrival}
+For any $0<\delta<1$, the guaranteed share of $R^*$ with immediate allocation satisfies
+\[
+       \frac{\mathrm{LP}^{\rm imm}_L}{R^*}
+       \ge (1-\delta)(1-e^{-k\delta^2/2})
+                     \left(\frac1{C_L}-e k\varepsilon\right).
+                       \tag{8}\label{eq:ordered}
+\]
+It has the same sharp limiting share $1/C_L$ when $k\to\infty$ and $k\varepsilon\to0$.
+\end{proposition}
+
+\begin{proof}
+This time use the comparison payments as the actual offers. Independently assign price $p_j$ to buyer $i$ with probability
+\[
+     (1-\delta)\gamma_{ij}\min\{1,r_i/(p_jD_i(p_j))\}
+\]
+and make no offer otherwise. This decision is made before any values are drawn. Expected total demand is at most $(1-\delta)k$. Each potential payment is guaranteed service in every order if there are fewer than $k$ other acceptances. This event is independent of the buyer's price and acceptance. By the exponential moment bound its failure probability is at most $\exp(k[\log(1-\delta)+\delta])\le e^{-k\delta^2/2}$. Indeed the moment generating function of the other acceptance count at $u>0$ is bounded by $\exp((1-\delta)k(e^u-1))$ and one can take $u=-\log(1-\delta)$.
+
+Sum only payments guaranteed by that event. Their expected sum has the stated bound. Since the lower bound on receipts is pointwise independent of the order, fixing one deterministic assignment preserves the guarantee in expectation over values, simultaneously for all orders. Let $\delta$ tend to zero with $k\delta^2\to\infty$. The lower examples in Section~\ref{sec:necessity} bound even the more permissive decreasing-price receipts.
+\end{proof}
+
+A prescribed offer for each buyer is important here. A seller who sees only the first few arrivals without knowing the buyers or their distributions in advance faces a different problem.

@@ -1,0 +1,113 @@
+\section{Successive memory increments}
+
+For brevity write $\beta_j=\beta_{d,j}$ within this section and let
+$\chi_j(z)$ sum weights of all memory-$j$ paths with fugacity $z$.
+Submultiplicativity gives $\chi_j(z)\ge(1-z/\beta_j)^{-1}$
+for $0<z<\beta_j$, and $\beta_j\uparrow\beta$ since every fixed-length
+count eventually agrees with the strict count.
+Choose a path with law proportional to $z^{\rm length}$ under memory $j$.
+For $i\le j$ the probability of length at least $i$ and location $x$
+at time $i$ is at most $g_i(x)$ by dropping all restrictions on a
+continuation except its own memory condition.
+
+Write $p_j(z)$ for the probability that two independent such walks can be
+joined at their starts, reversing the first, under memory $j$. Then
+\[
+  (z\chi_j(z))'=\chi_j(z)^2 p_j(z),\qquad
+                 1-C/d\le p_j(z)\le1 .
+\]
+Indeed each path can be cut in length plus one places. A failure of
+the join requires a contact at positive times $i,l$ with $i+l\le j$.
+The sum of bounds $\sum_{i,l\ge1}\sum_x g_i(x)g_l(x)$ is $O(1/d)$
+by \eqref{moment} and $\sup_i\|g_i\|_1=1+O(1/d)$, bounding the longer
+factor by $b_{\max(i,l)}$. Integrating gives
+\begin{equation}\label{slope}
+       \chi_j(z)^{-1}=z\int_z^{\beta_j}p_j(v)v^{-2}\dd v
+             =(1+O(1/d))(1-z/\beta_j).
+\end{equation}
+
+For even $m$ and $z<\beta_{m-1}$ the exact identity is
+\begin{equation}\label{inc}
+      \chi_m(z)^{-1}-\chi_{m-1}(z)^{-1}
+                     =(z/\beta)^m\beta^m p_m^\circ \lambda_m(z).
+\end{equation}
+In a path counted only by $\chi_{m-1}$, stop at the first return with
+gap $m$. The loop of length $m$ is simple because shorter returns are
+forbidden. Its preceding path in reverse obeys memory $m$, the following
+path memory $m-1$. No constraint crosses the whole loop. Thus
+$\lambda_m(z)$ is a probability for independent arms with these two
+laws and a uniform polygon of length $m$. The left arm must avoid
+the polygon at positive times $i,j$, measured from the common root, if
+$i+j\le m$. The right arm must avoid the reversed polygon if
+$i+j\le m-1$. These tests are necessary and sufficient by the first
+violation rule. Multiplying out the two susceptibilities proves
+\eqref{inc}.
+
+\paragraph{The cross tests at every memory.}
+We prove $\lambda_m(z)=1+O(1/d)$ uniformly. The probability that
+either arm visits $x$ at a tested time $i$ is at most $g_i(x)$.
+Only times within its own memory are tested. By splitting the polygon
+at time $j\le m/2$, or by its reversal, the probability of its location
+$x$ is at most $C g_j(x)g_{m-j}(x)/M_m$ by \eqref{both}.
+For $m\ge d$, the case
+$j=1$ therefore costs at most $\sum_{i\ge1}\|g_i\|_\infty=O(1/d)$
+since the polygon distribution sums to one. For $j\ge2$ write
+$b_i=\sup_{x\ne0}g_i(x)$. Summing over $x$ costs at most
+\begin{equation}\label{maxij}
+       C b_{\max(i,j)} b_{m-j}/M_m
+\end{equation}
+since the smaller-time factor has bounded total mass. Using
+$b_r\le C M_r$, for $i\le m/2$ replace $M_{m-j}$ by
+$M_{m-\max(i,j)}$ and apply \eqref{join} with $j_0=2$.
+For $m/2<i\le m$ the total is at most $C m^2 M_{m/2}^2/M_m$,
+also sufficient by \eqref{join} with $s=2$.
+
+For $m\le d$ use the stronger $b_i\le C M_{i+1}$ from \eqref{sup}.
+In \eqref{maxij}, now for all $j\ge1$, if $i\le m/2$ put
+$l=1+\max(i,j)$. The total cost is bounded by
+\[
+        C\frac{M_{m+2}}{M_m}
+             \sum_{2\le l\le(m+2)/2} l\,\frac{M_l M_{m+2-l}}{M_{m+2}} .
+\]
+For $i>m/2$ the same bound holds with $l^2$ in place of $l$, by
+using the midpoint as above. These are $O(1/d)$ by \eqref{join}
+and $M_{m+2}/M_m\le(m+1)/q$, the latter by pairing a distinguished
+step with a mate. This proves the claimed estimate on $\lambda_m$.
+
+Let $z\uparrow\beta_{m-1}$ in \eqref{inc}. The reciprocal on the
+second term of its left side tends to zero by submultiplicativity.
+The slope estimate \eqref{slope} now gives
+\[
+   1-\frac{\beta_{d,m-1}}{\beta_{d,m}}
+      =(1+O(1/d))\left(\frac{\beta_{d,m-1}}{\beta}\right)^m
+                     \beta^m p_m^\circ(d).
+\]
+Dropping the power and summing first gives
+$1-\beta_{d,m-1}/\beta\le C\sum_{j\ge m,\ j\ {\rm even}}M_j$.
+Uniformly in $m\ge4$ the product of this sum with $m$ is $O(d^{-2})$.
+Bound by $\sum_{j\ge4} j M_j$ and use pairing up to
+$\delta d$, then monotonicity to $A d$ and the Gaussian integral
+bound above that as in the proof of \eqref{join}.
+Thus $(\beta_{m-1}/\beta)^m=1+O(1/d^2)$ uniformly and \eqref{incmain}
+follows. No convergence assumption on the cross tests is required.
+
+\paragraph{Summing long memory increments.}
+When $m/d\to\infty$ with $d\to\infty$, sum \eqref{incmain} and
+use the uniform \eqref{mainm} over all larger even indices, recalling
+$H(+\infty)=e^{-1/2}$.
+For completeness the last equivalent in \eqref{tail} is
+$\E_m[v^2/(1-v^2)]\sim m/d$ when $m/d\to\infty$.
+By the tilt estimate $(m/d)(1-v^2)\to1$ in probability.
+For uniform integrability under that tilt, put
+$Y=(m/d)(1-X)$ for the product-tilted average $X$. For small $s>0$
+and $m/d$ large,
+\[
+ \Pr(Y\le s)
+   \le e^d\left(\frac{h(2a+m/(d s))}{h(2a)}\right)^d
+   \le (C\sqrt s)^d,\quad
+ h(u)=\int_{-\pi}^{\pi}e^{-u(1-\cos k)}\frac{\dd k}{2\pi}
+                \asymp(1+u)^{-1/2}.
+\]
+This is Markov's inequality applied to $\exp(-dY/s)$.
+The bounded reweighting by $L/\E L$ preserves the bound, up to a
+constant. This proves the last equivalent and Theorem~\ref{memoryprice}.

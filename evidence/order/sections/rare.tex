@@ -1,0 +1,18 @@
+\subsection{The most valuable offers}\label{sec:rare}
+
+Remove any label $i$ and run the same rule on the remaining labels with their original arrival times. Write $\tau$ for the time of the $k$th proposal, taking $\tau=1$ if the list never fills. The probability that label $i$ would encounter a full list in the original rule is exactly $\E(1-\tau)$, even conditional on its own value and tie breaker. Indeed the original and deleted runs agree up to the independent time of label $i$. The rule has no use for future labels or the number scheduled in a future block.
+
+Write $F=k-\sigma^{3/2}$ and call those qualifying at upper mass $F$ the guaranteed proposals. In the deleted run they have total mean $W\ge F-1$. Count these proposals in the final interval of length $u$ by $Y(u)$, using an open left endpoint. Pathwise,
+\[
+                     Y(1-\tau)\le(S-k)_+ .
+\]
+The $S$ here is the proposal count with $i$ omitted. We need a bound valid even at this random endpoint.
+
+\begin{lemma}[A uniform bound on the final interval]\label{lem:end}
+Take a sum of independent Bernoulli variables of mean $W$, each success independently placed at a uniform time. For $0<\epsilon<1$,
+\[
+ \E\sup_{0\le u\le1}\{(1-\epsilon)Wu-Y(u)\}\le\frac1{2\epsilon}.
+\]
+\end{lemma}
+\begin{proof}
+Conditional on the total, the locations are independent uniforms. The expected supremum with $m$ such points is convex in the integer $m$, keeping $W$ fixed. To check this, the supremum as a function of the selected subset of a fixed list is supermodular. For subsets $A,B$ use nearly optimal lengths $u_A\le u_B$, exchanging $A,B$ if necessary. Use $u_A$ for $A\cup B$ and $u_B$ for $A\cap B$. The linear terms still sum to the same amount. The count cost can only fall, since the points in $B\setminus A$ are now charged on the shorter interval. Pass to suprema and then average, taking subsets with a common part of size $m$ and one different point each. This gives convexity.

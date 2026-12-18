@@ -1,0 +1,6 @@
+b=6/5, eps=1/10: 24 graphs, largest graph 408 vertices, largest positive layered graph 11102 vertices, maximal number of source response pieces 172
+b=3/2, eps=1/4: 24 graphs, largest graph 247 vertices, largest positive layered graph 4830 vertices, maximal number of source response pieces 172
+b=2, eps=1/5: 24 graphs, largest graph 287 vertices, largest positive layered graph 4400 vertices, maximal number of source response pieces 172
+b=3, eps=1/2: 24 graphs, largest graph 390 vertices, largest positive layered graph 4083 vertices, maximal number of source response pieces 172
+b=11, eps=1: 24 graphs, largest graph 6277 vertices, largest positive layered graph 9539 vertices, maximal number of source response pieces 172
+All exact graph checks passed.

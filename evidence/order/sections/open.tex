@@ -1,0 +1,32 @@
+\section*{Introduction}
+
+
+A buyer can take up to $k$ offers. The values are independent, their distributions are known, and they arrive in uniformly random order. Decisions are immediate and final. Compare the expected sum with the expected sum of the $k$ best offers in hindsight. The laws can differ arbitrarily.
+
+One fixed threshold guarantees $c_k=1-e^{-k}k^k/k!$, and no fixed threshold guarantees more. \href{https://arxiv.org/pdf/2108.12893\#page=5}{Arnosti and Ma} proved this result. A \href{https://github.com/ordos-problems/ordos-problems.github.io/blob/main/build/problems_source.json\#L7928-L8029}{question attributed to Will Ma} asks whether one can beat it at \emph{any} fixed $k>1$.
+
+\begin{theorem}[One scheduled change]\label{thm:one}
+For every integer $k\ge2$, one common cutoff followed at a predetermined position by a weaker common cutoff guarantees
+\[
+                             c_k+\frac1{16000\,k},\qquad
+                   \hbox{and at least }3/4\ \hbox{for }k=2.
+\]
+The cutoffs can ignore label identities and all past outcomes except whether places remain. They allow a fixed tie probability at each cutoff.
+\end{theorem}
+
+The constant is conservative. We determine the best asymptotic gain from \emph{any} schedule fixed in advance and the additional gain when the buyer can respond to information. Write $a=1/\sqrt{2\pi}$ and take the worst case over all finite horizons and reward laws.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Information used & Best guaranteed fraction as $k$ grows\\
+\midrule
+One cutoff & $c_k=1-a/\sqrt k+O(k^{-3/2})$\\[2pt]
+One scheduled change & $c_k+(a/2)\sqrt{\log k}/k+O(1/k)$\\[2pt]
+Any preassigned schedule & $c_k+(a/2)\sqrt{\log k}/k+O(1/k)$\\[2pt]
+Feedback, with identities & $1-C/\sqrt k+O(k^{-3/4})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The constant $C$ lies between $.15632$ and $.15696$. It is the same for identical distributions, random order and an order chosen by the buyer. The first scheduled relaxation captures the entire leading improvement available from a calendar. A change based on what the buyer has seen is worth more by a factor of order $\sqrt{k/\log k}$.

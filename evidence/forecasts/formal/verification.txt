@@ -1,0 +1,89 @@
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Checking Market
+replaying Market
+Checking Monotone
+replaying Monotone
+Checking Bound
+replaying Bound
+Checking Foresight
+replaying Foresight
+Checking Right
+replaying Right
+Checking Offer
+'Future.Model.Record.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.mistake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.replan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.example_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Offer
+Checking Policy
+replaying Policy
+Checking FloorSlopes
+replaying FloorSlopes
+Checking PriceDual
+replaying PriceDual
+Checking PriceContact
+replaying PriceContact
+Checking FloorData
+replaying FloorData
+Checking FloorLower
+replaying FloorLower
+Checking FloorUpper
+replaying FloorUpper
+Checking FloorCases
+replaying FloorCases
+Checking FloorTheorem
+replaying FloorTheorem
+Checking FloorRoot
+replaying FloorRoot
+Checking IntenseData
+replaying IntenseData
+Checking IntenseGap
+replaying IntenseGap
+Checking IntenseUpper
+replaying IntenseUpper
+Checking Intense
+replaying Intense
+Checking ContactSupport
+replaying ContactSupport
+Checking ContactPeak
+replaying ContactPeak
+Checking Contact
+replaying Contact
+Checking PowersGrowth
+replaying PowersGrowth
+Checking Powers
+replaying Powers
+Checking Saving
+'Future.Model.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.saving_any_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.saving_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.same_gross_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.forecast_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.forecast_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.first_choice_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.stationary_mistake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.stationary_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.ForecastFloor.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.forecast_above_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Saving
+Checking Long
+replaying Long
+Checking FeeCompare
+'Future.Model.fee_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Menus.fee_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Menus.fee_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FeeCompare
+Checking Household
+'Future.Model.strong_initial_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.Record.long_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.household' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Future.Model.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Household
+replaying Household with --fresh
+Household and all dependencies passed fresh kernel replay.

@@ -1,0 +1,17 @@
+\subsection{Matching any feasible variance}\label{sec:match}
+
+The preceding argument proves $A_{k,n}\ge Cs-O(\sqrt s)$. We obtain the full range of Theorem~\ref{thm:br} by changing just one effective offer.
+
+Fix $0<\sigma^2\le k(1-k/n)$ and let $m$ be the smallest integer greater than $k$ with $k(1-k/m)\ge\sigma^2$. Write $s_m^2=k(1-k/m)$. Consecutive variances differ by at most one. With $m$ offers choose an i.i.d.\ law on $[0,1]$ giving regret at least $Cs_m-O(\sqrt{s_m})$. It can have strictly positive values. Replacing each value $x$ by $\epsilon+(1-\epsilon)x$ changes either value sum by at most $k\epsilon$, so use a sufficiently small $\epsilon$.
+
+Add $n-m$ independent constant zeros. In the last of the $m$ original laws keep a draw with probability $v$ and replace it by zero otherwise. For $0\le v\le1$ the first $m-1$ qualification probabilities at upper mass $k$ now equal $p=k/(m-1+v)$, the last equals $vp$ and the others vanish. Their variance sum moves continuously between $k(1-k/(m-1))$ and $s_m^2$. Thus it can equal the prescribed variance exactly.
+
+The prophet loses at most one unit. Even the free-order optimum cannot rise. Given a proposed permutation, simulate its dummy zeros, thin the designated i.i.d.\ offer privately, and follow the proposed rule on these values. The original buyer can ignore any payment for a simulated zero. Identical laws make the permutation immaterial to this simulation. Hence regret remains at least $C\sigma-O(\sqrt\sigma)$. Since $H\le k$, the matching ratio bound follows too.
+
+At fixed $n,k$, take $\sigma=s$ for the hard case and use the uniform upper bounds for all smaller variances. For the result over all horizons use $s\le\sqrt k$ and take $n$ arbitrarily large for the converse. This completes Theorem~\ref{thm:br} apart from the numerical interval.
+
+\lead{A necessary property of a hard market.} To approach the worst leading coefficient when $s\to\infty$, one must have $\sigma/s\to1$, or equivalently
+\[
+                    \sum_i(p_i-k/n)^2=o(s^2).
+\]
+Heterogeneity that materially lowers the variance at this one cutoff makes the leading guarantee strictly better. Equality of the probabilities alone need not make an instance hard.

@@ -1,0 +1,20 @@
+Finally every saving $s\ge z+\xi$ was originally dominated by $z$ by a uniform positive margin. Through $w_0$ use $M(1-a)\xi/R$. Beyond $w_0$ use the strict bound after~\eqref{eq:tstep} divided by $R$. Uniform approximation preserves that comparison. Thus this is an exact global solution. The two choices from $w_1$ and then its actual successor converge to the original unique ones by compactness. For each $\epsilon$ take the smoothing so close that errors in both purchases and balances are at most $\epsilon^3$. Any single maximizing policy can be used for both the choice and forecast.
+
+\lead{Reducing growth at high wealth.} The smooth example so far has asymptotically linear utility. Denote its utility and continuation by $u_0,W_0$ in this step only. Then $u_0'\ge M$, $u_0(w)\le Mw+C_1$, and $u_0\le W_0\le u_0+C_2$ for some finite $C_1,C_2$ by the uniform bound on all maximizing savings. Set
+\[
+ \eta=\frac{\epsilon}{4\log(1/\epsilon)},\qquad
+ C=1+\epsilon/4,\qquad B_0=a C e^\eta .
+\]
+For small $\epsilon$, $\log B_0\le-\epsilon/2$ and $B_0 2^\eta/(1-\eta)\le1-\epsilon/2$. Take a large threshold $B$ after fixing $\epsilon$ and its smoothing. Choose a smooth nondecreasing $\psi$ vanishing on the negative half-line and satisfying $s-1\le\psi(s)\le s$ for $s\ge0$. Integrate any smooth increasing transition from zero to one over $[0,1]$, extended constantly on both sides. Now put
+\[
+                 u'(w)=u_0'(w)\exp[-\eta\psi(\log(w/B))].
+\]
+Normalize $u(0)=0$. This keeps $u=u_0$ through $B$ and $u''<0$. At $w\ge B$,
+\[
+        u'(w)\ge M(B/w)^\eta,\qquad u(w)\ge MB^\eta w^{1-\eta}.
+\]
+For every $w$, $u(w)\le Mw+C_1$ and
+\[
+                  u(w)\le C_1+\frac{M e^\eta B^\eta}{1-\eta}w^{1-\eta}.
+\]
+The last inequality uses the finite integral of $u_0'-M$. We construct a continuation equal to $W_0$ through $B$ and bounded between $u$ and $Cu$ above $B$. Thus everywhere it satisfies $W\le Cu+C_2$.

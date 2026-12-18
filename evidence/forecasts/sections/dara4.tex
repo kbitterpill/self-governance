@@ -1,0 +1,20 @@
+\lead{The next decision is exactly at exhaustion.} At $z_*$ the derivative of $u(z_*-s/R)+(a_*/R)u(s)$ at $s=0$ vanishes. On $[0,h']$ this is the actual objective and strict concavity gives the unique optimum at zero. Larger savings are strictly worse by the ratio bound above, since $e^{-z_*}/a_*$ is arbitrarily close to $1+L>M$. This last comparison persists at nearby budgets. At $w>z_*$ sufficiently close the unique saving $t(w)$ is positive. From $v(w-t/R)=a_* v(t)$,
+\[
+            t'_+(z_*)=\frac{v'(z_*)}{v'(z_*)/R+a_*v'(0)}>0.
+\]
+
+\lead{How rapidly the observed balance changes.} Write $J_m(w)=u(m-w/R)+(a_*/R)W(w)$. At $m_*$ the comparison of normalized gains gives a loss of at least $C b^2$ near $w=z_*+b$ relative to $z_*$. Indeed the difference of the two normalized gains has zero derivative at zero and second derivative $u''(x_*)/v(x_*)-u''(x_\epsilon)/v(x_\epsilon)<0$. For $\Delta=m-m_*>0$ the gain from the displacement $b$ is therefore at most
+\[
+                           -C b^2+C'\Delta|b|.
+\]
+Every optimizer at nearby wealth converges to $z_*$ by compactness and uniqueness there.
+
+For a matching lower comparison, scale any optimum forecast path $(w_i,c_i)_{i\ge0}$ from $w_0=z_*$ by a factor $\theta$. Equation~\eqref{eq:operator} gives a lower bound for $W(\theta z_*)$, tight at $\theta=1$,
+\[
+         \sum_{i\ge0}\delta^i\big[(D/A)u(\theta c_i)
+                                      -(D/A-1)u(\theta w_i)\big].
+\]
+The remainder vanishes by boundedness. This lower bound is $C^2$ near one since $s|u'(s)|$ and $s^2|u''(s)|$ are bounded. Substituting it in $J_{m_*}$ yields zero derivative at the interior optimum. In $J_m$ the derivative there becomes $[v(x_*)-v(x_*+\Delta)]/R\ge c\Delta$ for some $c>0$. A small positive multiple of $\Delta$ as a trial displacement therefore gains at least $c'\Delta^2$. The upper comparison and ordered saving give $b=\Theta(\Delta)>0$ for every optimum, and hence $t=\Theta(\Delta)$. Theorem~\ref{thm:constant} supplies the uniform forecast bound under~\eqref{eq:delay}, and Theorem~\ref{thm:bare} below gives one without it since $z_*>x_*$. Ties in the first decision can occur at only countably many initial wealths.
+\end{proof}
+
+\lead{Robustness.} Restrict wealth to a closed subinterval strictly within the interval just proved. All choices have uniform positive slack in the test by compactness. In a neighborhood of the parameters the forecast operator still contracts, with modulus at most $\delta(1+2g\widehat\beta)$. Uniformly small changes of the bounded utility and small parameter changes preserve the strict inequalities at every optimum. Thus both short factors may be strictly positive. This does not require the exact zero-saving boundary to survive a perturbation.

@@ -1,0 +1,20 @@
+\subsection{A rule using only completed blocks}\label{sec:block}
+
+Take a control within $\sigma^{-1/2}$ of the infimum in~\eqref{eq:br-control}. Divide the time interval into $M=\lceil\sigma\rceil$ equal blocks. In block $b>1$ use $Z_b^*$ equal to the average control in block $b-1$ on a Brownian path constructed below. In the first block use the unconditional mean of the last block average. For an independent uniform block $I$,
+\[
+ Z_I^*\preceq_{\rm cx}G,\qquad
+ \E\left(B_1+M^{-1}\sum_b Z_b^*\right)_+
+                 \le C+\sigma^{-1/2}+2/\sqrt M .                 \tag{9}\label{eq:delay}
+\]
+Jensen gives the first inequality. Only the last block's integral is replaced in the sum, at expected cost at most $2/\sqrt M$ by Cauchy--Schwarz.
+
+In each block use the same qualifying upper mass for all offers. Let
+\[
+      r_b=k+\sigma Z_b^*,\qquad
+      q_b=\max(k-\sigma^{3/2},\,\min(n,r_b)).
+\]
+Take the first $k$ proposals. For analysis, keep producing proposals even after filling. The rule does not have to continue operating after the last acceptance.
+
+\lead{Generating the Brownian information.} At the end of each block take its number of offers qualifying at the \emph{reference} upper mass $k$. Subtract the sum of $p_i$ over the actual labels in the block. Conditional on the labels, this is a centered Bernoulli sum. Use its distribution to couple it by increasing quantiles to $\sqrt{v_b}G_b$, where $v_b=\sum_{i\in b}p_i(1-p_i)$ and $G_b$ is standard normal. Split atoms with independent uniforms. When $v_b=0$ use a fresh normal. Make the Brownian increment $G_b/\sqrt M$ and fill the block with an independent Brownian bridge conditional on the increment. No future label is used.
+
+Conditional on \emph{all} arrival times and the placement of labels, the synthesized path has exactly Brownian law, since disjoint blocks use independent values and fresh randomness. In particular the vector $(q_b)_b$ is independent of the placement of labels into blocks. Its components need not be independent of one another. Each component is determined before seeing the values in its own block.

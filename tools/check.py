@@ -40,7 +40,7 @@ def check_links():
 
 def run(path,*args, expected=None):
     f=ROOT/path
-    flags='-BS' if f.stem=='check_sample' else '-IBS'
+    flags='-BS' if f.stem in {'check_sample','check_switch','check_examples'} else '-IBS'
     result=subprocess.run([sys.executable,flags,f.name,*args],cwd=f.parent,text=True,capture_output=True)
     if result.returncode:
         raise SystemExit(result.stderr or result.stdout or f'{path} failed')
@@ -75,4 +75,23 @@ if __name__=='__main__':
         saved=(ROOT/'evidence/patience'/(case+'-verified.txt')).read_text()
         if actual!=saved:
             raise ValueError(f'Patience {case} check differs from the recorded result')
-    print('Release files and examples agree. Lean replay is separate. See EVIDENCE.md.')
+    for script,log in [('task_graph_check','original'),('independent','independent'),
+                      ('population','population'),('targets','targets')]:
+        actual=run('evidence/prize/code/'+script+'.py')
+        saved=(ROOT/'evidence/prize/code'/(log+'-run.txt')).read_text()
+        if actual!=saved:
+            raise ValueError(f'Reward calculation differs for {script}')
+    run('evidence/dilemma/check_thresholds.py',expected='minimum is 217')
+    run('evidence/dilemma/check_example.py',expected='payoff 141/50')
+    run('evidence/forecasts/code/check_examples.py',expected='Both opening records')
+    run('evidence/forecasts/code/forecast.py',expected='52/3')
+    run('evidence/prices/code/verify_competition.py',expected='linear derivative bound passed')
+    run('evidence/prices/code/price_table.py',expected='82.3657%')
+    for name in ('check_policies','check_switch','check_three_quarters'):
+        run('evidence/order/code/'+name+'.py')
+    for name in ('check_ears','check_signs','check_bridge'):
+        actual=run('evidence/walks/'+name+'.py')
+        if actual!=(ROOT/'evidence/walks'/(name+'.out')).read_text():
+            raise ValueError(f'Walk check differs for {name}')
+    print('File hashes, links and examples agree. See EVIDENCE.md for the formal proofs.')
+

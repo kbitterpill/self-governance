@@ -1,0 +1,21 @@
+\subsection{The upper bound for all preassigned rules}\label{sec:sched-upper}
+
+Let $L=\log k$, $b=k+\sqrt{kL}$. For fixed $k$ and $n>b$ take i.i.d.\ offers equal to zero outside a top probability $b/n$. All positive offers pay one. Within that probability the top $\rho/n$ pay an additional $b/\rho$, where $0<\rho<b$. In the successive limits $n\to\infty$ and $\rho\downarrow0$ the prophet earns
+\[
+                  B(b)+b,\qquad B(y)=\E\min(P_y,k).
+\]
+Indeed its two layers converge separately, with $B(\rho)/\rho\to1$.
+
+Fix the schedule's independent randomness and omit zero proposals, which can only help. Proposal indicators are independent, with probabilities $z_i\le b/n$. Let $\lambda=\sum z_i$, $U$ the expected number taken and $D$ the mean of the $n$ probabilities of having an available place just before each offer. Then
+\[
+           \lambda-U\le b(1-D),\qquad
+           \E[\mathrm{reward}]\le U+bD\le b+2U-\lambda .
+\]
+The first inequality sums expected proposals made after filling. Each live position contributes at most $b/n$ in expected bonus. This argument permits arbitrary tests, even ones that sometimes pass over the very best offer.
+
+Couple each indicator to a Poisson of mean $z_i$, using its positive indicator first and then raising the probability to $z_i$. The mean absolute difference is at most $z_i^2$. Thus $U\le B(\lambda)+b^2/n$, uniformly over the schedules. Consequently
+\[
+     S_k\le \frac{b+k-\inf_{0\le\lambda\le b}\E|P_\lambda-k|}
+                         {b+B(b)} .                              \tag{4}\label{eq:two-hard}
+\]
+We use the elementary normal comparison proved on page~\pageref{sec:normal}. A Poisson or Bernoulli sum can be coupled within a bounded mean absolute error of a normal of the same mean and variance. For $|\lambda-k|\le\sqrt k$, normal symmetry and convexity give $\E|P_\lambda-k|\ge2a\sqrt k-O(1)$. Outside this interval use $|\lambda-k|$. Also $k-B(b)=O(1)$, since the normal shortfall is at most $\sqrt b\,a\exp(-(b-k)^2/(2b))=O(1)$. Substituting in~\eqref{eq:two-hard} proves the upper bound in~\eqref{eq:sched}.

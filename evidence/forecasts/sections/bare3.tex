@@ -1,0 +1,26 @@
+\lead{Two lower comparisons.} Take any tempting next wealth $H$ at $m_1$.
+
+If $H\ge R\lambda/2$, offering it in $F_e(m_1)$ and offering $T$ in $F_l(z)$ gives
+\[
+ ag[P(m_1)-P(z)]\ge(a/R)(D-A)[W(H)-W(T)] .
+\]
+Since $j\le Y/R$, our supposed bound on $T$ gives $T\le R\lambda/64$. Thus $T+R\lambda/4\le H$. This last trial amount also lies below $Y$, since $R\lambda\le Y/2$. Hence $W(H)-W(T)\ge R\lambda V/4$. By~\eqref{eq:barelow} and $a>1/2$, the left side exceeds
+\[
+              \frac{R j\lambda}{16T}(1-a)V\ \ge\ 4L(1-a)V,
+\]
+contradicting~\eqref{eq:barehigh}.
+
+If $H\le R\lambda/2$, the same saving at $m_0$ would leave current purchase at least $m\ge z$. Thus $F_l(m_1)-F_l(m_0)\le(\lambda/2)C$. Meanwhile every optimizer in $F_e(m_0)$ saves at least $z$, by the comparison to the actual first decision at $m<m_0$ with weakly lower coefficient. The purchase is therefore at most $x+\lambda/2$. Holding this saving fixed up to $m_1$ gives
+\[
+ F_e(m_1)-F_e(m_0)\ge u(x+\lambda)-u(x+\lambda/2)\ge (\lambda/2)B,
+\]
+since $x+\lambda\le X$. Monotonicity of $P$ and~\eqref{eq:bareP} imply
+\[
+ ag[P(m_1)-P(z)]\ge ag\,\frac{\lambda}2(B-C)
+     \ge\frac{R\lambda}{2T}ag[P(z)-P(s)]
+     >\frac{Rj\lambda}{4T}(1-a)V .
+\]
+This also exceeds~\eqref{eq:barehigh}. Both possibilities fail.
+\end{proof}
+
+The argument needs no bounds on preference parameters. When the rise $y-x$ is small relative to $y$, the cutoff in this version is proportional to $(y-x)^2/y$. The next appendix shows why, in the larger class used here, the quadratic order cannot be replaced by a uniform linear one.

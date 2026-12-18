@@ -1,0 +1,99 @@
+\section{How much competition is necessary?}\label{sec:necessity}
+
+The linear correction cannot be replaced by a smaller order uniformly. We construct markets with a guaranteed fallback sale and a distribution of valuations whose revenue falls a little when prices are pooled. The loss is small for any one buyer. An inventory's worth of such losses matters.
+
+\begin{theorem}[The competition threshold]\label{thm:lower}
+For each fixed price count $L\ge1$ there are positive $a_L,b_L$ and $k_L$ such that for all $k\ge k_L$ and $\varepsilon>0$,
+\[
+ \sup_{\mathcal F_k(\varepsilon)}
+ \frac{\mathrm{LP}_\infty}{\mathrm{LP}_L}
+  \ \ge\ C_L+a_L\min\{k\varepsilon,1\}-b_L e^{-k/b_L}.
+                              \tag{9}\label{eq:lower}
+\]
+The examples have independent regular values of bounded support in each market. They also work if the coarse seller must sell immediately in an arbitrary exogenous order, with the personalized benchmark as in the main comparison.
+\end{theorem}
+
+We adapt the baseline and premium construction of \href{https://arxiv.org/pdf/2611.29933#page=21}{Jin and Li, Section 6}. There the premium buyers have constant expected payments over the relevant range. Here their revenue curves are triangular. This choice is consequential even though each buyer's peak expected payment tends to zero with $k\varepsilon$.
+
+\subsection{A family of finite regular markets}
+
+Write $\eta=\min(k\varepsilon,1)$. Add $k+1$ deterministic buyers of value one. For each other buyer take a cap $w>1$ and an expected payment $d\in[\eta/2,\eta]$ at the cap. Specify the acceptance probability at a positive price $p$ by
+\[
+        \Pr(V\ge p)=\frac{d}{p+d(1-p/w)}\quad(0<p\le w),
+              \qquad \Pr(V>w)=0.
+\]
+The revenue curve is $\min\{w x,d(1-x)/(1-d/w)\}$ for service probability $x$. It is concave, including at the top atom. The buyer's positive marginal revenue is $w$ with probability $d/w$, zero otherwise. Hence her removal loss is at most $d$. The baseline buyers have zero removal loss, and optimal revenue is at least $k$, so this is an $\varepsilon$-large market.
+
+Use coordinates
+\[
+             z=1-1/w,\qquad t=1-1/p\quad(p>1).
+\]
+At $0<t\le z$ the expected payment before rationing is $d/[1+d(z-t)]$. The expected payment net of a displaced sale at one is $dt/[1+d(z-t)]$. Both increase with $t$ up to $z$.
+
+Fix a normalization $K>0$. One unit of normalized revenue means $k/K$ dollars. Let $\nu$ place mass $Kd/k$ at each buyer's $z$, summing masses at repeated caps. The baseline alone earns $K$. Put $A=\int z\,d\nu$. Suppose the premium offers at their own caps have mean sales at most $(1-\rho)k$, that is
+\[
+               \int (1-z)\,d\nu\le(1-\rho)K ,
+\]
+for some fixed $\rho>0$. Serving those buyers first at their caps, then filling unsold stock at one, earns at least
+\[
+                     K+A-\nu([0,1]) e^{-c_\rho k}.
+                              \tag{10}\label{eq:benchmark}
+\]
+Conditional on any one acceptance the remaining count is a sum of independent indicators with mean at most $(1-\rho)k$. Its chance of reaching $k$ is at most $e^{-c_\rho k}$ by the exponential moment bound for Bernoulli sums. Multiply by each expected payment and sum. This avoids a bound involving the highest cap.
+
+There are two upper bounds on a coarse assignment. Let $T$ be its transformed prices strictly above one and write $g=g_T(z)$. We may use $d\ge\eta/2$ in the denominators. If any price is at most one, then $|T|\le L-1$ and the normalized revenue is at most
+\[
+             K+\int \frac{g}{1+(\eta/2)(z-g)}\,d\nu .
+                              \tag{11}\label{eq:base}
+\]
+Count at most $k$ baseline dollars, then all possible excess payments from higher offers. If all prices exceed one, then $|T|\le L$ and the revenue is at most
+\[
+              \int\frac{\one_{\{g>0\}}}{1+(\eta/2)(z-g)}\,d\nu .
+                              \tag{12}\label{eq:premium}
+\]
+Both bounds ignore any inventory loss that might further lower the receipts. They hold for every assignment and service priority.
+
+\lead{Finite realization.} It is convenient to design a target measure $\nu$ first, supported on $[z_0,1]$ for a fixed $z_0>0$, with total mass $m$ bounded above and away from zero. An atom at one is only a limiting device. Take $N=\lceil km/(K\eta)\rceil$ equal buyers of peak payment $d=km/(KN)$. This is in $[\eta/2,\eta]$ for large $k$. Divide the quantiles of $\nu/m$ into $N$ equal intervals and use the infimum of $z$ on each, capped above by $1-\eta/k$. The resulting $z'$ is no larger than $z$ and
+\[
+          \int (z-z')\,d\nu \le m(1/N+\eta/k)=O_L(\eta/k)
+\]
+by monotonicity of quantiles. Thus strict slack in inventory persists, reducing $\rho$ if necessary. The right sides of~\eqref{eq:base} and~\eqref{eq:premium} increase by at most $O_L(\eta/k)$ uniformly in the price list. Indeed compare the old and new integrands first at the lower $g_T(z')\le g_T(z)$, where varying $z$ costs at most $|z-z'|$, then use monotonicity in the eligible cutoff. The benchmark in~\eqref{eq:benchmark} loses at most $O_L(\eta/k)$ in addition to the exponential term.
+
+\subsection{One price}
+
+Set $K=1$ and put unit mass at $z=1$ and mass $\eta/16$ at $z=1/2$. The benchmark before the small realization and inventory errors is $2+\eta/32$. A single low price gives at most one. A high price with $t>1/2$ can collect at most one, and one with $0<t\le1/2$ earns at most
+\[
+                   (1+\eta/4)^{-1}+\eta/16\le1 .
+\]
+The inventory slack is bounded below. This proves~\eqref{eq:lower} for $L=1$ by taking $k$ sufficiently large.
+
+\subsection{Two or more prices}
+
+Write $q=L-1$, $R=1/H(q)$. Use the extremal probability law $\nu_*$ in Section~\ref{sec:constant}, with $A_*=\int z\,d\nu_*$ and $S=\max_{|T|\le q}\int g_T\,d\nu_*$. Thus $A_*-S=R$, $\nu_*$ has a mass $R$ at one and positive density on $(R,1)$. Take $K=1-S$. This gives $K+A_*=1+R=C_L$, with inventory slack $R$ in normalized units.
+
+For any $L$ prices all above one,~\eqref{eq:premium} under $\nu_*$ is bounded by
+\[
+       1-\frac{\eta}{4}\min_{|T|\le L}\int(z-g_T(z))\,d\nu_*
+             =1-\eta e_L,\qquad e_L>0 .
+\]
+Use $1/(1+y)\le1-y/2$ on $[0,1]$. The minimum is positive since the minimum is attained by compactness and lower semicontinuity and a finite list cannot represent the continuous part of the distribution exactly.
+
+Suppose first $q\ge2$. The second term in~\eqref{eq:base} is at most
+\[
+             \int g\,d\nu_*-\frac{\eta}{4}\int g(z-g)\,d\nu_* .
+\]
+On the compact set of sorted $q$-lists padded with zeroes, the first integral is upper semicontinuous and the second lower semicontinuous. At a tie with $z$ the second integrand is zero, and away from ties it is continuous. No maximizing list for the first integral has second integral zero. Indeed $S>R$ since a cutoff strictly between $R$ and one can be added to the endpoint. A price list using only zero and one gives at most $R$. Any list with an effective intermediate cutoff below one and above zero gives strictly positive second integral if an interval of the density uses it. If no such interval uses an intermediate cutoff, even the top atom alone contributes at most $R$. Thus the minimum of
+\[
+            S-\int g\,d\nu_*+\tfrac14\int g(z-g)\,d\nu_*
+\]
+is strictly positive. Since $\eta\le1$,~\eqref{eq:base} is at most $1-c_L'\eta$ for some $c_L'>0$. Together the two bounds prove~\eqref{eq:lower} for $L\ge3$.
+
+\lead{The exceptional list for two prices.} When $q=1$, taking just the top atom in addition to baseline is optimal under $\nu_*$. No price pooling occurs there. Fix $\delta=1/4$. Move mass $h=\xi\eta$ from one to $1-\delta$, keeping $K$ fixed. Choose the constant $\xi>0$ below $R/2$. The target benchmark falls by $\delta h$, and the positive inventory slack remains. The bound for two high prices increases by at most $h$, hence is at most $1-h$ if $2\xi\le e_2$.
+
+For one high price plus baseline, let $t$ be the high cutoff, allowing zero. Here $S=R=1/e$. If $t>1-\delta$, the gross cutoff score falls by $th$, hence~\eqref{eq:base} is at most $1-(1-\delta)h$. If $t<R/2$ that bound is immediate for small $\xi$. Otherwise $R/2\le t\le1-\delta$, and the remaining top mass alone loses at least
+\[
+             \frac{\eta}{4}\,\frac R2\,\frac R2\,\delta
+\]
+relative to its cutoff score, which did not increase under the move. Choose $\xi$ small enough that this exceeds $(1-\delta)h$. Thus all assignments earn at most $1-(1-\delta)h$ before the finite realization error. The benchmark is at least $1+R-\delta h$ before the errors. Since $(1+R)(1-\delta)>\delta$, the ratio increases by a positive multiple of $\eta$.
+
+In every case the errors $O_L(\eta/k)$ can be absorbed by decreasing the positive coefficient for large $k$. The exponential error in~\eqref{eq:benchmark} gives the last term in~\eqref{eq:lower}. This completes the proof.

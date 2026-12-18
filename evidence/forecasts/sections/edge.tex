@@ -1,0 +1,21 @@
+\section{What if zero consumption has utility minus infinity?}\label{sec:minus}
+Log utility and some power utilities are not finite at zero. To admit such rivals for a \emph{positive} record, let $u$ be finite, increasing and strictly concave on $(0,\infty)$, with $u(0+)=u(0)=-\infty$. Set $W(0)=-\infty$. Require finite values and attained maxima only at positive wealth. A zero coefficient omits its future term, so $F_0=u$. With a positive coefficient both purchases and balances are positive.
+
+The comparisons of Lemma~\ref{lem:lattice} apply at positive wealth, using the direct comparison $F_j-u$ when the smaller coefficient is zero. In particular $W(0+)=-\infty$. If $l=0$, the estimate for $P$ in Lemma~\ref{lem:loss} uses $P=F_e-u$, whence
+\[
+ P(z)-P(s)\le u(Y)-u(X)-u(z)+u(s)\le u(s)-u(X)
+\]
+for $X>0$. The tempting balance at the larger budget is zero, so no comparison to $W(0)$ is necessary. The arguments of Theorems~\ref{thm:gap} and~\ref{thm:bare} and Lemma~\ref{lem:intensity} otherwise use only positive arguments or limits from the right. For presence of a proper exponential value use the stream interpretation. The forecast comparisons remain valid. The account-closing and price results assume finite $u(0)$. With $u(0)=-\infty$, forcing zero consumption forever after the second purchase would have value $-\infty$.
+
+Under the premise of Theorem~\ref{thm:global} we have $b>0$. For an optimal tempting saving $h$,
+\[
+ W(w)\ge F_l(w)+(1+g)(A-b)W(h)/R,\qquad
+ F_l(w)\le u(w)+(b/R)W(h).
+\]
+Eliminate $W(h)$ and offer current consumption one in $F_l(w)$ to obtain
+\[
+ W(w)\ge (D/b)u(1)+\delta W(R(w-1))-[(D-b)/b]u(w) \qquad(w>1).
+\]
+Take $w_j=R/(R-1)+R^j$. Then $R(w_j-1)=w_{j+1}$ and $w_j\le R^{j+k}$ for a fixed integer $k$. Condition~\eqref{eq:delay} gives the same upper growth bound. The price proof uses positive budgets. The low side wins at sufficiently high prices by comparison to any fixed wealth strictly between zero and $z$, and the upper side wins at low prices as before. Theorem~\ref{thm:constant} follows.
+
+For necessity of~\eqref{eq:delay} when all feasible utilities avoid positive infinity, keep half the unit budget for constant consumption $(1-1/R)/2$ and add allocations of shares $2^{-i-1}$ at dates with $\delta^{j_i}u(R^{j_i})\ge2^{i+1}$. Concavity gives a divergent positive part and the constant consumption bounds the negative part.

@@ -1,0 +1,21 @@
+\section{A purchase and the future account}\label{sec:model}
+A consumer spends $c\ge0$ out of cash $w\ge0$ and buys next period's cash $s\ge0$ at price $q=1/R$, where $R>1$ is the gross return. There is no other income or asset. The continuous, strictly increasing, strictly concave utility $u$ on $[0,\infty)$ is common across dates. Normalize $u(0)=0$. For the stationary problem write
+\begin{align}
+ F_j(w)&=\max_{0\le s\le w/q}\{u(w-qs)+j W(s)\},\label{eq:value}\\
+ W(w)&=F_e(w)+g\{F_e(w)-F_l(w)\},\qquad \delta=e+g(e-l).\label{eq:W}
+\end{align}
+The consumer \emph{chooses} a maximizer in $F_d$ but \emph{expects} one in $F_e$. The second maximum $F_l$ in~\eqref{eq:W} is what temptation alone would favor. The parameters satisfy
+\[
+           0<d\le e,\quad 0\le l\le e,\quad g\ge0,\quad \delta<1.       \tag{3}\label{eq:params}
+\]
+Here a forecast means the choice predicted by the model. Whenever there is a tie we test every indicated optimizer. We require finite values, attained maxima and the same continuation at a given wealth. Equation~\eqref{eq:W} gives $W(0)=0$. We specify boundedness when needed.
+
+\lead{Connection to the original primitives.} In \href{https://sites.duke.edu/toddsarver/files/2021/07/Ahn-Iijima-Sarver-naive-self-control.pdf\#page=14}{Definition 6} and \href{https://sites.duke.edu/toddsarver/files/2021/07/Ahn-Iijima-Sarver-naive-self-control.pdf\#page=23}{equation (4)} of Ahn, Iijima and Sarver, actual and anticipated temptation intensities are $\gamma,\widehat\gamma$, with short factors $\beta,\widehat\beta\in[0,1]$. Divide the acting objective by $1+\gamma$ and put
+\[
+ d=\delta\frac{1+\gamma\beta}{1+\gamma},\quad
+ e=\delta\frac{1+\widehat\gamma\widehat\beta}{1+\widehat\gamma},
+ \quad l=\delta\widehat\beta,\qquad g=\widehat\gamma.
+\]
+Conversely, take $\beta=0,\ \gamma=\delta/d-1,\ \widehat\beta=l/\delta$ and $\widehat\gamma=g$. This gives precisely~\eqref{eq:params}. Correctly anticipating the effective discount means $e=d$. When $e=\delta$ the forecast is exponential. We call $d<e<\delta$ partial naivete.
+
+The first transfer may have a different, known price $p=1/r$ with $1<r\le R$, so $0<q\le p<1$. At initial cash $m$ the household maximizes $u(m-ps)+d W(s)$. Only the initial budget changes. All later prices equal $q$. If $p=q$ the original stationary environment applies from the start.

@@ -1,0 +1,23 @@
+Integrating separately in the two intervals gives
+\[
+  1-D \le \frac{\lambda-U}{b}+
+       \left(\frac1{b_0}-\frac1b\right)E(1-h)+\frac1{b_0}.        \tag{6}\label{eq:time}
+\]
+At the switch, mean demand is $\lambda-hb=k-\sqrt{kL}+O(L)$ and the variance is at most $k$. The expected excess $E(1-h)$ is $O(\sqrt{k/L})$ by the second moment around the mean. Since $b-b_0=O(\sqrt{kL})$, both error terms in~\eqref{eq:time} are $O(1/k)$. Thus
+\begin{align*}
+ D&\ge 1-\frac{a\sqrt k+(a/2)\sqrt L}{k+z\sqrt k}-O(1/k)\\
+  &\ge c_k+\frac a2\frac{\sqrt L}{k}-O(1/k),
+\end{align*}
+using $z=\sqrt L+o(1)$. Equation~\eqref{eq:U} gives the same lower bound for $U/k$.
+
+\lead{Why offers between the two cutoffs cannot spoil the bound.} Fix a sufficiently large absolute $A$ and write $u=c_k+(a/2)\sqrt L/k-A/k$. Thus $U\ge ku$ and $D\ge u$. A layer of upper mass between $b_0$ and $b$ gets at least
+\[
+                   U-h(b-b_0)
+\]
+in expected online count, since only proposals in the last time interval can fall outside it. If $U\ge ku+h(b-b_0)$, this suffices. Otherwise
+\[
+                 k-U\ge a\sqrt k-O(L).
+\]
+Let $v$ be the variance of $N$. Since its mean is at least $k$, normal approximation gives $k-U\le a\sqrt v+O(1)$. Hence $\sqrt v\ge\sqrt k-O(L)$. A law with less variance would have filled more places and the first case would have applied.
+
+The prophet's count on every such layer is bounded by its count on the whole late set. The qualifying probabilities at $b$ dominate the proposal probabilities and sum to $b$. Changing to this set changes the variance by at most $b-\lambda$ since $p(1-p)$ is 1-Lipschitz. Thus if $v_b=\mathrm{Var}\,Y(b)$, then $\sqrt{v_b}\ge\sqrt k-O(L)$. Here $Y(b)$ is the total qualifying count defined in Section~\ref{sec:setup}.

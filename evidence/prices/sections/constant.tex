@@ -1,0 +1,113 @@
+\section{The cost of a short list}\label{sec:constant}
+
+In the auxiliary problem of \href{https://arxiv.org/pdf/2611.29933#page=25}{Jin and Li, Proposition A.1}, let $\theta:(0,1]\to[0,1]$ be nonincreasing and left-continuous. It measures the inventory saved on each dollar of spending, relative to a common reference cost. Put
+\[
+ A=\int_0^1\theta(y)\,dy,\qquad
+ S_q=\max_{0=y_0\le y_1\le\cdots\le y_q\le1}
+             \sum_{j=1}^q(y_j-y_{j-1})\theta(y_j).
+\]
+The convention is $S_0=0$. Empty intervals contribute zero. They show that the sharp auxiliary ratio with $L$ prices is $C_L=1+\sup_\theta(A-S_{L-1})$. We evaluate that supremum.
+
+Write $\theta(y)=\Pr(B\ge y)$ for $y>0$, using a variable $B$ in $[0,1]$. For a list $T$ write $g_T(b)=\max(\{0\}\cup\{t\in T:t\le b\})$. Then $A=EB$ and $S_q=\max_{|T|\le q}E g_T(B)$. The rectangle of width $y_j-y_{j-1}$ is earned precisely when $B$ reaches $y_j$. This is also the one-sided problem of measuring a change of judgment from a common zero with only $q$ thresholds.
+
+\begin{theorem}[Exact staircase error]\label{thm:error}
+Let $H(z)=0$ for $z<0$ and
+\[
+                 H(z)=1+\int_{z-1}^z H(v)\,dv\quad(z\ge0).
+                         \tag{1}\label{eq:H}
+\]
+For every integer $q\ge0$,
+\[
+                   \sup_\theta(A-S_q)=1/H(q)=:R .
+                        \tag{2}\label{eq:loss}
+\]
+For $q\ge1$, let $f(z)=H(z)/H(q)$ for $z\le q$. The unique maximizing profile is
+\[
+       \theta_*(y)=1\quad(0<y\le R),\qquad
+       \theta_*(f(z))=f(q-z)\quad(0\le z\le q).
+                        \tag{3}\label{eq:profile}
+\]
+Every maximizing list against this profile consists, up to order, of $f(u),f(u+1),\ldots,f(u+q-1)$ for some $0\le u\le1$. Every such list works.
+\end{theorem}
+
+The recursion is a renewal equation. For independent uniform $[0,1]$ increments it counts the expected number of arrivals by $z$, including the start. Conditioning on the first increment proves~\eqref{eq:H}. Finiteness and uniqueness follow by iteration since the probability that $j$ increments sum to at most $z$ is at most $z^j/j!$. For explicit evaluation use
+\[
+      H(z)=\sum_{j=0}^{\lfloor z\rfloor}
+                  \frac{(-1)^j(z-j)^j}{j!}\,e^{z-j}.
+\]
+Differentiate between integers, using $H'(z)=H(z)-H(z-1)$ and continuity at positive integers. In particular $H=e^z$ through one and is strictly increasing. If $N$ is the first index exceeding $z$, the expected number of arrivals is $E N$. The expected sum at this index is $E N/2$ by independence of each step from the event that it is taken, and lies between $z$ and $z+1$. This gives $H(z)=2z+O(1)$ without an asymptotic theorem.
+
+\subsection{Proof by running the same function in opposite directions}
+
+The case $q=0$ is immediate. For $q\ge1$, choose a single $U$ uniformly on $(0,1)$ and the list with entries $f(U+j)$ for $0\le j<q$. If $b=f(z)$, its last applicable rank is uniform on $(z-1,z)$, counting negative ranks as zero payment. Consequently
+\[
+         E_U g_T(b)=\int_{z-1}^z f(v)\,dv=f(z)-R .
+\]
+For $b<R$ the loss is $b<R$. This proves the upper bound.
+
+For equality draw $Z$ with $\Pr(Z\ge z)=f(q-z)$ on $[0,q]$, including mass $R$ at $q$. Put $B=f(Z)$ and $P=f(Z-1)$. Every single cutoff $f(s)$ earns the same expected amount \emph{above} $P$ on the cases reaching it,
+\[
+ K(s)=E[(f(s)-P)_+\one_{\{Z\ge s\}}]=R[1-f(q-1)] .
+\]
+Indeed let $\Delta f(s)=f(s)-f(s-1)$. Differentiating at almost every $0<s<q$ gives
+\[
+     K'(s)=f'(s)\Delta f(q-s)-\Delta f(s)f'(q-s)=0.
+\]
+The first term counts the rank mass with positive payment and the second the rank mass lost at the cutoff. Movement of the other boundary adds zero since the payment vanishes there. The continuous part of $Z$ has bounded density, and the atom at $q$ contributes a Lipschitz function of $s$. Thus $K$ is absolutely continuous and $K(q)$ determines it. Smaller cutoffs $t<R$ earn only $t[1-f(q-1)]$ above $P$.
+
+For every list
+\[
+       g_T(B)\le P+\sum_{t\in T}(t-P)_+\one_{\{t\le B\}}.
+\]
+Hence $S_q\le E P+qK(q)$. The shifted lists above attain equality. With rank gaps one, no two positive terms can overlap, and the last applicable cutoff is always at least $P$. Taking expectations over the uniform shift proves the lower bound in~\eqref{eq:loss}.
+
+Equality uses exactly $q$ cutoffs, all with ranks in $[0,q]$. A gap below one allows two positive terms on an interval of ranks, or at the final atom if the upper cutoff is one. A gap above one leaves positive mass with $g_T(B)<P$. The same deficit arises if the first rank exceeds one or the last is below $q-1$. The density of $Z$ is positive on the interior, so these conditions force precisely the stated lists.
+
+\subsection{Uniqueness and stability}
+
+There is a quantitative converse. For each $q\ge1$ there exists a finite $B_q$ such that every profile satisfies
+\[
+    \int_0^1|\theta(y)-\theta_*(y)|\,dy
+         \le B_q\sqrt{R-(A-S_q)}.
+                       \tag{4}\label{eq:stability}
+\]
+In particular the extremal profile is unique by left continuity.
+
+\begin{proof}
+Put $\delta=R-(A-S_q)$. For a shift $u\in(0,1)$ let $e(u)$ be $S_q$ minus the shifted list's score. Extend $e$ periodically, ignoring values at integers. The upper-bound calculation gives
+\[
+     \int_0^1 e(u)\,du + E(R-B)_+=\delta .
+\]
+Set $\psi(s)=\theta(f(s))$ on $[0,q]$ and zero to its right. Our goal is the backward renewal equation for $\psi$. Constants in this proof may depend on $q$.
+
+Take $0<h<1/2$ small, and $0<s<q-h$ away from the finitely many joins. In the shifted list containing rank $s$, increase just this rank to $s+h$. In the list containing $s+h$, decrease it to $s$. The two possible improvements are at most $e(s)$ and $e(s+h)$, respectively. With $d_h=f(s+h)-f(s)$ and $m_h=\psi(s)-\psi(s+h)$ this says
+\[
+\begin{aligned}
+ \big[f(s)-f(s-1)\big] m_h
+ &\ge d_h[\psi(s+h)-\psi(s+1)]-e(s),\\
+ \big[f(s)-f(s+h-1)\big] m_h
+ &\le d_h[\psi(s+h)-\psi(s+h+1)]+e(s+h).
+\end{aligned}
+\]
+The convention to the left for $f$, and to the right for $\psi$, accounts for the first and last entries. Both left coefficients have positive lower bounds independent of $h$ when $h$ is small. This follows from the positive minimum of the one-sided limits of $\Delta f$ and Lipschitz continuity of $f$ on $[0,q]$, using $f(1-h)-f(0)>0$ near the jump of its extension.
+
+Consequently
+\[
+ \int_0^{q-h}\left|\frac{m_h}h-[\psi(s)-\psi(s+1)]\right|\,ds
+                       \le C_q'(h+\delta/h).
+\]
+For details, outside $1-h\le s\le1$, $d_h/h=\Delta f(s)+O(h)$ and the second coefficient is $\Delta f(s)+O(h)$, by the differential equation and piecewise Lipschitz derivative. Each translation of the monotone function $\psi$ by $h$ costs at most $h$ in integral norm. On the exceptional interval use $0\le m_h/h\le C_q'(1+e(s+h)/h)$. Integrate the slacks using periodicity.
+
+Write $\bar\psi(s)=h^{-1}\int_s^{s+h}\psi(v)\,dv$ for $0\le s\le q-h$ and $Q=\bar\psi(q-h)$. Extend by $Q$ through $q$ and by zero beyond. This changes $\psi$ by at most $2h$ in integral norm on the positive axis. Since $\bar\psi'=-m_h/h$, integration and the preceding estimate give uniformly on $[0,q]$
+\[
+         \bar\psi(s)= Q+\int_s^{s+1}\bar\psi(v)\,dv
+                                   +O_q(h+\delta/h).
+\]
+Here replacing $q-h$ by $q$ in a bounded integral costs at most $2h$. The same equation without error holds for $QH(q-s)$, with value zero beyond $q$. The absolute difference is at most the uniform error plus its own integral from $s$ to $q$. Backward Gronwall gives $\bar\psi(s)=QH(q-s)+O_q(h+\delta/h)$.
+
+Finally $\bar\psi(0)=1+O_q(h+\delta/h)$. Indeed $\theta(R-h)\ge1-\delta/h$ for $h<R$ from the shortfall below $R$. For $0<s<h$, lower the first entry $f(s)$ to $R-h$. The loss from the old bids reaching the higher entry is at most $f(s)-(R-h)=O_q(h)$, while the newly reached bids contribute $(R-h)(\theta(R-h)-\psi(s))$. The improvement is at most $e(s)$. Averaging and taking $h<R/2$ proves the assertion. It follows that $Q=R+O_q(h+\delta/h)$. Translate back using bounded $f'$ and $\int_0^R(1-\theta)\le\delta$. Choose $h=\sqrt\delta$ when small, take $h\downarrow0$ for zero deficit, and enlarge the constant for larger deficits.
+\end{proof}
+
+\lead{The square root is necessary.} Replace the renewal equation by $H_\lambda=1+\lambda\int_{z-1}^z H_\lambda$, keeping zero values on negative arguments, and put $R_\lambda=1/H_\lambda(q)$. Repeating the shifted-list proof with $f_\lambda=R_\lambda H_\lambda$ gives $\sup(A-\lambda S_q)=R_\lambda$ for $\lambda>0$ with the corresponding reverse profile $\theta_\lambda$. The derivative identity now has a common multiplier $\lambda$ in the two terms that cancel. Equivalently the series for $H_\lambda$ weights the $j$th arrival by $\lambda^j$.
+
+The value is analytic near $\lambda=1$ and $R_1'<0$ by that positive series. The supporting line given by $\theta_\lambda$ has slope $-S_q(\theta_\lambda)=R_\lambda'$. Taylor's theorem therefore gives $R-(A-S_q)(\theta_\lambda)=O_q((\lambda-1)^2)$. On a fixed short interval ending at one, $\partial_\lambda\theta_\lambda(t)$ is continuous in $(\lambda,t)$ up to the endpoint from the left and equals $R_1'$ at $(1,1)$. Indeed invert $f_\lambda$ on its last rank interval using its strictly positive left derivative, and use the exponential formula on its first interval. Hence the integral distance from $\theta_*$ is at least a positive multiple of $|\lambda-1|$ near one. No larger exponent in~\eqref{eq:stability} can hold.

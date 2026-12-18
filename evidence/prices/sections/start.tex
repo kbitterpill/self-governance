@@ -1,0 +1,54 @@
+\section*{Introduction}
+
+
+A seller with limited inventory can charge $L$ distinct prices. Before seeing anyone's private value, the seller can still decide which buyer gets which offer. How much revenue can the restriction cost?
+
+\href{https://arxiv.org/abs/2611.29933}{Jin and Li} give a sharp guarantee of $50\%$ of optimal auction revenue with one price and $e/(e+1)$ with two, in their large-market limit. Their paper gives bounds for three or more. For each fixed $L$ we obtain the following sharp share.
+\[
+       \boxed{\qquad \frac{H(L-1)}{1+H(L-1)},\qquad
+         H(z)=1+\int_{\max(0,z-1)}^z H(v)\,dv .\qquad}
+\]
+$H(z)$ counts the expected number of visits up to distance $z$, including the start, when each step is independently uniform on $[0,1]$. The third price raises the guarantee from $73.11\%$ to $82.37\%$. In economic terms, pricing each budget dollar separately would use the least inventory. A short price list must group some of those dollars together. The question is how much extra inventory this pooling can require.
+
+\begin{center}\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Prices $L$ & Sharp share & Worst ratio $C_L$ & Inventory coefficient $M_L$\\
+\midrule
+1&50.0000\%&2.000000&.500000\\
+2&73.1059\%&1.367879&.365762\\
+3&82.3657\%&1.214097&.440272\\
+4&86.9563\%&1.150002&.547483\\
+5&89.6551\%&1.115385&.667551\\
+10&94.9153\%&1.053571&1.286287\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{slate}\textsf{\textbf{Table 1.}} $C_L$ divides the benchmark revenue by the best attainable with $L$ prices. With $k$ units, after taking the individual removal losses to zero, the ratio is $C_L+M_L/k+o_L(1/k)$. The table applies to either revenue benchmark defined below.}
+
+\lead{Two separate costs.} When no buyer's removal costs more than fraction $\varepsilon$ of optimal revenue, the excess over the limiting worst ratio has sharp order
+\[
+                             k^{-1}+k\varepsilon
+\]
+for fixed $L$, large $k$ and small $k\varepsilon$. Thus $k\varepsilon\to0$ is necessary and sufficient for the worst ratio to converge to $C_L$. The limiting share is also achievable with immediate allocation in any arrival order. Charging every block for the risk of exhausting the entire stock overstates the inventory cost by a factor of order $\sqrt k$.
+
+\section*{Setting and results}
+
+We use the regular private-value model in \href{https://arxiv.org/pdf/2611.29933#page=6}{Jin and Li, \emph{Coarse Price Discrimination}, November preprint, Section 2}. There are $k$ identical units and independent buyers, each interested in at most one. Every distribution is known, has nonnegative values, finite mean and a concave revenue curve. Values need not have identical distributions. A buyer may receive one price or no offer. Ties accept. A list can use at most $L$ distinct positive prices and the assignment is fixed before the values are drawn. The usual allocation serves acceptances in decreasing order of price.
+
+Write $\mathrm{LP}_L$ for its optimal expected revenue, $\mathrm{LP}_\infty$ for the same benchmark with no cap, and $R^*$ for the unrestricted optimal auction revenue under the incentive and participation requirements in that model. In $\mathcal F_k(\varepsilon)$, $R^*>0$ and deleting any single buyer lowers $R^*$ by at most $\varepsilon R^*$. Let $\mathcal B$ denote either $\mathrm{LP}_\infty$ or $R^*$ and set
+\[
+       W^\mathcal{B}_{k,L}(\varepsilon)
+          =\sup_{F\in\mathcal F_k(\varepsilon)}
+                    \frac{\mathcal B(F)}{\mathrm{LP}_L(F)},\qquad
+       W^\mathcal{B}_{k,L}(0+)
+          =\lim_{\varepsilon\downarrow0}W^\mathcal{B}_{k,L}(\varepsilon).
+\]
+
+\begin{itemize}
+\item \lead{The exact constant.} Jin and Li reduce the iterated limit to a staircase approximation in their Proposition A.1. Sections~\ref{sec:constant} and~\ref{sec:market} solve that approximation. They also identify the unique hardest profile and every optimal partition on it. The square-root stability bound cannot be improved in order.
+\item \lead{Finite competition.} Section~\ref{sec:upper} bounds the part of a buyer's revenue that can be lost under a change of price. It gives a linear finite bound and a result for immediate sales. Section~\ref{sec:necessity} shows why the dependence on $k\varepsilon$ is necessary. The examples use regular triangular distributions with a competitive fallback.
+\item \lead{Stock risk.} Section~\ref{sec:inventory} proves the sharp order in Table 1. Section~\ref{sec:sharpinventory} gives $M_L$ for $L\ge2$, including two distinct terms from the last two prices.
+\end{itemize}
+
+Jin and Li explicitly pose the exact constant, competition, ordering and fixed-stock questions in \href{https://arxiv.org/pdf/2611.29933#page=23}{Section 7}. We rely on their framework and give separate proofs of the finite improvements. The one-cutoff minimax problem is classical. See \href{https://cowles.yale.edu/sites/default/files/2022-08/d1625.pdf#page=8}{Bergemann and Schlag, Proposition 1}. Section~\ref{sec:checks} states which claims have independent formal verification. All results concern expected revenue. The welfare and distributional consequences of a price rule are separate questions.

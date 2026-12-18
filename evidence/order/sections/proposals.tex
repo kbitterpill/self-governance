@@ -1,0 +1,21 @@
+\subsection{How many offers the rule proposes}\label{sec:S}
+
+Write $S$ for the proposal count and $S^0$ for the reference count. We prove
+\[
+               \E(S-k)_+\le C\sigma+O(\sqrt\sigma).             \tag{10}\label{eq:S}
+\]
+The same bound holds when any one specified label is absent. In that calculation all cutoffs, ranks, block lengths and parameters are held fixed, and the rule still generates its Brownian information using just the completed blocks. The comparison will matter for an unusually valuable offer from that label.
+
+\lead{First compare the reference fluctuations.} With either list, $\E S^0=k+O(1)$. Conditional on placement, block coupling errors are independent and centered. Increasing quantile coupling minimizes quadratic transport cost on the line, so Lemma~\ref{lem:normal} gives total squared error at most $9M$ relative to $\sum_b\sqrt{v_b}G_b$. Each $v_b$ has mean within $1/M$ of $\sigma^2/M$ and variance at most $\sigma^2/M$, by independent placement of labels. Hence
+\[
+ \sum_b\E\left(\sqrt{v_b}-\sigma/\sqrt M\right)^2=O(M).
+\]
+Use $|\sqrt x-\sqrt y|\le |x-y|/\sqrt y$ for $y>0$. By the conditional normal law we obtain $\|S^0-k-\sigma B_1\|_2=O(\sqrt M)$.
+
+\lead{Then compare the changes due to the cutoffs.} Write $\Delta_i(q)=x_i(q)-p_i$ and let $b(i)$ denote the block of label $i$. The difference
+\[
+              S-S^0-\sum_i\Delta_i(q_{b(i)})
+\]
+is a sum of martingale differences conditional on the times, with total expected squared error bounded by $\E\sum_i|\Delta_i(q_{b(i)})|\le\sigma$. Indeed the tests are nested, the label placement is independent of the cutoff vector, and the full sum of absolute probability changes at a common $q$ is $|q-k|$. Average over blocks and use~\eqref{eq:delay}.
+
+Conditional on the cutoff vector alone, the summands $\Delta_i(q_{b(i)})$ are independent across labels because the placements are. Their conditional mean sum is $M^{-1}\sum_b(q_b-k)$ up to at most one missing term. Their expected conditional variance sum is at most $\sigma$ by the same calculation.

@@ -1,0 +1,21 @@
+Choose $h>0$ and $M>1$ with $A M<e^{-h}$. By the intermediate value theorem there is $D\in(1,R)$ for which $\sup_{t\ge h}W_D(t)/B(t)=M$. The supremum is continuous since $B(t)\ge B(h)>0$ on this range. Fix $D$ and write $W_0=W_D$.
+
+Then $W_0=u_0$ on $[0,h]$. To check it, keep the continuation above $h$ and substitute $u_0$ below. Since $u_0(t)/B(t)<1$ at positive $t$, the substituted function maps to $u_0$ on the short interval by the operator formula. The true fixed point agrees there by contraction on that interval. For a possible discontinuity of the substitution, take suprema. In particular the supremum ratio over all $t>0$ is $M$.
+
+\lead{An initial saving choice.} Put $K=1-1/R$. Take $0<j<h/R$ and
+\[
+              \max\{1,M e^{-j}\}<\lambda<M
+\]
+such that $W_0(t)-\lambda B(t)$ has a unique maximizer $Z$. The maximum exists by boundedness and continuity, is strictly positive and has $Z>h$. Only countably many $\lambda$ can have multiple maximizers, since the intervals between their extreme choices have disjoint interiors. We have $W_0(Z)>u_0(Z)$, hence $e^{-Z}<AM$ by the operator formula.
+
+Put $m_0=Z+j$, $x_0=K Z+j$ and $a_0=e^{-m_0}/\lambda<A$. At this wealth the objective with coefficient $a_0/R$ is equivalent to maximizing $W_0(t)-\lambda B(t)$. The feasible optimum is $Z$. Choose $L>0$ satisfying
+\[
+                  M<1+L<\lambda e^j=e^{-Z}/a_0<1/A.
+\]
+The last inequality uses $j<h$.
+
+\lead{Strictly decreasing absolute risk aversion.} Take
+\[
+ u_\epsilon(c)=1-e^{-c}+L\epsilon(1-e^{-c/\epsilon}),\qquad 0<\epsilon<1 .
+\]
+The marginal $v_\epsilon$ is a positive sum of two exponentials with distinct decay rates. Its logarithm is strictly convex. Thus $-u_\epsilon''/u_\epsilon'$ decreases strictly. Let $W_\epsilon$ denote the forecast value. It converges uniformly to $W_0$ by contraction.

@@ -1,0 +1,27 @@
+\subsection{Compensation once the transfer is fixed}
+
+Consider a different contract. At date one the original purchase $x$ and deposited amount $pz$ have been fixed. The consumer can receive a supplement $f$ to $x$ if tomorrow's account must close. The money $z$ for tomorrow remains in the account in either case. Accepting requires
+\[
+             u(x+f)+d u(z)\ge u(x)+d W(z).                        \tag{19}\label{eq:exchange}
+\]
+This contract has a different timing from the ban in~\eqref{eq:ban} and a different compensation measure from the fee in the next section.
+
+\begin{proof}[Proof of the compensation predictions]
+Set $c=(x+pz)/(1+p)$, so $x<c<z$. Initially it was feasible to buy $c$ and carry $c$. By Lemma~\ref{lem:lattice} and~\eqref{eq:exchange},
+\[
+               u(c)-u(x+f)\le d[u(z)-u(c)].
+\]
+If $x+f<c$, concavity and $d<q$ give $c-x-f<q(z-c)$. The same strict inequality is immediate for $x+f\ge c$. This gives the first bound in~\eqref{eq:comp}. It rules out $f=0$, proving $W(z)>u(z)$.
+
+For the other bound let $h=\min\{(y-x)/p,z-t\}$. Offer the consumer a smaller transfer $z-h$ in the original choice. Then
+\begin{align*}
+ u(x+ph)-u(x+f)
+ &\le d[u(z)-W(z-h)]\\
+ &\le d[u(t+h)-u(t)]\\
+ &\le d[W(t+h)-W(t)]\\
+ &\le u(y)-u(y-qh).
+\end{align*}
+We used $t\le z-h$, concavity, Lemma~\ref{lem:lattice}, and the option to increase the original second saving by $h$. Since $x+ph\le y$, $f<(p-q)h$ would make the first increment strictly larger than the last.
+\end{proof}
+
+In the example deleting the saving right with the transfer fixed must require compensation of at least $49/52$, even though tomorrow's deposit was only one unit. Neither bound says that the consumer will pay that amount today when allowed to change the other purchases. In fact the next distinction can matter at a zero price.

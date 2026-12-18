@@ -1,0 +1,24 @@
+\subsection{Smoothing while keeping the quantities exact}\label{sec:smooth}
+At each downward marginal jump of size $\omega$ at $k$, replace its step contribution by
+\[
+        \omega\,\ell((k+\epsilon\kappa-c)/\epsilon),\qquad
+        \ell(t)=1/(1+e^{-t}).
+\]
+Sum these contributions to get $v_\epsilon$, then integrate from zero. Use shifts $\kappa_1$ at one and $\kappa_2$ at $y$ when $y<z$. Leave the last jump at $j_*$ unshifted when present. The integrated functions are bounded, analytic, strictly increasing and strictly curved. For bounded shifts their uniform error is $O(\epsilon)$ by integration, including the tails. Thus $W_\epsilon$ converges uniformly.
+
+For any fixed $w_0<1$, $W_\epsilon=u_\epsilon$ through $w_0$ for small enough $\epsilon$, provided $AB<w_0/2$. Indeed on this interval marginal utility lies between $1/2$ and 1. As before, a saving below $w_0$ cannot pay, and saving at least $w_0$ costs at least $w_0/(2R)$. Choose $w_0$ close enough to one to include the low balances in the preceding comparisons, including those of the competing first purchases.
+
+On a neighborhood of $z$ the forecast purchase stays close to one, by uniform convergence and strict optimality in the auxiliary problem. Next cash stays close to $1/2$, in the region where $W_\epsilon=u_\epsilon$. The resulting two-good problem is strictly concave. At $z$, prescribe forecast purchase $1+\epsilon v$ and let $h=1/2-R\epsilon v$. The envelope derivative there is $D v_\epsilon(h)-g v_\epsilon(z)$. To pin the exact first purchase, actual second purchase and forecast, solve
+\begin{align*}
+ v_\epsilon(1)&=(ar/R)[D v_\epsilon(h)-g v_\epsilon(z)],\\
+ v_\epsilon(y)&=a v_\epsilon(t)\quad (y<z),\\
+ v_\epsilon(1+\epsilon v)&=A v_\epsilon(h).
+\end{align*}
+If $y=z$ we omit the middle equation. In that case $v_\epsilon(z)>a v_\epsilon(0)$ for small $\epsilon$, which keeps the second balance exactly zero.
+
+Let $\tau_0=\tau$ for the first row and zero for the second. Write $v_*=0$ in both positive-residual examples and $v_*=\sigma a$ in the exhaustion example. At $\epsilon=0$ the three equations reduce to
+\begin{align*}
+ \sigma a+(1-\sigma a)\ell(\kappa_1)&=(ar/R)(D-g v_*),\\
+ \tau_0 a+(\sigma-\tau_0)a\,\ell(\kappa_2)&=a \quad (y<z),\\
+ \sigma a+(1-\sigma a)\ell(\kappa_1-v)&=A .
+\end{align*}

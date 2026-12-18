@@ -1,0 +1,26 @@
+\subsection{How to bound two maxima with one forecast}\label{sec:compare}
+The next comparison controls a difference of continuation values when we know an optimizer of only one of the two objectives at one of the two budgets.
+
+\begin{lemma}[The cost of a smaller account]\label{lem:loss}
+If $(Y,T)$ is forecast at $z=Y+qT$, fix $0\le X\le Y$ and put $s=X+qT$. Then
+\[
+ W(z)-W(s)\le u(Y)-u(X)+\frac{\delta-e}{e}\,[u(s)-u(X)].          \tag{6}\label{eq:loss}
+\]
+\end{lemma}
+\begin{proof}
+Holding the forecast saving $T$ fixed bounds $F_e(z)-F_e(s)$ by $u(Y)-u(X)$. Write $P=F_e-F_l$ and choose any tempting saving $h$ at $s$. Put $B=W(T)-W(h)$. Comparing $F_e$ and $F_l$ at a common saving within each budget gives
+\[
+                  P(z)-P(s)\le(e-l)B .
+\]
+Alternatively, keep $T$ for $F_e(s)$ and bound the tempting purchase at $s$ by all of $s$. This gives
+\[
+                  P(z)-P(s)\le u(s)-u(X)-lB .
+\]
+Weights $l/e$ and $1-l/e$ cancel the unknown $B$. Substitution in~\eqref{eq:W} proves the lemma.
+\end{proof}
+
+The first term is what the household would lose if it kept the same plan for later saving. The second term allows for the value of handling temptation differently. Its coefficient depends on the wedge between the long and anticipated discounts. There is no bound on the intensity $g$ in this comparison.
+
+\lead{Where the two comparisons matter.} If one were to bound only $F_e(z)-F_e(s)$ and subtract a lower bound for $F_l(z)-F_l(s)$, the resulting coefficient could grow with $g$. The second bound on $P$ makes a very large temptation weight less useful for explaining the data. The two maximizing problems share the same future account, so it must have the same value at a given balance in both.
+
+We use the same argument when testing a restriction on the account. A balance that yields a high utility gain in one comparison cannot independently be assigned a low utility cost in the other.

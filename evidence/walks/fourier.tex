@@ -1,0 +1,107 @@
+\section{First visits and a uniform Fourier estimate}
+
+Write $P$ for the single-step simple random walk kernel, with
+$\hu P=D$. We establish the following estimates for every fixed positive
+integer $r$, increasing the lower threshold on $d$ in terms of $r$. In the following fixed-length estimates replace $k$ by $k+(\pi,\ldots,\pi)$ as necessary to make
+$D\ge0$, multiplying a length $n$ transform by $(-1)^n$ if so. Put
+$\tau=1-D$. The estimates are
+\begin{align}
+ \hu g_n(k)&=D^n+O_r(d^{-1}(1+n\tau)^{-r}),\label{approx1}\\
+ \hu g_n(k)&=Q_n(D)+O_r(d^{-2}(1+n\tau)^{-r}),\label{approx2}\\
+ Q_n(D)&=[v^n]\left(1-\frac q{q-1}Dv+\frac1{q-1}v^2\right)^{-1}.\notag
+\end{align}
+
+\paragraph{A moment bootstrap.}
+In this paragraph use the original frequency without any parity change.
+For $0\le z<\beta$ write $g_j^z=(z/\beta)^j g_j$, $b_j(z)=\|g_j^z\|_\infty$,
+$G_z=\sum_{j\ge0}g_j^z$. Fix an integer $s\ge r+6$. We first show
+\begin{equation}\label{moment}
+ h_s(\beta):=\sum_{j\ge1}(1+j)^s b_j(\beta)=O_s(d^{-1}),\qquad
+        \sum_{j\ge2}(1+j)^s b_j(\beta)=O_s(d^{-2}).
+\end{equation}
+Start with $h_s(z)\le1/4$. Split a strict path after the first step.
+For the remaining path subtract those hitting the old origin. Split each
+subtracted path at the first hit. Its tail now need only avoid the sites
+before that hit on the segment just traversed. Iterate. A segment of
+length $j$ after a segment of length $i$ has total weight at most
+$i b_j(z)$, since its end is one of the $i$ sites before the preceding
+endpoint. The remaining unexpanded term after $l$ hits is bounded by
+$qz h_s(z)^l\hu G_z(0)$. Therefore
+\[
+   \hu G_z(k)=1+(qz D(k)+\hu B_z(k))\hu G_z(k).
+\]
+Here $B_z$ sums the terminal locations after the first step and $l\ge1$
+successive first-hit segments with signs $(-1)^l$.
+If $N$ is the total length, $N\le\prod_i(1+j_i)$, so the sum of absolute
+weights times $N^2$ is bounded by $qz h_s(z)/(1-h_s(z))$.
+Each product of predecessor multiplicities costs at most $\prod_i(1+j_i)$ as well, so a power $N^p$ in this argument only requires $s\ge p+1$. A reflection and permutation invariant measure supported inside distance
+$N$ has Fourier difference from zero frequency at most
+$N^2(1-D(k))$ times its absolute mass. This follows by sign-averaging the
+phases and using $1-\prod\cos(k_i x_i)\le\sum (1-\cos(k_i x_i))$
+and $1-\cos(l t)\le l^2(1-\cos t)$, followed by permutation averaging.
+At $k=0$ the denominator $1-qzD(k)-\hu B_z(k)$ is positive. The increase away from zero is at least $qz(1-D(k))(1-h_s(z)/(1-h_s(z)))$. Thus $|\hu G_z(k)|\le4/(1-D(k))$ if $qz\ge1/2$.
+For $qz<1/2$ use all step strings. Note $q\beta\le2$ by counting
+walks with positive coordinate steps.
+
+For any fixed $p$ the integrals of $(1-D)^{-p}$ are bounded in all
+sufficiently large dimensions. Partition the coordinates into groups
+of sizes between $l$ and $2l$ with fixed $l>2p$ and use convexity on
+their weighted average. Each group has just one quadratic zero.
+Put $B=G_z-\delta_0$. Since $B(0)=0$ and $B\le qz P*G_z$,
+\[
+ B^{*j}(0)\le 2^j\int |D|^j|\hu G_z|^j=O_j(d^{-1})\qquad(2\le j\le s+2)
+\]
+by Cauchy--Schwarz and $\int D^4=O(d^{-2})$. Thus $G_z^{*(s+2)}(0)-1=O_s(d^{-1})$.
+For $i\ge1$, $b_{2i}(z)\le\|g_i^z\|_2^2$ and
+$b_{2i+1}(z)\le\|g_i^z\|_2\|g_{i+1}^z\|_2$ by cutting the walk.
+Split one copy of $g_i^z$ into $s+1$ consecutive pieces in all weak
+compositions of $i$, dropping restrictions between pieces. This gives
+\[
+  \sum_{i\ge1}\binom{i+s}s\|g_i^z\|_2^2
+                  \le G_z^{*(s+2)}(0)-1 .
+\]
+Hence $h_s(z)=O_s(d^{-1})$ under the bootstrap. By continuity up to
+each $z<\beta$ it never reaches $1/4$ for large $d$. For the stronger
+bound with $i\ge2$ require the first piece to have length at least two,
+giving the comparable multiplicity $\binom{i-2+s}s$. Both this first
+piece and the unsplit copy can now be summed using
+$\sum_{j\ge2}g_j^z\le(qz)^2 P^{*2}*G_z$. This bounds the weighted sum by
+$16\int D^4|\hu G_z|^{s+2}=O_s(d^{-2})$, using the eighth cosine moment.
+Both cosine moment bounds follow by expanding and requiring each
+coordinate index to occur at least twice. Also $b_2(z)\le2z^2$ and
+$b_3(z)=O(q z^3)$ by direct counting. Monotone convergence proves
+\eqref{moment}.
+
+\paragraph{Cancellation at zero frequency.}
+The expansion just obtained, with time marked by $v=z/\beta$, gives
+\[
+  \sum_{n\ge0}\hu g_n(k)v^n=(1-A(v,k))^{-1},\qquad
+ A(v,k)=q\beta D v-q\beta^2v^2+R(v,k).
+\]
+One hit of length one gives the term $-q\beta^2v^2$. All other lists
+have at least two hits or one of length at least two. By \eqref{moment}
+the sum of their absolute weights times $N^{r+2}$ is $O_r(d^{-2})$.
+Since the counts are submultiplicative, $\sum_x g_n(x)\ge1$ and the
+susceptibility diverges as $v\uparrow1$. Thus $A(1,0)=1$, which also
+gives $q\beta=1+1/q+O(d^{-2})$.
+
+Now fold to $D\ge0$ by parity. Let $H=A-vD$ or $H=A-(qDv-v^2)/(q-1)$ and let $h=1$ or $2$ respectively.
+At fixed frequency $H=\sum H_j v^j$ satisfies
+\[
+  \sum_j (1+j)^{r+1}|H_j|=O_r(d^{-h}),\qquad
+      |H(1,k)|\le C_r d^{-h}\tau.
+\]
+For the second inequality use the exact cancellation at $(1,0)$ and
+the reflection estimate separately by length. In the submultiplicative norm
+$\|f\|_{r,\tau}=\sum_j(1+j\tau)^r |[v^j]f|$ we have
+\begin{equation}\label{norm}
+       \left\|H/(1-vD)\right\|_{r,\tau}=O_r(d^{-h}).
+\end{equation}
+Indeed the constant $H(1,k)$ pays for the geometric sum by its factor
+$\tau$, vanishing identically when $\tau=0$. For
+$H-H(1,k)$ use $(v^j-1)=(v-1)\sum_{i<j}v^i$ and
+$\|(1-v)/(1-vD)\|_{r,\tau}\le C_r$. Expanding the reciprocal in this
+norm after extracting $1/(1-vD)$ proves \eqref{approx1}, as
+$\sup_n (1+n\tau)^rD^n\le C_r$. For \eqref{approx2} subtract the
+corresponding geometric expansions. Their arguments have norm $O_r(d^{-1})$
+and differ by $O_r(d^{-2})$. This also proves $\sup_n\sum_xg_n(x)=1+O(d^{-1})$.

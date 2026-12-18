@@ -1,0 +1,32 @@
+\subsection{How a small forecast restricts the parameters}\label{sec:local}
+
+Suppose a forecast at $z=Y+T/R$ has $Y>x>0$ and
+\[
+      T\le x/5,\qquad T\le (Y-x)/8 .
+\]
+Put $j=Y-x$, $E=Rp-a$, $P=F_e-F_l$ and $\Lambda=T/(Rj)$. Sections~\ref{sec:order} and~\ref{sec:compare} apply with a \emph{forecast} at $z$ in place of any observed second choice. Since $T<Y$ we get $a\le A<1$.
+
+\begin{lemma}[Two consequences of a small forecast]\label{lem:intensity}
+With the hypotheses just given,
+\[
+              0<E<(D-A)\Lambda,\qquad
+              g>\frac{3}{4\Lambda}-30/7.                            \tag{14}\label{eq:local}
+\]
+This statement only uses finite values in the recursion. It does not need~\eqref{eq:delay}.
+\end{lemma}
+\begin{proof}
+Cut the initial saving from $z$ to $s=x+T/R$. The first purchase increases by $pj$. In the comparison of Section~\ref{sec:compare} retain the exact coefficient on $u(s)-u(x)$, namely $d(\delta-e)/e$. Its sum with $d$ is less than one. Jensen's inequality is strict since $x<Y$ and both arguments have positive weight. Thus
+\[
+        Rpj<a j+\frac{a}{A}(D-A)T/R .
+\]
+This proves the first claim. In particular $T>0$, $a>7/8$ and $D>1$.
+
+Write $[i,h]=(u(h)-u(i))/(h-i)$ for a secant slope. Put $M=[T,x]$ and $N=[Y,z]$. The forecast choice gives $A u'_+(T)\le u'_-(Y)$, so $[x,Y]\ge A M$. Since $F_l-u$ is nondecreasing,
+\[
+ P(z)-P(s)\le u(Y)-u(x)-u(z)+u(s)\le (M-N)T/R .
+\]
+On the other hand, first optimality, strict concavity on $[x,Y]$ and $F_e(z)-F_e(s)\le u(Y)-u(x)$ imply
+\[
+     E A M j\le E[u(Y)-u(x)]<a g[P(z)-P(s)]\le a g(M-N)T/R.       \tag{15}\label{eq:lower}
+\]
+To explain a small forecast the household must attach substantial weight to a change in the payoff from resisting temptation. We next bound that change using a \emph{larger} balance.

@@ -1,0 +1,20 @@
+\section{A lower bound on the forecast}\label{sec:test}
+
+Let the first purchase be $x$ and next cash be $z$. Let the second purchase be $y$ and the resulting next balance, including interest, be $t$. Thus $m=x+pz$ and $z=y+qt$. Denote any \emph{forecast} at $z$ by $(Y,T)$, so $z=Y+qT$. We study
+\[
+                    0\le x<y,\qquad 0\le t<y .
+\]
+Define $\alpha=(p-q)/(1-q)=(R-r)/[r(R-1)]$.
+
+\begin{theorem}[An observed forecast error]\label{thm:gap}
+Every predicted purchase and balance satisfy
+\begin{equation}
+       T > \frac{R\alpha}{1+\alpha}(z-x),\qquad
+       y-Y > \frac{\alpha(y-x)-qt}{1+\alpha}.                    \tag{4}\label{eq:gap}
+\end{equation}
+Consequently if $qt\le\alpha(y-x)$, the consumer expected strictly more saving than occurred. This forces $d<e$. A concave $W$ is impossible whenever $x<y$ and $t<y$, even outside that test. In particular, under a bounded continuation or the ordinary discounted interpretation of exponential planning, the test forces $d<e<\delta$.
+\end{theorem}
+
+At $r=R$ the first bound is strict at zero. At $r<R$ the condition permits positive saving. For the opening example the first bound is $325/19$, just over $17.10$. Section~\ref{sec:longstep} improves it to $52/3$. We do not claim either coefficient is sharp.
+
+\Fig{boundary}{1}{The bound in~\eqref{eq:gap} with $x=104$ and $z=154$. Each point is a test at the stated prices, conditional on those two observations. The curve does not describe how one person responds to a change in the return. The initial rate at zero is a limit.}

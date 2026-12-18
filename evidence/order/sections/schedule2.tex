@@ -1,0 +1,20 @@
+\subsection{Choosing how late and how far to move}\label{sec:relax}
+
+All estimates that follow are uniform over the instance. We restrict to sufficiently large $k$ and again pad to $n\ge2k$. For the last fraction $h$ of time use upper mass $b$. Before then use $b_0$. To get mean demand $\lambda$, set
+\begin{align*}
+ L&=\log k,\quad z=\sqrt{L-8\log L},\qquad h=\sqrt{L/k},\\
+ b&=k+z\sqrt k,\qquad \lambda=k+a\sqrt L,\qquad
+ b_0=(\lambda-hb)/(1-h).
+\end{align*}
+These give $0<b_0<k<b\le n$, $h(b-b_0)=O(L)$ and $b_0=k-O(L)$. Let $N(t)$ count proposals through time $t$, whether taken or not. Write $N=N(1)$, $U=\E\min(N,k)$ and $D=\int_0^1\PP(N(t)<k)\,dt$. By convex order, and then a normal comparison at $\lambda$,
+\[
+ U\ge B(\lambda)= k-a\sqrt k+\frac a2\sqrt L+O(1).             \tag{5}\label{eq:U}
+\]
+In detail, for a standard normal $G$ the map $x\mapsto\E(G+x)_+$ has value $a$ and derivative $1/2$ at zero and bounded second derivative. Apply Taylor's formula at displacement $(\lambda-k)/\sqrt\lambda$. The quadratic error after rescaling is $O(L/\sqrt k)$. A bounded coupling error suffices.
+
+\lead{An estimate of the time at capacity.} If in one interval the proposal probabilities have respective derivatives $y_i\ge0$, with $q=\sum y_i$ constant, put $E(t)=\E(N(t)-k)_+$ and $P(t)=\PP(N(t)\ge k)$. With $N_{-i}(t)$ omitting label $i$, differentiation gives
+\begin{align*}
+ E'(t)&=\sum_i y_i\PP(N_{-i}(t)\ge k),\\
+ P'(t)&=\sum_i y_i\PP(N_{-i}(t)=k-1).
+\end{align*}
+Consequently $qP(t)\le E'(t)+P'(t)$. This accounts for the effect of each offer's own presence in the demand count.

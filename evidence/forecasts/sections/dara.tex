@@ -1,0 +1,21 @@
+\section{A fixed household with a large forecast error}\label{sec:shape}
+
+The piecewise-linear construction verifies exact levels and a zero fee. Its sharp changes in marginal utility might raise a different question. Could the signal occur for a conventional smooth utility, even at a constant return, without tuning a new preference for each observation?
+
+\begin{theorem}[A single household]\label{thm:dara}
+For every $R>1$ there is a bounded real analytic $u$ with $u'>0$, $u''<0$ and strictly decreasing absolute risk aversion, one fixed parameter vector, and a wealth $m_*$ such that the following holds at the same return forever. At $m_*$ spending rises and the account empties after the second purchase. For every slightly larger $m$ both purchases and both deposits are strictly positive. The second balance $t$ is of order $m-m_*$. Every fit to such a single record forecasts a balance bounded away from zero uniformly as $m\downarrow m_*$. Both observed choices can be unique.
+\end{theorem}
+
+The error measured relative to actual saving can thus be arbitrarily large. A fixed departure in levels remains. This is an inference from an individual record. No panel of the same household at different wealths is required.
+
+\begin{proof}
+We give the details since it matters that the generating example itself solves the infinite-horizon problem. Start with $u_0(c)=1-e^{-c}$. Fix $0<A<1$, set $\widehat\beta=0$ and vary $D\in[1,R)$, so $g=D/A-1$ and $\delta=D/R$. Write $B(t)=R(e^{t/R}-1)$. The operator in~\eqref{eq:operator} takes the form
+\[
+ \mathcal B W(w)=u_0(w)+\frac{D}{AR}
+         \max_{0\le t\le Rw}\{A W(t)-e^{-w}B(t)\}.
+\]
+Write $W_D$ for the bounded fixed point. It depends continuously in uniform norm on $D$ on each compact subinterval, by contraction. At $D=1$ iteration from zero gives $W_D(w)\le w$, since $\mathcal B W(w)\le\max_c[u_0(c)+\delta W(R(w-c))]$. At the other end, financing the same wealth $J$ forever gives
+\[
+ (1-D/R)W_D(J)\ge (D/A)u_0((1-1/R)J)-(D/A-1)u_0(J).
+\]
+For fixed large $J$ the right side stays positive as $D$ increases to $R$. Hence $W_D(J)$ tends to infinity.

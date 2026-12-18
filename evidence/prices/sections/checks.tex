@@ -1,0 +1,18 @@
+\section{Verification and scope}\label{sec:checks}
+
+\lead{A second proof of the sharp constant.} The formal verification uses a different lower-bound certificate than the reverse-rank lottery. It gives a short way to test whether a proposed partition can beat the bound. For $q\ge1$ write $s(y)=f^{-1}(y)$ on $[R,1]$, taking $s(y)=0$ below $R$. Put
+\[
+       p(y)=f(q-1-s(y)),\qquad M(y)=\int_0^y p(t)\,dt .
+\]
+The function $p$ is nonincreasing. For each $y=f(v)$ the expression
+\[
+            (y-x)\theta_*(y)+M(x)-M(y)
+\]
+is maximized at $x=f(v-1)$, by concavity and the identity $p(x)=\theta_*(y)$ when $v\ge1$. For $v<1$ the maximizing predecessor is zero. The optimal value is constant on each unit interval of ranks. Differentiate in $v$ on that interval. Terms from the movement of $x$ cancel by the preceding optimality condition, or $x$ is constant. The other terms cancel because $y'=y-x$ and $\theta_*(y)'=-[\theta_*(y)-p(y)]$, where the prime means differentiation along the curve. At joins both choices of predecessor are optimal. Below $R$ the value with predecessor zero is nondecreasing since $p\le1$. Summing the inequalities over blocks telescopes the potential. Each shifted list attains equality and ends on the flat portion of $M$.
+
+\lead{What Lean verifies.} A fresh Lean kernel replay of the final module and every imported constant succeeded with Lean 4.33.0. The supplied modules prove the upper bound for every nonincreasing profile valued in $[0,1]$, construct a continuous extremal profile for every integer $q$, and prove that every shifted list attains the supremum on it. They identify one plus the worst lost area over the left-continuous class with $1+1/H(q)$, check the uniform renewal equation on the interval used and verify the two- and three-price formulas. Values at zero can be extended monotonically without affecting the area or block scores. The main theorem names are \texttt{PriceGrid.sharp}, \texttt{PriceGrid.uniformRenewal}, \texttt{PriceGrid.ratio\_eq} and \texttt{PriceGrid.three\_ratio}.
+
+The translation from this normalized problem to markets uses Jin and Li's result and the argument in Section~\ref{sec:market}. The uniqueness, stability, finite-market, stock and simultaneous-limit arguments remain written proofs. They fall outside this formal verification.
+
+\lead{Numerical checks.} An independent linear program maximizes the deficit over monotone profiles on finite grids. A separate recursion evaluates the best list on each returned profile. The limiting formula bounds these grid values from above and rounding the continuous worst distribution down one mesh bounds the gap. Exact rational tests check the probability transfer in Section~\ref{sec:upper}. Quadratures check the two Gaussian integrals, the exceptional left derivative for two prices and the entries in Table 1. The archive includes the sources and reproduction commands. No simulations of buyer behavior are used.
+\paragraph{Research disclosure.} AI agents contributed the proofs, formalization, numerical checks and manuscript.

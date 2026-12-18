@@ -1,0 +1,17 @@
+\subsection{The price is not pinned down}\label{sec:price}
+
+Each target lies strictly inside the range on the left by~\eqref{eq:slope} and the ordering of the slopes. The triangular Jacobian in $(\kappa_1,\kappa_2,v)$ is nonsingular, omitting $\kappa_2$ when needed. The equations are continuously differentiable through $\epsilon=0$ after replacing off-center logistic terms by their limits for negative $\epsilon$. Exponentially small tails dominate powers of $1/\epsilon$. The implicit function theorem gives bounded solutions continuous in $\sigma$ for sufficiently small common $\epsilon$. Uniformity on the compact bracket follows by covering the limiting solution graph with local neighborhoods of uniqueness.
+
+\lead{Global optimality.} On a sufficiently small fixed neighborhood $|c-1|\le\rho$, every first carry lies in the local forecast region and at least $2\rho$ from all marginal jumps. The current objective there is
+\[
+ u_\epsilon(c)+(a/R)(1+g)F_e(r(m-c))-(a/R)g u_\epsilon(r(m-c)).
+\]
+The middle term is concave there by the local two-good problem. The magnitude of the negative current curvature is at least $C_1 e^{-\rho/\epsilon}/\epsilon$, while the final positive curvature is at most $C_2 e^{-2\rho/\epsilon}/\epsilon$. This proves strict local concavity. At the second decision the local problem is also strictly concave. Away from these neighborhoods uniform convergence retains the strict losses, except around the one competing first purchase when its value is close. All competing balances are then below $w_0$ and their local problem equals the strictly concave restricted one.
+
+\lead{A genuine zero fee.} For the first row~\eqref{eq:compete} equals
+\[
+ (D-1)(z-1)+r(j_*-1)-(R+ga)[\sigma(y-1)+\tau(j_*-y)].
+\]
+It is positive at $1.014$ and negative at $1.01505$. Fix a sufficiently small smoothing parameter. The two optimized neighborhood values are continuous in $\sigma$ and exchange their ranking. At the first equality, both choices optimize. The competitor enters the region $W_\epsilon=u_\epsilon$, so $V_d(m)=J_d(m)$. Before equality the choice at one is unique and $V_d(m)>J_d(m)$.
+
+The fee solves $V_d(m-f)=J_d(m)$. This solution is unique and continuous by strict monotonicity and continuity. Its image contains $[0,f_*]$ for some $f_*>0$. The earlier menu value is strictly positive throughout this compact family by Theorem~\ref{thm:right}. Continuity therefore gives a common positive earlier fee. This proves Theorem~\ref{thm:construct}.

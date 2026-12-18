@@ -1,0 +1,14 @@
+Put $y=(b-k)/\sqrt{v_b}$. By $\sqrt{v_b}\le\sqrt b$ and the lower estimate just obtained, $y^2=L-8\log L+o(1)$. Hence
+\begin{align*}
+ k-H(b)
+   &\ge \sqrt{v_b}\,\E(G-y)_+-O(1)\\
+   &\ge c_0\sqrt k\, \frac{e^{-y^2/2}}{(1+y)^2}-O(1)
+      \ \ge\ c_1 L^3
+\end{align*}
+for some positive constants $c_0,c_1$. For the second line integrate the normal density times $w-y$ over $y<w<y+1/(1+y)$. Thus the prophet also has a shortage there, of higher order than the $O(L)$ proposals we set aside. It follows that $U-h(b-b_0)\ge uH(b)$.
+
+The layers above the early value cutoff earn at least $D$ times their expected frequency, by independence of all other offers at the time of each qualifying arrival. The layers containing the entire late set earn at least $U$. This finishes the lower bound of Theorem~\ref{thm:sched}.
+
+\lead{Why a single switch works so well.} There are two different constraints. For a rare valuable offer the constraint is the probability that a place remains. For common offers the constraint is the total number taken. Near capacity, a single extra expected proposal adds about half an acceptance and about half a proposal that comes too late. Raising the final qualifying mass makes it possible to add that acceptance with less time spent full. The extreme example in~\eqref{eq:two-hard} puts equal weight to first order on the two constraints. It limits the improvement even if the schedule has arbitrarily many changes.
+
+\lead{Which improvement is small?} The gain of the best predetermined schedule over the best static guarantee is of order $\sqrt{\log k}/k$. The static loss is of order $1/\sqrt k$. Thus no schedule fixed in advance removes a positive limiting fraction of that loss. The next part shows that using the history removes more than half.

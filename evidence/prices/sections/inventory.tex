@@ -1,0 +1,122 @@
+\section{The sharp order of the inventory correction}\label{sec:inventory}
+
+The bound in~\eqref{eq:finite} charges every dollar the risk from a full inventory. That cannot be sharp at large $k$. The reason is the joint distribution of the last two block boundaries in the renewal construction. Only a small fraction of those plans put the preceding blocks alone close to the stock limit.
+
+\begin{theorem}[Two separate finite costs]\label{thm:k}
+For each fixed $L$ there exist positive constants $d_L,D_L$ such that, for all sufficiently large $k$ and every $\varepsilon>0$ with $k\varepsilon\le d_L$,
+\[
+  C_L+d_L(k^{-1}+k\varepsilon)
+ \ \le\ \sup_{\mathcal F_k(\varepsilon)}
+             \frac{\mathrm{LP}_\infty}{\mathrm{LP}_L}
+ \ \le\ \sup_{\mathcal F_k(\varepsilon)}
+             \frac{R^*}{\mathrm{LP}_L}
+ \ \le\ C_L+D_L(k^{-1}+k\varepsilon).
+                       \tag{13}\label{eq:order}
+\]
+In particular the correction in the limit $\varepsilon\downarrow0$ at fixed stock is of order $1/k$ as stock grows.
+\end{theorem}
+
+\subsection{A bound for overcommitted offers}
+
+Normalize all monetary values by
+\[
+       W=\mathrm{LP}_L+\frac{2e}R k\varepsilon R^*,
+                         \qquad R=1/H(L-1).
+\]
+Work with the auxiliary budgets constructed in Section~\ref{sec:upper}. Now $B$ denotes their normalized sum, at least $R^*/W$. Count inventory in multiples of $k$. If the dollar price in original units is $p$, its cost in units of inventory per normalized dollar is $z=W/(kp)$. Write $u(y)$ for the nondecreasing costs at the reference prices, so $\int_0^B u\le1$.
+
+Use any prefix of budget dollars and assign successive blocks at their endpoint costs $z_1\le\cdots\le z_m$, $m\le L$. Write $M_j$ for the cumulative normalized inventory through the first $j$ blocks. The total planned inventory $M_m$ may now exceed one. Put
+\[
+    P_k(x)=k^{-1}E\min\{\mathrm{Pois}(kx),k\},\quad
+    \ell_k(x)=x-P_k(x),\quad D_k(x)=1-P_k(x).
+\]
+Whenever $M_m\le2/R$, the expected receipts satisfy the following bound, with $1/z_{m+1}=0$.
+\[
+                 \sum_{j=1}^m
+           (z_j^{-1}-z_{j+1}^{-1})P_k(M_j)\le1 .
+                             \tag{14}\label{eq:poisson}
+\]
+Indeed use the independent offer lottery from Section~\ref{sec:upper}, with the same comparison acceptances. Before inventory is imposed, the shortfall in their normalized expected payments is at most $e M_m k\varepsilon R^*/W$ by~\eqref{eq:error}. At each threshold the comparison count is a sum of independent indicators and its capped expectation dominates that for a Poisson variable of the same mean. Replacing the comparison means back by the planned means can increase the sum in~\eqref{eq:poisson} by at most that same payment loss, since $P_k$ is increasing and 1-Lipschitz. The actual optimal receipts dominate the mean comparison receipts after stock is imposed. This proves~\eqref{eq:poisson} by choice of $W$. No feasibility of the planned sales count is required.
+
+Here and below $C,c$ are positive constants which may change from line to line and depend on $L$ only. The Poisson functions obey
+\[
+ \frac{\ell_k(x)}x\le\frac C{\sqrt k} e^{-c k(1-x)^2}\quad(0<x\le1),
+ \qquad
+ D_k(x)\le\frac C{\sqrt k}e^{-c k(x-1)^2}\quad(1\le x\le2/R).
+                       \tag{15}\label{eq:poisbound}
+\]
+For $x\ge1/2$ use Cauchy--Schwarz on the centered count on the wrong side of $k$, its variance $kx$ and the exponential tail from its moment generating function. For smaller $x$ use monotonicity of $\ell_k(x)/x$ by convexity. Also $\ell_k(x)\le(x-1)_+ + C/\sqrt{k}$ on this range.
+
+\subsection{Averaging the last price across the possible lists}
+
+Suppose $B\ge C_L=1+R$, since otherwise the required upper bound is already true. For $q=L-1$ draw prefix endpoints $y_j=f(U+j-1)$, $1\le j\le q$, as in Theorem~\ref{thm:error}, with $y_0=0$. Let $l=y_q$, $a=1-l$ and $M=\sum_{j=1}^q u(y_j)(y_j-y_{j-1})$. For $q=0$ put $l=M=0$, $a=1$. We will use two averaging identities and a tail bound.
+\[
+          E M=\int_R^1 u(y)\,dy,\qquad E a=R,\qquad
+          \Pr(a\le h)\le C h\quad(h>0).
+                     \tag{16}\label{eq:dualidentity}
+\]
+The sum integrates $u(f(v))[f(v)-f(v-1)]$ over $[0,q]$, and the bracket is $f'(v)$ almost everywhere. Its integral against the constant one gives $E l=1-R$. For the last assertion $f'$ is bounded away from zero on the last rank interval when $q\ge1$.
+
+Put $\bar z=(1-E M)/R\in[0,1/R]$. We prove
+\[
+            \int_0^R [\bar z-u(1+v)]_+\,dv=O_L(1/k).
+                           \tag{17}\label{eq:stockgap}
+\]
+Fix $0<v\le R$ with $z=u(1+v)<\bar z$. Append a last block ending at $1+v$ to the random prefix. The final planned inventory $x=M+z(a+v)$ satisfies $x\le z(1+v)\le2/R$. For this particular list define
+\[
+                        b=1-M-az,\qquad x=1+zv-b.
+\]
+Then $E b=R(\bar z-z)$. It suffices to bound the integral of $E b_+$ on the indicated set of $v$.
+
+\lead{Very short extensions.} First let $v\le A/\sqrt k$ for a fixed large $A$. If $b<2zv$ then $b_+\le2v/R$. Otherwise $x\le1-b/2$. Apply~\eqref{eq:poisson} and~\eqref{eq:poisbound}. Since every cumulative inventory is at most $x$, the loss from the planned $1+v$ is bounded by that amount times $\ell_k(x)/x$. Thus
+\[
+           v\le \frac C{\sqrt k}e^{-c k b^2}.
+\]
+In the latter case $b\le C k^{-1/2}\sqrt{\log(C/(v\sqrt k))}$ with an enlarged $C>A$. The integral over these short extensions is $O_L(1/k)$, uniformly in the prefix.
+
+\lead{Longer extensions.} Now $v>A/\sqrt k$ and we need only consider $b>0$. We have $z\ge1/4$ for large $k$, since otherwise $x\le1/2$ and the preceding proportional loss bound makes $v$ exponentially small. The cumulative inventory $M=1-az-b$ through the preceding prices is less than one. Therefore the loss from all terms of~\eqref{eq:poisson} except the last is at most
+\[
+        \frac{\ell_k(M)}M\,l
+             \le C k^{-1/2}\exp(-c k a^2),
+\]
+interpreted as zero for an empty prefix. Indeed the planned layer receipts before the last layer sum to $l-M/z\le l$. The remaining loss is $\ell_k(x)/z$. Consequently
+\[
+             z v\le C k^{-1/2} e^{-c k a^2}+\ell_k(x).
+\]
+If $b\ge zv/2$, then $\ell_k(x)\le zv/2+C/\sqrt k$, impossible for sufficiently large fixed $A$. Thus $x\ge1+zv/2$ and $\ell_k(x)=zv-b+D_k(x)$, so
+\[
+          b\le C k^{-1/2}(e^{-c k a^2}+e^{-c k v^2}).
+\]
+Integrate over $v$ and average over lists. The second exponential has integral $O(k^{-1/2})$. By~\eqref{eq:dualidentity} the first has expectation $O_L(k^{-1/2})$. This proves~\eqref{eq:stockgap}.
+
+Finally,
+\[
+ \int_0^{1+R}u
+ \ge E M+\int_0^R u(1+v)\,dv
+ \ge E M+R\bar z-O_L(1/k)=1-O_L(1/k).
+\]
+The profile is nondecreasing, so its remaining length $B-1-R$ is $O_L(1/k)$ by $\int_0^B u\le1$. Substitute $B\ge R^*/W$ and solve for $R^*/\mathrm{LP}_L$ when $k\varepsilon$ is sufficiently small. This gives the upper bound of~\eqref{eq:order}.
+
+\subsection{Why an inventory cost of order one over stock remains}
+
+Use the same normalization and baseline buyers as in Section~\ref{sec:necessity}. For $q\ge1$ start with $\nu_*$, $S$, $K$ as in that section. For $q=0$ take unit mass at one, $S=0$, $K=1$. Choose small constants $\alpha,\beta>0$ depending only on $L$. Add a premium group of mass $\beta/\sqrt k$ at $z=\alpha/\sqrt k$. This adds $\alpha\beta/k$ to the personalized benchmark while preserving fixed positive inventory slack.
+
+Here the finite markets can have arbitrarily many buyers. Choose their peak payments positive and at most $\min(k\varepsilon,1/4)$, and approximate the two premium groups from below in $z$, preserving their masses and making the mean loss in $z$ less than $k^{-2}$. The added group can be represented at its exact $z$. Thus the personalized revenue is at least $C_L+\alpha\beta/k-O_L(k^{-2}+e^{-c_L k})$ in the units of Section~\ref{sec:necessity}. We show that every assignment using at most $L$ prices earns at most one.
+
+If some price is at most one, there are at most $q$ high prices. They can contribute at most $S$ in addition to baseline if none can reach the extra group. If one reaches it, at most $q-1$ larger cutoffs remain. The gross savings from their cutoffs on the original premium group are strictly below $S$ by a fixed amount. Indeed adding a cutoff strictly improves the best list against the continuous part of $\nu_*$, since a positive interval can be split. The other cutoffs at or below $\alpha/\sqrt k$ contribute at most $(1+\beta/\sqrt k)\alpha/\sqrt k$. The case $q=0$ needs just the baseline bound. If every price exceeds one but none can reach the added group, pre-stock spending is at most one.
+
+In the remaining case there are only high prices, including one with cutoff at most $\alpha/\sqrt k$. Let $b$ denote their total expected payments before stock in normalized units, and $N$ the number accepting. Suppose $b>1$, as otherwise there is nothing to show. We have
+\[
+   b\le1+\beta/\sqrt k,\qquad
+   b-\frac Kk E N\le S+2\alpha/\sqrt k .
+\]
+Indeed the second expression on the left is the expected excess above a sale at one, with no stock limit. At most $q$ cutoffs exceed the small threshold. Each buyer's eligible excess is at most the transformed cutoff times her peak payment. Thus
+$E N\ge k-(2\alpha/K)\sqrt k$.
+
+Each acceptance probability is at most $1/4$, so $\operatorname{Var}(N)\ge3E N/4\ge k/2$ for large $k$. For $X=N-E N$, the fourth moment satisfies $E X^4\le4(\operatorname{Var}N)^2$. By H\"older, $E|X|\ge( E X^2)^{3/2}/\sqrt{E X^4}$, so $E X_+\ge\sqrt{\operatorname{Var}N}/4$. Consequently
+\[
+       E(N-k)_+\ge\left(\frac{1}{4\sqrt2}-\frac{2\alpha}K\right)\sqrt k.
+\]
+Choose $\alpha=K/64$, $\beta=K/32$. Even valuing each unfilled acceptance at just one original dollar, the normalized expected stock loss exceeds $\beta/\sqrt k$. This proves the desired upper bound on actual receipts.
+
+Thus the worst ratio exceeds $C_L$ by at least a constant times $1/k$, uniformly in $\varepsilon>0$. Combine with~\eqref{eq:lower} by taking the larger lower bound. This completes the proof of Theorem~\ref{thm:k}.

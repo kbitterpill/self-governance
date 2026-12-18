@@ -1,0 +1,22 @@
+For this policy let $I$ be an independent uniform index, $Z_i=(r_i-k)/s$ and $Y^*=(nY-k)/s$. Exact filling gives $\E Z_I=0$. For $q=k+s x$,
+\[
+    \E(x-Z_I)_+\le\E(x-Y^*)_++A_{k,n}/s .
+\]
+This follows by subtracting the two coverages from $q$. It extends beyond the rank range by the supports and equal means. Also $A_{k,n}\le s$. Indeed using the fixed rank $k$ qualifies a number of offers with mean $k$ and variance $s^2$, and gives coverage at least $\min(k,q)-s$ by symmetry of the qualifying ranks. Taking $x=0$ thus gives $\E|Z_I|\le4$.
+
+Count the proposals with reference rank $k$, writing $X=s^{-1}\sum_i(\one_{\{U_i\le k\}}-k/n)$. The difference of the two qualifying indicators at each date, centered by $(r_i-k)/n$, is a martingale difference with conditional variance at most $|r_i-k|/n$. Since the actual count is exactly $k$,
+\[
+          \left\|X+\frac1n\sum_i Z_i\right\|_2\le 2/\sqrt s .     \tag{12}\label{eq:exact}
+\]
+To make this an admissible control we need to repair the inequalities on the distribution of its actions.
+
+\begin{lemma}[Moving the conditional mean]\label{lem:br-weak}
+If $Z$ is finitely supported, $Y$ integrable and
+$\E(x-Z)_+\le \E(x-Y)_++d$ for every real $x$, there exists $m$ with $m(Z)\preceq_{\rm cx}Y$ and $\E(m(Z)-Z)_+\le d$.
+\end{lemma}
+\begin{proof}
+Minimize $\E(\E[Y\mid Z]-Z)_+$ over couplings. The set of conditional-mean vectors is compact and convex by tightness and uniform integrability of the fixed marginal of $Y$. Express the positive part by multipliers $0\le\lambda(Z)\le1$ and apply finite-dimensional minimax. For fixed multipliers the minimum of $\E\lambda(Z)(Y-Z)$ is at most
+\[
+      \int_0^1 Q_{\lambda(Z)}(1-u)(Q_Y(u)-Q_Z(u))\,du ,
+\]
+where $Q$ denotes an increasing quantile. Pair $Y$ in reverse order of the multiplier and bound the existing pairing with $Z$ below by the reverse pairing.

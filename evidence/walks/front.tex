@@ -1,0 +1,119 @@
+\section{The signs and the two scales}\label{results}
+
+Clisby and Slade~\cite[Section 6.1]{cs} ask whether the sign alternation found by enumeration persists at every length on the hypercubic lattice. At issue is the sign of a sum of counts with alternating weights, including terms with many self-intersections. Here we give an affirmative answer for all sufficiently high dimensions. The required lower bound on dimension is absolute and independent of length. We obtain no numerical threshold from the argument.
+
+All paths start at zero and use the $q=2d$ signed unit steps in
+$\Z^d$. A strict walk has distinct vertices. Let $c_n(x)$ count the
+strict $n$-step walks ending at $x$, $c_n=\sum_x c_n(x)$,
+$\mu=\mu_d=\lim_n c_n^{1/n}$ and $\beta=\beta_d=1/\mu$. This limit equals the
+infimum of the roots by submultiplicativity. Use critical masses
+$g_n(x)=\beta^n c_n(x)$. A rooted directed polygon of length $m$
+returns to zero at its last step and has no other repeated vertex.
+Write $p_m^\circ$ for the number of these paths with the root fixed,
+including the length-two return. Define
+\[
+ D(k)=d^{-1}\sum_{j=1}^d \cos k_j,\qquad
+ M_r=\int |D(k)|^r\dd k,\qquad M_0=1
+\]
+for probability Haar measure on $[-\pi,\pi]^d$ with opposite faces
+identified. At even $r$, $M_r$ is the simple random walk return
+probability. Constants are numerical unless a dependence is indicated.
+
+Let
+\[
+       \Pi(z)=1-2dz-\frac{1}{\sum_{n\ge0} c_n z^n}
+                        =\sum_{n\ge2}\pi_n z^n
+\]
+as formal series. This is the lace coefficient convention of Clisby and Slade~\cite[Sections 6.1--6.2]{cs}. Write $P_m=\beta^m p_m^\circ$ for positive even $m$ throughout.
+
+\begin{theorem}\label{alternation}
+There exists an absolute $d_1$ such that, on the nearest-neighbor lattice in every dimension $d\ge d_1$,
+\[
+                         (-1)^{n+1}\pi_n>0\qquad(n\ge2).
+\]
+More precisely, let $t=\min(n,d)$. Uniformly over these dimensions and lengths,
+\begin{align}
+      -\beta^n\pi_n&= P_n\big(1+O(1/(dt))\big) &&(n\ge2\text{ even}),\label{even}\\
+        \beta^n\pi_n&=3\beta P_{n-1}\big(1+O(1/t)\big) &&(n\ge5\text{ odd}).\label{odd}
+\end{align}
+The odd lower bound is $3\beta P_{n-1}(1-C/(dt))$. At length three the value is $\beta P_2$.
+\end{theorem}
+
+The odd error in \eqref{odd} can be large at bounded lengths. In the proof we separate terms with a favorable sign from all competing terms. This gives the stronger lower bound and covers the short lengths without having to choose a threshold for an enumeration.
+
+\begin{theorem}[The two critical points]\label{fixed}
+For each sufficiently large fixed dimension $d$, there are constants $L_e,L_o>0$ such that, with $\alpha=d/2$,
+\[
+    -n^\alpha\beta^n\pi_n\to L_e\quad(n\text{ even}),\qquad
+     n^\alpha\beta^n\pi_n\to L_o\quad(n\text{ odd}),\qquad
+              L_o/L_e=3\beta(1+O(1/d)).
+\]
+In particular (61) of~\cite{cs} holds in these dimensions, with $c_+=(L_o-L_e)/2$ and $c_-=-(L_e+L_o)/2$, so $|c_-|>|c_+|>0$. The susceptibility has a singularity at $-\beta$. The leading singular radial derivatives at both signs are given in Section~\ref{limits}.
+\end{theorem}
+
+\paragraph{Mechanism.}
+Mark a longest edge of the diagram describing a succession of first hits. Choose the shorter of two cycles through that edge. All remaining edges can be assembled from short lists of one or two edges joining \emph{distinct} sites. For a prescribed nonzero endpoint, the largest probability of a simple walk at an even time is smaller than its return probability by a factor of order time divided by dimension at short lengths. We retain this gain and its odd analogue separately. The choice of cycle prevents an uncontrolled factor of the walk length when counting where to split the long return. Section~\ref{sign} gives the argument.
+
+\paragraph{Uniform walk estimates.}
+The needed comparison with simple walk must hold even for lengths far greater than the dimension. These estimates and their proofs, as well as the proof of Theorem~\ref{fixed}, are included here. No previously established fixed-dimension local limit theorem is required.
+
+\begin{theorem}[All lengths]\label{main}
+There are absolute $d_0,C,c>0$ such that for every $d\ge d_0$,
+\begin{align}
+ 1\le\sum_x g_n(x)&\le 1+C/d \quad(n\ge0),\notag\\
+ \sup_x g_n(x)&\le C M_{2\lfloor n/2\rfloor+2}
+              \le C M_n\le 2(C' d/n)^{d/2} \quad(n\ge1),\label{sup}\\
+        c M_m&\le \beta^m p_m^\circ\le C M_m
+                                  \quad(m\ge2\ \mathrm{even}).\label{both}
+\end{align}
+In addition, for every fixed $s\ge0$ and all sufficiently large $d$
+depending on $s$,
+\begin{equation}\label{summoment}
+    \sum_{n\ge1}(1+n)^s\|g_n\|_\infty=O_s(d^{-1}),\qquad
+    \sum_{n\ge2}(1+n)^s\|g_n\|_\infty=O_s(d^{-2}).
+\end{equation}
+\end{theorem}
+
+For $t>0$ let $u=u(t)$ be the mean cosine under the density proportional
+to $\exp(2a\cos\theta)$, where $a u=t$. Thus
+$u=I_1(2a)/I_0(2a)$ and $a$ is determined uniquely, since the mean
+is positive and strictly increasing in $a>0$. Put
+\[
+         H(t)=\exp\{-t(u^{-2}-1)\}.
+\]
+The small and large $a$ equivalents used below give
+$H(0+)=e^{-1}$ and $H(+\infty)=e^{-1/2}$.
+
+\begin{theorem}[The relative price of closure]\label{sharpreturn}
+As $m,d\to\infty$ along arbitrary sequences with $m$ even,
+\begin{equation}\label{mainm}
+          \frac{\beta^m p_m^\circ}{M_m}=H(m/q)+o(1).
+\end{equation}
+\end{theorem}
+
+\paragraph{A memory application.}
+Let $\beta_{d,m}$ be the inverse growth rate of walks satisfying
+only the restriction against returns of length at most $m$.
+These constants also exist by submultiplicativity.
+\begin{theorem}[The cost of memory]\label{memoryprice}
+Uniformly over $d\ge d_0$ and even $m\ge4$, after increasing $d_0$,
+\begin{equation}\label{incmain}
+   \frac{\beta_{d,m}-\beta_{d,m-1}}{\beta}
+                   =(1+O(1/d))\,\beta^m p_m^\circ .
+\end{equation}
+When $d\to\infty$, $m/d\to\infty$ and $m$ is even,
+\begin{equation}\label{tail}
+          \frac{\beta-\beta_{d,m}}{\beta}
+            \sim e^{-1/2}\sum_{\substack{j>m\\j\ \mathrm{even}}}M_j
+            \sim e^{-1/2}\frac{m}{d}\,M_m .
+\end{equation}
+\end{theorem}
+
+Paying the unrestricted step count for an $m$-step path and then
+normalizing at criticality would incur the factor $(q\beta)^m$,
+which grows like $\exp((1+o(1))m/q)$ in high dimensions.
+This loss can overwhelm the simple walk return probability.
+The comparisons above avoid it even for unbounded $m/d$.
+We give the full argument including the first-hit expansion and the
+single-increment memory identity. All dimension thresholds in the
+proof are existential.

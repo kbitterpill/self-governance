@@ -1,0 +1,113 @@
+\section{A reproducible interval for the large-capacity constant}\label{sec:br-proof}
+
+We prove the numerical part of Theorem~\ref{thm:br} using finite decisions on a grid. In this appendix $N$ denotes a standard normal. The argument here uses only the Brownian problem~\eqref{eq:br-control}. It permits different certificates for the two directions. In particular, neither direction assumes optimality of the proposed discrete policy.
+
+\begin{proposition}[An integer comparison]\label{prop:br-int}
+The constant of Theorem~\ref{thm:br} satisfies
+\[
+                             .15632<C<.15696.
+\]
+\end{proposition}
+
+The accompanying \textsf{brownian.py} uses Python integer and rational arithmetic and an embedded C++20 program for integer convolution. Running it with assertions enabled constructs both bounds. We give the approximations, recursions and error guarantees in detail.
+
+\subsection{Units and the cost of an action}
+
+Divide time into $M$ equal parts and measure the state in units $1/(Md)$. Then each Gaussian noise increment in these units has standard deviation $s=d\sqrt{M}$. A control of $j/d$ through a time part adds $j$ to the state. We use
+\[
+             M=1764,\qquad d=16,\qquad s=672,\qquad J=49.
+\]
+Let $c$ be an even convex piecewise linear function with $c(0)=0$, slopes $b_j$ on $(j-1,j)$ for $1\le j\le J$, and slope $1/2$ beyond $J$. The rational list of slopes is specified in the program, which verifies $0\le b_1\le\cdots\le b_J\le1/2$. Put
+\[
+            \phi(z)=c(dz)/d,\qquad \tau=J/2-c(J).
+\]
+Every admissible control has $\E\int\phi(Z_t)\,dt\le \E\phi(N)$ by convex order. Its objective equals half the expected absolute terminal state in original units, because the mean is zero.
+
+\lead{A bound allowing each block to see its own noise.} Define $f(x)=|x|/2$ and operators
+\[
+       Pf(x)=\E f(x+sN),\qquad
+       Hf(x)=\inf_{a\in\mathbb R}\{f(x+a)+c(a)\}.
+\]
+Here $P,H$ act on functions of the inventory discrepancy. Then
+\[
+                C\ge\frac{(PH)^M f(0)}{Md}-\E\phi(N).      \tag{B5}\label{eq:br-lower}
+\]
+Indeed add the running cost to the objective and charge at least its value on the average control in each part, by Jensen's inequality. In the grid units this costs $c(a)$ for a displacement $a$. A decision after seeing the noise can minimize over all such displacements. Independence of the next noise from the history through the current part gives the lower bound by backward induction, even if the original control used the entire path within each part.
+
+\subsection{Replacing the noise by integers}
+
+Let $\xi$ be $sN$ rounded to one of its two adjacent integers, with probabilities preserving its conditional mean. Use a symmetric integer noise $\hat\xi$ obtained by removing some probability from pairs of opposite nonzero integers and placing it at zero. Below, $P^\#$ and $\hat P$ denote convolution on the integer grid by these two symmetric laws, and $H_d$ minimizes over integer displacements. Define
+\[
+                         V=(H_d\hat P)^M f(0).
+\]
+We claim
+\[
+                C\ge\frac{V-\tau-M/(20s)}{Md}-\E\phi(N).     \tag{B6}\label{eq:br-cert}
+\]
+
+To verify this, linear interpolation of a convex grid function with slopes bounded in absolute value by $1/2$ commutes with $H_d$ in the following sense. Applying $H$ to the interpolant gives precisely the interpolant after $H_d$. For each state $x$ the minimizing displacement can be taken at a breakpoint of $c$ or where $x+a$ is an integer. Displacements with magnitude greater than $J$ give no improvement by the slope bound. At an integer $x$ all these candidates are integers. Between successive integers in $x$ the candidate values are affine functions of $x$ (including the endpoints $a=\pm J$). Their minimum is concave on that interval, and convexity by partial minimization gives linearity. Both operations preserve convexity and the slope bound.
+
+Convolution by $\xi$ integrates the interpolant exactly at integer states. Convolution by a Gaussian of standard deviation $s$ applied to any such convex function has second derivative at most $1/(\sqrt{2\pi}s)$, since the total mass of its distributional second derivative before convolution is at most one. The error of linear interpolation is thus at most $1/(8\sqrt{2\pi}s)<1/(20s)$ per application of $PH$. By induction the interpolant for $(P^\# H_d)^M f$ is bounded above by $(PH)^M f+M/(20s)$. To see the induction step, the value at each integer is the continuous $PH$ applied to the preceding interpolant. The uniform error up to then propagates with factor at most one. Interpolating the resulting grid of values adds at most $1/(20s)$.
+
+The law of $\hat\xi$ is smaller in convex order than the law of $\xi$. Hence replacing $P^\#$ by $\hat P$ in this lower estimate is valid, by convexity and order preservation. Finally $H_d f\ge f-\tau$, whereas $H_d g\le g$ for any $g$. Thus
+\[
+       (\hat P H_d)^M f
+       \ \ge\ (\hat P H_d)^{M-1}\hat P f-\tau
+       \ \ge\ (H_d\hat P)^M f-\tau .
+\]
+This proves~\eqref{eq:br-cert}. The order change permits using the same backward computation to produce a feasible policy that acts before each increment.
+
+\subsection{An upper certificate from a feasible policy}
+
+Choose any deterministic odd grid policy that proposes integer displacements of magnitude at most $J$ \emph{before} each increment of $\hat\xi$. Start at zero, write $S_M$ for the final state, and let $A$ denote the proposed displacement at an independent uniform time divided by $d$. By symmetry
+\[
+   \delta=\sup_{x\ge0}\{\E(A-x)_+-\E(N-x)_+\}
+      =\sup_{x\in\mathbb R}\{\E(x-A)_+-\E(x-N)_+\}.
+\]
+Lemma~\ref{lem:br-weak} gives
+\[
+                 C\le\frac{\E|S_M|}{2Md}
+                    +\delta+\frac{\E|\xi-\hat\xi|}{2d}.    \tag{B7}\label{eq:br-upper}
+\]
+Couple each Brownian increment to its stochastic rounding $\xi_i$ and then to $\hat\xi_i$, independently across steps. Simulate the proposed actions $j_i$ using only the past thinned increments. The unthinned terminal amount in grid units,
+$\sum_i(\xi_i+j_i)$, has mean zero by symmetry. Half its expected absolute value divided by $Md$ is bounded by the first and last terms of~\eqref{eq:br-upper} by the triangle inequality. Replace every $j_i/d$ by $m(j_i/d)$ from Lemma~\ref{lem:br-weak} without changing the simulated actions. The positive-part objective on the unthinned path increases by at most $\delta$.
+
+Finally condition the entire corrected terminal amount on the Brownian path. The conditional mean of each unthinned rounded increment is its actual Gaussian increment. Each projected drift remains adapted because the action used only earlier increments and independent randomness. Jensen's inequality preserves the required convex order for the projected control at a uniform time and can only lower the positive-part objective. This proves~\eqref{eq:br-upper} without any smoothness of the policy.
+
+\subsection{Details of the arithmetic}
+
+Write $A_0(x)=\E(N-x)_+$ for $x\ge0$. Stochastic rounding gives, at positive integers $j$,
+\[
+ p_j:=\Pr(\xi=j)=
+     s\left[A_0\left(\frac{j-1}{s}\right)
+           -2A_0\left(\frac j s\right)
+            +A_0\left(\frac{j+1}{s}\right)\right].
+\]
+For $1\le j\le K=8s$ the program sets $\hat p_j=\hat p_{-j}$ to a lower approximation in multiples of $1/L$, $L=2^{37}$, checking $0\le p_j-\hat p_j\le2/L$. All omitted mass goes to zero. Pair the losses on each side with zero to obtain
+\[
+ \E|\xi-\hat\xi|\le 2K(K+1)/L+12(s+1)10^{-15}.
+\]
+For the tail, a rounded value above $K$ requires $N>8$ and is at most $sN+1$. Both the density and upper tail probability at eight are below $6\cdot10^{-15}$, by the normal formula and integration of $z$ times its density.
+
+\lead{Backward recursion.} Store values at states $|u|\le R=120000$ in multiples of $2^{-34}$ and start with $|u|/2$. At step $i$ extend the array outside this range by the valid lower bound $\max(0,|u|/2-i\tau)$. Indeed symmetric noise has mean zero and a displacement $a$ saves at most $|a|/2-c(a)\le\tau$ after costs. Convolve with $\hat\xi$ and round down. At each retained state take the minimum over $-J\le j\le J$ of this convolution at $u+j$ plus $c(j)$. For the underlying exact recursion these actions suffice by the slope bound, so induction gives a lower bound for $V$. The slopes are dyadic with denominator $2^{34}$. The normal cost in~\eqref{eq:br-cert} uses
+\[
+        \E\phi(N)=A_0(J/d)+
+               2\sum_{j=1}^J b_j\{A_0((j-1)/d)-A_0(j/d)\}.
+\]
+
+\lead{Forward recursion.} For positive states retain an action attaining each computed minimum and reflect for negative states. Use zero at the origin and outside the grid. Apply the actions in time order to the mass starting at zero, convolving after the move, rounding each resulting state probability down to a multiple of $2^{-50}$ and retaining $|u|\le R$. These masses are lower bounds on the corresponding path masses. The retained terminal half absolute moment is a lower sum. For lost mass use the upper bound
+\[
+                  (R+J+K+MJ+2Md)/(2Md)
+\]
+per unit in original units. At the time of loss the state has magnitude at most $R+J+K$. Future actions have absolute sum at most $MJ$ and the absolute sum of future noise, taking absolute value after summation, has expectation at most $\sqrt{M(s^2+1/4)}\le2Md$, by conditional rounding variance and thinning. Rounding down may be implemented by discarding mass independently given the current state.
+
+For the action histogram, place the missing mass at absolute displacement $J$, split symmetrically. This bounds every positive-side call expectation above. Check the difference of call functions on the mesh of width $1/(100d)$ from zero to $J/d$. Convexity of the action call function and the normal density bound give an upper interpolation error $1/(20(100d)^2)$. Beyond the mesh range the difference is nonpositive.
+
+\lead{Exact arithmetic.} The script encloses $A_0$ on $0\le x\le9$ using
+\[
+ A_0(x)=\frac1{\sqrt{2\pi}}\left(
+  1+\sum_{m\ge1}\frac{(-1)^{m-1}x^{2m}}{(2m-1)2^m m!}\right)-x/2 .
+\]
+Terms decrease in magnitude by the last retained term 241. Outward rounding uses integer units $10^{-64}$, with the alternating series remainder and Machin's formula for $\pi$. Convolutions use modular transforms modulo three primes and Chinese remaindering. Array padding excludes wraparound on all requested entries. The program checks that the product of the primes exceeds the maximum input times the total integer kernel mass, so the recovered convolutions are exact before rounding down.
+
+The lower certificate including all deductions exceeds $.15632$. In the upper certificate the retained terminal term is below $.156911$, the correction for the action law below $.000032$, lost mass costs less than $.000001$, and the noise correction less than $.000014$. Direct rational comparison gives $C<.15696$.

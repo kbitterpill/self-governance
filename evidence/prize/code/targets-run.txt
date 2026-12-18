@@ -1,0 +1,9 @@
+Uniform valuation improvement. Exact prices before and after: 2412000/20099 27720000000/201030101
+Opening graph. Price at 95% = 120. Price at 96% = 34650/251 and limiting ratio = 77/67.
+c=5/4, p=1/10, q=1/5, r1, bound=49/24, observed=244999/120000, positive graph vertices=1590
+c=9/4, p=1/10, q=1/5, r1, bound=33/16, observed=412499/200000, positive graph vertices=1648
+c=9/4, p=3/10, q=2/5, r1, bound=2, observed=149999/75000, positive graph vertices=1648
+c=5/2, p=7/10, q=4/5, r2, bound=3/2, observed=149999/100000, positive graph vertices=440
+c=5/2, p=4/5, q=9/10, r2, bound=52/29, observed=5199971/2900000, positive graph vertices=1505
+c=25/4, p=3/5, q=7/10, r0, bound=124/103, observed=124/103, positive graph vertices=2
+All rational quotes on each of 4452 finite response and parameter cases agree.

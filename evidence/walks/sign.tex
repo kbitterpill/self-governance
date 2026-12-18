@@ -1,0 +1,141 @@
+\section{The signs at all lengths}\label{sign}
+
+\subsection{The path diagram}
+
+The first-hit expansion in Section 2 gives
+\[
+        \beta^n\pi_n=\sum_{r\ge1}(-1)^r A_{n,r},
+\]
+where $A_{n,r}$ counts with weight $\beta^n$ chains of $r$ first hits after the initial step. More explicitly the first walk consists of one step. Each succeeding walk is a positive-length strict walk from the last site of the previous one. Its last step is its first visit to one of the sites on that immediately preceding walk strictly before the preceding endpoint. Only this last constraint links successive walks. This description follows also by direct substitution in the inverse series. In particular $A_{n,1}=P_n$ for even $n$, zero for odd $n$.
+
+For $r\ge2$ the usual diagram bound has vertices $0,\ldots,r-1$ and the following $2r-1$ labelled edges.
+\begin{itemize}
+\item There is a path edge $F_i$ from $i-1$ to $i$ for $1\le i<r$, and one extra copy at each end, labelled $X,Y$ respectively. For $r=2$ there are three parallel edges. Each such edge has positive length, and its endpoint sites must be distinct.
+\item There is an edge $G_i$ between $i-1$ and $i+1$ for $1\le i\le r-2$. These edges may have length zero.
+\end{itemize}
+Give each vertex a position in $\Z^d$, fixing one at zero. For a choice of edge lengths summing to $n$, multiply the critical kernels $g_j(y-x)$ over edges of length $j$ and endpoint positions $x,y$, using $g_0=\mathbf1_{\{0\}}$. Sum this product over all positions and lengths. It bounds $A_{n,r}$.
+
+Indeed the initial edge and first hit make a polygon. Split it at the site of the second hit into two positive arms. Their order around the polygon is $X,F_1$. Label the polygon root by $0$ and the terminal site of hit $i+1$ by $i$ for $1\le i<r$. The walk of hit $i$ for $2\le i<r$ goes from $i-2$ to $i-1$ through $i$. Split it at that site to obtain the possibly empty edge $G_{i-1}$ followed by $F_i$ in reverse orientation. The last walk gives the remaining end edge $Y$. All splits occur at unique visits and dropping the additional avoidance restrictions yields the bound. Neighboring diagram vertices occupy distinct sites by construction. The choice of anchored vertex is immaterial by translation invariance.
+
+For $r=2$ the diagram has a useful exact part. If $n\ge5$ is odd, take two edges of length one and one of length $n-2$. These configurations are all legal and their contribution is exactly
+\begin{equation}\label{theta}
+                   3\beta P_{n-1}.
+\end{equation}
+If the two short edges make the first polygon, the last walk is any strict walk to the neighboring target. Otherwise the polygon is any simple return of length $n-1$, and a final step hits one of its two neighbors of the root. Both are on the immediately preceding walk, including its start. The three choices are disjoint since $n-2>1$. If $n=3$ all three descriptions coincide and are the only possibilities.
+
+\subsection{A cycle and the remaining paths}
+
+For fixed lengths mark a longest edge, of length $\lambda$, breaking ties by the first in a fixed order. There exist two simple cycles containing it which have no other edge in common. Each uses at most five edges. Choose the one with smaller total length, breaking ties deterministically. Call its length $k_1$. The remaining edges split into $r-1$ paths of at most two edges each. In an order described below, each path has both endpoints on the portion already built, has no interior vertex there, and joins two neighboring diagram vertices. Every such path has at least one positive edge. Denote the lengths by $k_2,\ldots,k_r$. Thus
+\begin{equation}\label{decomp}
+        k_1\ge\lambda,\qquad k_1-\lambda\le n-k_1,\qquad
+        1\le k_i\le 2\lambda\quad(i\ge2).
+\end{equation}
+In particular $k_i\le2n/3$ for every $i\ge2$, using also $k_i\le n-\lambda$.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\definecolor{joinred}{RGB}{177,50,31}
+\definecolor{slate}{RGB}{146,156,170}
+\begin{picture}(206,84)%
+{\color{slate}\linethickness{0.65pt}\qbezier(13,37)(28,37)(43,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(43,37)(58,37)(73,37)}%
+{\color{ink}\linethickness{1.6pt}\qbezier(73,37)(88,37)(103,37)}%
+{\color{ink}\linethickness{1.6pt}\qbezier(103,37)(118,37)(133,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(133,37)(148,37)(163,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(163,37)(178,37)(193,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(13,37)(43,79)(73,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(43,37)(73,-5)(103,37)}%
+{\color{joinred}\linethickness{1.6pt}\qbezier(73,37)(103,79)(133,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(103,37)(133,-5)(163,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(133,37)(163,79)(193,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(13,37)(28,7)(43,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(163,37)(178,7)(193,37)}%
+\put(13,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut0}}}%
+\put(43,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut1}}}%
+\put(73,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut2}}}%
+\put(103,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut3}}}%
+\put(133,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut4}}}%
+\put(163,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut5}}}%
+\put(193,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut6}}}%
+\put(103,66){\makebox(0,0){\small\color{joinred}$G_3$}}%
+\put(103,3){\makebox(0,0){\small\sffamily Cycle of three edges}}%
+\end{picture}\hfill
+\begin{picture}(206,84)%
+{\color{slate}\linethickness{0.65pt}\qbezier(13,37)(28,37)(43,37)}%
+{\color{ink}\linethickness{1.6pt}\qbezier(43,37)(58,37)(73,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(73,37)(88,37)(103,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(103,37)(118,37)(133,37)}%
+{\color{ink}\linethickness{1.6pt}\qbezier(133,37)(148,37)(163,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(163,37)(178,37)(193,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(13,37)(43,79)(73,37)}%
+{\color{ink}\linethickness{1.6pt}\qbezier(43,37)(73,-5)(103,37)}%
+{\color{joinred}\linethickness{1.6pt}\qbezier(73,37)(103,79)(133,37)}%
+{\color{ink}\linethickness{1.6pt}\qbezier(103,37)(133,-5)(163,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(133,37)(163,79)(193,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(13,37)(28,7)(43,37)}%
+{\color{slate}\linethickness{0.65pt}\qbezier(163,37)(178,7)(193,37)}%
+\put(13,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut0}}}%
+\put(43,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut1}}}%
+\put(73,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut2}}}%
+\put(103,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut3}}}%
+\put(133,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut4}}}%
+\put(163,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut5}}}%
+\put(193,37){\makebox(0,0){\fcolorbox{ink}{white}{\scriptsize\strut6}}}%
+\put(103,66){\makebox(0,0){\small\color{joinred}$G_3$}}%
+\put(103,3){\makebox(0,0){\small\sffamily Cycle of five edges}}%
+\end{picture}
+\caption{Two choices around a longest edge, here $G_3$ on seven vertices. The bold cycles share only the marked edge. On the right, attach vertex 0 by the path from 1 through 0 to 2 and vertex 6 by the path from 4 through 6 to 5. Every unused edge then joins consecutive labels. Their sites must be distinct.}
+\label{fig:cycle}
+\end{figure}
+
+Here are the choices, illustrated in Figure~\ref{fig:cycle}. Parallel edges give a two-edge cycle. An interior path edge belongs to a triangle on either side. At an end, use a parallel pair or the adjacent triangle containing the specified end edge. With three parallel edges use the two pairs containing the specified edge. For a marked $G_i$ take the triangle with $F_i,F_{i+1}$ or use the following alternative. Join $i-1$ to $i$ via $i-2$, or by the extra end edge if $i=1$. Join $i$ to $i+1$ via $i+2$, or by the extra end edge if $i=r-2$. Close with $G_i$. In all cases the cycle vertices form an interval in the diagram, and every $G$ edge internal to that interval has been used. Grow the interval by one vertex at a time, attaching the new vertex by the path edge to its nearest and the $G$ edge to its next nearest old vertex. These two old vertices are neighbors. Unused $F$ edges inside the interval, including copies at the ends, are attached individually. Counting edges minus vertices confirms that exactly $r-1$ paths are added.
+
+Anchor a vertex of the cycle by translation and insert the redundant indicator that all neighboring diagram labels have unequal sites. Remove the unused single edges first. Summing positions in the reverse order of the two-edge attachments leaves one convolution per path at a prescribed \emph{nonzero} displacement, then one convolution on the cycle at zero. The constraint on neighboring vertices can be retained until the first time either of them is summed out. In particular $k_1$ is even. For any of these convolutions, at most five kernels occur. By \eqref{partition} the cycle costs at most $C M_{k_1}$. Each remaining path of length $k$ costs at most
+\begin{equation}\label{endpointcost}
+                    C M_{k+\rho(k)},\qquad
+              \rho(k)=\begin{cases}1&k\text{ odd},\\2&k\text{ even}.\end{cases}
+\end{equation}
+For $k\le d$ drop all exclusions and use the simple walk bound at a nonzero target in the proof of \eqref{sup}. For $k>d$ use \eqref{partition} and the bounded ratio in \eqref{momentds}. The nonzero displacement condition on the paths, including the two-edge paths, will be essential for uniform signs.
+
+For fixed $r$ there are at most $2(2r-1)$ choices of marked edge and cycle, with a fixed order of growing the interval thereafter. At fixed $k_1,\ldots,k_r$ the number of ways to distribute the cycle length is at most $(1+n-k_1)^4$ by \eqref{decomp}, since every cycle edge except the marked one has length at most $n-k_1$ and the marked length is then determined. The other paths have at most $1+k_i$ choices each. It follows that an upper bound for the sum across configurations is obtained by summing
+\begin{equation}\label{budget}
+      C^r (1+n-k_1)^4 M_{k_1}
+              \prod_{i=2}^r (1+k_i) M_{k_i+\rho(k_i)}
+\end{equation}
+over compositions obeying the stated constraints, increasing $C$ to absorb the number of diagram choices.
+
+\subsection{Summing without a loss at long lengths}
+
+Integration by parts in the one-dimensional angles gives for $j\ge0$
+\[
+     M_{j+2}=\frac{j+1}{d^2}
+            \sum_i\int |D(k)|^j\sin^2 k_i\dd k
+                  \le\frac{j+1}{d}M_j .
+\]
+Indeed differentiate $D|D|^j$ against $\sin k_i$ in each coordinate. By Cauchy--Schwarz the ratio $M_{j+1}/M_j$ is at most $\sqrt{(j+1)/d}$. Both ratios are also at most one.
+
+Suppose $\sum_{i\ge2}\rho(k_i)\ge p$ for a fixed integer $p\ge1$, and $v=n-k_1\ge j_0$. In \eqref{budget} one may remove all the shifts at cost at most $((1+v)/d)^{p/2}$ by the preceding estimates, using monotonicity if this base is large. We claim that the full resulting sum, also over all $r\ge2$, is at most
+\begin{equation}\label{paid}
+             C_{p,j_0}\, M_n d^{-p/2} t^{-j_0/2},
+                         \qquad t=\min(n,d) .
+\end{equation}
+
+For clarity, put $u_j=C(1+j)M_j$ at $j\ge1$, with zero at $j=0$. The sum of all its positive convolution powers at $j$ is at most $C' u_j$. Indeed $(u*u)_j/u_j\le C''\min(j,d)^{-1/2}$ by \eqref{join} and symmetry, which is below $1/2$ for $j,d$ above fixed thresholds. Induct using the renewal equation for the sum. For bounded $j$ the initial constants are uniform by $M_l M_{j-l}\le M_j$.
+
+If $k_1\ge n/2$, use this estimate on the remaining total $v$, and \eqref{join} with lower index $j_0$ and polynomial weight large enough to absorb $(1+v)^{5+p/2}$. This proves \eqref{paid} for that case. Otherwise every part is at most $2n/3$. Split the list into two groups by stopping at the first partial sum at least $n/6$. Both group lengths lie in $[n/6,5n/6]$. Bound the powers of $1+v$ by the same powers of $1+n$ and apply the renewal estimate to each group. The result follows again from \eqref{join}, since $1+n$ is at most six times one plus the shorter group length, and that length is at least $j_0$ once $n\ge6j_0$. Bounded $n$ costs only a fixed factor by the moment product inequality. This proves \eqref{paid}.
+
+At even $n$ the positive total $v$ is even, so $v\ge2$ and the shift sum is at least two. Thus
+\[
+                \sum_{r\ge2} A_{n,r}\le C M_n/(dt).
+\]
+At odd $n$ with $r\ge3$ the total $v$ is odd with at least two parts, so $v\ge3$ and the shift sum is at least three. Hence
+\[
+               \sum_{r\ge3} A_{n,r}\le C M_n/(dt)^{3/2}.
+\]
+For $r=2$ the smaller of the two alternative cycles uses the shorter of the two unmarked edges. If $v=1$ both these edges have length one, giving precisely \eqref{theta} when $n\ge5$ is odd. Every other odd configuration has $v\ge3$ and costs in total at most $C M_n/(d^{1/2} t^{3/2})$ by \eqref{paid} with $p=1$. Since
+\[
+   M_n\le\sqrt{t/d}\,M_{n-1},\qquad
+              \beta\ge1/(2d),\qquad P_{n-1}\ge c M_{n-1}
+\]
+at odd $n\ge3$, the terms with $r\ge3$ cost at most $C\beta P_{n-1}/(dt)$, and the remaining two-hit terms beyond \eqref{theta} at most $C\beta P_{n-1}/t$. All these latter terms have the desired sign. This, \eqref{both} at even $n$, and the exact statement at length three prove Theorem~\ref{alternation}.

@@ -1,0 +1,33 @@
+\section{Predicting a decision about the account}\label{sec:ban}
+
+Suppose that, starting at date two, no more money can be carried forward. Tomorrow's balance must all be spent then. The initial consumer knows the rule before choosing. With no future saving, the continuation at $s$ is simply $u(s)$, so the first objective becomes $u(m-ps)+d u(s)$.
+
+\begin{theorem}[Closing the account]\label{thm:close}
+Under the conditions of Theorem~\ref{thm:gap}, even without the extra inequality on $t$, the reoptimized first purchase $x^0$ satisfies
+\[
+   x^0\ \ge\
+   \max\left\{\frac{x+pz}{1+p},\
+                 \min\{y,\ x+p(z-t)\}\right\}.                    \tag{17}\label{eq:ban}
+\]
+At the observed allocation, $W(z)>u(z)$. If the first purchase and transfer have been fixed, accepting $f\ge0$ extra units of immediate consumption in exchange for deleting the future right requires
+\[
+ f>\frac{p-q}{1+p}(z-x),\qquad
+ f\ge (p-q)\min\{(y-x)/p,\ z-t\}.                               \tag{18}\label{eq:comp}
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the spending prediction]
+Let $z^0$ be the new balance. Since $d<q\le p$, $x^0<z^0$ would be improved by cutting the balance to $x^0$. The gain in current utility exceeds $p[u(z^0)-u(x^0)]$ by strict concavity. Therefore $x^0\ge z^0$, proving the first bound.
+
+If both $x^0<y$ and $z^0>t$, take a small $h>0$ as in Section~\ref{sec:full}. The same comparison now gives
+\begin{align*}
+ u(x^0+ph)-u(x^0)
+ &\le d[u(z^0)-u(z^0-h)]\\
+ &\le d[u(t+h)-u(t)]\\
+ &\le d[W(t+h)-W(t)]\\
+ &\le u(y)-u(y-qh),
+\end{align*}
+again impossible. Thus $x^0\ge y$ or $z^0\le t$. This proves~\eqref{eq:ban}.
+\end{proof}
+
+In the example the second bound gives $x^0\ge153$. The rule changes the first purchase by at least 49 when the actual amount put aside at the second date was one. This comparison allows the entire initial budget to be reallocated.

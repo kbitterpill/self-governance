@@ -1,0 +1,77 @@
+\section{Taylor degree versus actual memory}
+
+Use the notation of Section~\ref{sign}. Write $M$ for the
+even memory, $t=\min(M,d)$, $P_M=\beta^M p_M^\circ$, and $M_j$ for
+the simple walk absolute moments. Here $\beta_M$ is the inverse growth
+rate of memory $M$ and $\beta^{[n]}$ the first positive root of the
+degree-$n$ Taylor polynomial of $1-\chi(p)^{-1}$ set equal to one.
+
+\begin{theorem}\label{bridge}
+Uniformly for even $M\ge4$ and all sufficiently large $d$,
+\begin{align}
+ (\beta^{[M]}-\beta_M)/\beta
+       &=3\beta P_M+O(P_M/(d t)), \label{evenmem}\\
+ |(\beta^{[M+1]}-\beta_M)/\beta|
+       &\le C P_M/d^2 . \label{oddmem}
+\end{align}
+\end{theorem}
+
+These approximations use the same counts through degree $M+1$. The distinction comes from which longer terms remain in the inverse.
+
+\begin{proof}
+In the memory inverse first-hit expansion a site of the preceding
+segment can be hit only when the new time plus the distance back
+to that site on the old segment is at most $M$. The recursion
+still holds. After subtracting the first eligible hit the remaining
+continuation need only respect its own memory and avoid the latest
+segment at eligible time differences. Every segment ending in a
+hit has length at most $M-1$, hence is strict. The coefficients
+through $M+1$ agree with the strict ones by parity.
+Every path-edge parallel pair at an end and each triangle
+$F_i,G_i,F_{i+1}$ in the sign proof are cycles of length
+at most $M$ when $F_1$ is the last part of the initial polygon and
+the last extra edge is the final segment. These are just the gaps of
+successive hits. At $r=2$ use the two pairs containing the common edge $F_1$. A longest edge has at least one of these pairs among its candidate cycles. For $r\ge3$, an end edge has its parallel pair, a $G$ edge has its triangle, and an interior $F$ edge has either neighboring triangle. Consequently the shorter choice always has $k_1\le M$.
+All absolute bounds of the sign proof apply because the individual
+pieces are strict. At $\beta_M$ the absolutely convergent inverse
+identity holds by taking the limit from below, using submultiplicativity.
+
+Bound the omitted lengths $n\ge M+2$ first at the larger weight $\beta$.
+At fixed $k_1$ and $v=n-k_1$ the budget and renewal estimate in the
+sign proof cost at most
+\[
+ C_p M_{k_1}(1+v)^{5+p/2}d^{-p/2}M_v
+\]
+if the shift sum is at least $p$. Take $p=2$ for even $v$, $p=1$
+for odd $v$, or $p=3$ for odd $v$ with $r\ge3$. We will use
+\begin{equation}\label{momtail}
+       \sum_{j\ge a}(1+j)^h M_j\le C_h(1+a)^{h+1}M_a
+\end{equation}
+for fixed $h>0$ and integer $a\ge1$. For $a\ge d$ use monotonicity
+up to $A a$, then the Gaussian ratio $(C a/j)^{d/2}$ with $A$ large.
+For $a<d$, $M_{a+i}/M_a\le M_{d+i}/M_d$ by log-convexity.
+The latter is at most $e^{-c_A i}$ for $i\le A d$ by log-convexity
+between $d$ and $(1+A)d$ and the same Gaussian bounds, with $A$
+sufficiently large. Use the power bound for larger $i$.
+
+At $k_1=M$ sum the even $v$ from two, and the odd ones from three,
+giving $O(M_M/d^2)$. For $M/2\le k_1<M$, let $j=M-k_1\ge2$.
+Sum the even $v$ from $j+2$, the odd ones from $j+3$, using
+\eqref{momtail} and $M_{j+l}\le C((1+j)/d)^{l/2}M_j$ for
+$l=2,3$. This costs $C(1+j)^{10}d^{-2}M_j M_{M-j}$.
+Summing gives $O(M_M/(d^2t))$ by the moment product bound starting
+at two. If $k_1<M/2$, split the composition into two groups of size
+between $n/6$ and $5n/6$ as in the sign proof. This bounds the sum
+at $n$ by $C_B n^{-B} d^{-p/2}M_n$ for any fixed $B$. Charge
+$n^B$ to the smaller group in the moment product bound. Sum the even
+$n$ from $M+2$ and the odd ones from $M+3$, as before, with $B\ge4$.
+
+This proves the claimed upper bound on the tail after $M+1$, also at
+$\beta_M$. The extra term at $M+1$ is the true strict one, hence
+$3\beta P_M+O(P_M/(dt))$ by the odd sign estimate, also at $\beta_M$
+since $M(1-\beta_M/\beta)=O(d^{-2})$ by the uniform memory bound.
+The normalized inverse polynomials have derivative $1+O(1/d)$ in
+$p/\beta$ on $0\le p/\beta\le1+1/M$ by the first-hit moment estimate.
+Both roots lie there by the tail estimates and $M P_M=O(d^{-2})$.
+The mean value theorem now gives both assertions.
+\end{proof}

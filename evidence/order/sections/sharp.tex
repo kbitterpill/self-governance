@@ -1,0 +1,17 @@
+\section{Why the leading coefficient is sharp}\label{sec:sharp}
+
+We give the converse in some detail. Independent offers with the same distribution suffice at the maximal variance $s^2$. This calculation also explains the convex-order restriction on the control.
+
+\subsection{The i.i.d.\ additive problem}
+
+Keep $n>k$ and $s^2=k(1-k/n)$. Let $A_{k,n}$ be the supremum of additive regret over common laws on $[0,1]$ when the buyer uses the entire history. Use independent ranks $U_i$ uniform on $[0,n]$, with lower ranks better. A policy can propose up to a predictable rank $r_i\in[0,n]$ and set $r_i=0$ after exhaustion. For an upper mass $q$, coverage and benchmark are
+\[
+   W(q)=\frac1n\sum_i\E\min(q,r_i),\qquad
+   B_n(q)=\E\min(q,nY),\quad
+   Y\sim\mathrm{Beta}(k,n-k).
+\]
+The latter equals $\E\min(k,\mathrm{Bin}(n,q/n))$. Both vanish at zero and have derivative $\PP(\mathrm{Bin}(n-1,q/n)<k)$ on the interior.
+
+There exists a single policy, with cutoffs fixed by date and remaining places, satisfying $W(q)\ge B_n(q)-A_{k,n}$ simultaneously and filling all $k$ slots. Here is the separation argument, in the spirit of \href{https://arxiv.org/pdf/2205.00588\#page=24}{Jiang, Ma and Zhang}. State masses $w$ and unconditional acceptance masses $z$ form a compact flow polytope. Start with mass one at capacity $k$, send $z$ to the next smaller inventory and $w-z$ to the same inventory, $0\le z\le w$. Require $z=w$ when there are just enough offers left. Use rank $nz/w$ at positive mass. Coverage is a sum of $\min(z,qw/n)$ and hence concave in the array.
+
+If a finite set of requirements fails, separation of the closed convex downward set of attainable coverages gives a nonnegative combination with weights summing to one for which no such policy meets the weighted bound. Use the weighted sum of the corresponding rank indicators as the reward in $[0,1]$. Its Bellman optimum is attainable with upper-rank thresholds and forced filling, including by splitting ties. Its regret would exceed $A_{k,n}$. Compactness over all finite lists proves the assertion.

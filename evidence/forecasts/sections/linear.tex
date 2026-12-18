@@ -1,0 +1,37 @@
+\subsection{Why the restrictions are incompatible}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constant}]
+If~\eqref{eq:constant} fails, $Y=z-T/R>x$ and $T\le\min\{x/5,(Y-x)/8\}$. Apply Lemma~\ref{lem:intensity}. Write
+\[
+ L=D-1>0,\quad \eta=1-A,\quad Q=R-1,\quad B=8R-1,\quad
+ n=\frac{2Q}{L}>2 .
+\]
+Since $\Lambda\le 1/(8R)$,~\eqref{eq:local} gives
+\[
+ \eta\le E<L/B<Q/B,\qquad
+ g>6Q-8E>4Q,\qquad A-b=(L+\eta)/g .
+\]
+These imply
+\[
+ n\left(1-\frac{A+b}{2}\right)
+ =n\left(\eta+\frac{L+\eta}{2g}\right)
+ < \frac{2Q}{B}+\frac{B+1}{4B}=\frac12-\frac{3}{2B}.
+\]
+
+The average of $s^{n-1}$ on $[b,A]$ is at least the value at the midpoint by convexity, and hence exceeds $1/2+3/(2B)$ by the tangent at one. Using $A^n\ge1-n\eta$,
+\begin{align*}
+ f(n)-R
+  &= A^n+g(A^n-b^n)-R\\
+  &>1-n\eta+n(L+\eta)(1/2+3/(2B))-R\\
+  &=n[3L/(2B)-\eta(1/2-3/(2B))]>nL/B .
+\end{align*}
+Theorem~\ref{thm:global} now gives $T>z/B$. But $T<z$ implies $x\ge(1-q)z$. Indeed an initial deviation to $T$ and a forecast deviation to $z$ give
+\[
+ u(x+p(z-T))-u(x)\le d[W(z)-W(T)]\le e[W(z)-W(T)]\le u(Y)-u((1-q)z).
+\]
+The first interval has at least the length of the last, so it cannot start further left. Thus $Y-x\le z/R$ and $T\le z/(8R)<z/B$, a contradiction.
+
+This proves the bound. If~\eqref{eq:signal} holds, the observed $t$ is below every forecast. Section~\ref{sec:full} completes the rejection of exponential planning.
+\end{proof}
+
+\lead{What the constant return buys.} The larger balance from Lemma~\ref{lem:intensity} is available to the first consumer. The saving objective at that wealth belongs to the same recursion that determines the value of the observed account. The proof needs no observation at the alternative budget. The case of a better introductory rate illustrates how sharply the information can depend on prices.

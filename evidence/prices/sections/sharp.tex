@@ -1,0 +1,230 @@
+\section{The leading inventory coefficient for any fixed price count}
+\label{sec:sharpinventory}
+
+Take $L\ge2$ and set $q=L-1$. Keep the notation of Sections~\ref{sec:constant} and~\ref{sec:inventory}, writing $S=S_q(\theta_*)$, $K=1-S$, $R=1/H(q)$ and $f=RH$. Let
+\[
+       A=1-f(q-1),\qquad B_0=f'(q-),\qquad
+       \gamma=\frac{R}{1-R}.
+\]
+Here $A$ is the largest fraction left outside the $q$ blocks of an optimal shifted list. The final block of a shifted list ending at one has width $B_0$. These two numbers agree for $q\ge2$. For $q=1$ one must use $A=1-R$ and $B_0=1$. Also $S=qR$. Indeed the renewal equation with multiplier $\lambda$ has solution
+\[
+ H_\lambda(v)=\sum_{j=0}^{\lfloor v\rfloor}
+             \frac{(-\lambda)^j(v-j)^j}{j!}\,e^{\lambda(v-j)} .
+\]
+Differentiate interval by interval to verify the equation. Differentiating in $\lambda$ at one gives $vH(v)$. The supporting-line identity of Section~\ref{sec:constant} then gives $S=qR$.
+
+Let $\Phi,\phi$ be the standard normal distribution and density, and put
+\[
+           \Lambda(t)=E(t+Z)_+=t\Phi(t)+\phi(t)
+                  \quad (Z\text{ standard normal}).
+\]
+There is a unique positive $b_0$ solving $b_0=\gamma\Lambda(-b_0)$.
+
+\begin{theorem}[Exact first correction]\label{thm:sharpinventory}
+For either benchmark $\mathcal B=R^*$ or $\mathcal B=\mathrm{LP}_\infty$, at fixed $L\ge2$,
+\[
+ \boxed{\quad
+ \lim_{k\to\infty}k\left(\lim_{\varepsilon\downarrow0}
+       \sup_{\mathcal F_k(\varepsilon)}
+        \frac{\mathcal B}{\mathrm{LP}_L}-C_L\right)
+       =\frac{K^2}{2}\left(\frac1A+
+                  \frac{\gamma\Phi(-b_0)}{B_0}\right).
+ \quad}                                                    \tag{18}\label{eq:sharpinv}
+\]
+For example the coefficients for two, three and four prices are approximately $0.36576$, $0.44027$ and $0.54748$. The first term is due to price lists that just extend past one dollar. The second is due to the risk already present when the preceding blocks alone almost use the stock.
+\end{theorem}
+
+Two scalar functions describe the two effects.
+\[
+      J(v)=v-\Lambda^{-1}(v)\quad(v>0),\qquad
+      b(h)=\gamma\Lambda(-h-b(h))\quad(h\ge0).
+\]
+Both are positive and decreasing, with $J(0+)=\infty$. Their integrals are
+\[
+          \int_0^\infty J(v)\,dv=\tfrac12,\qquad
+          \int_0^\infty b(h)\,dh=\tfrac{\gamma}{2}\Phi(-b_0).
+                    \tag{19}\label{eq:intlayers}
+\]
+For the first put $v=\Lambda(t)$. The integral is $\int\Lambda(-t)\Phi(t)\,dt=E[(Z-Z')_+^2]/2$ for independent standard normals. For the second put $t=h+b(h)$, so $dh=(1+\gamma\Phi(-t))dt$. The answer is $\gamma\int_{b_0}^\infty\Lambda(-t)\,dt+b_0^2/2$. Use $\int_{b_0}^\infty\Lambda(-t)\,dt=[(1+b_0^2)\Phi(-b_0)-b_0\phi(b_0)]/2$ and the equation for $b_0$.
+
+Throughout the proof the scaled losses
+\[
+             \Lambda_k(v)=\sqrt k\,\ell_k(1+v/\sqrt k)
+\]
+converge to $\Lambda(v)$ locally uniformly. The Poisson central limit theorem and bounded second moments give pointwise convergence. The functions are 1-Lipschitz. Also $\Lambda_k(v)\ge v_+$.
+
+\subsection{The upper bound}
+
+Take a sequence approaching the inner limiting suprema to $o(1/k)$ with $\varepsilon=o(k^{-2})$. Such a sequence suffices by monotonicity. Use the normalization $W$ in Section~\ref{sec:inventory}. The monetary correction is $o(1/k)$ in ratios, by the finite bound. Write $B$ for total normalized budget and use $u,M,l,a,\bar z$ from the inventory proof. If $B<C_L$ there is nothing to prove along those indices. Otherwise that proof gives $B=C_L+O(1/k)$ and
+\[
+    \int_0^R u(y)\,dy +\int_{1+R}^B u(y)\,dy
+          \le\int_0^R[\bar z-u(1+v)]\,dv .
+                     \tag{20}\label{eq:available}
+\]
+The positive part on the right integrates to $O(1/k)$ by~\eqref{eq:stockgap}. Thus the same holds for the absolute value. In particular
+$u(1+v)=\bar z+O_v(1/k)$ at every fixed $0<v<R$ by monotonicity.
+
+\lead{The limiting profile.} We have
+\[
+        \bar z\longrightarrow1/K,\qquad
+        u(y)\longrightarrow (1-\theta_*(y))/K
+                              \quad(0<y<1).
+\]
+To see this, extract a subsequence with a limit $z_*$ for $\bar z$ and a monotone limit $u_0$ on $(0,1)$ at its continuity points. Such subsequences exist since $u$ is bounded there by $u(1+R/2)$. We have $0\le u_0\le z_*$ and
+$\int_0^1u_0=1-Rz_*$ by~\eqref{eq:dualidentity} and~\eqref{eq:available}. In particular $z_*>0$.
+
+Take any $q$ prefix endpoints among continuity points and append an endpoint $1+v$ with $0<v<R$ fixed. Write $l'$ for the last prefix endpoint and $M'$ for the limiting planned inventory of this prefix. Then $M'+(1-l')z_*\ge1$. Otherwise choose $v$ small enough that even the entire list has limiting inventory strictly below one. The proportional bound in~\eqref{eq:poisbound} and~\eqref{eq:poisson} would imply $1+v\le1+o(1)$. Thus for the left-continuous version of $\theta=1-u_0/z_*$, $S_q(\theta)\le1-1/z_*$, by approximation from the left. Its integral is $1-1/z_*+R$. The uniqueness theorem forces $\theta=\theta_*$ and $z_*=1/K$. The limit profile is continuous on the open interval, so the conclusion holds without extracting subsequences.
+
+\lead{A useful balance across lists.} The prefix discrepancy satisfies
+\[
+                          E|1-M-a\bar z|=O(1/k).
+                         \tag{21}\label{eq:balanceinv}
+\]
+Indeed it has mean zero. Repeat the longer-extension estimate of Section~\ref{sec:inventory} at $v=R/2$, with $z=u(1+R/2)=\bar z+O(1/k)$. Its proof bounds $(1-M-az)_+$ without requiring $z<\bar z$. Here $z$ is bounded below and $z(1+R/2)<2/R$ for large $k$. Averaging the exponential bound gives~\eqref{eq:balanceinv}.
+
+\lead{Extending the last price.} Write $\xi_k(v)=[\bar z-u(1+v)]_+$. For each fixed $t>0$,
+\[
+          \limsup_{k\to\infty}\sqrt k\,\xi_k(Kt/\sqrt k)
+                                        \le J(t)/A .
+                         \tag{22}\label{eq:shortlimit}
+\]
+The short-extension estimate in Section~\ref{sec:inventory} works on every fixed bounded range of $\sqrt k\,v$ and bounds $\sqrt k\,\xi_k(v)$ there by $C(1+\sqrt{|\log(\sqrt k\,v)|})$ for a constant depending on the range. Take a subsequence with a strictly positive limit $d$ on the left. Then $z=u(1+Kt/\sqrt k)\to1/K$. By~\eqref{eq:balanceinv} choose shifts with $a$ arbitrarily close to its upper endpoint $A$ and $\sqrt k(1-M-a\bar z)\to0$. More explicitly first restrict to $A-\eta<a<A$, a set of fixed positive probability, and then extract a limit $a_0$ there or at its boundary. The prefix alone has limiting inventory $1-a_0/K<1$ for $\eta$ small. Its loss in the layers preceding the last is exponentially small. Multiplying the loss inequality by $z\sqrt k$ and using $1-M-az=1-M-a\bar z+a\xi_k(v)$ gives
+\[
+                         t\le\Lambda(t-a_0 d).
+\]
+Let $\eta\downarrow0$. This proves~\eqref{eq:shortlimit}. Integrating on $0<v\le KV/\sqrt k$ for fixed $V$ gives an upper bound $(K/A)\int_0^V J(t)\,dt$ on the limsup of $k$ times this part of the positive deficit.
+
+\lead{The risk in the preceding price.} For $v>KV/\sqrt k$, with $V$ large, again put $z=u(1+v)$, $d=1-M-az$. Only the case $z<\bar z$ is needed. The longer-extension estimate gives
+\[
+       \sqrt k\,d_+\le C(e^{-c k a^2}+e^{-c k v^2}),
+                       \tag{23}\label{eq:largeexp}
+\]
+and $R \xi_k(v)\le E[d_+\one_{\{z<\bar z\}}]$. For fixed $0<v<R$ and $a=Kh/\sqrt k$ with $h>0$ fixed, we claim
+\[
+               \limsup \sqrt k\,d_+\one_{\{z<\bar z\}}\le b(h).
+                       \tag{24}\label{eq:longlimit}
+\]
+Take a positive subsequential limit $d_0$ on the left. The last prefix endpoint $l$ tends to one, and $\liminf u(l)\ge(1-R)/K$ by monotonicity and the limiting profile. Its block has length tending to $B_0>0$. Thus all earlier cumulative inventories are bounded away from one. The total inventory $x=1+zv-d$ exceeds one by a fixed positive margin. Writing the losses in~\eqref{eq:poisson} separately for the last two layers gives
+\[
+          d\le (z/u(l)-1)\ell_k(M)+O_v(e^{-c_v k}),
+             \qquad M=1-az-d .
+\]
+The factor has limsup at most $\gamma$. Consequently $d_0\le\gamma\Lambda(-h-d_0)$, proving~\eqref{eq:longlimit}.
+
+Near zero $a$ has density tending to $1/B_0$, bounded on its support. Change variables $a=Kh/\sqrt k$. On bounded $h$ intervals use~\eqref{eq:longlimit}, bounded domination and integrate $v$ over $(0,R)$. For larger $h$ the first exponential of~\eqref{eq:largeexp} gives an arbitrarily small integral. The second contributes $O(\int_{KV}^\infty e^{-c t^2}dt)$ to the scaled bound on the whole range, by integrating first over $v$. It follows that
+\[
+ \lim_{V\to\infty}\limsup_k
+ k\int_{KV/\sqrt k}^R \xi_k(v)\,dv
+              \le\frac{K}{B_0}\int_0^\infty b(h)\,dh .
+\]
+Since the suffix after $1+R$ has cost at least $u(1+R/2)\to1/K$,~\eqref{eq:available} and~\eqref{eq:intlayers} give the upper bound in~\eqref{eq:sharpinv}.
+
+\subsection{A matching family of markets}
+
+Use the baseline of Section~\ref{sec:necessity} with the same $K=1-S$. It is convenient to measure prices in the original dollars of that construction. The baseline is one dollar and a unit of normalized revenue corresponds to $k/K$ dollars. For a premium buyer write $c=1/w$ for the reciprocal cap. Thus $1-c$ is the coordinate used in the lower examples of Section~\ref{sec:necessity}.
+
+Fix $0<\eta<1$ and finite positive truncations $H,V,J_0$. Define
+\[
+       b_H(h)=(b(h)-b(H))_+,\qquad
+       J_0^*(v)=\min\{J(v),J_0\}.
+\]
+On a continuum of normalized premium budget dollars use $c_*=1-\theta_*$ to set the reciprocal caps as follows.
+\[
+ u_k^*(y)=
+ \begin{cases}
+ c_*(y)-\dfrac{(1-\eta)K}{B_0\sqrt k}\,
+            b_H\left(\dfrac{\sqrt k(1-y)}K\right),
+                               &0<y\le1,\\[6pt]
+ 1-\dfrac{(1-\eta)K}{A\sqrt k}\,J_0^*(v),
+                     &y=1+Kv/\sqrt k,\quad 0<v\le V.
+ \end{cases}                                                   \tag{25}\label{eq:recoverycost}
+\]
+For large $k$ these functions take values in $[0,1)$. To check monotonicity on the first piece note $c_*'(1-)=R/B_0$ and
+\[
+      |b'(h)|=\frac{\gamma\Phi(-h-b(h))}
+                    {1+\gamma\Phi(-h-b(h))}
+             \le \frac{\gamma}{2+\gamma}=\frac{R}{2-R}<R .
+\]
+Only a shrinking neighborhood of one is affected. The perturbation there vanishes continuously at its left edge. The jump at one is upwards.
+
+The inventory required at the caps is $(1/K)\int u_k^*=(K-R+o(1))/K<1$. The personalized benchmark including baseline before stock risk is
+\[
+ K+\int(1-u_k^*)
+    = C_L+\frac{(1-\eta)K^2}{k}\left[
+            \frac1{B_0}\int_0^H b_H(h)\,dh
+            +\frac1A\int_0^V J_0^*(v)\,dv\right].
+                    \tag{26}\label{eq:recoverbenchmark}
+\]
+We first show that the corresponding Poisson pricing problem has revenue at most one with $L$ prices for all sufficiently large $k$. We then justify passage to finite private-value markets.
+
+\lead{The Poisson problem.} Each portion of premium budget of length $v$ assigned price $1/c>1$ produces an independent Poisson number of acceptances of mean $kvc/K$, provided $c$ is at least the reciprocal cap. Each portion can be offered at most once. When there is a price at or below one we bound revenue by allowing unlimited baseline sales filling vacancies at one.
+
+For a fixed list, giving each premium dollar the highest eligible price is optimal in this problem. To see this, differentiate expected top-$k$ revenue in the amount assigned to a given price $p$. The derivative in normalized units is $E[(1-T/p)_+]$, where $T$ is the current $k$th highest price among potential sales, with zeros for vacancies or ones in the baseline case. Indeed the derivative of a Poisson expectation with respect to its mean is the expected gain from one extra occurrence, and each normalized dollar adds mean $k/(Kp)$. This derivative is nonnegative and increasing in $p$. Moving budget continuously between prices establishes the claim, including unassigned portions. Thus a high-price list has prefix endpoints $y_j$ and costs $0<c_1<\cdots<c_m<1$ with $c_j\ge u_k^*(y_j)$, after empty blocks are deleted. It is unnecessary to evaluate a price of infinity when a reciprocal cap is zero.
+
+For a prefix of $m$ blocks write $l=y_m$, $G=\sum_{j\le m}(1-c_j)(y_j-y_{j-1})$ and $M=(l-G)/K$. With the baseline, revenue is at most $K+G$ and loses at least
+\[
+                      K(1/c_m-1)\ell_k(M)
+\]
+from that amount when $m\ge1$. Without baseline it is exactly
+\[
+ l-K\sum_{j=1}^m(1/c_j-1/c_{j+1})\ell_k(M_j),
+                     \qquad 1/c_{m+1}=0 ,
+\]
+where $M_j$ is cumulative inventory divided by stock. These are the usual layer identities. The pre-stock amount from high prices is $l$.
+
+\lead{An observation on nearly optimal prefixes.} Consider $q$ blocks with $l\le1$ and write $\kappa=G-S$. Uniformly, $\kappa\le O(1/\sqrt k)$ by~\eqref{eq:recoverycost}. If $G\to S$, every limit list of endpoints is a maximizing list against $\theta_*$ by upper semicontinuity and bounded perturbations. In particular $1-l\le A+o(1)$. If also $\kappa>0$ then some endpoint is in the perturbed region, so
+\[
+ h=\sqrt k(1-l)/K\le H .
+\]
+Every limiting list must now end at one. The characterization of equality in Theorem~\ref{thm:error} forces its last block width to tend to $B_0$, with only this block perturbed for large $k$. Also $c_q\to1-R$ by the positive width and convergence of the score. Consequently
+\[
+                0<\sqrt k\,\kappa/K
+                    \le (1-\eta)(1+o(1))\,b_H(h).
+                         \tag{27}\label{eq:nearclaim}
+\]
+All these statements hold along arbitrary subsequences.
+
+\lead{Lists with a baseline.} At most $q$ high prices are available. Any high block ending after one has $1-c_j=O(1/\sqrt k)$, so a list using such a block, or using fewer than $q$ high blocks, has $G\le S_{q-1}(\theta_*)+o(1)<S$. The strict inequality follows by splitting an interval of the continuous part. For the remaining lists revenue above one would require $\kappa>0$. In a contradicting subsequence let $h\to h_0$ and $\sqrt k\,\kappa/K\to d_0$. Then $M=1-(h+\sqrt k\,\kappa/K)/\sqrt k$. The inventory loss implies
+\[
+              d_0\ge\gamma\Lambda(-h_0-d_0).
+\]
+But~\eqref{eq:nearclaim} gives $d_0\le(1-\eta)b_H(h_0)<b(h_0)$, a contradiction.
+
+\lead{Lists without a baseline.} Fewer than $L$ high prices are covered by the previous bound. To earn above one with $q+1$ high prices, the last endpoint must be $1+Kv/\sqrt k$ with $0<v\le V$. All preceding endpoints must be at most one. Otherwise there would be at most $q-1$ effective large cutoffs and the bound from $K$ plus all excess payments would be strictly below one, as before.
+
+Write $c=c_{q+1}$ and use $l,G,M,\kappa$ for the preceding $q$ blocks. Put
+\[
+        b'=\sqrt k\,(\kappa+(1-l)(1-c))/K .
+\]
+The total inventory in stock units is $1+(cv-b')/\sqrt k$. Revenue above one would require
+\[
+        v>\frac1c\Lambda_k(cv-b')
+              +(1/c_q-1/c)\Lambda_k(\sqrt k(M-1)).
+                               \tag{28}\label{eq:highonly}
+\]
+In particular $b'>0$, so $\kappa=O(1/\sqrt k)$ and the preceding list is nearly optimal. Take a subsequence with $v\to v_0$. Since $1-c=O(1/\sqrt k)$, $b'$ is bounded. A limit $v_0=0$ is impossible because $\Lambda$ is strictly positive.
+
+If $\kappa\le0$, every limit of $b'$ is at most $(1-\eta)J_0^*(v_0)$ by $1-l\le A+o(1)$. This is less than $J(v_0)$, contradicting the first term of~\eqref{eq:highonly}. If $\kappa>0$, pass again to limits $h_0,d_0$ as above. Now $b'\to d_0$ and~\eqref{eq:highonly} gives
+\[
+                   v_0\ge\Lambda(v_0-d_0)+
+                                      \gamma\Lambda(-h_0-d_0).
+\]
+This is impossible since $\Lambda(v_0-d_0)\ge v_0-d_0$ and $d_0<b(h_0)$. This last check treats the possible simultaneous use of both perturbations.
+
+\lead{Finite private-value approximation.} For each sufficiently large fixed $k$ split the interval of premium budgets into arbitrarily short portions. Round their reciprocal caps upwards to the right-end values, replacing zeroes by a small positive floor. The mean cost change can be made arbitrarily small. Each portion of normalized length $v_l$ becomes one independent triangular buyer of Section~\ref{sec:necessity}, with peak payment $d_l=k v_l/K$. Keep the $k+1$ deterministic baseline buyers. Every removal cost is at most $\max_l d_l$, and normalized personalized receipts approach~\eqref{eq:recoverbenchmark} up to $O_L(e^{-c_L k})$ by the common inventory slack.
+
+For any high assigned price $p$ this buyer's acceptance probability is at most $d_l/p$. The actual stock-limited revenue is bounded above by the revenue using independent Bernoulli probabilities $d_l/p$ for eligible assignments, adding baseline fills if any price is at most one. Replacing these Bernoulli variables by Poisson variables of equal means changes normalized expected receipts by at most
+\[
+       \frac Kk\sum_l p_l(d_l/p_l)^2
+            \le(\max_l d_l)\frac Kk\sum_l d_l .
+\]
+Indeed a Poisson variable of mean $z\le1$ can be coupled to a Bernoulli of mean $z$ with expected absolute error $2(z-1+e^{-z})\le z^2$, and every count discrepancy changes receipts by at most its price. This bound is uniform in the magnitudes of the offered prices. Rounding costs upwards only restricts eligibility relative to~\eqref{eq:recoverycost}. Thus every finite assignment is bounded by one plus an error vanishing with the mesh. The population size can grow without limit at each fixed $k$ and any required $\varepsilon>0$.
+
+Finally send $k$ to infinity for fixed truncations, then let $H,V,J_0$ tend to infinity and $\eta$ tend to zero in~\eqref{eq:recoverbenchmark}. By~\eqref{eq:intlayers}, this gives the desired lower bound in~\eqref{eq:sharpinv}.
+
+\begin{corollary}[Price count after the stock limit]
+As $L$ increases, the coefficient in~\eqref{eq:sharpinv} divided by $L$ tends to $1/8$. This takes the stock limit separately at every fixed $L$.
+\end{corollary}
+\begin{proof}
+Write $D(v)=H(v)-H(v-1)$ for $v>1$. Then $D(v)=\int_{v-1}^v D(w)\,dw$ for $v>2$. Each moving maximum over a unit interval is nonincreasing and each moving minimum is nondecreasing. Indeed the averaging equation keeps subsequent values between the prior bounds, by the integral inequality for any positive excess. Thus $D$ is bounded and its late translates are equicontinuous by $D'(v)=D(v)-D(v-1)$. Take a locally uniform limit of translates tending to infinity. Every unit interval in the limit has the same maximum and minimum. At a point attaining that maximum the averaging identity forces constancy over the preceding unit interval. Hence the two extrema coincide and $D$ has a limit. Since $H(v)=2v+O(1)$ and $H'=D$ on this range, the limit is two. It follows that $A=B_0\sim1/q$, $K\to1/2$ and $\gamma\to0$, proving the claim.
+\end{proof}

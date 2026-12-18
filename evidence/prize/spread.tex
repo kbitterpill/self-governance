@@ -1,0 +1,92 @@
+\section{A guarantee for every valuation}\label{sec:robust}
+Let $S$ be the set of successful rewards. A quote $x>0$ guarantees completion if $[x,cx]\subseteq S$. A lower price can succeed where the budget itself fails.
+
+\begin{theorem}[Guarantees]\label{th:robust}
+For every fixed rational $c>1$ and $b>1$, testing a quote and deciding whether any quote within budget guarantees completion are both coNP-complete. The sharp polynomial-time factor is $b$ unless P equals NP. The same holds if completion is required almost surely for uniform valuations. The lower bounds use positive integer costs and the same graph restrictions as in Theorem \ref{th:core}, with a constant bound on pathwidth.
+\end{theorem}
+
+\subsection{Why short certificates exist}
+A single failed elementary cell \eqref{eq:grid} intersecting $[x,cx]$ certifies failure of a fixed quote. For the budget problem, a failed cell $[a,d)$ excludes precisely the quotes
+\[
+                             [a/c,d).
+\]
+Indeed these are precisely the quotes for which $cx\ge a$ and $x<d$. For almost-sure completion use $(a/c,d)$, since touching the left edge at $cx$ then has zero measure.
+
+Write $B_0$ for the budget. If $B_0<D$ no quote can work. If $B_0\ge bD$ a safe quote is known. In between, the negative answer means the excluded intervals cover $[D,B_0]$. Only finitely many cells meet the relevant price range. Every exclusion interval meeting $[D,B_0]$ has $a\ge D$ by integrality and the grid, and length at least $D(1-1/c)$. An inclusion-minimal finite subcover has multiplicity at most two. If three intervals shared a point, the outer two by left endpoint would cover the middle one, since both endpoints increase together. The intervals are contained in $[0,cbD+1/Q]$. Their number is therefore bounded by a constant depending only on $b,c$. A list of their indices is a polynomial-bit certificate. Verify each failure and check coverage, respecting endpoint conventions. This proves membership. Feasible minima exist by the same finite interval description.
+
+\subsection{Several tests on one graph}\label{sec:several}
+The next lemma specifies how to combine counters that start at different prices. It lets us place a short Boolean test wherever it is needed within the range of possible prices. We specify thresholds in \emph{translated} units, before clearing denominators.
+
+\begin{lemma}[Placing tests]\label{lem:place}
+Let $B=L+1$ and choose any fixed rational $\tau\in(0,b-1)$. We can obtain the following response, with a rational $E>(b-\tau)B$.
+\[
+  R<B:\ \text{failure},\qquad
+  B\le R<E:\ \text{a prescribed Boolean formula},\qquad
+  R\ge E:\ \text{success}.
+\]
+The formula may use threshold indicators $\1\{R\ge U\}$ and bits of
+\[
+                \min\{2^k-1,\lfloor (R-U)/w\rfloor\}
+                      \qquad (R\ge U)
+\]
+for rational $w>0$. Bits below their threshold must be ignored by the formula. Let $W\ge1$ bound all spans $2^kw$ and $m\ge1$ bound all bit lengths $k$. Require that each $U$ lie in $[B,b(L-3W)+1]$. Take $L\ge AW\alpha^{-m}$ with $A$ sufficiently large depending only on $b,\tau$. The construction is polynomial for polynomial-size formula, bit lengths and rational descriptions. Alternatively, one can require $B<E<(1+\tau)B$.
+\end{lemma}
+
+\begin{proof}
+Subtract one from every threshold for the construction, and denote a resulting threshold by $H\in[L,bL]$. Use the earlier counter with $L$ replaced by $H$, weights $2^jw$ and $k$ bits. The proof of Lemma \ref{lem:bit} applies with the common upper bound $W$, since $\alpha^k H\ge AW$. Below $H$ no detour is available, because even its shortest continuation has perceived cost at least $H+2^jw$. For a threshold test itself, one edge of cost $H/b$ to $t$ is available exactly from $H$, with $H/b<H-2W$ by the size of $A$.
+
+For a counter bit use fallback costs $(H-2W)/b$ and $(H-W)/b^2$. From $H$ upward the earlier proof applies. Throughout $[L,H)$ the second fallback is affordable since $(H-W)/b<L$. The first selector returns its fallback if affordable and is otherwise unavailable. Thus the second selector always returns one of the same two costs. The bit value below $H$ can be ignored.
+
+For the threshold indicator use the \emph{common} fallback costs $(L-2W)/b$ and $(L-W)/b^2$. The first is affordable from $L$ onward. When the threshold edge is available, its actual cost lies in $[L/b,L-3W]$. It wins the first comparison and loses the second. Below $H$ the first fallback wins and passes through the second selector. This produces the required indicator throughout $[L,\infty)$.
+
+Apply a common even number of inversions, at least two, to every output. For the counter bit the first such selector is affordable even below its threshold, since $\gamma(H-W)/b^2<L$. Denote the resulting low costs by $\ell_j$ and their maximum by $\ell$. They are proportional to $H-W$ for the counter bits and to $L-W$ for the threshold indicators. Hence $\ell_j/\ell>1/(2b)$. Choose the number of inversions using the bound $(H-W)/b^2<L/b$, so \eqref{eq:small} holds with $\ee=\tau$. As before, $\ell/L$ is bounded below by a positive constant.
+
+Prepend cost $\ell-\ell_j$ to each signal. Each preexisting high is at most $b\ell_j$ after the last inversion, so the new edge is affordable. Now every low is $\ell$ and each high strictly exceeds $\Gamma\ell$, where $\Gamma=1+(\gamma-1)/(2b)$. All paths through each signal cost at least $\ell$ regardless of affordability. Use the NOR gates and the amplifier with $\Gamma$ in place of $\gamma$, and translate by one. Lemma \ref{lem:amp} gives the promised response with $E=1+E_K$ and \eqref{eq:gap} gives its lower bound. For the alternative take just the first amplification and use $E_1<D_1+\zeta=L+(\Gamma-1)\ell<(1+\tau)L$.
+
+The copies are disjoint except for the goal. Boolean combinations of a fixed number of left-associated formulas or threshold tests add at most a constant to the width proof. All thresholds, the chain threshold $E$, quotes and budgets can be included in the common change of units. In particular the small price tests retain their exact relative positions.
+\end{proof}
+
+\subsection{Proof of the lower bound in Theorem \ref{th:robust}}
+Reduce from unsatisfiability of a 3-CNF. For every fixed $0<\ee<b-1$, choose equally spaced starts $U_i$ from $B$ through $(b-\ee)B$ with spacing below $(c-1)B/3$. This takes only constantly many starts. At each start use an $n$-bit counter with unit steps. Require that either $R<U_i$ or the formula evaluated on this counter is false. Combine these requirements by AND. The threshold test is essential because the counter need not give a meaningful answer before its start.
+
+Use Lemma \ref{lem:place} with $\tau<\ee/2$, $W=2^n$ and $A$ large enough that $W<(c-1)B/3$, the final start meets the lemma's upper bound, and the last counter window ends below $E$. This is possible since the last start is a fixed fraction below $bB$.
+
+If the formula is unsatisfiable, all prices from $B$ upward work. If it is satisfiable, take any quote $x\in[B,(b-\ee)B]$. The first start at or after $x$ has its entire window $[U_i,U_i+W)$ inside $[x,cx]$. A satisfying assignment therefore removes a full interval of length one. Quotes below $B$ fail on positive length as well. This gives hardness for a fixed quote $B$, for budget $B$ and for every factor below $b$. Quoting $bD$ is safe and no quote below $D$ suffices. A randomized improvement with bounded error would put coNP, and hence NP, in BPP. This proves Theorem \ref{th:robust}.
+
+\input{targets}
+
+\section{Computing a price for a fraction of workers}\label{sec:fraction}
+Return to $0<p<1$ and let $x^*=X(p)$. The jump in \eqref{eq:ratio} also equals the sharp computational price factor. For the algorithm, first allow a little error in the required success share. Theorem \ref{th:target} prices the correction. The lower bound requires a family of graphs that hides a hard counting problem close to a jump.
+
+\begin{theorem}[A fraction target]\label{th:fraction}
+Fix rational $b,c>1$ and $0<p<1$ rational.
+\begin{enumerate}
+\item Testing $P(x)\ge p$ for a specified rational quote is $\PP$-complete. Testing $x^*\le B_0$ is $\NPPP$-complete if $c<bh$, and $\PP$-complete if $c\ge bh$.
+\item With arbitrarily high confidence, the infimum polynomial-time approximation factor for a quote meeting the exact target equals $\rho$ in \eqref{eq:ratio}. For every fixed improvement below $\rho$ when $\rho>1$, even distinguishing yes and no instances of the associated price gap is $\NPPP$-hard. The lower bound for randomized algorithms assumes $\NPPP\not\subseteq\BPP$.
+\item For any $0<\delta<p$ and failure allowance $0<\xi<1$, a randomized algorithm returns $x\le x^*$ with $P(x)\ge p-\delta$ with probability at least $1-\xi$, in time polynomial in the input length, $1/\delta$ and $\log(1/\xi)$.
+\end{enumerate}
+The lower bounds apply under the graph restrictions of Theorem \ref{th:robust}. Prices in this theorem are continuous. The upper bound in part 2 uses factor $\rho+\ee$ in time also polynomial in $1/\ee$ for fixed $b,c,p$. Factor $b$ itself is deterministic.
+\end{theorem}
+
+Here $\PP$ means a polynomial-time threshold test over an exponential number of equally weighted cases, with no guaranteed margin around half. The class $\NPPP$ allows a nondeterministic polynomial-time computation with a $\PP$ oracle. The probability in the algorithmic guarantee is over the algorithm's random bits. The required fraction concerns the entire specified valuation distribution.
+
+\subsection{Testing and budget certificates}\label{sec:upper}
+For rational $x$, subdivide $[x,cx]$ at a common denominator for $1/Q$, $x$ and $cx$. The resulting equally long pieces have polynomial-bit indices. By \eqref{eq:grid}, a backward pass tests the left edge of each piece. Comparing the accepting count with $\lceil pN\rceil$ for $N$ pieces belongs to $\PP$. For example, use $2^{k+1}$ equiprobable branches with $2^k\ge N$. In one half accept exactly the successful valid indices and in the other half accept $2^k-\lceil pN\rceil+1$ indices. A strict majority is equivalent to the stated test.
+
+The excess length $|S\cap[x,cx]|-p(c-1)x$ is continuous and affine between successive breakpoints $j/Q$ or $j/(cQ)$. On the closed interval from $D/h$ to the budget, a maximum is attained at a breakpoint or an endpoint. Each has polynomial bit length. Guessing it gives membership in $\NPPP$.
+
+If $c\ge bh$, every candidate $x\ge D/h$ already has $cx\ge bD$. As $x$ increases, the right end adds only successes. Any failures lost at the left end disappear from the count. The length of failure therefore never increases and its denominator grows. The budget test reduces to the single test at the cap. Section \ref{sec:lower} gives the matching lower bounds.
+
+\subsection{Sampling when the fraction may fall slightly short}
+For $x\le y$, the two uniform distributions in \eqref{eq:measure} have total variation at most $c(y-x)/((c-1)y)$. This follows by integrating the smaller density over their overlap. The same bound holds for $|P(x)-P(y)|$, however many holes there are in $S$.
+
+On \eqref{eq:bounds} take a grid starting at $D/h$ with step $\delta(c-1)D/(4ch)$. A grid point weakly below and within one step of $x^*$ has $P(x)\ge p-\delta/4$. Estimate the success shares at all grid points to within $\delta/4$, simultaneously with probability at least $1-\xi$. Return the least grid point with estimate at least $p-\delta/2$, or the safe quote if none is found. On the simultaneous event this proves part 3.
+
+For precision, with $J$ points use independent sample means of $O(\delta^{-2}\log(2J/\xi))$ Bernoulli trials per point by Hoeffding's inequality and a union bound. Sample a uniform integer from the equal pieces of Section \ref{sec:upper} by rejection from the next power of two. Each attempt succeeds with probability at least one half. Splitting the failure allowance between sampling and estimation and capping attempts at the logarithm base two of twice the total trial count divided by $\xi$, rounded up, makes the time bound worst case. Report the safe quote on a sampling failure.
+
+\subsection{Restoring the exact target}
+Apply part 3 and multiply its quote by $K$ in Theorem \ref{th:target}, using the two targets $p-\delta$ and $p$. On the high-probability event the adjusted quote reaches $p$ and costs at most $K x^*$. In \eqref{eq:finite} substitute $h+(c-1)\delta$ for the old $h$ and $h$ for $H$. Each expression inside the maxima and minima is affine in $\delta$ with fixed coefficients. At zero the resulting bound is $\rho$, and the absolute slope of every piece is at most
+\[
+             (c-1)\max\{(b+1)/h,\ b/(h-1)\}.
+\]
+Choose $\delta$ at most $\ee$ divided by this bound and at most $p/2$. This proves part 2's upper guarantee. When $c\le b$, simply quote $bD/h$ for an exact factor of $b$.
