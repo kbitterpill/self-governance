@@ -1,0 +1,12 @@
+At R=1.04     .68777611249395 < critical beta < .68777611249396
+At beta=.688  1.03999751110917 < critical R < 1.03999751110918
+At .687 the holding comparison passes at x=1.0337, but the full test fails everywhere.
+At .7 the first root is in (1.02828881753,1.02828881754) below K.
+At .688 the two interior roots are in
+(1.03263803562945,1.03263803562946) and (1.03356132794102,1.03356132794103).
+The first root has 1.00150928097 < q < 1.00150928098,
+1.02442292082 < phi < 1.02442292083 and derivative ratio below .625.
+The linear rule has .54265107961511 < r < .54265107961512.
+At date 10, .00221414834 < r^10 < .00221414835, 1.37873619107 < x^10 < 1.37873619108.
+622.69368 < (x/r)^10 < 622.69369.
+At R=R_*=3, beta=delta=1/2, gamma=2/5 the test succeeds at x=(26/25)^5.

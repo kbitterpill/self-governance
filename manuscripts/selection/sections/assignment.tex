@@ -1,0 +1,22 @@
+\appendix
+\section{An equivalent allocation problem}\label{sec:appendix}
+
+Here is a second interpretation of the finite guarantee. It explains why the beta law enters both the construction of a difficult reward law and the time cost of filling capacity. This appendix is independent of the proof of Theorem~\ref{thm:main}. Fix $n>k$ and let $\nu$ denote the $\operatorname{Beta}(k,n-k)$ law used in~\eqref{eq:beta}.
+
+\begin{proposition}[Assigning probabilities]\label{thm:allocation}
+Before each trial choose a probability $P_i$ using the past and fresh randomness, and succeed with that conditional probability. Stop at $k$ successes or $n$ trials. If $L$ denotes the number of trials and
+\[
+         \E\sum_{i=1}^{L}\one_{\{P_i\in A\}}=(\E L)\nu(A)
+                                   \quad\text{for all Borel sets } A,
+\]
+the maximum possible $\E L$ equals $n\gamma_{k,n}$.
+\end{proposition}
+
+\begin{proof}
+Use the upper fraction $P_i$ of a uniform rank for each success. Expected coverage is $(\E L)B_{n,k}(p)/n$, proving the upper bound.
+
+For equality, take a legal policy guaranteeing $\gamma B_{n,k}$ with $\gamma=\gamma_{k,n}$. Index reached states by $s$, with visit probabilities $w_s$ and cutoffs $p_s$. Put $T=\sum_s w_s$. Then $T\ge n\gamma$ by coverage at small $p$. Define the measure $\xi=n\gamma\nu+(T-n\gamma)\delta_0$. We have
+\[
+      \sum_s w_s\min(p_s,p)\ge \int\min(y,p)\,d\xi(y).
+\]
+It follows that $\xi$ can be split into measures $\xi_s$ of masses $w_s$ and first moments at most $w_s p_s$. Here is a direct proof. The possible vectors of first moments of such mass splits form a compact convex set by weak compactness on $[0,1]$. If the bounds cannot be met, separation gives nonnegative weights for which the minimum weighted sum strictly exceeds the weighted bounds. In decreasing order of weights assign successive bottom quantiles of $\xi$ to the states, splitting atoms as needed.

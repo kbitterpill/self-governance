@@ -1,0 +1,40 @@
+Four options: gross state gains [0, -18, 0, 10] net forecast 6/5 net actual -21/5
+Five options: gross state gains [0, -4, 3, 0] net forecast 1/8 net actual -3/8
+Collinear exchange: direct score checks include opposite directions and ties.
+The three limiting five-item comparisons agree on all sign patterns tested.
+Four preliminary observations 399/10 1159/200 61/100 41/200
+Bundle gross forecast lower bound 6290/399 actual upper bound 0
+Example gross forecast 161/5 gross actual -20 net actual -28
+Two full promises: weights 25/41 and 16/41 give opposite gross gains of 60/41.
+Bounds: H=D, H=2D and strict bounded-load example D=1/16, H=1/11, L=1/8.
+Direct product-menu and interval calculations agree with formulas (3) and (5).
+Interval calculation: D_box=199/164. At fee .20 net forecast >=831/820, net actual <=-1159/820.
+Circular calculation (floating point): forecast 11.11111111, actual 6.94974297, fee 9
+No adverse three-option circle comparison in the supplementary numerical search.
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+'TwoLevels.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.separate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.strict_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.quantitative_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLevels.lottery_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.tail_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.third_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.five_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolicyPrices.five_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.full_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.single_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.ordered_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.both_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaleMargins.load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

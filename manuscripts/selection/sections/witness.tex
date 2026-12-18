@@ -1,0 +1,9 @@
+\subsection{An example of the reward construction}
+
+The bound in Proposition~\ref{prop:dual} is one-sided for a given array. For instance $V(j,l)=jl$ gives $G\equiv1$ and quotient $k$, whereas every reward ratio is at most one.
+
+For $k=2,n=4$, take the tilt $a=2.7/\sqrt2$ and $M=4$ labels in Proposition~\ref{prop:dual}. Each of the eight states with time and inventory left gives an affine upper bound on one-period earnings as a function of the chance of acceptance. Take their minimum and read off the slopes of its grid interpolation. To three decimal places the equally likely rewards are
+\[
+                       5.206,\quad 2.462,\quad 1.566,\quad 0.
+\]
+As a separate calculation, take these rounded values as exact and multiply them by 1000. The buyer's value and the prophet's expected sum for this finite example are $105641/16$ and $454163/64$, respectively. Their ratio is $422564/454163$. The archive includes the construction for arbitrary input integers and an exact check of the rounded instance by enumeration. The proof of~\eqref{eq:stopped} uses the limiting transform, independently of these illustrative numbers.

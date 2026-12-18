@@ -1,0 +1,52 @@
+\subsection{Capacity fractions through 39/50}
+
+Put
+\[
+ z=k^{-1/2},\;
+ \ell=\frac{a}{(1+s)\sqrt{2\pi}},\;
+ d=\frac{2k}{9k+6}+\frac{k}{12k+1},\quad
+ Z=\frac{1+s}{s}\left[
+   \frac13+\frac1{36k}
+      +\frac{2(1+4/(9k))}{9(1-1/(3r))}\right].
+\]
+For this subsection define a new scalar $L$ by
+\[
+       L=\ell\frac{1+Zz^2}{1+dz^2}.
+\]
+Then the maximum in (M5) is at most $azL$. Indeed $\log(1+t)\le t-t^2/(2(1+t))$ and $e^{-v}\le1/(1+v)$
+for nonnegative arguments give the denominator in this bound.
+The bracket in (M7) is at most $(1-s)(1+Z/k)$ by $1-e^{-v}\le v$
+and $s^2=4rn/M^2$. In detail, $1-se^{-J}\le 1-s+sJ$. Factoring out $(1-s)/k$ in the last term multiplies $J$ by $(1+s)4rn/(sk)$. The first two terms of $J$ then use $r/n\le1$ and the last uses $2n+2/3\ge2n$. This yields the displayed $Z$. At fixed $k$ the bound $L$ decreases with $n$.
+
+Assume $k/n\le39/50$, and write $b=.153+.060z$.
+We claim $\sqrt k(1-\beta_k)-\beta_kL>.008$.
+For $k\ge4$ we have $r\ge2$, $a\le39/61$ and
+$s\ge10\sqrt{22}/61$. Thus $\ell<.145$, $d>.27$ and $Z<1.47$,
+by substitution at $k=4,r=2$ for the remaining factors.
+It follows that $L<.145(1+1.20z^2)$. By~\eqref{eq:stopped},
+\[
+ \sqrt k(1-\beta_k)-\beta_kL
+ > b-(1-bz)L
+ > .008+.082185z-.174z^2+.026622z^3\ge .008 .
+\]
+The middle bound uses $1-bz\le1-.153z$.
+The last polynomial is concave on $[0,1/2]$ and the endpoint
+values suffice. For $k=1,2,3$ use $r=1$ in $L$, obtaining
+$L<.156,.174,.190$, respectively, by direct substitution
+with $s\ge .942,.866,.800$ and $\sqrt{2\pi}>2.506$.
+Then $z>.577$ and $b-(1-bz)L>.018$.
+
+Using $p=2y/(M+y)$ in the definition of $Q$, this proves
+\[
+  pk/2+(1-p/2)\beta_k P_k(y)-\beta_k B_{n,k}(p)
+       \ge .008(1-p/2)y\,a/\sqrt{k}
+       =.004p\sqrt{k}.
+\]
+For every finite sum of original layers of heights $a_i$ this gives
+\[
+ O_{n,k}(X)\ \ge\
+ \beta_k\sum_i a_i B_{n,k}(p_i)+.004\sqrt k\sum_i a_i p_i
+ \ \ge\ \left(\beta_k+.004\frac{\sqrt k}{n}\right)
+                       \sum_i a_i B_{n,k}(p_i).
+\]
+The last inequality uses $B_{n,k}(p_i)\le np_i$. Approximation in mean, or directly (M1$'$), proves the stated margin for all laws in this range.

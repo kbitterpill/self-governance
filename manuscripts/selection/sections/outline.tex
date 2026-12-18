@@ -1,0 +1,17 @@
+\section{How knowing the number of offers helps}
+
+For an upper fraction $p$ of the reward distribution, the prophet uses the number of offers in that fraction, capped at $k$. The finite count is binomial. A Poisson approximation changes two things at once. It changes what online choices can earn, and it changes the benchmark those choices have to beat. Our proof controls the two changes together.
+
+\lead{Transferring a policy.} Sections~\ref{sec:ranks} and~\ref{sec:bridge-midpoint} average the probabilities that each slot has been used on a different time grid. Adjacent columns are displaced by half a step. These averages can violate the flow requirements of a legal policy. A linear certificate shows that an actual policy is at least as good for the required comparison. The displacement gives a term $pk/2$ in expected coverage. Section~\ref{sec:scalars} uses a single crossing of two count tails to bound the increase in what the prophet earns. This works through capacity share $39/50$.
+
+\lead{When almost all offers can be accepted.} Section~\ref{sec:urn} draws a ticket without replacement for each offer, matching the chance of a marked ticket to an acceptance cutoff. Each early acceptance tightens subsequent thresholds. There are two costs. The policy can fill its slots too soon, and its varying cutoffs can miss intermediate rewards. We bound the former by an identity for the time of the last required success and the latter by a differential inequality for a beta distribution.
+
+\lead{A common measure of the cost of hindsight.} Both arguments need the bound
+\[
+                      \sqrt k(1-\beta_k)>.153+.060/\sqrt{k}.    \tag{1}\label{eq:bench}
+\]
+Section~\ref{sec:mass} constructs finite reward laws using a stopped sequence of independent trials and an entropy inequality. This retains information about \emph{when} the last slot was used and eliminates a separate search for difficult reward laws.
+
+\subsection{Previous results}
+
+\href{https://arxiv.org/pdf/2205.00588\#page=6}{Jiang, Ma and Zhang} characterize the finite problem by occupancy and discuss the known one-choice case. \href{https://arxiv.org/pdf/2406.17767\#page=3}{Brustle, Perez-Salazar and Verdugo} derive asymptotic guarantees from a nonlinear system. The \href{https://evidencepress.org/releases/iid-multiunit-prophet-limits/}{October Evidence Press candidate} gives a fixed-capacity limit characterization. \href{https://hexagonmath.org/pdf/2612.00548v1\#page=2}{Fang, Theorem 1}, gives strict separation and a sharper asymptotic correction for two choices and explicitly leaves $k\ge3$ open. We give a direct proof of the limit used here. The comparison at all finite horizons uses no numerical value of that limit from elsewhere.

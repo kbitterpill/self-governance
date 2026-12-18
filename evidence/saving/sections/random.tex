@@ -1,0 +1,93 @@
+\section{A lottery over optimal actions}\label{sec:random}
+
+Consider a stationary probability kernel $\sigma_k$ on $[b,Rk]$ choosing only optimal actions almost surely. The realized action fixes both consumption and next wealth. The ordinary value is the expected discounted sum, finite at every positive state, and satisfies
+\[
+\begin{aligned}
+ V(k)&=\int [u(Rk-y)+\delta V(y)]\,d\sigma_k(y),\\
+ W(k)&=\max_{b\le y\le Rk}\{u(Rk-y)+\eta V(y)\}
+       =\beta V(k)+(1-\beta)\int u(Rk-y)\,d\sigma_k(y).
+\end{aligned}
+\]
+We keep the same conventions at zero. The model permits random selection among optimal deterministic actions. It gives no option to buy a lottery at its mean wealth cost. The latter changes the budget set, as in the extension studied by \href{https://www.sciencedirect.com/science/article/abs/pii/S0022053116000302}{Chatterjee and Eyigungor}.
+
+\begin{proposition}[Passing from random to pure policies]\label{prop:random}
+The sign classification in Theorem~\ref{thm:classification} extends to these stationary mixtures, interpreting the restrictions on chosen actions almost surely at each state. For each randomized equilibrium there is a pure stationary equilibrium with the same initial action and path almost surely from every balance outside a countable set.
+\end{proposition}
+
+\begin{proof}
+At each positive $k$ take a set $A(k)$ of optimal actions of full probability, using the singleton at a deterministic state. Strict increasing differences order the sets. Every member at $k$ is at most every member at $t>k$. At $t$ replay the lottery from $k$. The gain in $W$ is at least the expected increase in utility of current consumption at the old action. Ordering implies the actual increase in expected current utility is no larger. Thus $V$ and $W$ are increasing. These comparisons have finite expectations since both terms are bounded above on bounded sets, with their expectations finite at positive states.
+
+Take the right limits $V_+,W_+$. Write $g_+(k)$ for the common limit of selected actions at $t\downarrow k$, $t>k$. It exists by ordering, and is at least every member of $A(k)$. The resulting rule is nondecreasing and right-continuous. If zero is feasible use the forced action there. The right limit of $V$ there equals the forced value by the bounds on feasible discounted utility using $c_j\le R^{j+1}k$ and nonnegativity when $\gamma<1$.
+
+For any feasible action $y$ at $k$, compare at $t>k$ with $y+R(t-k)/2$. Passage to the limit gives
+\[
+         W_+(k)\ge u(Rk-y)+\eta V_+(y).
+\]
+For the chosen actions $z_t\in A(t)$, monotonicity gives $\limsup_{t\downarrow k} V(z_t)\le V_+(g_+(k))$. The optimality equations therefore give the reverse inequality at $y=g_+(k)$. If $\gamma\ge1$, finiteness and the local upper bounds exclude zero limiting consumption and zero limiting wealth. Otherwise utility is continuous even at zero. Thus the entire set of selected consumption utilities converges to $u(Rk-g_+(k))$. Passing to the limit in the second identity above gives
+\[
+               V_+(k)=u(Rk-g_+(k))+\delta V_+(g_+(k)).
+\]
+
+To check that this is the actual value, it remains to verify the terminal condition. For $s=1-\gamma>0$, $0\le sV_+(k)\le R^s k^s/(1-\delta R^s)$ suffices. For $\gamma>1$ the values are negative, and a hold-once comparison gives
+\[
+ \beta(1-\delta)V_+(k)\ge u(Bk)-(1-\beta)u(Rk-g_+(k))\ge u(Bk).
+\]
+Since the magnitude of current utility is at least $|u(Rk)|$, the recursion yields
+\[
+ \delta|V_+(g_+(k))|
+ \le [1-\beta(1-\delta)(B/R)^{\gamma-1}]|V_+(k)|.
+\]
+For log utility the same holding comparison and $u(c)\le\log(Rk)$ give $V_+(k)\ge(\log k)/(1-\delta)-C$. Feasibility gives the matching upper bound up to a constant. The recursion then gives $\log g_+(k)\ge\log k-C'$ for a fixed $C'$. Hence along the path log wealth can move at most linearly in the number of steps. In every case the discounted terminal value tends to zero.
+
+Let $D=\{k>0:V_+(k)>V(k)\}$, countable by monotonicity. Outside $D$,
+\[
+ 0=W_+(k)-W(k)+(1-\beta)
+         \left[\int u(Rk-y)\,d\sigma_k(y)-u(Rk-g_+(k))\right].
+\]
+Both terms are nonnegative, so strict monotonicity of utility gives a point mass at $g_+(k)$. The recursion then implies agreement also at the next state. This proves the path assertion by induction. Furthermore any optimal action $y<Rk$ must have $V_+(y)=V(y)$. Otherwise a small increase would be strictly profitable.
+
+If saving has positive probability, $g_+(k)>k$. If a chosen action $y<k$ is optimal at $k$, then at any intermediate $t\in(y,k)$ ordering implies $g_+(t)\le y<t$. Hence a fall forces a fall somewhere in the pure equilibrium. A hold action at positive $k$ has positive consumption, so it requires $k\notin D$ and is a hold also under $g_+$. The pure classification therefore rules out all falls at or above $R_*$, and all holds above it. At equality, if $g_+$ holds everywhere, no saving can have positive probability. If $g_+$ saves everywhere, no hold is possible. Below the benchmark the existence claims follow from the pure constructions and the converse follows from the transfer of any saving action.
+\end{proof}
+
+Path agreement alone applies to an atomless initial population. The next comparison also covers an initial balance at which the rules disagree, including a positive floor.
+
+
+\subsection{What happens from an exceptional balance?}\label{sec:random-start}
+
+A positive-consumption action leads outside the exceptional set, where the continuation is pure. This observation has two consequences. Randomization can last only a bounded number of dates. More strongly, even at an exceptional balance there is no waiting period for the growth guarantee.
+
+\begin{corollary}[Growth from the first decision]\label{cor:random-start}
+Let $R>R_*$. Starting at \emph{any} fixed positive balance, every consecutive pair of realized decisions satisfies~\eqref{eq:two} almost surely. The stronger bound~\eqref{eq:near} holds under its stated parameter condition as well. In each bound the ratio is realized wealth after two decisions divided by the balance before the pair.
+\end{corollary}
+
+\begin{proof}
+Keep the values $V,W$ of the randomized equilibrium. At any feasible $k>0$ one has
+\[
+           W(k)\ge u(Rk-y)+\eta V_+(y) \qquad (b\le y<Rk).
+\]
+Simply approach $y$ from above with feasible actions at $k$. The choice $y=tk$ in Section~\ref{sec:twostep} therefore gives $(W(k)-\bar W(k))/k^s\ge d$, since $V_+\ge\bar V$.
+
+We also have $(W(k)-\bar W(k))/k^s\ge d_*$ from~\eqref{eq:strong}. If $g_+(k)<Rk$ the preceding inequality at this action gives $W(k)\ge W_+(k)$ and the pure result applies. Otherwise $u(0)$ is finite. Taking $y=k$ and using $\delta W_+(k)=\eta V_+(k)+\lambda u(0)$ gives
+\[
+    (1-\delta)(W(k)-\bar W(k))
+        \ge \lambda [u(Bk)-u(0)]>(1-\delta)d_* k^s,
+\]
+since $W_+(k)\ge W(k)$ and $p_*>0$.
+
+Write the first two realized balances as $yk,zk$. Almost surely $1<y<z$. If $z\ge R$ both bounds hold directly. Otherwise $y<R$ and the continuation after choosing $yk$ is pure. Thus
+\[
+      W(k)=u((R-y)k)+\eta[u((Ry-z)k)+\delta V(zk)].
+\]
+The deviation to $zk$ now cancels the continuation just as in~\eqref{eq:skip}. The two lower bounds on the payoff gap give the two conclusions by the same inequalities as before. Conditional application at each date and a countable intersection give the path statement.
+\end{proof}
+
+\lead{Duration of randomization, at any return.} When $\gamma\ge1$ the first choice must leave positive consumption, so all later choices follow the pure rule. For $s=1-\gamma>0$, if investing everything is optimal then $W(k)=\eta V(Rk)$. By monotonicity,
+\[
+ V(k)=W(k)+\lambda\int V(y)\,d\sigma_k(y)\le\delta V(Rk).
+\]
+Also $V(k)\ge W(k)\ge u(Bk)+\eta V(k)$. Thus $m$ consecutive zero-consumption choices starting at $k>0$ require
+\[
+ \frac{B^s}{1-\eta}\le\frac{sV(k)}{k^s}
+          \le(\delta R^s)^m\frac{R^s}{1-\delta R^s}.
+\]
+The right side tends to zero. This bounds the initial run uniformly over positive starting states and floors. Once consumption is positive, the next balance itself may depend on the draw. All subsequent actions follow $g_+$ from that realized balance.

@@ -1,0 +1,20 @@
+For each prefix of mass $a$ the first moment assigned is
+\[
+ \sup_{p\in[0,1]}\left\{\int\min(y,p)\,d\xi(y)-(T-a)p\right\},
+\]
+by cutting at the corresponding quantile. Replacing the integral by the discrete sum above only increases this expression, which is then at most the sum of the prefix bounds. Summation by parts contradicts separation.
+
+
+\lead{Simulation.} Run the policy on a virtual clock. At state $s$ sample $P$ from $\xi_s/w_s$. For $P>0$ use a real trial. For $P=0$ advance only the virtual simulation, with a failure. Write $\mu_s=\E[P\mid s]\le p_s$. On either kind of failure, including a skipped trial, credit a virtual success with probability $(p_s-\mu_s)/(1-\mu_s)$, taking zero if $\mu_s=1$. This coin depends on the state, independently of the sampled $P$. Before sampling $P$ the conditional probability of a virtual success is exactly $p_s$. All real successes are also virtual successes. Thus the virtual clock never needs a real trial after capacity is exhausted. It uses at most $n$ real trials, with aggregate probability measure $n\gamma\nu$ since the virtual visits have the original law. Continue if necessary with independent probabilities of law $\nu$ until the required stopping condition. Each added trial is reached before drawing its probability, hence contributes its chance of being reached times $\nu$ to the aggregate. This preserves the condition. The upper bound forces equality, so in fact no extra trials are needed almost surely.
+\end{proof}
+
+\subsection{The entropy bound from occupation}
+
+This gives a second proof of Lemma~\ref{lem:ent}. Use the maximizing trial process. At state $(j,l)$ take the conditional expectation of the one-step decrease in the array $V$ constructed for that lemma. Given the assigned probability $p$, this decrease is at least $a(m+p)-D(p\Vert m)$. Sum to stopping. The endpoint array entries are zero, and the aggregate law gives
+\[
+      V(k,n)\ge n\gamma_{k,n}\E[a(m+Y)-D(Y\Vert m)]
+                           \ge (2ak-1/2)\gamma_{k,n}.
+\]
+This proof does not require the trial process to be Markovian. A probability chosen with fresh randomness is conditioned on \emph{before} the success draw. The finite-law proof in the main text avoids constructing the assignment.
+
+The same argument can be read as a path comparison. Under the reference measure keep the conditional kernels that choose the probabilities at each observed history and replace only the subsequent success bit by an independent Bernoulli draw of mean $m$. Extend the kernels arbitrarily at histories that the original process never visits. Factoring the likelihood ratio over these transitions gives a path entropy bounded by $\gamma_{k,n}/2$. Conditional on each assignment, only the success bit contributes. One should not include the latent uniform that implements this bit as an additional unchanged observation.

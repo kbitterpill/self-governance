@@ -1,0 +1,3 @@
+A calibrated root lies strictly between .977489498301 and .977489498302.
+Its continuation is below holding, and the stated marginal comparison holds.
+Midpoint gain in units of c^(.73) is strictly between .00205933 and .00205934.

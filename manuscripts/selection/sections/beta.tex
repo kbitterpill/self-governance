@@ -1,0 +1,56 @@
+\lead{A comparison for the beta law.}
+Fix either sign $\epsilon\in\{-1,1\}$. Write $g$ for the density of
+$\epsilon T$ and $G(t)=\E(\epsilon T-t)_+$. Put
+\[
+       h(t)=(1+\epsilon\sigma t/k)(1-\epsilon\sigma t/r).
+\]
+In the interior of the support, differentiating the beta density gives $(hg)'(t)=-t g(t)$.
+The product $hg$ vanishes at the upper endpoint of the support.
+Integration from $t$ to that endpoint gives
+\[
+              hG''+tG'-G=0,\qquad
+ G(0)=g(0)=\sigma\Pr(\operatorname{Bin}(n,m)=k)>.38.          \tag{9}
+\]
+For the central value use
+$e^{-1/(12k)-1/(12r)}/\sqrt{2\pi}>.38$ since $k\ge11,r\ge3$.
+Both signs have $h(t)\ge1-.58t>0$ on $[0,1.6]$, as
+$\sigma/k\le\sigma/r\le1/\sqrt3$. In fact the factor with a plus sign is at least one, and the other stays positive. In particular $[0,1.6]$ is interior for both signs.
+
+Set $b=1.6$, $d=.38$, and $L(t)=d(1-t/b)_+^3$.
+On $0\le t\le b$ one has
+\[
+ hL''+tL'-L=\frac{d(b-t)}{b^3}
+       \left(6h-3t(b-t)-(b-t)^2\right)\ge0.
+\]
+Indeed the bracket is at least
+$2t^2-(b+6\cdot .58)t+6-b^2>0$ by completing the square.
+Hence $G\ge L$ on this interval. The endpoints satisfy the
+comparison, and a negative interior minimum of $G-L$ would contradict
+the differential inequalities. Beyond $b$ the assertion is immediate.
+
+It remains to show $H(t)\le L(t)+.010$ in~\eqref{eq:upperstop}.
+Through $t=3/4$ use the first term defining $H$. Its difference
+from $L$ is increasing, since
+\[
+ \frac12\left(1-\frac{t}{\sqrt{t^2+.194}}\right)
+ \le \frac1{2(1+t/.45)}
+ \le \frac{3d}{b}(1-t/b)^2 .
+\]
+For the last inequality the product $(1+t/.45)(1-t/b)^2$ is
+log-concave, so checking the endpoints suffices. At $3/4$ the
+difference is below $.003$.
+
+Thereafter use the second term in~\eqref{eq:upperstop}.
+The function $t^3(.010+L(t))$ exceeds $.025$ at $3/4$ and at $b$,
+and increases beyond $b$. In between, any interior minimum has
+$u=1-t/b$ satisfying
+\[
+             d u^2(1-2u)=.010,\qquad 1/5<u<1/3.
+\]
+Indeed its derivative in $t$ is $3t^2[.010-du^2(1-2u)]$, and
+$u^2(1-2u)$ increases through $1/3$ and then decreases.
+At this minimum the value is
+$d b^3 u^2(1-u)^4\ge d b^3(1/5)^2(4/5)^4>.025$.
+Since $27\cdot .225/256<.025$, this proves the claimed comparison
+on both sides.
+\end{proof}

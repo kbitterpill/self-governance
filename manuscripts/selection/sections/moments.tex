@@ -1,0 +1,35 @@
+For the inequality write $\Pr(S=k)=\binom{2k}k\binom{2r}r/\binom{2n}n$. The sequence $\sqrt{\pi j}\binom{2j}j4^{-j}$ increases to one by its consecutive ratios and Stirling's formula.
+
+
+\lead{Adding the two costs.} Hence the cost of exhaustion is at most $mD\min(1,p/m)$ since $mD\ge U$. By concavity $B_{n,k}(p)\ge B_{n,k}(m)\min(1,p/m)$. Write $C(p)$ for actual coverage. For $p>0$, divide by the last lower bound and use~\eqref{eq:static} and $1/(2\sqrt\pi)<.2821$. Then $\sqrt k[B_{n,k}(p)-C(p)]/B_{n,k}(p)$ is at most
+\[
+   \frac{(.2821+.010\,m/(2m-1)+\tfrac14\sqrt{(1-m)/k})\sqrt{1-m}}
+                    {1-.399\sqrt{(1-m)/k}} .                      \tag{U2}\label{eq:scaled}
+\]
+\input{sections/urnclose}
+
+\begin{lemma}[Two cutoff distributions]\label{lem:puts}
+For the urn policy above and every $p\in[0,1]$,
+\[
+       n\left[\E\min(Y,p)-\E\min(P,p)\right]\le.010\,\sigma .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Z=n(P-m)/\sigma$ and $T=n(Y-m)/\sigma$. Since both means vanish the lemma is equivalent to
+\[
+ \E(\pm Z-t)_+-\E(\pm T-t)_+\le.010\quad(t\ge0)
+\]
+for both signs in the corresponding range. Indeed $p=m\pm\sigma t/n$ gives the two comparisons by splitting the minimum at the cutoff, using zero means. We will prove both for all $t\ge0$.
+
+\lead{Two moments of the urn.} Conditional on step $i$, $P=(2k-X_i)/(2n-i)$ where $X_i$ is the number of successes in $i$ draws. Hence $\E[Z\mid i]=0$ and
+\[
+      V_i=\E[Z^2\mid i]=\frac{n}{2n-1}\frac{i}{2n-i}.
+\]
+The count $X_i$ has the distribution of a sum of independent Bernoulli variables. Indeed its probability generating polynomial is proportional to the derivative of order $2n-i$ in $w$ of $(w+z)^{2k}(w+1)^{2r}$ at $w=0$. For $\Im z>0$ all roots in $w$ lie on the segment from $-z$ to $-1$, as do those of every nonconstant derivative by Gauss--Lucas. The segment excludes zero. Thus the generating polynomial has only real nonpositive roots, proving the factorization. The case $i=0$ is immediate.
+
+Expanding the fourth centered moment of this independent sum gives
+\[
+                \E[Z^4\mid i]\le3 V_i^2+
+                   \frac{V_i}{\sigma^2(2-i/n)^2}.
+\]

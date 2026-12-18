@@ -1,0 +1,6 @@
+Take a subsequence along which $\gamma_{k,N}$ tends to its limsup. For each fixed finite sum, $B_{N,k}(z_i/N)\to P_k(z_i)$ term by term. This gives the limiting inequality for $O_{n,k}(X)$ before dividing by the finite prophet value $\sum_i a_i B_{n,k}(p_i)$. Thus no interchange of an infimum with the limit is necessary.
+
+Every nonnegative integrable reward is approximable in mean by finite sums of this form. Under a coupling of one pair of rewards, the prophet and optimal online expectations each change by at most $n\E|X-X'|$. For the online comparison, sample the coupled reward conditionally at each decision and simulate the corresponding rule. Exchanging the laws gives the other direction. Taking the infimum gives (M1$'$).
+\end{proof}
+
+\lead{An independent interpretation.} For the Poisson model use total rate $\rho=\max_i z_i$ with reward layers $a_i(1-p_i/2)$ on the nested intervals $[0,z_i]$. In the all-zero case no comparison is needed. For a policy approaching the optimum, the weighted coverage is at least $\beta_k\sum_i a_i(1-p_i/2)P_k(z_i)$ up to an arbitrarily small error. Transferring by (M1) and taking the limit in that error proves (M1$'$) with $\beta_k$ in place of $\bar\gamma_k$. As in the finite proof only this one weighted sum must be controlled.

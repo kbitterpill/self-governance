@@ -1,0 +1,3 @@
+Certified β cutoff in (0.68777611249, 0.68777611250).
+At β=0.688 the ten-period wealth ratio lies strictly between 622 and 623.
+The holding-only comparison gives a false positive at β=0.687.

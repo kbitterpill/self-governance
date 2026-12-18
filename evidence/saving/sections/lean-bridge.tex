@@ -1,0 +1,103 @@
+\section{Which conclusions are machine checked?}\label{sec:sav-lean}
+
+\subsection{A second proof of strict saving}
+
+The first two files give an independent Lean proof of the strict result for $R>R_*$ and $0<\gamma<1$. It is useful to see why the geometric benchmark enters even for a rule without a limiting growth factor. Use the notation of Section~\ref{sec:sav-high} and put $d=1-\gamma$.
+
+Suppose $g(k)\le k$ at some feasible $k>0$. As before, $W(k)\le\bar W(k)$. By strict positivity of $F_y(k,k)$ and homogeneity, there is a single $\xi\in(0,R-1)$ such that $F(k,y)>\bar W(k)$ whenever $k<y\le(1+\xi)k$, at every positive $k$. Thus all balances in this interval must fall by~\eqref{eq:savhold}. Repeating from its right endpoint implies $g(t)<t$ for all $t>k$.
+
+For positive feasible wealth write
+\[
+ p(t)=g(t)/t,\qquad v(t)=dV(t)/t^d,\qquad
+ w(t)=dW(t)/t^d,\qquad N=\limsup_{t\to\infty}v(t).
+\]
+Put $v(0)=0$ for the normalized identity and extend $v$ by zero below any positive floor. Feasibility bounds $v(t)$ above by $R^d/(1-\delta R^d)$, and $v(t)\ge w(t)\ge B^d$ by nonnegative utility and the option of holding. In particular $0<N<\infty$. With $p=p(t)$ the two payoff identities are
+\[
+ w(t)=(R-p)^d+\eta p^d v(pt)
+      =\beta v(t)+(1-\beta)(R-p)^d.
+\]
+Consider $A(p)=(R-p)^d+\eta Np^d$ and $D(p)=\beta N+(1-\beta)(R-p)^d$. A tail of falls gives
+\[
+            \limsup_{t\to\infty} w(t)
+              \le \max_{0\le p\le1}\min\{A(p),D(p)\}.
+\]
+For any $\epsilon>0$, take $L$ large enough that $v(y)\le N+\epsilon$ for $y\ge L$. Where $pt<L$, the term $p^dv(pt)$ is bounded by a constant times $(L/t)^d$. This gives the uniform bound needed even for a vanishing successor ratio.
+
+The strictly concave $A$ has a unique maximizer $P\in(0,R)$ on $[0,R]$. If $P\le1$, its first-order condition $\eta N=(P/(R-P))^\gamma$ gives
+\[
+ A(P)-D(P)=\frac{\beta}{\eta}(R-P)^{-\gamma}
+                  [\eta R+\lambda P-P^\gamma]>0.
+\]
+Indeed the concave function $z^\gamma-\lambda z-\eta R$ is negative at one and positive at $R$ by the two parameter restrictions. It must then be negative throughout $[0,1]$. Consequently in both cases $P\le1$ and $P>1$, compactness makes the displayed upper bound on the limsup strictly below $A(P)$.
+
+But along balances $y_n\to\infty$ where $v(y_n)\to N$, a self starting at $y_n/P$ can choose $y_n$. This gives
+\[
+          w(y_n/P)\ge (R-P)^d+\eta P^d v(y_n)\longrightarrow A(P)
+\]
+as a lower bound, a contradiction. The argument exploits the absence of a wealth ceiling.
+
+In \texttt{StrictSaving.lean}, the theorem \texttt{no\_dissaving\_tail} proves the normalized contradiction. In \texttt{GlobalStrictSaving.lean}, the theorem \texttt{global\_strict\_saving} starts with feasibility, the discounted series and deviations over the full action interval. It derives convergence, ordering, the propagation to larger balances and the normalized hypotheses, including the case of a zero successor. This proof uses neither the price comparison in Section~\ref{sec:sav-high} nor any numerical inequality.
+
+\subsection{A compact verification of the delay test}
+
+There is a shorter route to the necessity half of Theorem~\ref{thm:low} for $0<\gamma<1$. It takes the supremum over just those balances that do not fall. This makes the verified implication independent of the location of $R$ relative to $1/\delta$ and $R_*$. Use the same scaled units as above. Suppose a strict increase occurs, and put
+\[
+       N=\sup\{v(k): k\ge b,\ k>0,\ g(k)\ge k\}.
+\]
+The set of balances in braces is closed under the policy by monotonicity. The hold comparison at a strict increase gives $N>B^d/(1-\delta)$. At any such nondeclining state, put $x=g(k)/k$. The deviation calculation in Section~\ref{sec:low} implies
+\[
+ (R-y)^d+\eta(Ry-x)^d
+       \le \beta(1-\delta)N+(1-\beta+\eta)(R-x)^d
+                               \qquad(1\le y\le x).
+\]
+Let $A\subset[1,R]$ be the factors satisfying all of these inequalities at that common $N$. This set is compact. Replace $y$ by $\min(y,x)$ and intersect the closed sets over $y\in[1,R]$. The recursion and preservation of the set of balances give
+\[
+               N\le\max_{x\in A}\{(R-x)^d+\delta x^d N\}.
+\]
+Neither endpoint can maximize. At one the right side evaluated there is below $N$ by the strict comparison to holding, and at $R$ it is below $N$ by the planner condition. A maximizing $x$ thus has $1<x<R$ and $N\le G(x)$. Substituting $G(x)$ above proves every delay comparison in~\eqref{eq:H}. No limit policy or attainment of the original supremum is assumed.
+
+In Lean, \texttt{delay\_witness} verifies this implication directly from equilibrium in the original game. It covers every intermediate balance in the delay test. The converse is also verified in this range of curvatures, including at the benchmark. We describe its scope below.
+
+\subsection{A common two-period gain and the direction of the jump}
+
+The theorem \texttt{uniform\_two\_periods} uses the verified high-return result and the skipped-action comparison in~\eqref{eq:skip}. At $z=1$ its upper bound on $(1-\delta)D$ is zero, whereas the favorable target gives the same strictly positive lower bound at every state. By continuity a common interval of factors just above one is impossible. The formal statement produces one factor above one simultaneously for all pure equilibria and all floors at fixed $R,\beta,\delta,\gamma$ in the low-curvature high-return range. The explicit formula~\eqref{eq:two}, its rate and the stronger bound~\eqref{eq:near} are proved in Section~\ref{sec:twostep}.
+
+Finally \texttt{strict\_switch} verifies Proposition~\ref{prop:step} in positive power units for any continuation, using strict concavity. The link to the published policy and indifference assumption is a reading of its equations. The numerical calibration has a separate rational check.
+
+
+\subsection{The proof at equality without a price derivative}
+
+Use $c^d$ units for $W,V$, so $w(k)=W(k)/k^d$. At $R=R_*$ a fall puts $w(k)$ below $\bar w=B^d+\eta B^d/(1-\delta)$. A fixed absolute loss as in~\eqref{eq:savtail} would vanish on dividing by a large balance to power $d$. The proof in Lean instead propagates a bound directly on $w$.
+
+Put $\tau=1-\delta$. For $p=Bt$ define
+\[
+                L(t)=\frac{B^d-\lambda p^d}{\tau}.
+\]
+Then $L(1)=\bar w$ and $L(t)p^\gamma>R$ for $1<t<R$. Indeed the last inequality reduces to $t^\gamma>\eta R+\lambda t$ by $\eta B=\tau$. Concavity proves it since the two sides agree at one and $R^\gamma>\delta R$. Choose $t$ sufficiently near one, then a positive level $s_0$ such that
+\[
+  w(k)<s_0<L(t)<\bar w,\qquad R<s_0p^\gamma.
+\]
+For every $a>1$ sufficiently near one,
+\[
+  \lambda [R(a-1)+ap]^d < \delta s_0 a^d+(R-a)^d-s_0 .
+\]
+This follows by continuity from $s_0<L(t)$.
+
+Suppose $w(k)\le s_0$ but $w(ak)>s_0$. Choosing $ak$ at $k$ bounds $\eta V(ak)$ from above. Using $\delta W(ak)=\eta V(ak)+\lambda c(ak)^d$ gives
+\[
+     \lambda[c(ak)/k]^d>\delta s_0a^d+(R-a)^d-s_0.
+\]
+In particular $Rk-g(ak)>apk$. The action chosen at $ak$ is affordable at $k$. Reusing it and applying the two tangents at $a$ and $[Rk-g(ak)]/k$ yields
+\[
+ d s_0(a-1)a^{-\gamma}
+ \ \le\ s_0(a^d-1)
+ \ <\ [W(ak)-W(k)]/k^d
+ \ \le\ dR(a-1)(ap)^{-\gamma}.
+\]
+This contradicts the price inequality. The allowed interval of multipliers is independent of $k$, so iteration gives $w(y)\le s_0$ for every $y\ge k$. The bound rules out weak saving on this tail. Holding once gives $N\le(s_0-B^d)/\eta<B^d/(1-\delta)$. Consequently the maximizer $P$ from Section~10.1 is strictly below one. The same strict gap follows there even at the benchmark since $P<1$. The contradiction proves \texttt{no\_drop\_at\_benchmark}.
+
+\subsection{The complete saving test in the low-curvature range}
+
+In \texttt{Signs.lean}, the declaration \texttt{stationary\_signs} verifies Theorem~\ref{thm:classification} and Corollary~\ref{cor:every} for $0<\gamma<1$. It includes existence at every nonnegative floor. The declaration \texttt{all\_detours} checks both finite and infinite detours. The declaration \texttt{sharp\_test} verifies both directions of Theorem~\ref{thm:low} in this range. The definition \texttt{gain} uses $q(x)$ from~\eqref{eq:low-H}. Each construction verifies all affordable targets and identifies the continuation with the actual discounted sum. The declaration \texttt{benchmark\_classification} checks the dichotomy at equality. The declaration \texttt{preserve\_tail} verifies Proposition~\ref{prop:extend} with the ordinary value recursion and growth bound.
+
+This leaves the general utility proof, higher curvatures, uniqueness within proportional rules, the explicit curvature cutoff, comparative statics, numerical calibrations and randomization outside the formalization. The source archive identifies the declarations, compiler version, axiom reports and replay commands.

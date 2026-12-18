@@ -1,0 +1,87 @@
+\begin{theorem}[A uniform cost of competition]\label{thm:cost}
+For every integer $k\ge1$,
+\[
+              \sqrt k(1-\beta_k)>.153+\frac{.060}{\sqrt k}.
+                                                               \tag{7}\label{eq:stopped}
+\]
+\end{theorem}
+
+\begin{proof}
+At the initial state $(k,n)$ the experiment in Lemma~\ref{lem:ent} records $Z=k-l$ on a total of $l<k$ successes, and $Z=m(n-i)$ if the $k$th success occurs at trial $i\le n$. These two events partition the experiment. At fixed $k$ its unrestricted count converges to a Poisson count of mean $k$. The $k$th success time multiplied by $m$ converges to the sum of $k$ independent unit exponentials, by the independent geometric waiting times. The limiting time has no atom at $k$. Apply the two limits separately to the respective terms in $R(k,n)$.
+
+Set $t=2.7$, $x=k^{-1/2}$ and $a=tx$. Lemma~\ref{lem:ent} and Section~\ref{sec:limit} yield
+\[
+ (5.4-x/2)\sqrt k(1-\beta_k)\ge-\tfrac12-\log M,
+\]
+\[
+ M=\sum_{j=1}^k e^{-aj}\Pr(\operatorname{Pois}(k)=k-j)
+       +\int_0^k e^{-a(k-s)}\frac{e^{-s}s^{k-1}}{(k-1)!}\,ds .
+\]
+\lead{The main estimate.}
+For $k\ge4$, so $x\le1/2$, put
+$I=\int_0^\infty e^{-tv-v^2/2}\,dv$.
+We claim $M\le\sqrt{2/\pi}\,I(1-.25x)$.
+By Stirling $\Pr(\operatorname{Pois}(k)=k)\le x/\sqrt{2\pi}$.
+Multiplying the sum in $M$ by $\sqrt{2\pi}$ and using
+$\prod_{i=0}^{j-1}(1-i/k)\le e^{-j(j-1)/(2k)}$ bounds it by
+\[
+ x\sum_{j=1}^{\infty} e^{-(t-x/2)jx-(jx)^2/2}
+ \le \int_{x/2}^{\infty}e^{-(t-x/2)v-v^2/2}\,dv
+ =I e^{-tx/2+x^2/8}
+ \le I(1-.94x).
+\]
+The integral bound is midpoint Jensen on the cells of width $x$
+about $jx$, since the integrand is convex there. The final inequality
+uses the chord on $[0,1/2]$.
+
+In the integral of $M$ substitute $s=k-v\sqrt k$.
+After multiplying by $\sqrt{2\pi}$ use the same Stirling bound
+and $\log(1-u)\le-u-u^2/2$ to obtain the upper bound
+\[
+ J(x)=\int_0^\infty
+            \exp\!\left(-(t-x)v-(1-x^2)v^2/2\right)\,dv.
+\]
+Indeed the log factor from the density and the tilt, relative to the value at $s=k$, is
+\[
+         -tv+v/x+(k-1)\log(1-xv)
+       \le -(t-x)v-(1-x^2)v^2/2.
+\]
+Extending the upper integrand past $v=1/x$ only increases the bound. The function $J$ is convex in $x$ by convexity of each integrand.
+
+\lead{Two integral constants.} We have $J(0)=I$, $.332<I<.332697$ and $J(1/2)<.405$.
+To verify the numbers write $I_j=\int_0^\infty v^j e^{-A v-Bv^2/2}\,dv$.
+Integration by parts gives
+\[
+ I_0=\frac1{A+B I_1/I_0},\qquad
+ \frac{I_j}{I_{j-1}}=\frac{j}{A+B I_{j+1}/I_j}\quad(j\ge1).
+\]
+For $(A,B)=(2.7,1)$ substitute zero for the ratio of order eight
+and of order nine in turn to bound $I$ from below and above. Each substitution reverses inequalities, and every omitted ratio is positive.
+For $(2.2,.75)$ use order five for the upper bound on $J(1/2)$.
+It follows by the chord from zero to $1/2$ that $J(x)\le I+.146x$.
+Since $.94-.146/.332>.50$, this proves the claim.
+Now $\sqrt{2/\pi}\,I<.26546<e^{-.5-5.4\cdot.153}$.
+Hence
+\[
+ \sqrt k(1-\beta_k)>
+       \frac{5.4\cdot.153+.25x}{5.4-.5x}\ge .153+.060x.
+\]
+
+\lead{The three smallest capacities.}
+The displayed formula for $M$ gives $M<.212$ for $k=1,2,3$.
+Here are details for direct substitution. Decrease $a$ to $u$
+equal to $2.7,1.9,1.55$ respectively. The integral is then
+$e^{-k}Q_{k-1}$, where
+\[
+  Q_0=\frac{1-e^{-(u-1)k}}{u-1},\qquad
+  Q_j=\frac{k^j/j!-Q_{j-1}}{u-1}\quad(j\ge1).
+\]
+In the three cases $Q_{k-1}<.482,1.194,3.13$ respectively,
+using $e^{-1.7}>.182$, $e^{-1.8}<.166$, $e^{-1.65}>.192$.
+Use $e^{-k}<.368,.136,.050$ and $e^{-u}<.068,.150,.213$
+in the same order. This yields $M<.212<e^{-1.5437}$.
+Since $(5.4-x/2)(.153+.060x)\le1.0437$ for $0\le x\le1$,
+the result follows. All decimal comparisons here follow, for
+example, from $\pi>3.14159$ and the exponential series through
+degree 20 with a geometric bound on its remainder.
+\end{proof}

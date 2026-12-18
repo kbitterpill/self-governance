@@ -1,0 +1,80 @@
+\section{A baseline equilibrium for every floor}\label{sec:exist}
+
+It is important to separate the possibility of saving from the necessity of saving. For the former we will need to construct an equilibrium. For the latter we must know that a competing equilibrium actually exists.
+
+\begin{proposition}[The benchmark rule and the floor]\label{prop:exist}
+For $b=0$ there is a unique proportional equilibrium $g(k)=rk$. Its positive factor solves
+\[
+                 r^\gamma=\eta R+\lambda r,\qquad 0<r<R.
+                                                            \tag{A1}\label{eq:linear}
+\]
+The factor is above, equal to or below one according as $R$ is above, equal to or below $R_*$. For $r\ge1$ this rule remains an equilibrium at every positive floor. At $R<R_*$ and any positive floor there is a pure stationary equilibrium with $g(k)\le k$ everywhere and $g(k)<k$ on an interval immediately above the floor.
+\end{proposition}
+
+The conclusions on existence are established results. See \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=6}{Cao and Werning on linear equilibria}, \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=18}{their Theorem 5} and \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=43}{Appendix G}. We give a proof for this utility class to show where a positive floor matters. The construction below follows their extension and restart argument. A bound on payoff increments verifies deviations above current wealth.
+
+\subsection{Proportional choices}
+
+The function $r^\gamma-\lambda r-\eta R$ is negative at zero and positive at $R$ by $\delta R^{1-\gamma}<1$. It is concave, affine or convex according to the exponent. In each case there is exactly one crossing in $(0,R)$, and its position relative to one follows by evaluating at one. At the crossing, $\delta r^{1-\gamma}<1$ since $r^\gamma=\eta R+\lambda r>\delta r$. Put $s=1-\gamma$. Summing the actual path gives
+\[
+ V(k)=
+ \begin{cases}
+     k^s (R-r)^s/[s(1-\delta r^s)], &s\ne0,\\
+     \log((R-r)k)/(1-\delta)+\delta\log r/(1-\delta)^2,&s=0.
+ \end{cases}
+\]
+The self's objective is strictly concave in the next balance. Its first-order condition at $rk$ reduces to~\eqref{eq:linear}. For a zero floor a proportional equilibrium cannot have $r=0$ or $r=R$. If utility at zero is finite, the former would make a sufficiently small positive deposit profitable by the infinite marginal utility at zero. The latter would leave a strictly profitable consumption deviation. With utility minus infinity at zero, either endpoint violates finiteness. For any positive interior factor finiteness requires convergence of the displayed series. When the factor is at least one, the positive floor leaves each optimum feasible.
+
+\subsection{Extending a rule with a positive floor}
+
+Suppose $R<R_*$ and $b>0$. Write $\bar V(k)=u(Bk)/(1-\delta)$, $\bar W(k)=(1-\lambda)\bar V(k)$. First restrict actions at $k$ to $[b,k]$. Seek a rule on $[b,t)$ satisfying the value equations, optimality against these restricted actions, $\smash{W\ge\bar W}$, and continuity of $V$ from the right.
+
+Strict increasing differences order the rule, since a reversed pair of actions is feasible in both directions. The current payoff increases by reusing the old action. For $k'>k$, write $D=u(Rk'-g(k))-u(Rk-g(k))>0$. Then $W(k')-W(k)\ge D$, while ordering bounds the actual change in current utility above by $D$. The identity $W=\beta V+(1-\beta)u(c)$ implies $V(k')-V(k)\ge D$.
+
+Initially set $g=b$, $V(k)=u(Rk-b)+\delta\bar V(b)$ and $W(k)=u(Rk-b)+\eta\bar V(b)$. The objective as a function of the target is concave and its derivative at $(b,b)$ is $(\eta R-1)u'(Bb)<0$. Hence $b$ is optimal on a short interval. Also $W'(b)>\bar W'(b)$ since $R>B(1-\lambda)/(1-\delta)$. Take a maximal extension preserving this initial rule and all the displayed requirements. Along any chain of extensions, the union still satisfies them. Every constraint at a state uses only balances at or below that state.
+
+Suppose the maximal endpoint $t$ is finite. Paths in this interval have consumption between $Bb$ and $Rt$. The increasing functions $V,W$ have finite limits $v,w$ from below. We have $w\ge\bar W(t)$ and
+\[
+             w=\sup_{b\le y<t}\{u(Rt-y)+\eta V(y)\}.
+\]
+Indeed every fixed $y<t$ is eventually feasible below $t$. Conversely each old target gives a strictly higher payoff at $t$ than at the smaller wealth where it was chosen.
+
+\lead{If $w=\bar W(t)$, start again.} Set $g=t$ on a short interval beginning at $t$, using the same argument as at the original floor. The holding payoff at $t$ weakly beats every smaller target by the last display. Increasing differences preserve this comparison at all larger balances. No old state gains an action in the restricted problem. This extends the rule, contrary to maximality.
+
+\lead{If $w>\bar W(t)$, use the old values.} For $y<t$ the payoff identity and $g(y)\le y$ give
+\[
+       \eta V(y)=\delta W(y)-\lambda u(Ry-g(y))\le\delta w-\lambda u(By).
+\]
+Thus $\eta v\le\delta w-\lambda u(Bt)$. Extend $V$ provisionally to $Z$ by assigning $v$ at every $y\ge t$. For $k$ just above or equal to $t$ take the largest maximizer $j(k)$ of $u(Rk-y)+\eta Z(y)$ over $[b,Rk]$ and denote the maximum by $A(k)$. It exists since $Z$ is nondecreasing and right-continuous, hence upper semicontinuous. Both $A,j$ are nondecreasing by reuse and increasing differences. The choices are right-continuous. Along balances approaching from above the limiting action is feasible and optimal, by comparison with each fixed feasible alternative and upper semicontinuity. It therefore equals the largest maximizer.
+
+Old actions give $A(k)\ge w$. Choose the new interval short enough that for every $k$ in it
+\[
+          \bar W(k)<w,\qquad u(Rk-t)+\delta w-\lambda u(Bt)<w.
+\]
+At $t$ the second inequality is exactly $w>\bar W(t)$. Hence no provisional target $y\ge t$ maximizes, since its return is at most $u(Rk-t)+\eta v$. Put $g(k)=j(k)<t$, $W(k)=A(k)$ and use the true recursion $V(k)=u(Rk-j(k))+\delta V(j(k))$. It is right-continuous by the ordering of $j$ and right continuity of the original $V$.
+
+Could a new target $y\in[t,k]$ now improve on this rule? Its payoff satisfies
+\[
+ u(Rk-y)+\eta V(y)
+    \le u(Rk-t)+\delta A(k)-\lambda u(Bt)
+    <A(k).
+\]
+The first inequality uses $A(y)\le A(k)$ and $g(y)\le y$. The second uses $A(k)\ge w$ and the chosen interval. Again all required incentives hold, contradicting maximality. The rule is therefore defined on the whole half-line.
+
+\subsection{Removing the temporary restriction}
+
+We show that a tangent at the holding action prices every increase in wealth. Let $\theta=\eta/(1-\lambda)$, so $0<\theta<1$ and $\theta R<1$. By ordering, $V(y)=W(y)+\lambda V(g(y))\le W(y)+\lambda V(y)$, hence $\eta V(y)\le\theta W(y)$. Also $u(Bk)+\theta W(k)\le W(k)$ since $W(k)\ge\bar W(k)$.
+
+Fix $k\ge b$, put $p=u'(Bk)$ and measure any excess over the tangent by
+\[
+                 E(x)=W(x)-W(k)-Rp(x-k),\qquad x\ge k.
+\]
+For any target $y\ge k$ affordable at $x$, the tangent at $Bk$ gives
+\[
+ u(Rx-y)+\eta V(y)
+ \le W(k)+Rp(x-k)+(\theta R-1)p(y-k)+\theta E(y).
+\]
+If $g(x)\ge k$, then $E(x)\le\theta E(g(x))$. If $g(x)\le k$, reuse $g(x)$ at $k$. Current consumption at $k$ from this action is at least $Bk$, so concavity gives $E(x)\le0$.
+
+On any compact interval $[k,z]$ the supremum of $E$ is finite and nonnegative. Each successor in the first case stays in that interval. Thus the supremum is at most $\theta$ times itself and must be zero. This proves the bound at all $x\ge k$. Setting $x=k$ in the target comparison rules out every $y>k$ strictly. This finishes Proposition~\ref{prop:exist}.
+

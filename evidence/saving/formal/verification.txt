@@ -1,0 +1,101 @@
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+'StrictSaving.no_dissaving_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.actual_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Equilibrium.fall_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Equilibrium.strict_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.global_strict_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Equilibrium.strict_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Equilibrium.two_date_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Equilibrium.delay_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Equilibrium.no_witness_no_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.uniform_two_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.strict_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.grid_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Repeated.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.cell_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.root_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Root.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.bend_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.gain_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.bend_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.bend_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Turning.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.root_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.growth_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.low_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.low_return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.hold_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.no_low_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.no_drop_at_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.hold_spreads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.variable_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.variable_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Extension.down_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Extension.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Extension.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.preserve_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.benchmark_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.sharp_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.draw_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Baseline.prolong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.unrestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.draw_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.proportional_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.proportional_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.delays_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.stationary_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStrictSaving.Market.Detours.all_detours' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SavingTest
+replaying Deviation
+replaying CompactWitness
+replaying GlobalStrictSaving
+replaying StrictSaving
+replaying BlockValue
+replaying BlockOrder
+replaying BlockData
+replaying StepDeviation
+replaying TwoDecisions
+replaying BendDerivative
+replaying FirstZero
+replaying BlockSaving
+replaying BlockShape
+replaying BlockOptimal
+replaying BendFactor
+replaying BendSlope
+replaying BendScalar
+replaying BendEnergy
+replaying NormalizeGain
+replaying BoundaryTail
+replaying BoundaryStep
+replaying BoundaryFall
+replaying ReturnTest
+replaying LowSaving
+replaying HoldSpread
+replaying HoldSpreadLocal
+replaying HoldSpreadGap
+replaying HoldSpreadPower
+replaying BoundarySaving
+replaying TailValue
+replaying TailChoice
+replaying VariableStair
+replaying VariableRatio
+replaying TailData
+replaying Benchmark
+replaying TailOriginal
+replaying TailUnion
+replaying TailClose
+replaying TailNear
+replaying DrawLong
+replaying DrawAdd
+replaying DrawSeed
+replaying DrawLimit
+replaying DrawData
+replaying DelayPaths
+replaying Signs
+replaying Proportional
+replaying DrawAll
+replaying DrawFree
+replaying DelayPaths with --fresh

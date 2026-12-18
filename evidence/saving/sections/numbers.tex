@@ -1,0 +1,54 @@
+\section{A low-return economy with opposite stationary plans}\label{sec:certificate}
+
+Take $\delta=.97$, $\gamma=1/4$, and initially $R=1.04$. In the zero-floor economy, a small change in the weight on future utility determines whether wealth can grow in any pure stationary equilibrium. Let $\beta_{\rm c}$ be the first weight admitting strict saving at this return. Conversely let $R_{\rm c}$ be the first return admitting it at $\beta=.688$. The two boundaries obey
+\[
+\begin{aligned}
+ .68777611249395&<\beta_{\rm c}<.68777611249396,\\
+ 1.03999751110917&<R_{\rm c}<1.03999751110918 .
+\end{aligned}
+\]
+At $\beta=.688$, $R_{\rm c}<1.04<\delta^{-4/3}<R_*$. The transition lies in the admissible range even though the benchmark itself exceeds that range. The existence tests use no feature of the floor. The two paths below use $b=0$.
+
+At $\beta=.687$ the proposed growth factor $x=1.0337$ beats holding for one period and then growing. But the best two-period deviation beats this proposal, and every other growth factor also fails. At $\beta=.7$ the first root lies in $(1.02828881753,1.02828881754)$ below $K$, where the simple staircase suffices. At $\beta=.688$ that staircase test fails throughout $(1,K]$. Exactly two interior roots remain, in
+\[
+\begin{aligned}
+ 1.03263803562945&<x_1<1.03263803562946,\\
+ 1.03356132794102&<x_2<1.03356132794103 .
+\end{aligned}
+\]
+The score is positive between them and negative elsewhere in the open interval except at the two roots. Use the first root in the rule with an increasing segment. Its best delaying action lies between $1.00150928097$ and $1.00150928098$, and the switch $\phi$ from the flat to the increasing segment lies between $1.02442292082$ and $1.02442292083$. At this switch the ratio of the positive term in the derivative of the deviation payoff to the marginal cost is below $.625$.
+
+Starting at the normalized lattice point one, the growing rule leaves $x_1^n$ after $n$ periods. The other rule, $g(k)=rk$, solves $r^\gamma=\eta R+\lambda r$. Here $.54265107961511<r<.54265107961512$. In particular,
+\[
+\begin{array}{rl}
+ .00221414834< &r^{10}<.00221414835,\\
+ 1.37873619107< &x_1^{10}<1.37873619108,\\
+ 622.69368< &(x_1/r)^{10}<622.69369 .
+\end{array}
+\]
+Thus nearly all the initial wealth can disappear even when a self-enforcing plan at the very same parameters would grow that wealth every period.
+
+\Fig{two-rules}{2}{The left panel shows the prescribed next balance less the first growth factor $x_1$, in thousandths. Below the switch the balance stays at $x_1$. Above it the target increases. The open circle is the left limit at $x_1$, where the actual choice jumps to $x_1^2$. The right panel uses a log scale to show both equilibrium paths from one.}
+
+\subsection{Certifying the entire interval}
+
+The calculation in \texttt{scalar\_check.py} uses only rational arithmetic. It works directly with the sign of $H$, including the narrow region around a tangency. No assumption on the number of local maxima is required. Put $t=x^{1/4}$, $C=R-t^4$, $D=1-\delta t^3$, $B=R-1$ and $Q=1+M/R$. On $1<x<R$ one has $C,D>0$. Comparing fourth powers of the two positive quantities in $H(x)/C^{3/4}$ gives its sign as the sign of one of the following degree-24 polynomials,
+\[
+\begin{aligned}
+ L(t)&=C^3(1-\eta-\lambda t^3)^4-B^3 D^4 &&(x\le K),\\
+ U(t)&=(RC)^3[1-(\delta-\eta(1-\delta))t^3]^4
+                -Q(R^2-t^4)^3D^4 &&(x>K).
+\end{aligned}
+\]
+The holding comparison alone uses $L$ throughout. For the actual test, divide $L$ by $t-1$ to discard the trivial endpoint root. Bracket the fourth roots of the domain endpoints by rational bisection, rounding each interval outward for exclusion. For a strict interior witness test the polynomial throughout a bracket for its fourth root.
+
+For clarity, write a polynomial on $[a,b]$ as $p(a+(b-a)v)=\sum_j h_jv^j$. At degree $n$ its Bernstein coefficients are
+\[
+ c_i=\sum_{j=0}^i h_j\frac{\binom{i}{j}}{\binom{n}{j}},
+ \qquad p(a+(b-a)v)=\sum_{i=0}^n c_i\binom ni v^i(1-v)^{n-i}.
+\]
+The identity follows from the binomial theorem. Coefficients of one strict sign prove that sign on the entire cell. Otherwise repeated halving gives new coefficient vectors by successive pairwise averages, again by the binomial theorem. Common positive integer scaling keeps the calculation exact. A cell with opposite endpoint signs and strictly ordered coefficients contains exactly one simple root, since its derivative has Bernstein coefficients $n(c_{i+1}-c_i)$ in $v$. This certifies both the brackets and the exclusion of other roots. The linear rule is checked with the polynomial $(\eta R+\lambda r)^4-r$.
+
+At the lower endpoint of each parameter bracket the certificate excludes every interior witness. At the upper endpoint it finds a strict witness. The scalar theorem, monotonicity, and attainment at an interior transition give the strict boundary brackets. The calculation cannot by itself establish that the scalar criterion is sufficient for equilibrium.
+
+Keeping $R=1.04$ and $\delta=.97$ but varying $\beta$ to make $R=R_*$, the exact parameters are $\beta=75/97$ and critical curvature $22/61$. For comparison, with $R=R_*=3$, $\beta=\delta=1/2$ and $\gamma=2/5$, the same local curvature equality holds. Nevertheless $x=(26/25)^5<K$ has positive score, checked by fifth powers. Thus the restriction on the benchmark return in the closed-form curvature test matters.

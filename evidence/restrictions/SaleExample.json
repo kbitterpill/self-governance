@@ -1,0 +1,14 @@
+{
+  "D_box": "199/164",
+  "best_fraction_lower": "13/28",
+  "best_fraction_upper": "13/28",
+  "positive_menu": "Diversion",
+  "negative_menu": "Substitute",
+  "positive_weight": "25/41",
+  "negative_weight": "16/41",
+  "proposed_fee": "1/5",
+  "forecast_net_at_least": "831/820",
+  "actual_net_at_most": "-1159/820",
+  "both_margins_at_least": "831/820",
+  "decision": "This sale has a positive forecast gain and a negative actual gain throughout the intervals."
+}

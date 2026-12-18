@@ -1,0 +1,32 @@
+\section{The proposed high-return counterexample}\label{sec:display}
+
+The issue is an ordering of actions on one open interval. It is distinct from the sign theorem and the existence of other equilibria. We first address it on its own terms.
+
+\begin{proposition}[A deviation on the interior of a step]\label{prop:step}
+Let $0<x<1$ and $K>0$. Suppose $b\le xK$, and the self at $K$ is indifferent between leaving $K$ and leaving $xK$, given continuation $V$. Then every wealth $k>K$ strictly prefers leaving $K$ to leaving $xK$ given the same $V$.
+\end{proposition}
+
+\begin{proof}
+Both choices remain affordable. Their payoff difference in the stated order is
+\[
+ A(k)=u(Rk-K)-u(Rk-xK)+\eta[V(K)-V(xK)] .
+\]
+We have $A(K)=0$ and $A'(k)=R[u'(Rk-K)-u'(Rk-xK)]>0$ for $k\ge K$, by strict concavity.
+\end{proof}
+
+In \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=16}{Cao and Werning (2018), p.~820, equation (8)}, the proposed zero-floor rule sets $K=x^n\hat k$ and leaves $xK$ on $[K,K/x)$ for every integer $n$. The asserted equality in their condition (5) gives exactly the indifference in Proposition~\ref{prop:step}. But the two actions on the adjacent steps at $K$ are $x^2K$ and $xK$. The calibrated comparison is between $xK$ and $K$. It produces a profitable deviation to $K$ throughout $(K,K/x)$.
+
+This disagreement survives any tie selection preserving the stated continuation indifference. Changing the action at a reached wealth can change its continuation value. The argument above by itself does not rule out all such changes. Theorem~\ref{thm:sav-high} does so for any attempt to sustain dissaving at these returns, without imposing a step form. The increasing construction in their \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=17}{equation (9)} compares the two actions that actually meet at the switch.
+
+\lead{An arithmetic check at their parameters.} At $R=1.04,\delta=.97,\beta=.8,\gamma=.27$ put $s=.73$. The indifference equation on the proposed geometric grid has a root $x$ with
+\[
+              .977489498301<x<.977489498302 .
+\]
+Use units $u(c)=c^s$ for this calculation. The normalized value on the grid is $G=(R-x)^s/(1-\delta x^s)$. The equation and the marginal comparison stated on p.~820 are, respectively,
+\[
+ (R-x)^s(1-\eta-\lambda x^s)=B^s(1-\delta x^s),\qquad
+       \left(\frac{R-x}{R/x^2-1}\right)^\gamma\ge\eta R.
+\]
+The bracket contains a solution of the equality satisfying the inequality and $G<B^s/(1-\delta)$. With $K=1$, at the midpoint $k=(1+1/x)/2$, its advantage $A(k)$ lies strictly between $.00205933$ and $.00205934$ in these units.
+
+The checker \texttt{downward\_example.py} bounds each positive argument raised to power $73/100$ by rational endpoints checked by taking hundredth powers. The equality residual has opposite signs at the two ends of the bracket. Over the bracket the marginal comparison holds by bounding numerator and denominator separately. For the gain substitute indifference to replace the continuation difference by $(R-x)^s-B^s$ and bound the two current utility terms directly. The discrepancy persists even when the proposed scalar checks succeed.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Four research preprints on saving, online selection, partial commitment and coding theory, with worked examples and proof files.">
+<title>The Economics of Self-Governance</title>
+<link rel="stylesheet" href="web/style.css">
+<script defer src="web/examples.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="word" href="#top"><svg viewBox="0 0 44 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="16" cy="20" r="13"/><circle cx="28" cy="20" r="13"/></g><path fill="currentColor" d="M22 8.5 Q36 20 22 31.5 Q8 20 22 8.5"/></svg>Self-Governance</a><nav><a href="#papers">Papers</a><a href="#evidence">Evidence</a><a href="https://x.com/kbitterpill">@kbitterpill ↗</a></nav></div></header>
+<main id="top">
+<section class="opening">
+<div><span class="kicker">Research preprints · December 2026</span>
+<h1>The Economics of <em>Self-Governance</em></h1>
+<p>How much would you save today if you couldn’t tell tomorrow’s self what to do? What would you pay to take a choice away from yourself? Two papers study these questions. Two others address problems in mathematics that grew out of the same research program.</p>
+<a class="primary" href="#papers">Read the four papers ↓</a>
+</div>
+<div class="illustration">
+<span class="kicker">A saving decision</span><h2>What difference does $1 make?</h2>
+<p>At a 4% return, how much can you spend today? Move the slider to compare two amounts left for tomorrow.</p>
+<div class="row"><label for="wealth">Starting balance</label><output id="starting" for="wealth">$101.00</output></div>
+<input id="wealth" type="range" step=".25" min="100" max="102" value="101">
+<div class="cells" aria-live="polite"><div>Leave $97.75<b id="lo">Spend $7.29</b></div><div id="winning" class="win">Leave $100<b id="hi">Spend $5.04</b></div></div>
+<p id="difference">Leaving $100 wins. Giving up $2.25 hurts less as your budget grows, and the future benefit stays the same.</p>
+<a href="#saving">Why this changes the argument →</a>
+</div></section>
+<section id="papers"><div class="bar"><h2>Four papers</h2><span class="kicker">Theory · Proofs · Worked examples</span></div>
+<article id="saving">
+<a class="cover" href="papers/saving.pdf"><img src="preview/saving.png" width="949" height="1228" alt="First page of the saving preprint"></a>
+<div><span class="kicker">01 · Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
+<p>At $100 the two plans above tie once the future is counted. At $101 the saver strictly prefers leaving $100. The rule in <a href="https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf#page=16">Cao and Werning’s equation (8)</a> would still choose $97.75. Amounts are rounded.</p>
+<p>That defeats one proposed exception. A separate proof shows that above the authors’ threshold every pure stationary equilibrium increases wealth at every positive balance in the model. The additional curvature restriction can be removed.</p>
+<p class="scope"><strong>Proof scope.</strong> Lean checks the classification for power utility with curvature between zero and one. The general utility extension has a written proof.</p>
+<div class="actions"><a class="paper" href="papers/saving.pdf">Read paper · 36 pp.</a><a href="papers/saving.pdf#page=4">The deviation</a><a href="evidence/saving/README.md" data-source>Proof files ↗</a></div></div>
+</article>
+<article id="selection">
+<a class="cover" href="papers/selection.pdf"><img src="preview/selection.png" width="949" height="1228" alt="First page of the selection preprint"></a>
+<div><span class="kicker">02 · Optimal stopping</span><h3>A Uniform Horizon Bound for Multi-Choice Prophet Inequalities</h3>
+<p>Hire three applicants, deciding immediately after each interview. How much of the best three scores can you expect to capture? How long a list makes that guarantee worst?</p>
+<p>For every fixed number of places, any finite list gives a better worst-case guarantee than the limit. This addresses <a href="https://arxiv.org/pdf/2205.00588#page=6">Jiang, Ma and Zhang’s question</a> across capacities, extending the comparison beyond <a href="https://hexagonmath.org/2612.00548v1">Fang’s two-choice case</a>. Scores are independent draws from one known distribution.</p>
+<p class="scope"><strong>Proof scope.</strong> Lean checks the finite comparison with the infimum over horizons. The Poisson limit has a written proof. Consecutive horizons are a stronger question.</p>
+<div class="actions"><a class="paper" href="papers/selection.pdf">Read paper · 24 pp.</a><a href="papers/selection.pdf#page=2">Theorem 1</a><a href="evidence/selection/README.md" data-source>Proof files ↗</a></div></div>
+</article>
+<article id="restrictions">
+<a class="cover" href="papers/restrictions.pdf"><img src="preview/restrictions.png" width="949" height="1228" alt="First page of the commitment preprint"></a>
+<div><span class="kicker">03 · Commitment and welfare</span><h3>The Welfare Effects of Partial Commitment under Forecast Errors</h3>
+<p>You pay to block two distractions. One restriction saves ten points on a good day. The other diverts you to a substitute costing eighteen extra points on a bad day. You know the consequences. You underestimate how often the bad day comes.</p>
+<div class="mini"><div class="row"><label for="risk">Actual chance of the bad day</label><output id="chance" for="risk">40%</output></div><input type="range" id="risk" min="0" max="60" step="1" value="40"><div class="row"><span>Forecast at 10% <b>+1.2</b></span><span>Actual net gain <b id="net">−4.2</b></span></div><small>Good days occur 40% of the time. The fee is one point. Other days have no effect.</small></div>
+<p class="scope"><strong>Proof scope.</strong> The paper characterizes safe forecasts and proves four options suffice to expose harm with a common money scale. Lean covers selected steps. These are constructed choices.</p>
+<div class="actions"><a class="paper" href="papers/restrictions.pdf">Read paper · 22 pp.</a><a href="papers/restrictions.pdf#page=2">Example</a><a href="evidence/restrictions/README.md" data-source>Proof files ↗</a></div></div>
+</article>
+<article id="bitrades">
+<a class="cover" href="papers/bitrades.pdf"><img src="preview/bitrades.png" width="949" height="1228" alt="First page of the bitrade preprint"></a>
+<div><span class="kicker">04 · Coding theory</span><h3>The Size and Structure of Minimum 1-Perfect Bitrades in Hamming Graphs</h3>
+<p>Imagine searching two disjoint word lists for an exact match or a match one letter away. Every search must return one match from each list or none from either. How small can the two lists be?</p>
+<p>With eleven positions and five letters the minimum is <strong>28,800 words</strong> across both lists. The general lower bound matches the <a href="https://arxiv.org/abs/1912.09089">known construction</a> and addresses <a href="https://arxiv.org/pdf/2102.11142#page=17">Problem 4 in the survey preprint</a>.</p>
+<p class="scope"><strong>Proof scope.</strong> Lean checks admissible lengths, the lower bound and the construction. The argument classifying all minimizers is written separately.</p>
+<div class="actions"><a class="paper" href="papers/bitrades.pdf">Read paper · 9 pp.</a><a href="evidence/bitrades/README.md" data-source>Proof files ↗</a></div></div>
+</article></section>
+<section id="evidence"><span class="kicker">About the research</span><h2>What was checked?</h2>
+<p>The examples use constructed values. Each paper states its assumptions, proof and remaining limits. Formal proofs certify specific mathematical claims. The match to prior literature, originality and relevance to human behavior require separate judgment.</p>
+<p><a href="https://x.com/kbitterpill">@kbitterpill</a> directed the research. GPT‑6.3 Astra, Claude and Gemini contributed across the program, including model development, proof writing, code and internal criticism. The anonymous preprints document paper-specific contributions. They have not undergone external peer review.</p>
+<div class="actions"><a href="EVIDENCE.md" data-source>Reproduction guide ↗</a><a href="README.md" data-source>Research repository ↗</a><a href="#top">Back to top ↑</a></div></section>
+</main>
+</body></html>

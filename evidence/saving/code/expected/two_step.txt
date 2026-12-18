@@ -1,0 +1,2 @@
+Staircase gives infimum one-step factor 1. Universal two-step factor at least 331/300
+Disputed calibration. Guaranteed two-step factor exceeds 100993253/100000000 (rounded display 1.00993253 )

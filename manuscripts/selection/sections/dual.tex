@@ -1,0 +1,29 @@
+For this law the top-fraction earnings are exactly $G_M$. At each state, accepting with probability $p$ earns at most $G_M(p)$ immediately. Given the continuation bounds from the previous step, the value of this choice is at most
+\[
+       G_M(p)+(1-p)V(j,l-1)+pV(j-1,l-1)\le V(j,l).
+\]
+Induction proves the upper bound. Since $Y$ has no atom at zero, bounded convergence gives $\E G_M(Y)\to \E G(Y)$. The statement also implies $\gamma_{k,n}n\E G(Y)\le V(k,n)$ when $\E G(Y)=0$.
+
+For the other direction take an arbitrary reward law and its actual Bellman values as $V$. Every acceptance fraction is available by taking the best ranks, so $G(p)\ge H(p)$. The quotient is at most the ratio of the given law. Take the infimum.
+\end{proof}
+
+\subsection{Stopping the comparison at exhaustion}
+
+Set $m=k/n$. Consider independent Bernoulli trials of probability $m$ with $j$ successes needed and $l$ trials available. Stop on filling the slots or running out of trials. Define $Z$ to be the number of unfilled slots plus $m$ times the number of unused trials. At most one summand is positive. Write $R(j,l)=\E e^{-aZ}$ for a fixed $a>0$. Thus
+\[
+   R(0,l)=e^{-aml},\qquad R(j,0)=e^{-aj},\qquad
+   R(j,l)=(1-m)R(j,l-1)+mR(j-1,l-1)
+\]
+at the respective boundaries and interior. Use the upper values
+\[
+                    V(j,l)=a(j+ml)+\log R(j,l).
+\]
+These vanish on both axes and are nondecreasing in both resources. Indeed $e^V$ is the expected exponential at parameter $a$ of the number of successes plus $m$ times the number of trials \emph{used}. Coupling with the same sequence of trials gives the ordering.
+
+\begin{lemma}[A stopped reference experiment]\label{lem:ent}
+For every $a>0$,
+\[
+       (2ak-1/2)(1-\gamma_{k,n})\ge-\tfrac12-\log R(k,n).
+                                                                    \tag{6}\label{eq:ent}
+\]
+\end{lemma}

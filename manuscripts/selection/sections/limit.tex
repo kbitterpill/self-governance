@@ -1,0 +1,19 @@
+\subsection{Why the limit is the Poisson infimum}\label{sec:limit}
+
+The limit identification uses neither the strict inequality to be proved nor any characterization of an extremal Poisson law. We give two elementary comparisons.
+
+Fix a law $X$ of finite positive mean. Let $B_j^X$ be the expected sum of the best $\min(j,k)$ of $j$ such offers. A uniformly chosen subset of $0\le i\le j$ indices, $j>0$, retains on average $i/j$ of this sum, and its own best choices can only do better. Thus $B_i^X\ge(i/j)B_j^X$.
+
+Take a Poisson stream of rate $n$ and marks $X$, with total count $J$. A finite buyer with $n$ offers can simulate the count and all arrival times privately. If $J\le n$, feed the first $J$ offers to a Poisson rule. If $J>n$, choose $n$ of the $J$ indices uniformly to receive the real offers, generating the other marks independently. Run the rule without revealing the designation of indices or the future. Count only real acceptances. This is feasible in the original order. Conditional on $J$, the designation is independent of the marked stream that the rule sees.
+
+The expected lost reward on $J>n$ is therefore at most $(1-n/J)B_J^X\le (J-n)B_n^X/n$. The Poisson prophet earns at least $(1-\E(n-J)_+/n)B_n^X$ in expectation. Apply the simulation to an arbitrarily near-optimal rule, then take the infimum over $X$. Since $\beta_k\le1$,
+\[
+   \gamma_{k,n}\ge\beta_k-\E|J-n|/n\ge\beta_k-1/\sqrt n .       \tag{3}\label{eq:clock}
+\]
+For any other independent arrival calendar with positive finite expected count, the first inequality holds with its own ratio and count law. The second uses the Poisson variance.
+
+Conversely fix any Poisson instance of rate $\rho$ and divide time into $n$ equal intervals. Retain just the first arrival in each interval and insert a zero if none arrives. The resulting $n$ offers are i.i.d. The discrete optimum is attainable on the Poisson stream, since the buyer can resolve an empty interval at its end and need never take a zero. The finite prophet loses at most
+\[
+              [\rho-n(1-e^{-\rho/n})]\E X
+\]
+in expectation from omitted marks. This tends to zero even for unbounded integrable marks. Thus $\bar\gamma_k$ is at most the ratio for this instance. Taking the infimum and using~\eqref{eq:clock} shows $\gamma_{k,n}\to\beta_k$ at fixed $k$. We may use $\beta_k$ for $\bar\gamma_k$ in (M1$'$).

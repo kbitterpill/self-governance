@@ -1,0 +1,81 @@
+\section{Two decisions guarantee growth}\label{sec:twostep}
+
+Knowing that the balance always rises need not give a minimum percentage increase in one period. A discontinuous rule can map nearly all the balances in a step to the upper end of that step. The gain can then be arbitrarily small just before the jump. Two consecutive decisions give a uniform bound.
+
+\begin{theorem}[Growth over two dates]\label{thm:two}
+Fix admissible parameters with $R>R_*$. Write $s=1-\gamma$ including $s=0$ for log utility. For $t>1$ sufficiently near one, define
+\[
+       d=u(R-t)-u(B)+\frac{\eta}{1-\delta}[u(Bt)-u(B)]>0 .
+\]
+For every floor and every pure stationary equilibrium,
+\[
+ \frac{g(g(k))}{k}\ \ge\
+     1+\min\left\{\frac B2,\,
+       \frac{(1-\delta)d}{\eta B^s+\delta(B/2)^{-\gamma}}\right\}
+                 \quad(k>0,\ k\ge b).
+                                                         \tag{G1}\label{eq:two}
+\]
+If $R_*$ is admissible and the preferences are held fixed, the best uniform lower bound on this two-step gain is of order $R-R_*$ as $R\downarrow R_*$. One step admits no such general strictly positive guarantee at fixed parameters.
+\end{theorem}
+
+For fixed $k$ put $D(k)=(W(k)-\bar W(k))/k^s$. In this section we use the original utility scale, so $u'(c)=c^{-\gamma}$. By Theorem~\ref{thm:sav-high} and~\eqref{eq:savhold}, $V(tk)\ge\bar V(tk)$. Targeting $tk$ gives $D(k)\ge d$, with strict positivity of $d$ by differentiation at one. The normalization is valid for log utility since differences are unchanged on scaling.
+
+Let $y=g(k)/k$, $z=g(g(k))/k$, so $1<y<z$. When $z<R$, the current self could skip directly to $zk$. Write out the first two terms of its equilibrium payoff and subtract $\delta$ times the inequality for this deviation. The unknown continuation at $zk$ cancels, giving
+\[
+\begin{split}
+ (1-\delta)D(k)
+ &\le u(R-y)-u(B)+\eta[u(Ry-z)-u(B)]+\delta[u(B)-u(R-z)]\\
+ &\le \eta[u(Bz)-u(B)]+\delta[u(B)-u(R-z)].
+\end{split}                                               \tag{G2}\label{eq:skip}
+\]
+For $z-1\le B/2$ the last line is at most
+$[\eta B^s+\delta(B/2)^{-\gamma}](z-1)$ by bounding the two marginal utilities. Larger $z$, including $z\ge R$, already meets the first alternative in~\eqref{eq:two}. Iterating the comparison gives a growth factor at least the displayed bound raised to $\lfloor n/2\rfloor$ over $n$ periods.
+
+
+\subsection{Why the gain is first order near the benchmark}
+
+The preceding deviation need not give the right order as $R\downarrow R_*$. We strengthen the lower bound on $D$ using deviations to any slightly larger balance. There is a unique $p_*\in(0,B)$ solving
+\[
+             B^s p_*^\gamma-\lambda p_*=(1-\delta)R .
+\]
+The residual is negative at zero and positive at $B$ since $\eta B>1-\delta$. Concavity, linearity or convexity gives uniqueness. We claim
+\[
+                 D(k)\ \ge\ d_*=
+              \frac{\lambda}{1-\delta}[u(B)-u(p_*)]>0.     \tag{G3}\label{eq:strong}
+\]
+
+Suppose $D(k)\le d_0<d_*$ somewhere. For $0\le v\le d_0$ let $p(v)$ solve
+$u(p(v))=u(B)-(1-\delta)v/\lambda$. It is bounded below by $p(d_0)>p_*$. At $k'=(1+h)k$ with $0<h<B$, let $w=c(k')/k$. The old action remains feasible at $k'$, so $W(k')\ge W(k)$. Targeting $k'$ at $k$ gives $\eta V(k')\le W(k)-u(k(B-h))$. Combining with $\delta W(k')=\eta V(k')+\lambda u(kw)$ yields
+\[
+      \lambda[u(B)-u(w)]\le(1-\delta)D(k)+u(B)-u(B-h).
+\]
+Consequently $w\ge p(D(k))-O(h)$ uniformly on the indicated sublevel. For small enough $h$, $w>Rh$ and the action at $k'$ is feasible at $k$. Comparing with it gives
+\[
+ \frac{W(k')-W(k)}{k^s}
+      \le u(w)-u(w-Rh)
+      \le Rh\,p(D(k))^{-\gamma}+O(h^2).
+\]
+All evaluations for the Taylor estimates stay on a fixed compact subset of positive consumption in the rescaled units. Subtract the change in $\bar W$ and divide by $(1+h)^s$. With $v=D(k)$ this gives
+\[
+ D(k')-v\le h\left[R p(v)^{-\gamma}
+              -\frac{1-\lambda}{1-\delta}B^s-sv\right]+O(h^2).
+\]
+Multiplication of the bracket by $(1-\delta)p(v)^\gamma$ gives $(1-\delta)R-B^s p(v)^\gamma+\lambda p(v)$, strictly negative since $p_*<p(v)\le B$. The bound is uniform in $v\in[0,d_0]$. One fixed small $h$ would therefore lower the nonnegative $D$ by a fixed amount under repeated multiplication of wealth by $1+h$, a contradiction. This proves~\eqref{eq:strong} without assuming continuity of the rule.
+
+Whenever $\eta R(B/p_*)^\gamma\le1$ we have
+\[
+                           z\ge 1+B-p_* .                   \tag{G4}\label{eq:near}
+\]
+Otherwise $R-z>p_*$ and $z<R$. In the first line of~\eqref{eq:skip} the derivative with respect to $y$ at one is negative, so by concavity that expression is bounded above by its value at one. This gives $(1-\delta)d_*\le\lambda[u(B)-u(R-z)]$, contradicting~\eqref{eq:strong}.
+
+If $R_*$ is admissible then $\gamma>\lambda$. For $\gamma\ge1$ this is immediate. For $0<\gamma<1$ the concave function $r^\gamma-\lambda r-\eta R_*$ is zero at one and positive at $R_*$, so its derivative at one is positive. At $p=B$ the residual in the equation defining $p_*$ is $\eta(R-R_*)$ and the derivative in $p$ there is $\gamma-\lambda$. The implicit function theorem yields
+\[
+                B-p_*\sim \frac{\eta}{\gamma-\lambda}(R-R_*).
+\]
+The sufficient condition in~\eqref{eq:near} then holds near the benchmark since $\eta R_*=1-\lambda<1$. Conversely the proportional equilibrium in~\eqref{eq:linear} has $r-1\sim\eta(R-R_*)/(\gamma-\lambda)$, so its two-step gain has twice this first-order coefficient. This proves the order, leaving the optimal constant undetermined. At the calibration on p.~820 of Cao and Werning, \texttt{two\_step.py} verifies~\eqref{eq:near}'s sufficient condition and the bound $g(g(k))/k>1.00993253$ by rational bisection and integer powers.
+
+\subsection{Why the second date matters}
+
+Take logarithmic utility, $\beta=\delta=1/2$, $t=11/10$, $x=t^2$ and $R=1+t+t^2=3.31>R_*=3$. Put $C=R-x=1+t$ so that $B=tC$. Take floor one. At each $K=x^n$, $n=0,1,\ldots$, choose $xK$ throughout $[K,xK)$. This is the increasing step form studied by \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=19}{Cao and Werning, Section 5.2}.
+
+At a grid point $K$ the actions $K$ and $xK$ tie, since $\log(B/C)=\eta\log x/(1-\delta)$. For $K\le v<xK$, $V(v)=\log(Rv-xK)+\delta V(xK)$. The objective at state $K$ on this interval is strictly concave in $v$ with right derivative $-1/(BK)+\eta R/(CK)<0$ at $K$, since $\eta Rt=3641/4000<1$. Thus every interior action loses to $K$ at lower wealth and to $xK$ at higher wealth wherever relevant, by increasing differences. Chaining the adjacent comparisons proves optimality on the entire action set. The discounted sums converge. Yet $g(k)/k\to1$ as $k\uparrow xK$. This verifies the last assertion of Theorem~\ref{thm:two}.

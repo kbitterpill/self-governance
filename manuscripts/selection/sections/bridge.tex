@@ -1,0 +1,34 @@
+\subsection{A finite comparison and its limiting form}\label{sec:finitebridge}
+
+For $p\in[0,1]$ put $L=n-k/2$, $z(p)=pL/(1-p/2)$. Thus $0\le z(p)\le 2n-k$. For a nonnegative sum of rank layers $X=\sum_i a_i\one_{\{R\le p_i\}}$ with a single uniform rank $R$, let $O_{n,k}(X)$ denote the optimal expected online sum. Write $z_i=z(p_i)$ and omit zero layers.
+
+\begin{proposition}[Two finite horizons]\label{prop:finitetime}
+For every integer $N\ge 2n-k$,
+\[
+   O_{n,k}(X)\ \ge\
+   \sum_i a_i\left[\frac{p_i k}2\left(1-\frac LN\right)
+        +(1-p_i/2)\gamma_{k,N} B_{N,k}(z_i/N)\right].
+\]
+Consequently, writing $\bar\gamma_k=\limsup_{N\to\infty}\gamma_{k,N}$,
+\[
+  \gamma_{k,n}\ge\inf_{0<p\le1}
+   \frac{pk/2+(1-p/2)\bar\gamma_k P_k(z(p))}{B_{n,k}(p)}.       \tag{M1$'$}
+\]
+\end{proposition}
+
+\begin{proof}
+At horizon $N$ use the finite reward with heights $a_i(1-p_i/2)$ on the nested upper fractions $z_i/N$. Its optimal threshold rule has coverage $C_N$. By the definition of $\gamma_{k,N}$,
+\[
+ \sum_i a_i(1-p_i/2)C_N(z_i/N)\ \ge\
+   \gamma_{k,N}\sum_i a_i(1-p_i/2)B_{N,k}(z_i/N).
+\]
+The bound is for the \emph{weighted sum}. It does not require an optimal policy that touches a common lower curve at every rank.
+
+Interpolate the rule's probabilities $A_{l,j}$ linearly at times $l/N$. On cell $l$ at relative position $\theta\in[0,1]$ we have
+\[
+ u_j=N X_{l,j},\quad
+ w_j=W_{l,j}+\theta(X_{l,j-1}-X_{l,j})\ge W_{l,j}-\theta X_{l,j}.
+\]
+Thus the integral over the cell of $\min(u_j,zw_j)$ is at least
+$\min(X_{l,j},zW_{l,j}/N)-zX_{l,j}/(2N)$. Summing, the total flow is at most $k$. Hence $C_U(z)\ge C_N(z/N)-zk/(2N)$ for $0\le z\le N$.
+Apply (M1) with $C_U$ and sum the original layers. The error at $p_i$ is at most $p_i L k/(2N)$, which gives the first claim.

@@ -1,0 +1,29 @@
+\section{A family of difficult reward laws}\label{sec:mass}
+
+We will bound the cost of hindsight by constructing finite i.i.d.\ laws. It suffices to find difficult examples without solving for the worst law.
+
+\subsection{Turning an upper value function into rewards}
+
+Fix $n>k$ and $r=n-k$. Let $Y\sim\operatorname{Beta}(k,r)$. The elementary identity
+\[
+                    B_{n,k}(p)=n\E\min(Y,p)                       \tag{5}\label{eq:beta}
+\]
+follows because both sides vanish at zero and have derivative $n\Pr(\operatorname{Bin}(n-1,p)<k)$, by the uniform order statistic formula. If $H(p)$ denotes the expected reward from taking the top fraction $p$ of a single offer, the prophet's expectation is $n\E H(Y)$. Indeed a reward layer of height one on the best fraction $q$ contributes $\min(Y,q)$ inside this last expectation. Integrate the layers.
+
+Consider any real array $V(j,l)$ on $0\le j\le k$, $0\le l\le n$, nondecreasing in both remaining slots $j$ and remaining offers $l$, zero on either axis. Define
+\[
+ G(p)=\min_{\substack{1\le j\le k\\1\le l\le n}}
+    \big\{V(j,l)-(1-p)V(j,l-1)-pV(j-1,l-1)\big\}.
+\]
+This is the most one can earn immediately at acceptance probability $p$ while respecting every state’s proposed Bellman upper bound. It is a nonnegative, nondecreasing, concave piecewise linear function.
+
+\begin{proposition}[A finite dual formula]\label{prop:dual}
+One has
+\[
+       \gamma_{k,n}=\inf_V \frac{V(k,n)}{n\E G(Y)}
+\]
+over the arrays just described with positive denominator. For each such $V$ and $\epsilon>0$, some law on finitely many equally likely labels has ratio at most $V(k,n)/(n\E G(Y))+\epsilon$.
+\end{proposition}
+
+\begin{proof}
+For any integer $M\ge1$ interpolate $G$ linearly at $1/M,2/M,\ldots,1$, starting at \emph{zero} at rank zero even if $G(0)>0$. Call the result $G_M$. Concavity gives $0\le G_M\le G$, and the slopes remain nonnegative and nonincreasing. Use these $M$ slopes in order as rewards on equally likely labels.

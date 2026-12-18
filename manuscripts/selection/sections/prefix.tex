@@ -1,0 +1,31 @@
+\begin{proposition}[Switches]\label{prop:prefix-certificate}
+A continuous nonnegative curve $D(p)$ is dominated by the coverage of some legal threshold policy if and only if some real array $A$ with the stated boundary values satisfies
+\[
+  \sum_{j=0}^{k-1}
+    \left(A_{l_j,j} + p\sum_{i=l_j}^{n-1}W_{i,j}\right)
+      \ \ge\ D(p)                                        \tag{2}\label{eq:prefix-certificate}
+\]
+at every $0\le p\le1$ and all integer switches
+\[
+            0\le l_0\le l_1\le\cdots\le l_{k-1},\qquad l_j\le n-k+j .
+\]
+In particular $\gamma_{k,n}$ is the largest $\eta$ for which the certificate holds with $D=\eta B_{n,k}$.
+\end{proposition}
+
+\begin{proof}
+For a legal array select the flow branch of each minimum before the switch and the rank branch thereafter. The resulting sum dominates coverage and telescopes to the left side.
+
+For the converse set all switches to zero at $p=0$. This forces $D(0)=0$, which also handles a zero reward and the tail above the largest height. Take any finite nonnegative linear combination of upper-rank indicators as the reward, and let $p(y)$ be its survival probability at height $y>0$. Use $l_j$ equal to the first $i$ with $d_{n-1-i,k-j}<y$. These switches meet the stated ordering and last-date bounds by the marginal properties. Apart from a set of heights of measure zero, the left side is
+\[
+ \sum_{i,j} \left[X_{i,j}\one_{\{y\le d_{n-1-i,k-j}\}}
+              +p(y) W_{i,j}\one_{\{y>d_{n-1-i,k-j}\}}\right].
+\]
+Integrating in $y$ gives
+\[
+   \sum_{i,j}\left[X_{i,j}d_{n-1-i,k-j}
+       +W_{i,j}(V_{n-i,k-j}-V_{n-1-i,k-j})\right]=V_{n,k}.
+\]
+This is an equality for signed arrays. It uses $W_{i+1,j}=W_{i,j}-X_{i,j}+X_{i,j-1}$ and $X_{i,-1}=0$, with zero value at zero inventory and at the last boundary in time. Hence optimal reward dominates the same nonnegative combination of $D$ values.
+
+Legal arrays form a compact convex set and their coverages are concave in the arrays. If a finite list of rank requirements were impossible, separation of the closed convex downward set of attainable vectors would give a nonnegative linear combination contradicting the preceding inequality. For that combined reward a Bellman rule uses an upper rank interval at every state, breaking ties consistently. Its reward is the same weighted sum of its coverages. Compactness over finite lists gives a common legal array. The same separation argument applies directly to $D=\gamma_{k,n}B_{n,k}$. The reverse bound follows by integrating coverage.
+\end{proof}

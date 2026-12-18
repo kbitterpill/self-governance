@@ -1,0 +1,145 @@
+
+\section{When no balance can fall}\label{sec:sav-high}
+
+\begin{theorem}[Saving at and above the benchmark]\label{thm:sav-high}
+Keep $R>1$, $0<\beta,\delta<1$, $b\ge0$ and the unbounded wealth domain in~\eqref{eq:game}. Utility may be any strictly increasing, strictly concave function finite and continuously differentiable at positive consumption, with its limiting value at zero. Assume the exponential planner has finite value at each positive feasible balance. In every pure stationary equilibrium and at every feasible $k>0$,
+\[
+      R>R_*\ \Longrightarrow\ g(k)>k,\qquad
+      R=R_*\ \Longrightarrow\ g(k)\ge k .
+\]
+At equality, holding forever is an equilibrium.
+\end{theorem}
+
+The first step uses the ordering and holding comparisons in \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=8}{Cao and Werning, Sections 3 and 4}, including the benchmark $R_*$. We give the propagation argument at equality as well. A single fall would force a persistent loss relative to holding at every sufficiently high balance. We then look for balances with especially valuable continuations after subtracting a common price per unit of wealth. A current self with just enough resources can combine such a balance with its preferred level of consumption at the corresponding price. Varying the price rules out the persistent loss even when the equilibrium rule has jumps.
+
+The planner value is the supremum of ordinary $\delta$-discounted utility over feasible paths. For isoelastic utility the restriction in Section~\ref{sec:model} suffices, using $c_j\le R^{j+1}k$. Here $c(k)=Rk-g(k)$ and $V$ is the actual finite discounted value at every positive state. Thus
+\[
+ \begin{aligned}
+ V(k)&=u(c(k))+\delta V(g(k)),\\
+ W(k)&=\max_{b\le y\le Rk}\{u(Rk-y)+\eta V(y)\}
+     =\beta V(k)+(1-\beta)u(c(k)).
+ \end{aligned}
+\]
+If $u(0)=-\infty$, a positive state cannot have zero consumption or a zero successor. If $u(0)$ is finite, both endpoints are included.
+
+\subsection{A fall propagates to every higher balance}
+
+Throughout the proof $R\ge R_*$, hence $\delta R>1$. Define
+\[
+ \bar V(k)=\frac{u(Bk)}{1-\delta},\qquad
+ \bar W(k)=u(Bk)+\eta\bar V(k),\qquad
+ F(k,y)=u(Rk-y)+\eta\bar V(y).
+\]
+The benchmark $\bar V$ prices holding forever. The current self can hold for one date, but its continuation is then $V(k)$. Comparing with this action gives
+\[
+ \beta(1-\delta)[V(k)-\bar V(k)]
+ \ \ge\ (1-\beta)[u(Bk)-u(c(k))].                 \tag{H1}\label{eq:savhold}
+\]
+Thus $g(y)\ge y$ at a positive state implies $V(y)\ge\bar V(y)$, and any self that can leave $y$ has $W(k)\ge F(k,y)$.
+
+The policy $g$ is nondecreasing. If a richer self chose a strictly lower action, both actions would be feasible for both selves. Strict concavity makes the advantage of the higher action strictly increasing in starting wealth, contradicting optimality. The argument uses strict comparisons of utility increments, valid also when the lower state spends zero and $u(0)$ is finite.
+
+If $g(k)\le k$, the entire path $k_0=k,\ k_{t+1}=g(k_t)$ is nonincreasing. Its discounted consumption satisfies
+\[
+ \sum_{t\ge0}\delta^t c(k_t)
+     = Rk+(\delta R-1)\sum_{t\ge1}\delta^{t-1}k_t
+     \le \frac{Bk}{1-\delta}.
+\]
+Concavity gives $V(k)\le\bar V(k)$. The same conclusion from the next state yields $W(k)\le F(k,g(k))$. At a positive $k$,
+\[
+ F_y(k,k)=u'(Bk)\left(\frac{\eta B}{1-\delta}-1\right)\ge0.
+\]
+By strict concavity in $y$, every strict fall implies a positive gap $E(k)=\bar W(k)-W(k)$. The comparison with $F(k,y)$ for $g(y)\ge y$ then rules out any such $y$ on a small right neighborhood of $k$.
+
+The gap is nondecreasing along an interval of falls. To see this without any differentiability of the rule, take a compact subinterval $[s,t]$ of positive balances in that interval. At each sufficiently small step from $x$ to $x+h$, the smaller state can afford $g(x+h)$ since $c(x+h)>B(x+h)$. Consequently
+\[
+ \begin{aligned}
+ W(x+h)-W(x)
+   &\le u(c(x+h))-u(c(x+h)-Rh)\\
+   &\le u(B(x+h))-u(B(x+h)-Rh).
+ \end{aligned}
+\]
+Sum along a partition and let the mesh shrink. The sums of these upper bounds converge to $\int_s^t R u'(Bx)\,dx$ by continuity of $u'$ on compact positive intervals. Meanwhile $\bar W'(x)=B[1+\eta/(1-\delta)]u'(Bx)\ge R u'(Bx)$. This proves the claim.
+
+Starting at a fall $k$, the interval of falls cannot end at a finite $z>k$. A fall at $z$ would extend it. Otherwise $W(x)\ge F(x,z)$ for $x<z$ sufficiently close to $z$. Taking $x\uparrow z$ contradicts $E(x)\ge E(k)>0$ since $F(x,z)\to\bar W(z)$. Finally $W(x)\ge u(Bx)+\eta V(x)$ gives the implication
+\[
+  g(k)<k\ \Longrightarrow\
+  g(x)<x,\quad V(x)\le\bar V(x)-\varepsilon\quad(x\ge k),
+  \qquad \varepsilon=E(k)/\eta>0 .                     \tag{H2}\label{eq:savtail}
+\]
+\subsection{Valuing the continuation at a common price}
+
+Suppose~\eqref{eq:savtail} holds. If utility is bounded above, normalize its supremum to zero. From the one-date holding comparison,
+\[
+ \beta(1-\delta)V(x)\ge u(Bx)-(1-\beta)u(Rx).
+\]
+Its right side tends to zero, whereas~\eqref{eq:savtail} forces $\limsup_{x\to\infty}V(x)\le-\varepsilon$. This is impossible.
+
+Now let $u$ be unbounded above. The planner condition limits how fast it can grow. Set $d=\log(1/\delta)/\log R$, so $0<d<1$. Then for a finite $C$,
+\[
+               u(y)\le C(1+y^d),\qquad V(y)\le C(1+y^d)
+\]
+on their respective domains. Indeed fix $h>b$ and start the planner at $2h$. Keep $h$ in reserve, consume $Bh$ for $n$ dates and let the excess grow. For any $y>0$ choose the least $n\ge0$ with $R^nh\ge y$. At date $n$ the balance is $h+R^nh$. The planner can consume at least $y$ then keep $h$ forever, or, if $y$ is a feasible balance, follow its equilibrium path while consuming the excess resources at the first date. Finiteness at $2h$ bounds both $\delta^n u(y)$ and $\delta^n V(y)$ above uniformly, while $\delta^{-n}\le C'(1+y^d)$. This also covers unbounded losses near zero.
+
+Write $\tau=1-\delta$ and $\kappa=\delta-1/R>0$. For $m>0$ consider
+\[
+ L(m)=\sup_{y\ge b}\{V(y)-my\},\qquad
+ \Phi(m)=\max_{c\ge0}\{u(c)-\eta mc\}.
+\]
+Both are finite convex functions of price by the sublinear bounds. Both tend to infinity as $m\downarrow0$. For $L$, fix a positive feasible balance $h$. The option of leaving $h$ gives
+\[
+ \beta V(x)\ge u(Rx-h)+\eta V(h)-(1-\beta)u(Rx)\longrightarrow\infty,
+\]
+because $u(Rx)-u(Rx-h)$ stays bounded by concavity.
+
+For each small $m$ take a sequence maximizing $V(y)-my$ in the limit, passing to a subsequence converging to $y$. The sequence is bounded at this fixed price by sublinear growth. Its limit $y$ must become arbitrarily large as $m\downarrow0$, by the bound on bounded sets. The unique maximizing consumption $c$ for $\Phi(m)$ exists by continuity, strict concavity and the same growth bound. It too tends to infinity. At the feasible state
+\[
+                              x=\frac{y+c}{R}
+\]
+every feasible successor $z$ satisfies
+\[
+ u(Rx-z)+\eta V(z)\le\Phi(m)+\eta L(m)+\eta mRx .
+\]
+The actions in the maximizing sequence are eventually feasible at this \emph{fixed} state since $Rx-y=c>0$. Their payoffs approach the right side. The actual optimum therefore attains it, and equality must hold in both individual bounds. Uniqueness of the consumption optimum forces
+\[
+                  g(x)=y,\qquad V(y)=L(m)+my .              \tag{H3}\label{eq:savcontact}
+\]
+This proves attainment without assuming upper semicontinuity of $V$.
+
+At almost every sufficiently small price both functions are differentiable. Their supporting lines give $L'(m)=-y$ and $\Phi'(m)=-\eta c$. Apply the definition of $L$ also at $x$. The actual recursion and~\eqref{eq:savcontact} give
+\[
+ L(m)+m(y+c)/R\ge V(x)=u(c)+\delta[L(m)+my].
+\]
+Consequently
+\[
+ \kappa m L'(m)+\tau L(m)
+ \ge\Phi(m)+\left(\frac1{\eta R}-1\right)m\Phi'(m)
+ \ge\Phi(m)+\frac{\kappa}{\tau}m\Phi'(m).
+\]
+For the last inequality $\Phi'(m)\le0$ and
+$1/(\eta R)-1-\kappa/\tau=(\tau-\eta B)/(\eta R\tau)\le0$.
+Thus $m^{\tau/\kappa}(L-\Phi/\tau)$ is nondecreasing on the small-price interval, by local absolute continuity of convex functions and the product rule.
+
+This product tends to zero at the left endpoint. Maximizing a constant times $1+y^d$ less a linear price bounds both functions by $O(1+m^{-d/(1-d)})$. Since $R>1$,
+\[
+ \delta=R^{-d}< (1-d)+d/R
+             \quad\Longrightarrow\quad
+ \frac{d}{1-d}<\frac{\tau}{\kappa},
+\]
+by strict weighted arithmetic and geometric means. We conclude
+\[
+                          L(m)\ge \Phi(m)/\tau               \tag{H4}\label{eq:savprice}
+\]
+for every sufficiently small price.
+
+
+\subsection{The contradiction and the boundary}
+
+If $R=R_*$, then $\eta B=\tau$. The high continuation state $y$ in~\eqref{eq:savcontact} satisfies
+\[
+ L(m)=V(y)-my\le\frac{u(By)-\eta mBy}{\tau}-\varepsilon
+                          \le\frac{\Phi(m)}{\tau}-\varepsilon,
+\]
+contradicting~\eqref{eq:savprice}. If $R>R_*$, then $g(x)=y<x$ in~\eqref{eq:savcontact}, hence $By<c$. Therefore $L'(m)\ge\Phi'(m)/(\eta B)$ almost everywhere on this price interval. Integration up to a fixed small price yields $L(m)\le\Phi(m)/(\eta B)+C$ for some finite $C$. Since $\eta B>\tau$ and $\Phi(m)\to\infty$, this too contradicts~\eqref{eq:savprice}.
+
+Thus no fall occurs. By~\eqref{eq:savhold}, $V(y)\ge\bar V(y)$ everywhere positive. For $R>R_*$ a hold at $k>0$ would give $W(k)=\bar W(k)$, while a small increase to $y>k$ yields $W(k)\ge F(k,y)>\bar W(k)$ by the strictly positive derivative. For $R=R_*$ the hold-forever rule has continuation $\bar V$, and strict concavity of $F(k,\cdot)$ with derivative zero at $k$ proves optimality even at the floor. This proves Theorem~\ref{thm:sav-high}. The result requires no limiting relative risk aversion. It is conditional on equilibrium outside the isoelastic class. We return to isoelastic utility for the remaining sections.

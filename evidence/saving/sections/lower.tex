@@ -1,0 +1,359 @@
+\section{When saving can survive below the benchmark}\label{sec:low}
+
+At low returns a self might save to reach a balance at which the next self will behave differently. The test for this possibility compares a geometric growth path with a two-period alternative. The alternative gets to the same balance one date late. Its first step can itself involve saving. Restricting that step to holding wealth constant can give the wrong answer.
+
+Keep the unbounded state space $k\ge b\ge0$, $R>1$, $0<\beta,\delta<1$, $\eta=\beta\delta$, $\lambda=\delta-\eta$, $R_*=(1-\lambda)/\eta$, and $\delta R^{1-\gamma}<1$. Write $B=R-1$ and $s=1-\gamma$. We take $R\le R_*$ except where explicitly stated. At a strictly positive balance, strict saving means $g(k)>k$.
+
+Only the case $0<\gamma<1$ and $\delta R>1$ requires a scalar search. For it, define
+\[
+ M=(\eta R)^{1/\gamma},\qquad K=R-MB,\qquad
+ G(x)=\frac{(R-x)^s}{1-\delta x^s},\qquad
+ J(x)=(R-x)^s+\eta x^sG(x).
+\]
+Here $0<M<1$ and $1<K<R$. At wealth one the ordinary continuation value and current payoff of perpetual growth by $x$ are $G(x)$ and $J(x)$ in units of $c^s$, respectively. For $1<x<R$ put
+\[
+\begin{aligned}
+ q(x)&=\max\left\{1,\frac{MR+x}{R+M}\right\},\\
+ H(x)&=J(x)-(R-q(x))^s-\eta\big[(Rq(x)-x)^s+\delta x^s G(x)\big].
+\end{aligned}                                                    \tag{L1}\label{eq:low-H}
+\]
+Indeed the best intermediate balance $y\in[1,x]$ maximizes $(R-y)^s+\eta(Ry-x)^s$. Strict concavity and the first-order condition give $q(x)<x$. It equals one for $x\le K$.
+
+\begin{theorem}[Exact test for the possibility of saving]\label{thm:low}
+For any given floor $b$, the following are equivalent when $R\le R_*$.
+\begin{enumerate}
+\item A pure stationary equilibrium saves strictly at some positive balance.
+\item A pure stationary equilibrium saves strictly at every positive balance.
+\item $\delta R>1$, $0<\gamma<1$, and $H(x)\ge0$ for some $1<x<R$.
+\end{enumerate}
+At $R=R_*$ every pure stationary equilibrium either holds everywhere or saves strictly at every positive balance.
+\end{theorem}
+
+The zero at $x=1$ does not count. An interior point of equality does. The proof constructs a rule at every balance, including those never reached from the initial state. The exclusions for $\delta R\le1$ and $\gamma\ge1$ agree with \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=15}{Cao and Werning, Theorems 3 and 4}. Their \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=17}{increasing staircase on p.~821} supplies the construction when the zero lies at or below $K$. We give the proof, including why the test remains sufficient beyond that range. The last assertion at equality uses the no-dissaving result at the benchmark.
+
+\subsection{A necessary comparison at the supremum of normalized values}
+
+For the necessary comparison only, take any admissible return, including $R>R_*$. Use the original utility $u(c)=c^s/s$ for $s\ne0$, and $u(c)=\log c$ for $s=0$. Write $\bar V(k)=u(Bk)/(1-\delta)$. Strict increasing differences order the optimal actions, so $g$ is nondecreasing. For $k'>k>0$, repeating the old action raises $W$ by at least
+\[
+ D=u(Rk'-g(k))-u(Rk-g(k)).
+\]
+The actual increase in current utility is at most $D$ by the ordering of actions. Since $W=\beta V+(1-\beta)u(Rk-g(k))$, we also have $V(k')-V(k)\ge D$.
+
+Comparison with holding for one period gives
+\[
+ \beta(1-\delta)(V(k)-\bar V(k))
+ \ \ge\ (1-\beta)\big[u(Bk)-u(Rk-g(k))\big].             \tag{L2}\label{eq:low-hold}
+\]
+In particular a strict increase requires $V(k)>\bar V(k)$. Along any feasible path starting at $k_0=k$,
+\[
+ \sum_{j=0}^{n-1}\delta^j c_j
+   =Rk+(\delta R-1)\sum_{j=1}^{n-1}\delta^{j-1}k_j
+                     -\delta^{n-1} k_n .
+\]
+A strict increase starts a nondecreasing equilibrium path. If $\delta R\le1$, the displayed sum is bounded above in the limit by $Bk/(1-\delta)$, using $k_j\ge k$ and dropping the last term. Jensen's inequality with weights $(1-\delta)\delta^j$ gives $V(k)\le\bar V(k)$, a contradiction. Conversely if $\delta R>1$ and $g(k)\le k$, the path is nonincreasing and the same upper bound follows using $k_j\le k$. This argument uses only the budget, the ordering and concavity.
+
+Assume now $\delta R>1$ and that some self saves. To include logarithmic utility, set $\ell(k)=0$ for $s\ne0$ and $\ell(k)=\log k$ for $s=0$. Thus $u(kc)=\ell(k)+k^s u(c)$. Put
+\[
+ v(k)=\frac{V(k)-\ell(k)/(1-\delta)}{k^s},\qquad
+ N=\sup_{k\ge b,\ k>0} v(k).
+\]
+We have $\bar V(1)<N\le\sum_{j\ge0}\delta^j u(R^{j+1})<\infty$, using $c_j\le R^{j+1}k$ for the upper bound. Here $\bar V(1)$ is a normalization even if $b>1$. Every maximizing sequence eventually saves. Along a subsequence let $a=g(k)/k\to x\in[1,R]$. The value recursion implies
+\[
+ v(k)\le u(R-a)+\delta\big[\ell(a)/(1-\delta)+a^s N\big].
+\]
+At $x=1$ this would give $N\le\bar V(1)$. At $x=R$ the immediate reward tends to minus infinity for $\gamma\ge1$, while for $\gamma<1$ one gets $0<N\le\delta R^s N<N$. Thus $1<x<R$. The inequality gives
+\[
+ N\le G_u(x):=\frac{u(R-x)+\delta\ell(x)/(1-\delta)}{1-\delta x^s}
+              =\sum_{j\ge0}\delta^j u(x^j(R-x)).
+\]
+
+For $1\le y\le a$, using the lower bound on $V(yk)-V(k)$ and the deviation to $yk$ gives
+\[
+ \beta(1-\delta)v(k)+(1-\beta+\eta)u(R-a)
+                   \ge u(R-y)+\eta u(Ry-a).
+\]
+The inequality holds for the actual continuation response to extra wealth. It does not require a self at $yk$ to carry out the original action. For fixed $1\le y\le x$ use $\min(y,a)$ along the subsequence and replace $N$ on the left by $G_u(x)$. With $c=R-x$, $Z=x^{j+1}c$ with probabilities $(1-\delta)\delta^j$, the result is
+\[
+           u(c)-u(R-y)+\eta[\E u(Z)-u(Ry-x)]\ge0
+                  \qquad(1\le y\le x).                    \tag{L3}\label{eq:low-all}
+\]
+Return now to $R\le R_*$. For $0<\gamma<1$ multiplying by $s$ and minimizing over $y$ yields precisely~\eqref{eq:low-H} with $H(x)\ge0$.
+
+\lead{Why higher curvature cannot help.} For $a_0=R-y$ and $d_0=Ry-x$, both at least $c$, the left side of~\eqref{eq:low-all} equals
+\[
+ \int_c^\infty r^{-\gamma}
+   \left[-\one_{\{r<a_0\}}+\eta\big(\Pr(Z>r)-\one_{\{r<d_0\}}\big)\right]\,dr .
+                                                               \tag{L4}\label{eq:low-int}
+\]
+The expression in brackets is nonpositive up to $\max(a_0,d_0)$ and strictly positive above. Reducing $\gamma$ while keeping the integral finite multiplies its weight by a strictly increasing power of $r$. Comparing that multiplier with its value at the sign change proves that any nonnegative advantage becomes strictly positive. Yet for log utility the comparison at $y=1$ is already strictly negative. With $t=(x-1)/B\in(0,1)$ it equals
+\[
+ \log(1-t)+\frac{\eta\log(1+Bt)}{1-\delta}
+    <-t+\frac{\eta Bt}{1-\delta}\le0 .
+\]
+This rules out $\gamma\ge1$.
+
+\subsection{A repeated policy with a possible interior segment}
+
+From now on $0<\gamma<1$, $\delta R>1$. Use $\mathcal V=sV$ and $\mathcal W=sW$ in units of $c^s$. On $[1,K]$,
+\[
+ H(x)=(R-x)^s-B^s+\eta(x^s-1)G(x),\qquad
+ H'(1)=sB^{s-1}\left(\frac{\eta B}{1-\delta}-1\right).
+\]
+Thus when $R<R_*$ and the test succeeds there is a first interior zero $x$. If $x>K$ it has $H'(x)\ge0$. At $R=R_*$ use any zero in $(1,K]$ if one exists. If $H<0$ there and the test succeeds, the first zero above $K$ again satisfies $H'(x)\ge0$. We handle the only remaining case, $H>0$ throughout $(1,K]$ at equality, separately.
+
+Use balances $r=b x^n$ for integers $n\ge0$ if $b>0$, and $r=x^n$ for all integers $n$ if $b=0$. At each of these balances prescribe $g(r)=rx$. The actual value there is $\mathcal V(r)=r^sG(x)$. At zero, when feasible, take the forced action zero.
+
+\lead{A zero with $x\le K$.} Use $g=rx$ throughout $[r,rx)$. At wealth $r$, actions $r$ and $rx$ tie. At an action $ry$ with $1\le y<x$, the normalized continuation value is $(Ry-x)^s+\delta x^sG(x)$. Thus $y=1$ is best on that portion, since $q(x)=1$. By increasing differences, lower wealths prefer $r$ among feasible actions in $[r,rx]$ and higher wealths prefer $rx$. At the proposed wealth, comparing successive action intervals, starting from any feasible alternative, verifies global optimality. At zero floor the alternative zero itself is covered by taking $r$ down to zero, since $\mathcal V(r)=r^sG(x)$.
+
+\lead{A zero with $x>K$ and $H'(x)\ge0$.} Put
+\[
+ \phi=\frac{x(M+R-x)}{MR},\qquad d(k)=\frac{MRk+x^2}{R+M}.
+\]
+We have $1<\phi<x$. The first inequality follows from $(R-x)(x-M)>0$, the second from $x>K$. The next subsection proves
+\[
+      \left[\frac{M(R-\phi)}{R\phi-x}\right]^\gamma
+              \frac{R+M/\beta}{R+M}<1 .                      \tag{L5}\label{eq:low-kink}
+\]
+In particular $1<q(x)<\phi$, since the first factor at $\phi=q(x)$ equals one and decreases in $\phi$, while the second exceeds one.
+
+Write the rule in units of each lattice balance $r$,
+\[
+      \frac{g(rk)}r=
+       \begin{cases}
+        x & 1\le k\le\phi,\\
+        d(k) & \phi< k<x .
+       \end{cases}                                            \tag{L6}\label{eq:low-two}
+\]
+Here $d(\phi)=x$, $d(x)=xq(x)<x\phi$, $d(k)/k\ge q(x)>1$ on the upper piece, and $Rk-d(k)=(R^2k-x^2)/(R+M)>0$. Thus each interior successor in the second piece moves to $rx^2$ one period later. The actual normalized value for $1\le y<x$ is
+\[
+ \frac{\mathcal V(ry)}{r^s}=
+ \begin{cases}
+ (Ry-x)^s+\delta x^sG(x) & y\le\phi,\\
+ (1+\delta M^s)\left(\dfrac{R^2y-x^2}{R+M}\right)^s+
+                          \delta^2x^{2s}G(x) & y>\phi .
+ \end{cases}                                                  \tag{L7}\label{eq:low-val}
+\]
+Indeed $Rd(y)-x^2=M(Ry-d(y))$. The pieces agree at $\phi$. At $y=x$ the value is $x^s G(x)$.
+
+For a self at $r$, the best action in the first piece is $rq(x)$, tied with $rx$ by $H(x)=0$. The objective is strictly concave on the second piece and its right derivative at $\phi$ is negative. In fact the ratio of its positive continuation derivative to its immediate marginal cost is exactly the left side of~\eqref{eq:low-kink}. Hence the entire action interval $[r,rx]$ has been checked.
+
+For wealth $rk$ with $1/x\le k<1$, any feasible action above $r\phi$ in this interval loses to $rq(x)$ by increasing differences. The best action on the first piece in units of $r$ is
+\[
+                 \max\{1,(MRk+x)/(R+M)\}.
+\]
+It is feasible since $Rk\ge R/x>1$ and $R^2 k>x$. It coincides with~\eqref{eq:low-two} applied at the preceding lattice scale, switching at $k=\phi/x$. At $k=1/x$ the action is $r$. Therefore any lower wealth prefers $r$ within this interval whenever the interval is accessible, and any higher wealth than $r$ prefers $rx$ there. For wealth in $[r,rx)$ the prescribed action maximizes over the next action interval $[rx,rx^2]$. Any lower alternative is weakly dominated by $rx$, and any higher one by $rx^2$ if feasible, by repeated comparisons on adjacent intervals. This verifies global optimality at every balance. The same limit as in the first construction covers the action zero.
+
+\subsection{Why no deviation beyond the interior segment pays}
+
+We prove~\eqref{eq:low-kink}. This estimate uses only $x>K$, $H(x)=0$, $H'(x)\ge0$ and the parameter restrictions. Write
+\[
+ z=1/R,\quad h=x/R,\quad m=M,\quad t=mz,\quad Q=1+t,
+ \quad A=\frac{1-zh}{1-h},
+\]
+\[
+ l=1-A^{-1},\qquad c=1-Q^{-\gamma}A^{-s},\qquad a=\frac{hQ}{mA}.
+\]
+Since $x>K$ gives $A>Q/m$, we have $0<c<l<1$ and $0<a<h<1$. Substitute the interior maximizer in~\eqref{eq:low-H} to obtain
+\[
+ \frac{H(x)}{(R-x)^s}
+         =1+\frac{\eta(1-\delta)x^s}{1-\delta x^s}-Q^\gamma A^s .
+\]
+At the root the positive fraction equals $Q^\gamma A^s-1$. Its logarithmic derivative in $x$ is at least that of $Q^\gamma A^s-1$, since $H'(x)\ge0$. Using $x A'/A=l/(1-h)$, this is $c(1-h)\ge l(1-\delta x^s)$. Now insert $1-\delta x^s=\eta(1-\delta)x^s/(Q^\gamma A^s c)$ from the root, $l(1-h)=h(1-z)/A$ and $\eta x^s=t^\gamma h^s$. They give
+\[
+ \left(\frac a t\right)^\gamma
+       \ge\frac{1-\delta}{m^\gamma(1-z)}
+                 \left(\frac{l}{c}\right)^2 .              \tag{L8}\label{eq:low-a}
+\]
+The first factor on the right is at least one by $R\le R_*$. Hence $a>t$.
+
+We need the right side of~\eqref{eq:low-a} to dominate $D=(1+t/\beta)/Q$. Define
+\[
+ f(v)=v^s-v,\quad w=\frac{Q}{A}=\frac{ma}{h},
+ \qquad C_0=\frac{1-z^s}{1-z},\qquad L=\max(1,C_0/m^\gamma).
+\]
+Here $mt<w<m$. Concavity of $f$ gives
+\[
+                1-\frac{c}{l}=\frac{f(w)}{Q-w}
+                     \ge \frac{\min(f(m),f(mt))}{Q}.
+\]
+The first factor in~\eqref{eq:low-a} is at least $L$ since $\delta<z^s$. Thus $(a/t)^\gamma\ge L+2\min(f(m),f(mt))/Q$, using $(1-u)^{-2}\ge1+2u$ for $0\le u<1$. Also
+\[
+ Q(D-1)=\delta m^s-t\le\min(f(m),f(t)),
+\]
+by $\delta\le1-m^\gamma(1-z)$ and $\delta<z^s$, respectively. If $f(m)$ is the smaller term in the first minimum, this suffices. Otherwise use the following inequality.
+
+\begin{lemma}\label{lem:low-scalar}
+For $0<m,z,s<1$, with $\gamma=1-s$, $t=mz$ and $L,f$ defined above,
+\[
+                  L-1+2 f(mt)-f(t)\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Hold $z,s$ fixed and let $m_0=C_0^{1/\gamma}$. First suppose $m=m_0$. Since $1-C_0=z^s(1-C_0z^\gamma)$, direct substitution gives
+\[
+ \frac{f(mt)}{f(t)}=m_0^s(1+C_0 z)
+       \ge s^{s/\gamma}\left(\frac{2}{1+z}\right)^s(1+s z)
+       \ge s^{s/\gamma}2^s>\frac12 .
+\]
+Indeed $C_0$ is the average of $s v^{-\gamma}$ on $[z,1]$, so Jensen applies and $C_0\ge s$. Also $(1+z)^s\le1+sz$. For the last inequality use $-\log s\le(1/s-s)/2$, which follows by differentiation. It gives $-s\log s/\gamma\le(1+s)/2<(1+s)\log 2$.
+
+For $m<m_0$ call the expression to be bounded $E(m)$. If $E(m)\le0$, then $2f(mt)\le f(t)$ and
+\[
+ m E'(m)=-\gamma C_0/m^\gamma +4s f(mt)-4\gamma mt-s f(t)+\gamma t
+      \le-\gamma+s f(t)+\gamma t<0 .
+\]
+The last step uses $f(t)\le\gamma(1-t)$ from the tangent at one. A nonpositive value therefore cannot be followed by the strictly positive value at $m_0$.
+
+For $m>m_0$, $r(m)=f(mt)/f(t)\ge m^s$ since $f(mt)=m^s f(t)+t f(m)$. Wherever $m^s<1/2$, use $r(m)=m+f(m)/(1-t^\gamma)$ to get
+\[
+       (1-t^\gamma)r'(m)\ge s m^{-\gamma}-t^\gamma\ge0 .
+\]
+Indeed $m^{2\gamma}\le s$ there, since $-s\log s\le\gamma<2\gamma\log2$. This proves the ratio remains at least $1/2$.
+\end{proof}
+
+It follows that $(a/t)^\gamma\ge D$. Direct substitution gives
+\[
+           \frac{M(R-\phi)}{R\phi-x}=t(Q/a-1)<t/a
+\]
+since $a>t$. Raising to $\gamma$ and multiplying by $D=(R+M/\beta)/(R+M)$ proves~\eqref{eq:low-kink}.
+
+\subsection{At equality a hold propagates to every balance}\label{sec:low-hold}
+
+We first prove the dichotomy at the benchmark. Use the no-dissaving result at $R=R_*$. It remains to treat $0<\gamma<1$, since the necessity argument already excludes any increase at higher curvature. Use the original utility units and let
+\[
+ \bar W(k)=u(Bk)+\eta\bar V(k),\qquad D(k)=W(k)-\bar W(k).
+\]
+From holding once and~\eqref{eq:low-hold},
+\[
+ D(k)\ge\eta(V(k)-\bar V(k))
+       \ge\frac{\lambda}{1-\delta}[u(Bk)-u(Rk-g(k))]\ge0 .
+\]
+The gap vanishes exactly at hold states. At the benchmark $\bar W'(y)=Ru'(By)$. On any positive compact interval, repeating the old action at $y+\Delta$ gives
+\[
+ W(y+\Delta)-W(y)\ge u(By+R\Delta)-u(By)
+\]
+by $g(y)\ge y$ and concavity. Summing over a partition and taking the mesh to zero proves that $D$ is nondecreasing. This works even when some current consumptions are zero.
+
+Suppose $g(k)=k>0$. A slight overbid at $k$ would be strictly profitable if $V(k+)>V(k)$, so the two values agree. Monotonicity of $W,g$ and $W=\beta V+(1-\beta)u(Rk-g(k))$ then imply $g(k+)=k$. In a small interval $[k,k+\rho]$ every prescribed action is feasible at $k$ and the associated consumption, even at $k$, stays bounded away from zero. On this interval the displayed bound on $D$ gives $g(t)-t\le C D(t)$ for a finite constant $C$. For $k\le y<t\le k+\rho$, compare $W(y)$ with taking $g(t)$ to get
+\[
+ \begin{aligned}
+ D(t)-D(y)
+   &\le R\int_y^t [u'(Rv-g(t))-u'(Bv)]\,dv\\
+   &\le C'(t-y)\big[D(t)+(t-y)\big].
+ \end{aligned}
+\]
+Indeed $u'$ is Lipschitz on the relevant consumption interval and $g(t)-v\le C D(t)+(t-y)$. Summing over partitions of $[k,t]$ and using monotonicity gives $D(t)\le C'(t-k)D(t)$. Thus a right neighborhood also holds. Any finite right endpoint of an interval of holding must itself hold. Otherwise its $V$ exceeds the holding value there and slightly smaller balances in the interval would strictly prefer jumping to it. The interval consequently extends to infinity, and monotonicity of $D$ covers all smaller positive balances.
+
+\subsection{At the benchmark the step sizes can change}\label{sec:low-variable}
+
+Let $R=R_*$. It remains to construct a strictly growing rule when $H>0$ throughout $(1,K]$. The gain need never vanish in the region suited to a constant upward step. Instead make adjacent targets tie by varying the growth factors. Write $\tau=1-\delta$ and use $c^s$ as the utility unit. For $1\le x\le K$ put
+\[
+ L(x)=\frac{B^s-(1-\beta)(R-x)^s}{\beta\tau},
+ \qquad D=L(1)=B^s/\tau,\qquad E(x)=L(x)-D .
+\]
+If the self at $r$ leaves $rx$ and is indifferent to leaving $r$, the ordinary value at $r$ divided by $r^s$ must be $L(x)$. Indeed indifference says $\beta L(x)+(1-\beta)(R-x)^s=B^s+\eta L(x)$.
+
+Take $x_0=K$. Given $x=x_n>1$, we can find $y=x_{n+1}\in(1,x)$ satisfying
+\[
+                     L(x)=(R-x)^s+\delta x^s L(y).         \tag{L9}\label{eq:next}
+\]
+At $y=x$ the right side is strictly larger. This follows from $H(x)=\beta\tau(G(x)-L(x))>0$. At $y=1$ it is strictly smaller. For this direction use the two tangents at $B$ and one,
+\[
+     B^s-(R-x)^s\ge B^{s-1}(x^s-1)=\eta D(x^s-1).
+\]
+Since $\beta\tau E(x)=(1-\beta)[B^s-(R-x)^s]$, this gives
+\[
+          L(x)-(R-x)^s-\delta x^s D\ \ge\ \delta E(x)>0.
+\]
+Continuity proves~\eqref{eq:next} and the same bound now gives $x^s E(y)\ge E(x)$.
+
+Let $r_0=1$, $r_{n+1}=r_n x_n$. The thresholds cannot accumulate at finite wealth. Indeed $r_n E(x_n)\ge E(x_0)$, and $(R-x)^s B^{1-s}\ge R-x$ gives $\beta\tau B^\gamma E(x)\le x-1$. Thus every step increases wealth by at least the \emph{same absolute amount},
+\[
+                r_{n+1}-r_n\ge\beta\tau B^\gamma E(x_0)>0 .
+\]
+Prescribe $g=r_{n+1}$ on $[r_n,r_{n+1})$. At the thresholds, $\mathcal V(r_n)=r_n^s L(x_n)$ satisfies the ordinary recursion and the indifference equation. The values are actual sums by boundedness of $L$ on $[1,K]$ and $\delta R^s<1$. On each action interval $[r_n,r_{n+1})$ the continuation is current utility from leaving $r_{n+1}$ plus $\delta\mathcal V(r_{n+1})$. At wealth $r_n$, holding is best among these actions since $x_n\le K$, and the upper endpoint ties. The comparisons across successive intervals used in the repeated rule prove optimality on $[1,\infty)$. The rule and value are right-continuous. We next show how to retain this entire plan while admitting arbitrarily small positive balances.
+
+\subsection{Preserving the old rule when the floor is lowered}\label{sec:low-extension}
+
+\begin{proposition}[Extending a saving rule]\label{prop:extend}
+Let $0<\gamma<1$ and $R\ge R_*$, including returns above the range of this section. Suppose a pure stationary equilibrium on $[b,\infty)$, $b>0$, saves strictly everywhere and has a right-continuous ordinary value. For any lower floor, even zero, there is a pure equilibrium saving at every positive balance with exactly the original actions and values throughout $[b,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Write $V,W$ in units of $c^s$. The rule and value are nondecreasing by the comparisons at the start of this section. The common bound
+\[
+ 0\le V(k)\le Ck^s,\qquad C=\frac{R^s}{1-\delta R^s}
+\]
+applies to every equilibrium. On any upper interval a recursion with this bound gives the actual discounted sum since the terminal contribution vanishes.
+
+\lead{A short extension.} For $b/R<k<b$ first allow only old targets $y\in[b,Rk]$. Let $j(k)$ be the largest maximizer, and write
+\[
+ \widehat W(k)=(Rk-j(k))^s+\eta V(j(k)),\qquad
+ \widehat V(k)=\widehat W(k)+\lambda V(j(k)).
+\]
+The maximum exists by upper semicontinuity of the nondecreasing right-continuous $V$. Increasing differences order the choices, so $j$ is nondecreasing and $j(k)\le g(b)$. The right limit of these maximizers is itself optimal, by continuity from the right and comparison with each action feasible at $k$. It must be the largest optimizer. Thus $j,\widehat V$ are right-continuous. Also $\widehat W$ is increasing, $\widehat W(k)\le W(b)$ and $\widehat V(k)\le V(b)$. The common bound is preserved because $R^s(1+\delta C)=C$.
+
+We claim that some $u\in(b/R,b)$ and $U$ satisfy
+\[
+ \widehat V(y)\le U\quad(b/R<y<b),\qquad
+               (Bb)^s+\eta U<\widehat W(u).                 \tag{L10}\label{eq:protect}
+\]
+Let $H_b=(Bb)^s+\eta V(b)$ be the payoff from holding at $b$. If any $\widehat W(u)>H_b$, take $U=V(b)$. Otherwise $\widehat W(k)\le H_b$ throughout. Choosing $b$ shows $\widehat W(k)\to H_b$ as $k\uparrow b$. There are two possibilities.
+\begin{itemize}
+\item If $W(b)>H_b$, take $U=H_b+\lambda V(g(b))<V(b)$. Ordering gives the required bound on $\widehat V$. This case allows an action at $b$ that invests everything and is unavailable immediately below $b$.
+\item If $W(b)=H_b$, then $b$ itself is optimal at $b$. Increasing differences force $j(k)=b$ below it. Take $U=H_b+\lambda V(b)=(Bb)^s+\delta V(b)<V(b)$. The strict inequality follows from $g(b)>b$ and~\eqref{eq:low-hold}.
+\end{itemize}
+In both cases the limit of $\widehat W$ gives~\eqref{eq:protect}.
+
+Choose $a\in(u,b)$ so close to $b$ that $(Rb-a)^s+\eta U<\widehat W(u)$. Admit all balances in $(a,b)$ with the proposed rule. At every state in $(a,b]$ each new target earns at most this upper bound and loses to an old target. At higher states the original choice at $b$ beats the new targets by increasing differences. All prescribed choices are therefore still optimal and every new one raises wealth. The proof uses only strict saving at the old boundary and the stated properties of the rule on the old interval.
+
+\lead{Continuing to zero.} Order extensions on open intervals $(a,\infty)$ by agreement of actions and values on the previous domain. Take a maximal one preserving the original rule, starting with the short extension. Along a chain the union works. Any state and any single alternative lie together in one member of the chain. The recursion, growth bound and continuity from the right are preserved as well.
+
+Suppose the maximal domain has positive lower endpoint $a$. Complete its value and action at $a$ by right limits. Monotonicity and the bounds give both limits. At states above $a$, targeting $a$ is no improvement since feasible targets can approach it from above. At $a$ itself each feasible target remains feasible at every slightly larger state. Thus passing to the limit verifies all incentives, including the upper action $Ra$. The chosen actions approach $g(a)$ from above or equal it, so the associated continuation values converge to $V(g(a))$. This proves the recursion also when $g(a)=a$.
+
+A hold at $a$ is impossible. At equality it would force holding everywhere by Section~\ref{sec:low-hold}. Above the benchmark it would contradict Theorem~\ref{thm:sav-high}. The completed rule must therefore save strictly at $a$. The short extension applies again, contradicting maximality. The endpoint is zero. Set $g(0)=V(0)=0$. The common bound gives continuity at zero, so choosing zero cannot improve on the limiting comparison with positive targets. Restricting to any positive floor below $b$ preserves every prescribed action and its optimality.
+\end{proof}
+
+Apply Proposition~\ref{prop:extend} to the variable sequence in Section~\ref{sec:low-variable}. If the desired floor exceeds one, simply restrict the rule to that floor. This finishes the remaining case of Theorem~\ref{thm:low}.
+
+\subsection{A two-date comparison covers every length of delay}\label{sec:detours}
+
+\begin{corollary}[One delay test at every return]\label{cor:every}
+For any admissible $R>1$ and any isoelastic curvature $\gamma>0$, strict saving in some pure equilibrium at some positive balance is equivalent to~\eqref{eq:low-all} holding for at least one $1<x<R$ and all $1\le y\le x$. It is also equivalent to the existence of an equilibrium that saves strictly everywhere positive.
+\end{corollary}
+
+\begin{proof}
+Necessity was proved in Section~5.1 without a return restriction. Above $R_*$ the proportional equilibrium suffices. At and below $R_*$, comparison at $y=1$ already excludes $\gamma\ge1$. If $\delta R\le1$, the geometric path has ordinary value $G_u(x)\le\bar V(1)$ by the discounted budget and Jensen. The advantage at $y=1$ equals
+\[
+     (1-\beta)[u(R-x)-u(B)] + \beta(1-\delta)[G_u(x)-\bar V(1)]<0 .
+\]
+In the remaining region Theorem~\ref{thm:low} gives sufficiency.
+\end{proof}
+
+For any $\gamma>0$ let $M=(\eta R)^{1/\gamma}$. The best intermediate balance for delaying is
+\[
+                      \min\{x,\max\{1,(MR+x)/(R+M)\}\}.
+\]
+The factor $x$ witnesses existence. An equilibrium need never use that multiplier at every balance.
+
+\begin{proposition}[Arbitrary postponement]\label{prop:detours}
+Fix a candidate $1<x<R$. Once at $x$, follow the geometric continuation. If the initial self weakly prefers reaching $x$ now to every one-period delay through $[1,x]$, it also weakly prefers reaching it now to \emph{every} finite or infinite detour in that interval. Interim balances can move in either direction. The initial self can specify the entire detour.
+\end{proposition}
+
+\begin{proof}
+Let $C=\sum_{j\ge0}\delta^j u(x^{j+1}(R-x))$ be the ordinary continuation from $x$. Write $F(v)=u(Rv-x)+\delta C$ for reaching the target in one step at balance $v$. The single-delay requirement is exactly
+\[
+              u(R-y)-u(R-x)\le\eta[C-F(y)]
+                      \qquad(1\le y\le x).
+\]
+The left side is nonnegative. By concavity it weakly decreases as starting wealth rises from one to $v\in[1,x]$. Since $\eta<\delta$, at every subsequent date the \emph{initial} self's ordinary continuation satisfies
+\[
+              u(Rv-y)+\delta F(y)\le F(v)
+                     \qquad(v,y\in[1,x]).
+\]
+Iterating this inequality after the first action proves the finite case. All consumption amounts during a detour lie in $[R-x,Rx-1]$, bounded away from zero. Hence $F$ is bounded on $[1,x]$, the discounted terminal term vanishes, and the result includes never arriving.
+\end{proof}
+
+\lead{Why the lower endpoint matters.} At an interior zero $1<x<K$, the self ties immediate growth with a delay through one. The derivative of the delaying payoff at $y=1$ is $-u'(B)+\eta R u'(R-x)<0$. A small dip below one followed by a forced recovery to $x$ would beat immediate growth. Such a dip is feasible when the floor is low enough, but in the game a self who chooses it cannot insist on the recovery. Section~\ref{sec:certificate} certifies this situation at $\beta=.7$.
+

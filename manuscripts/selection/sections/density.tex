@@ -1,0 +1,13 @@
+To average these bounds put $f(t)=t/(2-t)$ and $b_0=1-1/(2n)$. For each of $f,f^2,t/(2-t)^3$ the left grid average is at most the integral from zero to $b_0$ by convexity on the centered cells, omitting $i=0$. For $f^j$ this integral is at most $b_0^{j+1}$ times the full integral by rescaling. The third integral is at most $b_0^2$ times its full integral. Since $n/(2n-1)=1/(2b_0)$, we have
+\[
+ \E Z^2\le(2\log2-1)/2<.194,\qquad
+ \E Z^4\le 3(3-4\log2)/4+1/(8\sigma^2)<.225.
+\]
+
+Consequently for either sign and $t>0$,
+\[
+ \E(\pm Z-t)_+\le H(t):=
+ \min\left\{\frac{\sqrt{t^2+.194}-t}{2},\frac{27\cdot.225}{256t^3}\right\}.
+                                                                    \tag{8}\label{eq:upperstop}
+\]
+The first inequality uses the absolute moment about $t$ and Cauchy--Schwarz. The second uses $\sup_{s>t}(s-t)/s^4=27/(256t^3)$. Use the continuous value at zero.

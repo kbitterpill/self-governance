@@ -1,0 +1,87 @@
+\maketitle
+\begin{abstract}
+When do present-biased consumers save if they cannot commit to future spending? We characterize the direction of wealth changes in stationary Markov equilibria of a deterministic infinite-horizon saving game. Above the return threshold of Cao and Werning (2018), every equilibrium increases wealth at every positive balance. We remove their additional curvature restriction for isoelastic utility and identify a profitable deviation in the proposed counterexample. Below the threshold, accumulation and decumulation can coexist. We give a necessary and sufficient condition for accumulation by comparing constant growth with a one-period delay. The test also determines when wealth can grow at the threshold.
+\meta{present bias, consumption and saving, Markov equilibrium, time inconsistency}{JEL classification: D15, D91, C73}
+\end{abstract}
+
+\section{Introduction}
+
+A household deciding how much to save today has to anticipate how much it will spend tomorrow. If tomorrow's decision maker also favors immediate consumption, a high return alone may seem insufficient to induce saving. Whether this reasoning can be sustained in equilibrium depends on what later decision makers would do at every possible balance, including balances that are never reached.
+
+Cao and Werning (2018) identify a return above which every stationary equilibrium features strict saving under an additional restriction on preferences. They ask whether this restriction can be removed. Their proposed exception for nearly linear utility rests on an indifference between two possible balances. The larger balance becomes strictly more attractive as initial wealth rises, yet the proposed policy continues to prescribe the smaller one. This observation rules out that policy. Ruling out all other policies that reduce wealth requires a different argument.
+
+We derive a classification on a wealth domain with a lower bound and no upper bound. Each decision maker chooses next period's wealth and consumes the remainder. Future utility receives an additional weight $\beta$ relative to current utility. All decision makers use the same policy as a function of wealth. We impose optimality at every feasible balance.
+
+\lead{Results.} Above the familiar benchmark $R_*=1+(1-\delta)/(\beta\delta)$, every equilibrium saves strictly at every positive balance. For pure rules this holds for strictly increasing, strictly concave utility with a continuous derivative at positive consumption and a finite planner value. Below the benchmark, a rule that never saves is always available. An alternative rule can save strictly everywhere. At the benchmark no one dissaves, and we can test whether holding forever is the only pure equilibrium.
+
+\lead{One test works at every return.} Consider growing at a constant rate. Compare reaching the first target now with reaching it one period late and then resuming that growth path. Saving is possible exactly when some rate beats or ties every such delay with an intermediate balance between the start and the target. Section~\ref{sec:detours} shows why longer detours in that interval add nothing.
+
+\lead{Multiplicity.} Suppose the gross return is $1.04$, ordinary discounting is $.97$, and current utility is proportional to consumption to power $3/4$. Let $\beta=.688$. With zero floor and unit initial wealth the same preferences support both paths in Table~1.
+
+\begin{table}[htb]\centering\caption{Two equilibrium paths from unit wealth}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Equilibrium rule & Next wealth from one & Wealth after ten periods\\
+\midrule
+Proportional & $.542651\ldots$ & $.002214\ldots$\\
+Steps with an increasing segment & $1.032638\ldots$ & $1.378736\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second balance is more than 622 times the first. Every successive self prefers the growing path, but no single self can switch how all later selves act. Lowering $\beta$ to $.687$ rules out strict saving at \emph{any} wealth. An exact calculation puts the transition between $.68777611249395$ and $.68777611249396$.
+
+\section{Model and classification}\label{sec:model}
+
+At each date a new self with wealth $k\ge b\ge0$ chooses next wealth $y\in[b,Rk]$ and consumes $Rk-y$. Tomorrow's decision uses the same rule $g$. We take
+\[
+ R>1,\qquad 0<\beta,\delta<1,\qquad \gamma>0,\qquad
+                         \delta R^{1-\gamma}<1.
+\]
+Write $B=R-1$, $\eta=\beta\delta$, $\lambda=\delta-\eta$ and
+\[
+        R_* = 1+\frac{1-\delta}{\eta}=\frac{1-\lambda}{\eta}.
+\]
+Utility is $u(c)=c^{1-\gamma}/(1-\gamma)$ for $\gamma\ne1$ and $\log c$ for $\gamma=1$, with the limiting value at zero. We call $g(k)>k$ saving, $g(k)=k$ holding, and $g(k)<k$ dissaving. A self saving in this sense increases wealth above its current level. It need not save any specified fraction of current resources.
+
+A pure stationary equilibrium uses the same rule at every date. For a path $k_0=k$, $k_{j+1}=g(k_j)$ let
+\[
+\begin{aligned}
+ V(k)&=\sum_{j\ge0}\delta^j u(Rk_j-k_{j+1}),\\
+ W(k)&=u(Rk-g(k))+\eta V(g(k))
+       =\max_{b\le y\le Rk}\{u(Rk-y)+\eta V(y)\}.
+\end{aligned}                                               \tag{1}\label{eq:game}
+\]
+Values are finite at positive wealth. Equivalently the ordinary discounted value satisfies its one-step recursion and $\delta^j V(k_j)\to0$ along positive paths. When $b=0$ the zero state is forced to stay there, with $V(0)=u(0)/(1-\delta)$, possibly $-\infty$. In particular $W=\beta V+(1-\beta)u(Rk-g(k))$. We assume neither smoothness nor interiority. This is the game in \href{https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf\#page=5}{Cao and Werning, pp.~809--810, including footnote 9}.
+
+\subsection{A test with one unknown}
+
+When $0<\gamma<1$ and $1/\delta<R\le R_*$ put $s=1-\gamma$ and express utility in units of $c^s$. At unit wealth compare perpetual growth by $1<x<R$ with reaching $x$ one date late. Define
+\[
+\begin{split}
+ H(x)=\min_{1\le y\le x}\bigg\{ &(R-x)^s-(R-y)^s\\
+         &+\eta\left[\frac{(1-\delta)x^s(R-x)^s}{1-\delta x^s}-(Ry-x)^s\right]\bigg\}.
+\end{split}                                                 \tag{2}\label{eq:H}
+\]
+The minimizer is the larger of $1$ and $(MR+x)/(R+M)$, where $M=(\eta R)^{1/\gamma}$. In this range write $\mathcal S$ for the condition $H(x)\ge0$ for at least one $x\in(1,R)$. At $R\le R_*$ outside the indicated range put $\mathcal S$ false. The endpoint $x=1$ is always a zero and does not count.
+
+\begin{theorem}[Classification of stationary equilibria]\label{thm:classification}
+Under~\eqref{eq:game} the following conclusions hold for each floor.
+\begin{enumerate}
+\item If $R>R_*$, every equilibrium saves at every positive balance.
+\item If $R=R_*$, holding forever is an equilibrium. Every pure equilibrium is either this rule or saves at every positive balance. The latter is possible exactly under $\mathcal S$.
+\item If $R<R_*$, there is an equilibrium that weakly dissaves everywhere and strictly dissaves somewhere. There is a saving action at some positive balance in some equilibrium exactly under $\mathcal S$. In that case an equilibrium saving strictly at every positive balance exists as well.
+\end{enumerate}
+\end{theorem}
+
+The conclusions apply only when the return is admissible. The planner bound can exclude the benchmark itself. For an admissible $R=R_*\le2$, the test simplifies to
+\[
+                          \gamma<\frac{2\lambda}{1+\lambda}.
+\]
+The inequality is strict. At larger benchmark returns the same formula need not apply. Section~\ref{sec:low-entry} proves this comparison and gives a way to check the full test by a bounded number of scalar root problems.
+
+\lead{Why the test works.} A current self cannot dictate the next two actions. Along balances where the normalized ordinary value $V(k)/k^s$ approaches its supremum, the next self's incentives give a lower bound on the return to any intermediate balance. That bound is precisely the payoff used in~\eqref{eq:H}. It yields necessity even for a discontinuous rule with no limiting growth rate. Conversely a successful test gives a rule on all balances. When the best intermediate action exceeds one, the rule can require an increasing segment between steps.
+
+\Fig{delay-test}{1}{Payoff advantage of the proposed growth path, multiplied by $10{,}000$, at $R=1.04$, $\delta=.97$, $\gamma=.25$. At $\beta=.687$, holding for one period misses a profitable delay. The dots compare the two tests at $x=1.0337$. At $\beta=.688$ some growth factors pass even the best delay test. The figure shows a small range near the maximum. Section~\ref{sec:certificate} checks the entire range with exact inequalities.}
+
+\lead{Proof and reading order.} Section~\ref{sec:display} isolates the deviation in the proposed example. The general high-return proof, including the absence of dissaving at equality, is Theorem~\ref{thm:sav-high}. Proposition~\ref{prop:exist} establishes the baseline equilibria, and Theorem~\ref{thm:low} proves the low-return test and the dichotomy at equality. Together they prove Theorem~\ref{thm:classification}. The numerical example is on page~\pageref{sec:certificate}. Section~\ref{sec:twostep} shows why a quantitative guarantee above the benchmark requires two dates in general. Section~\ref{sec:random} treats randomization among tied optimal choices. The formal verification of the high and low returns begins on page~\pageref{sec:sav-lean}.

@@ -1,0 +1,90 @@
+\subsection{The half-step comparison}
+
+\begin{theorem}[Averaging at staggered dates]\label{thm:staggered}
+Let $C$ be as above, in particular the expected-count coverage of a finite-rate Poisson threshold policy.
+For every integer $n\ge k\ge1$ there exists a finite adaptive policy
+whose expected coverage at every $0\le p\le1$ is at least
+\[
+ \boxed{\quad \frac{pk}{2}
+       +(1-p/2)\,C\!\left(\frac{p(n-k/2)}{1-p/2}\right).\quad} \tag{M1}
+\]
+\end{theorem}
+
+\begin{proof}
+Set $L=n-k/2$ and $h=1/(2L)$. At the grid point $(i,j)$ take
+\[
+  \bar A_{i,j}=L\int_{(i-j/2)/L-h}^{(i-j/2)/L+h} U_j(s)\,ds
+       \quad(0\le i\le n).
+\]
+Also put $\bar A_{i,-1}=1$. The intervals used in one column abut.
+The shift from a column to its predecessor is half an interval.
+Use $A=\bar A$ except that $A_{0,0}=0$. All other initial entries
+already vanish. This array need not be the flow of a feasible policy.
+It will be used only in the certificate.
+
+Consider a switch $l=l_j$ with $0\le l\le n-k+j$ and write
+$c=(l-j/2)/L$, $D_j=(k-j)/2$. We have $c+h\le1$.
+Let $T$ be uniform on $[c-h,c+h]$ and $\bar U=\E U_j(T)$.
+Before changing the initial entry, column $j$ contributes
+\[
+\begin{split}
+ \bar A_{l,j}+p\sum_{i=l}^{n-1}(\bar A_{i,j-1}-\bar A_{i,j})
+   ={}& \bar U+p L\int_c^1 w_j(s)\,ds+p D_j w_j(1)\\
+      &\quad +\frac p2 U_j(1)-p L\int_{c-h}^c U_j(s)\,ds .
+\end{split}\tag{M2}
+\]
+Indeed the integral for $U_{j-1}$ starts at $c$ and ends at
+$1+D_j/L$, and the one for $U_j$ starts at $c-h$ and ends at
+$1+(D_j-1/2)/L$. These right endpoints are at least one.
+
+The right side of (M2) is at least
+\[
+ p D_j w_j(1)
+    +\E\left[U_j(T)+p\int_T^1
+            \big(Lw_j(s)+u_j(s)/2\big)\,ds\right].       \tag{M3}
+\]
+To see this use the convex primitives $G_i(t)=\int_0^t U_i(s)\,ds$.
+The difference between (M2) and (M3) equals
+\[
+ pL\left[
+    \E G_{j-1}(T)-G_{j-1}(c)
+     +\frac{G_j(c-h)+G_j(c+h)}2-\E G_j(T)\right]\ge0 .
+\]
+The first difference is nonnegative by Jensen's inequality. The
+second bounds a convex function by its chord.
+
+The expectation in (M3) is at least
+\[
+       \int_0^1\min\{u_j(s),p[Lw_j(s)+u_j(s)/2]\}\,ds .       \tag{M4}
+\]
+For each realization of $T$ use the first branch up to $T$ and the
+second after $T$. Negative times add only a nonnegative term.
+
+
+\lead{The initial correction.} If $l_0>0$, changing $\bar A_{0,0}$ has no effect, since all subsequent
+switches are at least $l_0$. If $l_0=0$, the change in the sum across
+all columns is at least $-\bar A_{0,0}$. More precisely it equals
+\[
+       -\bar A_{0,0}\big(1-p+p\one_{\{k>1,\ l_1=0\}}\big),
+\]
+where a missing second switch contributes zero. The correction to $W_{0,0}$ is positive and the possible correction to $W_{0,1}$ is negative. At
+$j=l=0$ subtracting $\bar A_{0,0}$ from (M2) still leaves the expression
+in (M3) evaluated with $T=0$, since $U_0$ vanishes on the negative half.
+Hence (M4) still applies.
+
+Use the pointwise identity
+\[
+ \min(u,p[Lw+u/2])=pu/2+(1-p/2)\min(u,pLw/(1-p/2)).
+\]
+Summing (M4) gives at least
+\[
+  \frac p2\sum_j U_j(1)+(1-p/2) C(pL/(1-p/2)).
+\]
+The remaining terms sum to $p\sum_j D_j w_j(1)$, which is half $p$
+times the expected number of unfilled slots. Adding gives (M1) for the switch sum. Proposition~\ref{prop:prefix-certificate} supplies a single legal policy for the whole curve.
+
+\end{proof}
+
+\lead{Why the gain has a simple form.} The contribution of the flow derivatives is $p/2$ per used slot, while the right boundary in (M2) contributes $p/2$ per unused slot. Their sum is deterministic. The term $pk/2$ thus includes the value of unused inventory. The shift also changes which count law is compared to the finite benchmark. Both effects matter for the sign.
+
+\lead{Which mark laws matter?} At any fixed finite rate $\rho$ the Poisson infimum over nonnegative integrable marks of positive mean is unchanged if we require finitely supported, strictly positive marks. Couple two mark laws $X,X'$ and keep the same arrival times. At each arrival a buyer seeing $X$ can sample $X'$ conditionally and follow the rule for that law. Reversing the roles gives an absolute difference of at most $\rho\,\E|X-X'|$ in optimal expected rewards. For the prophet the absolute change on a given stream is at most the sum of the absolute changes in its marks. Taking expectations gives the same bound. Truncating, rounding and adding a vanishing positive offset gives the claim, since the original benchmark is positive. This connects the mark conventions in the different limit formulations.

@@ -1,0 +1,103 @@
+\section{The return at which saving becomes possible}\label{sec:low-entry}
+
+\begin{proposition}[How the cutoff moves]\label{prop:low-entry}
+In the search region $0<\gamma<1$, $1/\delta<R\le R_*$, $\delta R^{1-\gamma}<1$, a successful test in Theorem~\ref{thm:low} becomes strictly successful if any one of $R,\beta,\delta$ increases or $\gamma$ decreases, with the other parameters fixed and both points in the region. At a cutoff strictly inside the region the test succeeds by equality at an interior tangency. In particular the returns admitting saving form a single upper interval within the search region.
+\end{proposition}
+
+\begin{proof}
+For a candidate $x=1+Bt$, $0<t<1$, put $y=1+Bv$, $0\le v\le t$. In units of $c^s$ divide~\eqref{eq:low-all} by $B^s$ to obtain
+\[
+ (1-t)^s-(1-v)^s+
+    \eta\left[\frac{(1-\delta)x^s(1-t)^s}{1-\delta x^s}-(1-t+Rv)^s\right]\ge0.
+                                                              \tag{L11}\label{eq:low-scaled}
+\]
+The bracket is strictly positive at any successful $t$ for all $v<t$. It is strictly positive also at $v=t$, since otherwise $y=x$ would be a minimizer, whereas the unique minimizer $q(x)$ is smaller. Hence increasing $\beta$ helps strictly. Increasing $\delta$ also raises the positive fraction in brackets. For an increase in $R$, keep $t,v$ fixed. The logarithmic derivatives of the two terms in brackets are
+\[
+           \frac{s t}{x(1-\delta x^s)},\qquad
+           \frac{s v}{1-t+Rv}.
+\]
+The first strictly exceeds the second since $t(1-t+Rv)-vx=(t-v)(1-t)\ge0$. The bracket increases strictly. For a fall in curvature apply~\eqref{eq:low-int} to each deviation. In each comparison the strict advantage for all $v$ has a positive minimum by compactness.
+
+At a strict low return the derivative $H'(1)$ is negative locally uniformly in the parameters. The upper endpoint has $H(R)<0$ by continuous extension. Thus a sequence of witnesses approaching an interior cutoff has a subsequence staying away from both endpoints and converging to a witness there. Strict positivity would persist across the cutoff. Hence its value is zero and its derivative vanishes, including at the join $K$ where the two value derivatives agree.
+\end{proof}
+
+At $R=1/\delta$ every geometric path with $1<x<R$ has the same discounted total consumption as holding. Strict concavity gives a strictly smaller ordinary value. The comparison at $y=1$ in~\eqref{eq:low-all} is a positive combination of the differences in ordinary value and in immediate utility, both negative. The negative derivative at one, the negative endpoint at $R$ and compactness therefore exclude saving also just above $1/\delta$.
+
+If the planner boundary $\delta^{-1/s}$ is no larger than $R_*$, a strict witness exists before reaching that boundary. At the limiting parameters the positive continuation term $(1-\delta)x^s(R-x)^s/(1-\delta x^s)$ diverges like a positive constant times $(R-x)^{s-1}$ as $x\uparrow R$. The opposing consumptions are bounded. First fix a strict interior witness, then decrease $R$ slightly, preserving the strict comparison and restoring the planner condition. This is a limit argument for the test and asserts no equilibrium at a nonadmissible boundary.
+
+
+\subsection{An explicit curvature cutoff at the benchmark}
+
+\begin{proposition}\label{prop:low-curvature}
+Suppose $R=R_*\le2$ and the planner condition holds. A strictly saving equilibrium exists if and only if
+\[
+                         \gamma<\frac{2\lambda}{1+\lambda}.
+\]
+If so, a strictly saving equilibrium also exists throughout a nonempty interval below the benchmark. Otherwise holding everywhere is the unique pure equilibrium at the benchmark and strict saving is impossible at every lower return.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:low} it suffices to consider $0<\gamma<1$. For $u>-1$ let $f(u)=u/[(1+u)^s-1]$ with $f(0)=1/s$. Since $\eta B=1-\delta$, the condition in~\eqref{eq:low-scaled} at $v=0$ reduces to
+\[
+          \frac{f(Bt)-f(-t)}{(1+B)t}
+                        \le\frac{\lambda}{1-\lambda}.          \tag{L12}\label{eq:low-curv}
+\]
+Indeed writing $X=(1+Bt)^s-1$ and $D=1-(1-t)^s$ gives $B/X-1/D\le\delta/\eta-1$. Divide by $R=1+B$. This necessary comparison suffices for small $t>0$ because $q(1+Bt)=1$ there.
+
+To see that $f'$ is strictly decreasing and strictly convex, take $X$ to be the product of a uniform variable on $[0,1]$ and an independent beta variable with parameters $\gamma,1-\gamma$. Then
+\[
+      1/f(u)=s\int_0^1 (1+ut)^{-\gamma}\,dt
+                        =s\,\E(1+uX)^{-1}.
+\]
+The inner beta integral follows by substituting $w=v/(1-v)$ and rescaling $w$ by $1+ut$. Tilt the law by the weight $(1+uX)^{-1}$ and write $Z=X/(1+uX)$ and $\bar Z=\E_u Z$. Differentiating, justified by local boundedness for $u>-1$, gives
+\[
+ f''(u)=-2f(u)\E_u (Z-\bar Z)^2<0,\qquad
+ f'''(u)=6f(u)\E_u[Z(Z-\bar Z)^2]>0 .
+\]
+The left side of~\eqref{eq:low-curv} is the average of $f'$ on $[-t,Bt]$. Its midpoint is nonpositive when $B\le1$. By strict Jensen and monotonicity this average exceeds $f'(0)=\gamma/(2s)$ for every $t>0$, and approaches that value as $t\downarrow0$. Hence the test succeeds precisely when $\gamma/(2s)<\lambda/(1-\lambda)$. This gives the stated cutoff, with a strict witness on the successful side. The remaining conclusions follow by continuity, monotonicity and the no-dissaving result at equality.
+\end{proof}
+
+The qualification $R_*\le2$ is essential for this formula. If $B>1$ the derivative at zero of the left side of~\eqref{eq:low-curv} is $(B-1)f''(0)/2<0$. Thus at the local equality $\gamma=2\lambda/(1+\lambda)$, whenever admissible, small positive $t$ suffices. One such case is $R=R_*=3$, $\delta=\beta=1/2$, $\gamma=2/5$. It satisfies $\delta R^{3/5}<1$ since $27<32$.
+
+\subsection{Checking a whole interval of candidate growth factors}\label{sec:low-shape}
+
+A grid of pointwise failures does not exclude a narrow peak. For a finite reduction to monotone searches set $P(x)=H(x)/(R-x)^s$, $z=1/R$, $h=x/R$, $\xi=\delta R^s$, $Q=1+M/R$, $A=(1-zh)/(1-h)$. Then
+\[
+ P(x)=
+ \begin{cases}
+  1+\eta(x^s-1)/(1-\delta x^s)-[B/(R-x)]^s & x\le K,\\
+  1+\eta(1-\delta)x^s/(1-\delta x^s)-Q^\gamma A^s & x>K.
+ \end{cases}
+\]
+Its pieces have the same value and derivative at $K$. The derivative has the sign of $\eta(1-\delta)-Y^2$ where the positive continuous function $Y$ satisfies
+\[
+ Y^2=x^\gamma(1-\delta x^s)^2
+ \begin{cases}
+     B^s/(R-x)^{2-\gamma} & x\le K,\\
+     Q^\gamma B A^{-\gamma}/(R-x)^2 & x>K .
+ \end{cases}
+\]
+On the successive open pieces $Y'$ has the sign of $\psi_i(h)-\xi$ where
+\[
+ \psi_1(h)=\frac{\gamma+2s h}{(2-\gamma)h^s},\qquad
+ \psi_2(h)=\frac{\gamma+2s h-(2-\gamma)zh^2}
+                  {h^s(2-\gamma-2s zh-\gamma zh^2)}.
+\]
+Indeed, multiply the logarithmic derivative of $Y^2$ by $x(1-h)(1-\xi h^s)$. On the first piece the result is $\gamma+2s h-(2-\gamma)\xi h^s$. The second adds $\gamma zh(1-h)(1-\xi h^s)/(1-zh)$. The denominators are positive and $\psi_2>\psi_1$ on $(0,1)$.
+
+The first function decreases then increases, switching at $1/2$. For the second write $\psi_2=N/(h^s D)$, where $N,D$ are the indicated polynomials. Expansion gives
+\[
+ hN'D-N(sD+hD')=-\gamma(2-\gamma)s\,
+                    (zh^2-2h+1)(zh^2-2zh+1).
+\]
+Thus $\psi_2$ switches from decreasing to increasing at $1/(1+\sqrt{1-z})$. Each piece of $Y$ has at most two turning points, hence at most three intersections with the constant $\sqrt{\eta(1-\delta)}$. Checking these stationary points of $P$ and the join suffices since $P(1)=0$ is excluded and $P(x)\to-\infty$ at $R$.
+
+For $R\le(1+\sqrt5)/2$, $h\ge z\ge(\sqrt5-1)/2$, so both $\psi_i$ are increasing on the range used. The switch at $K$ is upward. Thus $Y$ can only decrease then increase, with the decreasing part possibly absent. At a strict low return $P'$ starts and ends negative, so there is at most one interior local maximum, following a local minimum. If $P'(K)>0$ and $P(K)<0$, every point in $(1,K]$ fails and the unique interior peak is to its right.
+
+\subsection{Welfare along coexisting paths}\label{sec:low-welfare}
+
+In the search region take an equilibrium that saves strictly at every positive balance and another that weakly dissaves everywhere. The budget and holding comparisons imply at each positive $k$
+\[
+              V_{\rm save}(k)>\bar V(k)\ge V_{\rm draw}(k).
+\]
+A self in the saving equilibrium can copy the other rule's action and obtain a strictly better continuation at any positive successor. At a zero successor, a small positive bequest $y$ costs only $O(y)$ in current utility and gains at least a positive constant times $y^s$ in continuation utility, so the inequality in current payoffs is strict there too. Both payoffs increase with wealth. Starting from a common positive balance, each calendar self on the saving path therefore strictly prefers its own remaining stream to the one under the weakly dissaving plan, including after the latter reaches zero. This comparison takes the two equilibrium rules as given. A change in today's balance alone cannot select the future rule.

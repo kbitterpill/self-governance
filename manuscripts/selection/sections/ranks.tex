@@ -1,0 +1,24 @@
+\section{What a policy earns at each rank}\label{sec:ranks}
+
+Represent each offer by a uniform rank in $[0,1]$, with smaller ranks better. For an atom $x$ of the law of $X$, draw the rank uniformly in $[\Pr(X>x),\Pr(X\ge x)]$ after seeing $x$, independently of past draws. Elsewhere take the upper-tail probability. This gives a uniform rank under the offer law. A policy may therefore implement any upper-fraction threshold. Its coverage at $p$ is the expected number of accepted ranks in $[0,p]$. Write
+\[
+ B_{n,k}(p)=\E\min(k,\operatorname{Bin}(n,p)),\qquad
+ P_k(z)=\E\min(k,\operatorname{Pois}(z)).
+\]
+The first expression is the benchmark coverage. Integrating coverage over the heights of the reward distribution gives the expected reward. This holds for all integrable nonnegative laws by monotone integration.
+
+Let $V_{m,j}$ be the optimal expected payoff with $m$ offers remaining and $j$ slots. Set $V_{0,j}=V_{m,0}=0$ and $d_{m,j}=V_{m,j}-V_{m,j-1}$ for $j\ge1$. With $X$ an offer and $G(v)=\E(X-v)_+$,
+\[
+    V_{m+1,j}=V_{m,j}+G(d_{m,j}).
+\]
+Set $G(\infty)=0$. The marginal values are nonnegative, decrease weakly in $j$ and increase weakly in $m$. Indeed with $d_{m,0}=\infty$ each marginal updates by $G(d_{m,j})-G(d_{m,j-1})$. The new value lies between the two old ones since $G$ is decreasing and one-Lipschitz. Marginals vanish at $j>m$. Optimal decisions accept above the appropriate subsequent marginal value.
+
+\subsection{A linear certificate}
+
+An upper-rank threshold rule based on date and inventory defines $A_{i,j}$, the probability of having used more than $j$ slots after $i$ offers. For $0\le i\le n$ and $0\le j<k$ use also the boundary values $A_{0,j}=0$, $A_{i,-1}=1$. The flows at $i<n$ are
+\[
+ X_{i,j}=A_{i+1,j}-A_{i,j},\qquad W_{i,j}=A_{i,j-1}-A_{i,j}.
+\]
+The conditions $0\le X_{i,j}\le W_{i,j}$ suffice for legality. Here $W$ is the probability of exactly $j$ previous acceptances, and $X$ is the flow into the next inventory state. Take the upper fraction $X_{i,j}/W_{i,j}$ in a reached state, and zero in any state of zero mass. Induction gives exactly the stated probabilities. Its coverage is $\sum_{i,j}\min(X_{i,j},pW_{i,j})$.
+
+The following version of a rank certificate permits arrays with \emph{arbitrary real entries} apart from the boundary conditions. It is convenient when comparing grids that do not nest.

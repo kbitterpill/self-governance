@@ -1,0 +1,22 @@
+\subsection{At most two rejections}
+
+When $k/n>39/50$ and $r=1$ or $2$ we have $k\ge4r$.
+The exact static bound~\eqref{eq:static} gives
+\[
+ \frac n{\sqrt k}(1-\gamma_{k,n})\le
+   \frac r{\sqrt k}\Pr(\operatorname{Bin}(n,k/n)=k).
+\]
+At fixed $r$ this point probability decreases with $k$.
+The ratio from $k$ to $k+1$ is
+$(1+1/k)^k/(1+1/n)^n<1$.
+At $k=4r$ its values for $r=1,2$ are
+$B_1=.4096$ and $B_2=.301989888$.
+Writing $z=1/\sqrt k$,~\eqref{eq:stopped} now gives
+\[
+ \frac n{\sqrt k}(\gamma_{k,n}-\beta_k)>
+            (1+rz^2)(.153+.060z)-r B_r z >.004.
+\]
+For the last inequality the polynomial decreases through
+$z=1/\sqrt{4r}$ and its endpoint values are above $.023$ and
+$.0042$, respectively. The derivative $.060-rB_r+.306rz+.180rz^2$ is increasing and negative even at the upper endpoints, which may be rounded up to $.5,.353554$. If $r=0$ the ratio is one, and~\eqref{eq:stopped} itself supplies the margin.
+This completes the comparison at every horizon.

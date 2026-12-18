@@ -1,0 +1,34 @@
+\maketitle
+\begin{abstract}
+A decision maker may accept up to $k$ of $n$ independent offers from a common known distribution, observing each offer before deciding. We compare the expected reward of an optimal online policy with the expected sum of the $k$ largest offers. For every fixed capacity, the infimum of the worst-case ratio over finite horizons equals its limit as the number of offers grows. No finite horizon attains the infimum. For all $n\ge k\ge 1$, the gap is at least $0.004\sqrt{k}/n$. We also identify the limit with the worst-case ratio in a marked Poisson selection problem.
+\meta{prophet inequalities, optimal stopping, online selection, Poisson approximation}{JEL classification: C44, D81}
+\end{abstract}
+
+\section{Introduction}
+
+A hiring committee with three vacancies interviews applicants in sequence. It knows the distribution of scores, but it cannot recall an applicant it has turned down. If there are only three applicants, it can match a committee that sees all the scores in advance. As the pool grows, the committee risks committing too early or leaving a position unfilled. For which pool size is its worst-case guarantee smallest?
+
+Jiang, Ma, and Zhang (2025, Section 1.2) ask whether the worst horizon is approached in the limit for every fixed capacity greater than one. Existence of the limit alone would allow an exceptional finite horizon with a smaller guarantee. Fang (2026) rules this out for two choices. We give a strict comparison for every capacity and a lower bound on the gap that is uniform in both the horizon and the capacity.
+
+Let $\gamma_{k,n}$ be the infimum, over nonnegative laws of finite positive mean, of the optimal online expected sum divided by the expected sum of the best $k$ offers. The decision rule may use the whole past. The distribution in the infimum may change with both $k$ and $n$.
+
+For comparison take a homogeneous Poisson process on $[0,1]$ with independent marks from a common law in the same class. The buyer knows the rate and law and sees arrival times and marks as they occur. The prophet takes all marks if fewer than $k$ arrive. Let $\beta_k$ be the infimum of the analogous ratio over all finite positive rates and mark laws.
+
+\begin{theorem}[Every capacity and horizon]\label{thm:main}
+At every pair of integers $n\ge k\ge1$,
+\[
+   \boxed{\displaystyle\gamma_{k,n}\ \ge\
+                      \beta_k+0.004\,\frac{\sqrt k}{n}.}
+\]
+Consequently, for every fixed $k$,
+\[
+          \inf_{n\ge k}\gamma_{k,n}
+                  =\lim_{n\to\infty}\gamma_{k,n}=\beta_k .
+\]
+No finite horizon attains this infimum.
+\end{theorem}
+
+This establishes the horizon comparison posed by \href{https://arxiv.org/pdf/2205.00588\#page=6}{Jiang, Ma and Zhang in Section 1.2}. If $n<k$ the ratio is one, so allowing those horizons gives the same infimum. The conclusion leaves open whether the guarantee decreases at every consecutive pair of horizons in general. It gives no ordering for any one fixed distribution across horizons or for offers drawn from different laws.
+
+\lead{Why a uniform bound is useful.} A fixed-capacity limit allows an exceptional early horizon at each capacity, possibly very far out. Here the excess guarantee is bounded below even if both parameters grow together. When $k=n$, the excess is of order $1/\sqrt k$, so the factor $\sqrt k/n$ cannot be improved in order uniformly over all pairs. We do not optimize the constant.
+

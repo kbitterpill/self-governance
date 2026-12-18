@@ -1,0 +1,8 @@
+\subsection{A benchmark from a single cutoff}\label{sec:static}
+
+A useful lower bound comes from accepting the first $k$ ranks at most $m=k/n$. Coverage then equals $B_{n,k}(m)\min(1,p/m)$, since ranks inside the chosen interval are uniform there. This is at least $B_{n,k}(m)/k$ times benchmark coverage by $B_{n,k}(p)\le\min(np,k)$. Write $\sigma^2=k(1-m)$. For $n>k$,
+\[
+ k-B_{n,k}(m)=\sigma^2\Pr(\operatorname{Bin}(n,m)=k)
+                      \le \sigma/\sqrt{2\pi}.                    \tag{4}\label{eq:static}
+\]
+Indeed, with $S\sim\operatorname{Bin}(n,m)$, the left side equals $\E(S-k)_+$. The truncated first moment is $k\Pr(\operatorname{Bin}(n-1,m)\ge k)$. Subtract $k\Pr(S>k)$ and condition on the last trial. The mass at $k$ is the same for $n-1$ and $n$ trials at this $m$. The Stirling inequality follows since the logarithmic remainder is positive and decreases with the integer argument. Taking the limit gives $\beta_k\ge1-1/\sqrt{2\pi k}>.60$.

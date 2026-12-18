@@ -1,0 +1,31 @@
+\begin{proof}
+For a proposed acceptance probability $p$, let
+\[
+  D(p\Vert m)=p\log(p/m)+(1-p)\log((1-p)/(1-m))
+\]
+with zero summands interpreted by continuity. Apply concavity of the logarithm to the update for $R$. For $0<p<1$, use weights $p$ and $1-p$ and insert likelihood ratios $m/p$ and $(1-m)/(1-p)$ in the two terms. The resulting lower bound, including the endpoints by continuity, is
+\[
+ V(j,l)-(1-p)V(j,l-1)-pV(j-1,l-1)
+                      \ \ge\ a(m+p)-D(p\Vert m).
+\]
+Therefore the same inequality holds for the minimum $G(p)$.
+
+The mean information cost satisfies $n\E D(Y\Vert m)\le1/2$. To see this let $H_i=\sum_{j=1}^i j^{-1}$, and put $c_i=H_i-\log i-1/(2i)$. Differentiating the beta integral gives
+\[
+    n\E[Y\log Y]= k(H_k-H_n),\qquad
+    n\E[(1-Y)\log(1-Y)]=r(H_r-H_n).
+\]
+For example differentiate $\int_0^1 y^{x-1}(1-y)^{r-1}\,dy=
+(r-1)!/[x(x+1)\cdots(x+r-1)]$ at $x=k+1$ and normalize. The sequence $c_i$ is increasing by $\log z\le(z-z^{-1})/2$ for $z\ge1$, applied at $z=1+1/i$. Consequently
+\[
+      n\E D(Y\Vert m)=\tfrac12+k(c_k-c_n)+r(c_r-c_n)\le\tfrac12 .
+\]
+Proposition~\ref{prop:dual} now gives
+\[
+ (2ak-1/2)\gamma_{k,n}\le n\gamma_{k,n}\E G(Y)
+                       \le 2ak+\log R(k,n),
+\]
+which rearranges to~\eqref{eq:ent}.
+\end{proof}
+
+The term for unused trials is important. If the process fills at step $i$, the extra successes in a hypothetical continuation have conditional mean $m(n-i)$. Replacing that random excess by its conditional mean lowers the exponential transform by convexity. This strengthens the bound enough to cover every capacity without a separate numerical search.

@@ -1,0 +1,18 @@
+\section{Moving a rule between horizons}\label{sec:bridge-midpoint}
+
+The primary comparison uses only finite decision problems. We pass through functions on a continuous interval to keep track of the time at which each slot gets used. The same argument applies to finite-rate Poisson policies.
+
+\subsection{Coverage in units of expected counts}
+
+Use the time interval $[0,1]$. Write $U_j(t)$ for the probability of having used more than $j$ slots by time $t$, $0\le j<k$, and $U_{-1}=1$. For the analytic statement these can be \emph{any} nondecreasing absolutely continuous functions with $U_j(0)=0$ and $0\le U_j\le U_{j-1}$. Put
+\[
+     w_j=U_{j-1}-U_j,\qquad u_j=U_j',\qquad
+     C_U(z)=\sum_{j=0}^{k-1}\int_0^1\min(u_j(t),z w_j(t))\,dt .
+\]
+Extend the $U_j$ constantly to both sides of $[0,1]$. We will transfer any continuous nonnegative $C\le C_U$. In particular one may take $C=C_U$. The argument $z$ is a count parameter and need not lie in $[0,1]$.
+
+For a Poisson stream of rate $\rho\in(0,\infty)$ use ranks $x=\rho R$ where $R$ is the ordinary uniform upper rank after splitting ties. The points in $(t,x)$ have unit intensity on $[0,1]\times[0,\rho]$. Here $C(z)$ is the expected number accepted with $x\le z$, constant past $\rho$. The full stream has expected count $z$ in the top interval if $z\le\rho$.
+
+A time- and inventory-dependent threshold $a_j(t)\in[0,\rho]$ can be any measurable function of time. Then $w_j$ is the state probability, $u_j=w_j a_j$, and the coverage rate in $[0,z]$ in this state is $w_j\min(a_j,z)$. This gives $C=C_U$. More generally a cutoff chosen from the past and fresh randomness before reading the rank has mean flow $u_j=\E[\one_{\{j\ {\rm used}\}} a_j]$. The overlap rate is at most $\min(u_j,zw_j)$. These identities follow by integrating the conditional arrival intensity. Bounded intensity gives absolutely continuous occupancy paths and continuous coverage. In fact the same upper bound holds for any measurable acceptance region by its length.
+
+The distinction in units matters. Take a rate-six policy with one slot that accepts the first arrival in the best third. Its coverage at expected count $1/3$ is $(1-e^{-2})/6$, whereas its coverage at ordinary fraction $1/3$ is $1-e^{-2}$. With $k=n=1$ and $p=1/2$, formula (M1) below uses the former. Substituting the latter would require finite coverage above $1/2$, which is impossible.

@@ -1,0 +1,7 @@
+\subsection{Why use two different rules?}
+
+Both arguments need a lower bound on the scaled worst-case Poisson loss $\sqrt k(1-\beta_k)$. The time transfer needs more of that loss as the capacity fraction grows. The direct finite rule in the next section needs less. Their ranges overlap.
+
+\Fig{bounds}{1}{For $k=195$ the horizontal line is $.153+.060/\sqrt{k}$, rounded for the label. The left curve is $(L+.008)/(1+L/\sqrt k)$ from the preceding comparison. The right curve is~\eqref{eq:scaled} plus $.006$, using the urn with the corrected exhaustion cost. Each formula is drawn only on the side used in the proof. The smooth lines evaluate the bounds between integer horizons. At $n=250$ the share is exactly $39/50$ and both comparisons apply. The figure is explanatory.}
+
+A time transfer obtains its guarantee by making an upper-rank calculation at every level of the reward law. The next proof constructs the finite policy directly. Its bound on the cost of running out of capacity is particularly favorable when there are few offers to reject. The remaining one- and two-rejection cases will follow from the exact binomial mass at the mean.

@@ -1,0 +1,19 @@
+\section{Verification and scope}\label{sec:check}
+
+\lead{What proves the theorem.} Proposition~\ref{prop:finitetime} and Section~\ref{sec:limit} identify the count comparison and its limit. The construction in Section~\ref{sec:mass} proves~\eqref{eq:stopped}. The count estimate in Proposition~\ref{prop:count} and the integrated inequality at the end of Section~\ref{sec:scalars} give the margin through $39/50$. At higher shares use Theorem~\ref{thm:urn} if $n-k\ge3$ and the static rule otherwise. None of the ranges requires a finite search over horizons or reward laws.
+
+\lead{Correction to the initial private argument.} Conditional on $S=s\ge k$ in Section~\ref{sec:urn}, the expected number of unused steps is
+\[
+            n-\frac{k(n+1)}{s+1}
+              =\frac{(n+1)(s-k)+(n-s)}{s+1}.
+\]
+The first calculation omitted $n-s$, which matters even at $s=k$. The argument here derives~\eqref{eq:timing} from paired positions in a random permutation and includes the resulting correction in~\eqref{eq:scaled}. The source package verifies the identity separately by conditioning on the count and the position of the $k$th success.
+
+\lead{Exact calculations.} The proof uses rational decimals throughout. The accompanying programs check the arithmetic in the stopped experiment, both capacity ranges, and the one- and two-rejection cases, including the small margins at the endpoints. They also test the timing identity on finite examples by three calculations. The inequalities over unbounded ranges are proved analytically. The graph is not an input to any proof.
+
+\lead{Lean verification.} The dedicated archive \texttt{every-capacity-lean.zip} (SHA-256 beginning \texttt{5ae488c67747}) is included unchanged with the source. In \texttt{src/Adaptive.lean}, the theorem \texttt{Selection.Horizons.adaptive\_horizons} assumes only $k>0$. The ratio uses the supremum over measurable history-dependent policies, allowing randomized decisions, and the product-law integral of the best sample subset. The outer infimum ranges over all nonnegative Borel reward laws of finite positive mean. An additional theorem gives a deterministic policy attaining the bound.
+
+
+\lead{Scope of the formal proof.} Let $b_k=\inf_{n\ge1}\gamma_{k,n}$. The checked result proves convergence to $b_k$, strict separation at every positive finite horizon and $\gamma_{k,n}\ge b_k+\sqrt{k}/(250n)$ for $n\ge k$. It uses the finite comparison in Section~\ref{sec:finitebridge} directly. The separate identification $b_k=\beta_k$ with the marked Poisson infimum is the written proof in Section~\ref{sec:limit}. A clean build and fresh kernel replay passed, as did a separate internal replay from the distributed sources. The reported axioms were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\lead{Open comparison.} A positive gap from the limit permits some consecutive increases. The sign of $\gamma_{k,n}-\gamma_{k,n+1}$ in general remains a separate question.

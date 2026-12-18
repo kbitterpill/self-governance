@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in,footskip=29pt]{geometry}
+\linespread{1.12}
+\usepackage{amsmath,amssymb,amsthm}
+
+
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,57,91}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The size and structure of minimum 1-perfect bitrades in Hamming graphs},pdfauthor={Anonymous},pdfsubject={Extremal combinatorics and coding theory}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\title{The Size and Structure of Minimum\\1-Perfect Bitrades in Hamming Graphs}
+\author{Anonymous}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A 1-perfect bitrade consists of two disjoint nonempty sets of words such that each closed ball of radius one contains either one word of each set or no word of either. We prove that in the Hamming graph $H(qr+1,q)$ the minimum total size is $2(q!)^r$. This answers Problem~5.6 of Sotnikova and Valyuzhenich. We also show that every minimizer is equivalent to the permutation construction. The lower bound follows by restricting the signed indicator to successive coordinate slices. A slice need not satisfy the original eigenvalue equation. Its vanishing marginal sums and the local packing condition still force sufficiently many letters to occur in some remaining coordinate. We give a sharp extension to real arrays with vanishing marginals and characterize equality.
+\par\medskip\noindent\emph{Keywords:} perfect bitrades, Hamming graphs, minimum support, error-correcting codes.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Sigma$ be an alphabet of size $q\ge2$. Two words in $\Sigma^n$ are adjacent in $H(n,q)$ if they differ in exactly one position. Write $B(x)$ for $x$ together with its neighbours. A \emph{1-perfect bitrade} is a pair of nonempty disjoint sets $T_+,T_-\subseteq\Sigma^n$ satisfying
+\[
+ \card{T_+\cap B(x)}=\card{T_-\cap B(x)}\in\{0,1\}\qquad(x\in\Sigma^n).
+\]
+The two sets have equal size by double counting. Their common size is the \emph{volume}. Their combined cardinality is the \emph{size}. Equivalence permits permuting coordinates, relabelling the letters independently in each coordinate, and exchanging the two sets.
+
+\begin{mainthm}\label{thm:main}
+For $n\ge3$ a 1-perfect bitrade in $H(n,q)$ exists exactly when $n=qr+1$ for a positive integer $r$. In this case its minimum size is $2(q!)^r$. All minimizing bitrades are equivalent.
+\end{mainthm}
+
+Sotnikova and Valyuzhenich posed the minimum-size question as Problem~5.6 in the published survey \cite{SV} (Problem~4 in the preprint). The construction achieving this size and the lower bound for $r=1$ are due to Mogilnykh and Solov'eva \cite{MS}. For previous bounds see \cite{VK}. The binary case goes back to work on perfect codes discussed in \cite[Section~5.3]{SV}. Valyuzhenich settled the ternary minimum \cite{V3}. The survey derives the answers for $q=3,4$ from eigenfunction bounds and explains the obstruction for $q\ge5$. In that range the smallest support of an unrestricted $(-1)$-eigenfunction is strictly smaller than the support needed here \cite{VV,SV}. For instance, the two numbers in $H(11,5)$ are $8192$ and $28800$.
+
+The new range of the size formula is $q\ge5$ and $r\ge2$. The next section gives a self-contained proof. Sections~\ref{sec:arrays} and~\ref{sec:rigidity} establish uniqueness through a more general theorem. Section~\ref{sec:applications} gives applications to spherical bitrades and to recovery from marginal data.
+
+\paragraph{Methodology.}
+OpenAI Codex (GPT-6) developed the arguments for Theorems~\ref{thm:main} and~\ref{thm:arrays} and the corollaries. It also assisted with literature searches, drafted the manuscript and produced the verification code. The accompanying Lean~4 formalization checks the admissible lengths, equal side sizes, lower bound and construction in Theorem~\ref{thm:main}. The classification and extensions are proved on paper only. Section~\ref{sec:formal} specifies the scope of the formal check.
+
+\section{The sharp size bound}\label{sec:minimum}
+
+For a real function on a product of finite sets, let $P_i$ average over coordinate $i$, leaving the others fixed. We use counting measure. The $P_i$ are commuting orthogonal projections, so in a simultaneous orthonormal eigenbasis each $P_i$ has eigenvalues in $\{0,1\}$. If $A$ denotes the adjacency operator on $H(n,q)$, then
+\begin{equation}\label{eq:ham}
+ A=q\sum_{i=1}^n P_i-nI .
+\end{equation}
+
+Put $f=\one_{T_+}-\one_{T_-}$. The ball condition implies $(A+I)f=0$. Hence
+\[
+ \sum_i P_i f=\frac{n-1}{q}f .
+\]
+Since $f\ne0$, the number $r=(n-1)/q$ is an integer. Every basis component occurring in $f$ has exactly $r$ eigenvalues equal to one. It follows that summing over any $r+1$ coordinates, with all other coordinates fixed, gives zero. Furthermore, each word in $\supp f$ has precisely one neighbour there, and this neighbour has the opposite sign. This follows by centring a closed ball at the word.
+
+A \emph{slice} is obtained by fixing any number of coordinates. Summing over any $r+1$ free coordinates of a slice still gives zero. Its support induces a graph of maximum degree at most one. These two properties alone suffice.
+
+\begin{lemma}\label{lem:slice}
+Let $h$ be a nonzero slice with $j\ge r+2$ free coordinates. In at least one free coordinate, the support of $h$ uses at least $\ceil{(j-1)/r}$ distinct letters.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be the largest number of letters used in any free coordinate of this slice. Discard the unused letters separately in each coordinate, then embed each remaining alphabet in a common alphabet of size $Q$. Set all new entries to zero. This preserves the required zero sums and the adjacency relation on the support.
+
+Let $R_i$ be averaging on the resulting product and $A'$ its adjacency operator. Every product of $r+1$ distinct $R_i$ annihilates $h$. In a common eigenbasis at most $r$ of the $R_i$ act as the identity on any component of $h$. By \eqref{eq:ham},
+\[
+ r\|h\|^2\ \ge\ \sum_i\langle h,R_i h\rangle
+ = \frac{j\|h\|^2+\langle h,A'h\rangle}{Q}
+ \ \ge\ \frac{j-1}{Q}\|h\|^2 .
+\]
+For the last inequality the support graph is a matching with possible isolated vertices. On each edge use $2ab\ge-a^2-b^2$. Dividing by $\|h\|^2$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, except uniqueness]
+At $j=r+1$ a nonzero slice has total sum zero and contains both signs. For $j>r+1$ split the slice at a coordinate provided by Lemma~\ref{lem:slice}. Every occupied letter gives a nonzero child with the same two inherited properties. Recompute $Q$ separately in each child. The resulting number of words of each sign is at least
+\[
+ \prod_{j=r+2}^{qr+1}\ceil{\frac{j-1}{r}}
+    =\prod_{a=2}^{q}a^r=(q!)^r.
+\]
+
+For attainment, identify $\Sigma$ with $\{0,\ldots,q-1\}$. Use $r$ blocks of length $q$ and one last position. In every block put a permutation of $\Sigma$. The last letter $e$ is either $0$ or $1$. Assign the word the sign
+\[
+ (-1)^e\prod_{\ell=1}^r \operatorname{sgn}(\pi_\ell).
+\]
+This is the construction of \cite{MS}. For a centre with all blocks permutations, its closed ball contains the two words with those same blocks and last letters $0,1$. If a block fails to be a permutation, a hit requires that exactly one block be defective, with one repeated and one missing letter, and that the last letter already be $0$ or $1$. Replacing either copy of the repeated letter by the missing one gives the two hits, of opposite sign. Every other ball misses the support. There are $(q!)^r$ words of each sign.
+\end{proof}
+
+\section{A support theorem for signed arrays}\label{sec:arrays}
+
+Let $f$ be a nonzero real array on $n$ finite alphabets. A marginal on $k$ coordinates sums over all the remaining coordinates. Assume that all marginals on $k$ coordinates vanish, where $0\le k\le n-2$. The same then holds for every smaller marginal. Put
+\[
+ b=n-k-1,\qquad t=k+1=n-b.
+\]
+Thus summing over any $b+1$ coordinates gives zero. Let $G$ be the graph induced by $\supp f$ in the product of complete graphs on the alphabets. Let $G_\pm$ retain only the edges whose ends have opposite signs. We use $A_G$ for a graph's adjacency matrix.
+
+A \emph{binary block} on a nonempty set of positions consists of two words differing in every position, one assigned each sign. A \emph{permutation block} of length $m$ uses $m$ letters in each of $m$ positions, labelled separately in each position by $1,\ldots,m$. It consists of all permutations of the labels, with the sign of the permutation. A product of blocks on disjoint positions uses all combinations of block words, and the value on each combination is a common nonzero scalar times the product of the signs. Unused coordinates are fixed.
+
+\begin{mainthm}\label{thm:arrays}
+Let $d$ be a nonnegative integer. Suppose at least one of the following bounds holds.
+\begin{equation}\label{eq:spectral}
+ \lambda_{\max}(A_{G_\pm})\le d
+ \qquad\text{or}\qquad
+ \lambda_{\min}(A_G)\ge-d.
+\end{equation}
+The support of each sign has size at least
+\begin{equation}\label{eq:lower}
+ L(n,b,d)=\prod_{j=b+2}^n\max\left\{2,\ceil{\frac{j-d}{b}}\right\}.
+\end{equation}
+The empty product is one. The arrays attaining total support $2L(n,b,d)$ are exactly the following products, whenever the alphabets admit them.
+\begin{enumerate}
+\item If $n\le2b+d$, take $t$ binary blocks with at most $d$ singletons. Fixed coordinates are allowed.
+\item If $n>2b+d$, write $n-d=(Q-1)b+s$ with $1\le s\le b$. Take $s$ permutation blocks of length $Q$, $b-s$ permutation blocks of length $Q-1$, and $d$ singleton binary blocks.
+\end{enumerate}
+In particular the sharp total in the second regime is $2^d(Q!)^s((Q-1)!)^{b-s}$.
+\end{mainthm}
+
+In \eqref{eq:spectral}, a bound of $d$ on the number of opposite neighbours of each word implies the first condition. The second condition depends only on the support. Both conditions pass to slices by taking principal submatrices.
+
+\begin{proof}[Proof of the bound and attainment]
+For either condition and for every slice $h$, its induced adjacency form is at least $-d\|h\|^2$. Under the first condition this follows by discarding same-sign edges and applying the bound for $A_{G_\pm}$ to the entrywise absolute value. Repeating Lemma~\ref{lem:slice} with $b,d$ in place of $r,1$ shows that some coordinate uses at least $\ceil{(j-d)/b}$ letters. A nonzero array of zero total must also use at least two in some coordinate. Induction from $j=b+1$ proves \eqref{eq:lower} for both signs.
+
+The total $2L$ is $2^t$ in the first regime. The $t$ blocks can be placed using $\max\{0,2t-n\}\le d$ singletons and pairs for the other blocks. At $n=2b+d$, fitting $b+d$ blocks with at most $d$ singletons forces $b$ pairs and $d$ singletons. Above this boundary, the factors $3,4,\ldots,Q-1$ occur $b$ times each and $Q$ occurs $s$ times, giving the second formula.
+
+Fixing $k=t-1$ coordinates in the first product leaves one binary block free. In the second product, among $b+1$ summed coordinates there is either a singleton block or a pair of positions in one permutation block. Flipping a free bit or transposing two free labels proves cancellation. The only edges on the support are the flips of singleton bits. Their number at a word is the number of singleton blocks, and their signs alternate, so both spectral bounds hold. The products have the required sizes.
+\end{proof}
+
+\section{Rigidity at equality}\label{sec:rigidity}
+
+We prove the converse in Theorem~\ref{thm:arrays}. Assume equality in total support. If $k\ge1$, each nonempty slice obtained by fixing one coordinate satisfies the bound with parameters $(n-1,b,d)$. Thus every coordinate has at most $\max\{2,\ceil{(n-d)/b}\}$ occupied letters. When a coordinate has that many, \emph{all} its nonempty slices are extremal.
+
+\subsection{The binary case}
+
+Suppose $n\le2b+d$. There are at most two occupied letters per coordinate, also for $k=0$ by total size two. Discard the fixed coordinates and label the others by $\pm1$. The binary classification follows from the spectral constraint result of Valyuzhenich \cite{V2}. See also \cite{G} for minimum trades. We include a short proof for real arrays.
+
+For a set $D$ of positions write $\chi_D(x)=\prod_{i\in D}x_i$. These characters form an orthogonal basis on the binary cube. Choose $D$ of smallest size with $\sum_x f(x)\chi_D(x)\ne0$. Vanishing marginals imply $\card D\ge t$. The marginal on $D$ has all its proper character coefficients zero, so it is a nonzero multiple of $\chi_D$. All $2^{\card D}$ patterns must occur. Since the support size is $2^t$, we have $\card D=t$ and each pattern has a unique extension, with constant absolute weight and alternating sign.
+
+Each remaining letter is a function $y_j$ of these $t$ bits. A nonzero coefficient of $y_j$ on $E\subseteq D$ would give a nonzero coefficient of $f$ on $(D\setminus E)\cup\{j\}$. Thus $\card E\le1$. An affine function of independent signs taking only the values $\pm1$ is constant or a signed copy of one of the bits, as is seen by squaring it and comparing coefficients. This gives the stated block form. If it has $d'$ singleton blocks, its support is a disjoint union of $d'$-cubes. Each edge reverses sign, so the largest eigenvalue of $A_{G_\pm}$ is $d'$ and the smallest eigenvalue of $A_G$ is $-d'$. Hence $d'\le d$.
+
+\subsection{The coordinates with the most letters}
+
+Proceed by induction on $n$ with $b,d$ fixed, starting at $n=2b+d$. In what follows, letters and alphabets always refer to occupied letters, and only nonempty slices are considered. In the second regime write $Q,s$ as in Theorem~\ref{thm:arrays}. Here $Q\ge3$. Let $q_i$ be the number of letters used in position $i$. Call a position \emph{full} if $q_i=Q$. Let $p$ be the number of full positions. At least one exists by the lower-bound argument.
+
+Fix any letter in a full position $i$. By induction the resulting slice has $s-1$ blocks of length $Q$, $b-s+1$ blocks of length $Q-1$, and $d$ binary singletons. This includes the binary boundary when $Q=3$ and $s=1$.
+
+\begin{lemma}\label{lem:full}
+Every support word has exactly $d$ opposite neighbours in $d$ different nonfull coordinates. Moreover, $p\ge sQ$.
+\end{lemma}
+
+\begin{proof}
+The slice already gives $d$ such neighbours in distinct positions. We show that none can be obtained by changing $i$. If the first bound in \eqref{eq:spectral} holds, extend the all-ones vector on the slice's support by zero to the full support. Its quadratic form for $dI-A_{G_\pm}$ is zero since the opposite-neighbour graph in the slice is $d$-regular. The matrix is positive semidefinite, hence kills the vector. No opposite edge can leave the slice.
+
+Under the second bound use the vector of signs in the slice, extended by zero, and the matrix $dI+A_G$. Its quadratic form is again zero. Each word outside the slice has at most one neighbour inside it, since such a neighbour can differ only at $i$. Evaluation at that word therefore rules out every edge to the slice. As $i$ was arbitrary, no opposite edge changes a full coordinate.
+
+Let $D(x)$ be the $d$ opposite-neighbour coordinates at $x$. Use the averaging projections on the actual alphabets of sizes $q_i$. Expanding coordinate lines and applying $2uv\ge-u^2-v^2$ on the opposite edges gives
+\[
+ \begin{aligned}
+ b\|f\|^2
+ &\ge \sum_i\langle f,P_i f\rangle
+ \ge \sum_{x\in\supp f} f(x)^2\sum_{i\notin D(x)}\frac1{q_i}\\
+ &\ge \|f\|^2\left(\frac pQ+\frac{n-d-p}{Q-1}\right).
+ \end{aligned}
+\]
+Here it matters that the $d$ coordinates are distinct. Substituting $n-d=(Q-1)b+s$ yields $p\ge sQ$.
+\end{proof}
+
+\begin{lemma}\label{lem:cliques}
+There are exactly $sQ$ full positions. They split into $s$ classes of size $Q$. Within a class each pair forbids exactly one bijection of its alphabets, and all other letter pairs occur. After fixing one position of a class, the others form one permutation block in every resulting slice.
+\end{lemma}
+
+\begin{proof}
+Put the uniform law on the support, regardless of the values of $f$. A full position has uniform letters because all its slices attain the same minimum. For two full positions, each conditional row of their joint table is uniform either on all $Q$ letters or on $Q-1$ letters, by the induction hypothesis. A full position cannot become a singleton in a slice by Lemma~\ref{lem:full}. The same alternatives hold for each column. If a row uses every letter then each column contains a cell of probability $1/Q^2$, so every column uses every letter. Otherwise every row and column omits exactly one cell. In this case call the two positions \emph{linked}. The omitted cells specify a bijection.
+
+For a full position $i$, exactly $(s-1)Q$ positions remain full in any of its slices. Therefore $i$ is linked to $p-1-(s-1)Q\ge Q-1$ others. If $j,k$ are both linked to $i$ but are independent of each other, fix $j$. In the slice, $i$ uses $Q-1$ letters and $k$ uses $Q$, so they belong to different blocks and vary independently. This admits a forbidden $i,k$ pair. Thus $j,k$ must be linked.
+
+In each slice at $i$, any two of its linked neighbours lie in the same permutation block of size $Q-1$. Indeed their available sets have $Q-1$ letters apiece, so a Cartesian product of them contains a forbidden pair since $2(Q-1)>Q$. All the neighbours fit in one such block. There are exactly $Q-1$ of them, giving $p=sQ$ and the asserted classes.
+\end{proof}
+
+\subsection{Consistency of the forbidden pairs}
+
+A priori the forbidden bijections need not give common labels for a whole class. The signs force this consistency, including when $Q=3$.
+
+\begin{lemma}\label{lem:labels}
+In a class $C$ of full positions write $D_{ji}$ for the forbidden bijection from position $j$ to position $i$. For distinct $i,j,k\in C$,
+\[
+ D_{ik}\circ D_{ji}=D_{jk}.
+\]
+After consistent relabelling, every transposition within $C$ acts on the support, preserves absolute weights and reverses signs.
+\end{lemma}
+
+\begin{proof}
+Fix a support word $x$. For any $i\ne j$ in $C$, condition on an untouched third position of $C$. In that slice, $i,j$ belong to one permutation block by Lemma~\ref{lem:cliques}. Swapping their labels gives a unique support word $x^{ij}$ differing from $x$ exactly at $i,j$. Its value is $-f(x)$. The uniqueness holds in the original array since any such word is in the same slice.
+
+For fixed $i$, the letters $x^{ij}_i$ are distinct as $j$ varies. Otherwise $x^{ij}$ and $x^{ik}$ would agree at $i$ and differ exactly at $j,k$. In the common slice at $i$ they would have opposite signs, whereas both oppose $x$. Thus the $Q-1$ letters $x^{ij}_i$ exhaust all letters other than $x_i$. For fixed $j$, the missing partner $D_{ji}(x_j)$ is neither $x_i$ nor $x^{ik}_i$ for any $k\ne i,j$, since those words all keep $x_j$. Hence
+\begin{equation}\label{eq:swap}
+ x^{ij}_i=D_{ji}(x_j).
+\end{equation}
+For a third position $k$, the list $D_{\ell k}(x_\ell)$ over $\ell\in C\setminus\{k\}$ is therefore the entire alphabet at $k$ except $x_k$. Passing from $x$ to $x^{ij}$ preserves the list as a set and changes precisely the entries indexed by $i,j$. They must exchange places. By \eqref{eq:swap},
+\[
+ D_{ik}(D_{ji}(x_j))=D_{ik}(x^{ij}_i)=D_{jk}(x_j).
+\]
+All letters at $j$ occur. These identities allow us to label the class from one reference position so that every forbidden pair is equality. Formula \eqref{eq:swap} then gives ordinary transpositions.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:arrays}]
+Every support word uses all $Q$ labels once in each full class. By Lemma~\ref{lem:labels} any such permutation can be substituted with the rest of the word unchanged. Hence the support is a product of these classes with the residual support. To identify the latter, condition on one full position. Each other full class occupies an entire $Q$-block in this slice, since its forbidden pairs preclude splitting it across different blocks. The remaining positions have the $Q-1$ blocks and singletons given by induction. Their swaps and flips preserve absolute weights and reverse signs by the same induction. Together with the swaps of Lemma~\ref{lem:labels} these operations connect the support, proving the claimed factorization with one common scalar.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Take $b=r$ and $d=1$. The ball condition gives a matching on the support and the required marginal sums by Section~\ref{sec:minimum}. For $q\ge3$ the second regime of Theorem~\ref{thm:arrays} gives $r$ permutation blocks of length $q$ and one binary singleton. For $q=2$ the binary boundary gives the same description. Since $f$ has absolute value one on its support, these are precisely the bitrades of the construction, up to equivalence.
+\end{proof}
+
+\section{Consequences}\label{sec:applications}
+
+\subsection{Open balls and elusive codes}
+
+A \emph{spherical bitrade} satisfies the same conditions as a 1-perfect bitrade with the open neighbourhood $\Gamma(x)$ in place of $B(x)$. The construction with permutation blocks alone appears in work on elusive codes by Hawtin, Gillespie and Praeger \cite{HGP} and in the bitrade construction of \cite{MS}.
+
+\begin{corollary}\label{cor:spherical}
+Let $q\ge3$ and $r\ge1$. A spherical bitrade in $H(qr,q)$ has volume at least $(q!)^r/2$. Equality holds precisely for the product of $r$ signed permutation blocks, up to equivalence.
+\end{corollary}
+\begin{proof}
+Two adjacent words of the same sign would have a common neighbour obtained by using a third letter in the differing coordinate. Two adjacent words of opposite sign would force a same-sign neighbour at either of them. Thus the support is independent, as in \cite{MS}. The equation $Af=0$ and \eqref{eq:ham} give the marginal conditions with $b=r$. Apply Theorem~\ref{thm:arrays} with $d=0$. A word with permutation blocks throughout has no occupied neighbour. Exactly one defective block with one repeated and one missing letter gives two neighbours of opposite signs, proving attainment.
+\end{proof}
+
+For example, let $C,C'$ be distinct codes of minimum distance at least three with the same set of neighbours at distance one. Each open neighbourhood meets either code in at most one point. Cancelling common words gives a spherical bitrade. Consequently
+$\card{C\setminus C'}=\card{C'\setminus C}\ge(q!)^r/2$
+at length $qr$. If $\card C$ attains this bound, then $C$ and $C'$ are disjoint and must be the two parity classes of the permutation product. A transposition of two positions in one block takes that class to its mate.
+
+\subsection{A fixed sum and incomplete observations}
+
+Let $x_1,\ldots,x_n$ be real numbers whose sum is fixed. An example is the list of successive value differences $x_i=u_i-u_{i+1}$ on a cycle, with $u_{n+1}=u_1$. Consider two distinct probability laws on these vectors with identical marginals on every set of $k$ coordinates.
+
+\begin{corollary}\label{cor:cycle}
+For $1\le k\le n-2$, let $h_1,\ldots,h_b$ be the sizes of $b=n-k-1$ blocks dividing $n$ as evenly as possible. Each law has at least
+\[
+ \frac12\prod_{\ell=1}^b h_\ell!
+\]
+support points. This bound can be attained on both sides.
+\end{corollary}
+\begin{proof}
+If one law is finitely supported, agreement of the one-coordinate marginals places both laws on a finite product. Their difference has the required zero marginals and no two support points can differ in one coordinate. Apply \eqref{eq:lower} with $d=0$. If $n\le2b$, the balanced block sizes are one and two, with $n-b$ pairs. If $n>2b$, use the second formula of Theorem~\ref{thm:arrays}. For attainment, choose a list of distinct real entries in each block and permute them. Take the two uniform laws on opposite product parities. Every $k$-coordinate observation omits two positions of some block, so a transposition couples the two reports. A translation fixes the prescribed total.
+\end{proof}
+
+The bound agrees with the general $2^k$ marginal bound in \cite{K} when $n\ge 2k+2$. For $k=n-2$ it becomes $n!/2$. If both laws attain the bound, their supports are disjoint by the separate bound for each sign. Theorem~\ref{thm:arrays} forces uniform weights on the two parity classes. Within a permutation block, if letter $a$ in position $i$ has value $z_{ia}$, transpositions preserve the sum. Hence $z_{ia}+z_{jb}=z_{ib}+z_{ja}$, so $z_{ia}=u_i+v_a$. In particular, twelve types per law are necessary and sufficient for ambiguity from the six bivariate marginals of four cyclic differences. All sharp pairs in this case are shifted even and odd permutations of one common list.
+
+\section{Formal verification}\label{sec:formal}
+
+The supplementary Lean files use rational-valued arrays. The predicate \texttt{Bitrades.Perfect} counts each side in the closed ball defined by the number of disagreeing positions. The statement \texttt{Bitrades.minimum\_size} proves the lower bound. Its proof uses orthogonal splitting on the occupied letters in place of simultaneous diagonalization. The file \texttt{Sharp.lean} proves the length criterion, equality of side sizes and the construction, including a change to the coordinate set $\{0,\dots,n-1\}$. Its theorem \texttt{Bitrades.sharp} gives the least total size for all $q\ge2$ and $r\ge1$. The equality classification in Section~\ref{sec:rigidity} is separate from this verification.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{G} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov,
+On the volumes and affine types of trades,
+\emph{Electron. J. Combin.} \textbf{27} (2020), P1.29.
+\doi{10.37236/8367}.
+
+\bibitem{HGP} D. R. Hawtin, N. I. Gillespie and C. E. Praeger,
+Elusive codes in Hamming graphs,
+\emph{Bull. Aust. Math. Soc.} \textbf{88} (2013), 286--296.
+\doi{10.1017/S0004972713000051}.
+
+\bibitem{K} T. Kahle,
+Neighborliness of marginal polytopes,
+\emph{Beitr. Algebra Geom.} \textbf{51} (2010), 45--56.
+\arx{0809.0786}.
+
+\bibitem{MS} I. Yu. Mogilnykh and F. I. Solov'eva,
+On existence of perfect bitrades in Hamming graphs,
+\emph{Discrete Math.} \textbf{343} (2020), 112128.
+\doi{10.1016/j.disc.2020.112128}.
+
+\bibitem{SV} E. Sotnikova and A. Valyuzhenich,
+Minimum supports of eigenfunctions of graphs: a survey,
+\emph{Art Discrete Appl. Math.} \textbf{4} (2021), \#P2.09.
+\doi{10.26493/2590-9770.1404.61e}. Preprint \arx{2102.11142}.
+
+\bibitem{V3} A. Valyuzhenich,
+Eigenfunctions and minimum 1-perfect bitrades in the Hamming graph,
+\emph{Discrete Math.} \textbf{344} (2021), 112228.
+\doi{10.1016/j.disc.2020.112228}.
+
+\bibitem{V2} A. Valyuzhenich,
+Optimal functions with spectral constraints in hypercubes,
+\emph{Discrete Math.} \textbf{347} (2024), 113816.
+\doi{10.1016/j.disc.2023.113816}.
+
+\bibitem{VV} A. Valyuzhenich and K. Vorob'ev,
+Minimum supports of functions on the Hamming graphs with spectral constraints,
+\emph{Discrete Math.} \textbf{342} (2019), 1351--1360.
+\doi{10.1016/j.disc.2019.01.015}.
+
+\bibitem{VK} K. V. Vorob'ev and D. S. Krotov,
+Bounds for the size of a minimal 1-perfect bitrade in a Hamming graph,
+\emph{J. Appl. Ind. Math.} \textbf{9} (2015), 141--146.
+\doi{10.1134/S1990478915010159}.
+\end{thebibliography}
+
+\end{document}

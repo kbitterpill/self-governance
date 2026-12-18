@@ -1,0 +1,32 @@
+\section{When almost every offer can be taken}\label{sec:urn}
+
+Assume $m=k/n\ge39/50$, $r=n-k\ge3$ and $\sigma^2=kr/n$. In this section $m$ denotes the capacity share. Thus $k\ge11$ and $\sigma^2\ge2.34$. We construct one adaptive policy for all reward laws at these parameters.
+
+Begin with $2n$ tickets, of which $2k$ are marked. Before the next offer let $P_i$ be the fraction marked after $i$ steps, $0\le i<n$. If the offer lies in the top fraction $P_i$, record a success, remove a marked ticket and take the offer if a slot remains. Otherwise remove an unmarked ticket. After exhaustion the ticket experiment can continue on fresh ranks for bookkeeping. The sequence of success indicators is distributed as random sampling without replacement.
+
+\begin{theorem}[The urn rule]\label{thm:urn}
+Under these hypotheses the rule guarantees at least $\beta_k+.006/\sqrt k$ of the expected benchmark.
+\end{theorem}
+
+\begin{proof}
+First ignore the capacity constraint. With $P$ the cutoff at a uniformly sampled step and $Y$ as in~\eqref{eq:beta}, expected coverage and the benchmark are
+\[
+             n\E\min(P,p),\qquad n\E\min(Y,p).
+\]
+Both cutoffs have mean $m$. We prove in Lemma~\ref{lem:puts} below that the first quantity falls short of the second by at most $.010\,\sigma$. For $p\le 2m-1$ there is no shortfall at all, since even a run of all successes keeps the cutoff at least $2m-1$. Thus the shortfall is at most
+\[
+              .010\,\sigma\,\frac{m}{2m-1}\min(1,p/m).
+\]
+
+Imagine running the urn to all $2n$ tickets. Let $S_t$ count marked tickets in the first $t$, $S=S_n$ and $\tau$ be the position of the $k$th marked ticket. Write $U=\E(S-k)_+$ and $D=\E(n-\tau)_+$. Passing to the actual policy costs at most $U$ in coverage. It also costs at most $pD$ since the event of prior exhaustion is independent of the next uniform rank. The correction for unused time is
+\[
+                 m D=U+\frac{\sigma^2}{2(2k+1)} .             \tag{U1}\label{eq:timing}
+\]
+For a direct proof, conditional on $\tau=n-i$ with $i>0$ there are $k$ marks among the remaining $n+i$ tickets. Thus $U=\sum_{i>0}ik\Pr(\tau=n-i)/(n+i)$. By exchangeability $\Pr(\tau=t)=(k/t)\Pr(S_t=k)$, and $\Pr(S_{n-i}=k)=\Pr(S_{n+i}=k)$ by taking complements. Pairing the two times gives $m\E|n-\tau|=2U$. Uniformity of the gaps around the $2k$ marks gives $\E\tau=k(2n+1)/(2k+1)$. Taking the positive part proves~\eqref{eq:timing}. In particular there may be unused time even on $S=k$.
+
+For the hypergeometric count,
+\[
+         \E(S-k)_+=\frac{\sigma^2}{2}\Pr(S=k)
+                    \le\frac{\sigma}{2\sqrt{\pi}} .
+\]
+The identity follows by telescoping the ratio of successive probabilities. Indeed $j(n-2k+j)\Pr(S=j)=(2k-j+1)(n-j+1)\Pr(S=j-1)$, and $j(n-2k+j)-(2k-j)(n-j)=2n(j-k)$.

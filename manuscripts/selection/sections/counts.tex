@@ -1,0 +1,127 @@
+\section{The scalar comparison for the staggered transfer}\label{sec:scalars}
+Put $r=n-k\ge1$, $M=k+2r$, $a=k/M$, and $s=\sqrt{1-a^2}$.
+Use $p(y)=2y/(M+y)$ and the transformed benchmark
+\[
+ Q(y)=(1+y/M)B_{n,k}(p(y))-ky/M\qquad (0\le y\le M).
+\]
+By (M1$'$), $\gamma_{k,n}>\beta_k$ is guaranteed by
+\[
+  \max_{0<y\le M}\frac{Q(y)-P_k(y)}{y}
+                    <a\,\frac{1-\beta_k}{\beta_k}.                  \tag{M5}
+\]
+Indeed the numerator in (M1$'$) minus $\beta_k B_{n,k}(p)$ equals
+\[
+ (1-p/2)y\left[a(1-\beta_k)-\beta_k\frac{Q(y)-P_k(y)}{y}\right] .
+\]
+Use $(1-p/2)y=pM/2$ and $B_{n,k}(p)\le np$ for a uniform margin.
+
+\begin{proposition}[A single crossing]\label{prop:count}
+Write $F(y)=\Pr(\operatorname{Pois}(y)>k)$,
+$G(y)=\Pr(\operatorname{Bin}(n,p(y))>k)$ and use $\pi(y),b(y)$ for their
+respective probabilities of exactly $k$. The maximum in (M5) equals
+\[
+                  \pi(y_0)-(1-a)b(y_0),\qquad
+           k<y_0<k+\tfrac23,\qquad F(y_0)=G(y_0).                        \tag{M6}
+\]
+In particular, putting
+\[
+ J=\frac{k}{12rn}+\frac1{144n^2}
+       +\frac{2(k+4/9)}{9(2r-2/3)(2n+2/3)},
+\]
+an explicit upper bound on the maximum is
+\[
+ \boxed{\quad
+ \frac{\exp(k\log(1+2/(3k))-2/3-1/(12k+1))}{\sqrt{2\pi k}}\,
+ \left[1-s e^{-J}\right].\quad}                              \tag{M7}
+\]
+
+\end{proposition}
+\begin{proof}
+The probability derivatives are
+\[
+ F'(y)=\pi(y),\qquad
+ G'(y)=\pi(y)R(y),\qquad R(y)=\frac{(1-a)b(y)}{\pi(y)(1-y^2/M^2)} .
+\]
+Here $0<y<M$. Direct differentiation gives
+\[
+ (\log R)'=\frac{y(k+2-y)}{M^2-y^2},\qquad
+ (\log H)'=\frac{y(k-y)}{M^2-y^2},
+ \qquad H(y)=\frac{(1-a)b(y)}{\pi(y)} .
+\]
+In particular $R$ increases and then decreases, allowing the decreasing
+part to be empty if $r=1$. The right limit $R(0)$ is
+$\prod_{i=0}^{k} [2(n-i)/M]<1$ by the arithmetic-geometric mean
+inequality. The derivative of $F-G$ can therefore only have the pattern $+,-$ or $+,-,+$, since $F(0)=G(0)$ and $G(M)=1>F(M)$ rule out a wholly nonnegative derivative. On a final increasing part $F-G$ would still be negative. Thus there is a unique zero in $(0,M)$, with positive sign before it and negative sign after.
+On writing $D(y)=(Q(y)-P_k(y))/y$, the count identities give
+\[
+ D(y)=\pi(y)-(1-a)b(y)+(k/y-1)(G(y)-F(y)),
+ \qquad D'(y)=k(F(y)-G(y))/y^2 .
+\]
+For example $B_{n,k}(p)=np\,[1-G-(r/n)b]+kG$ and
+$P_k(y)=y(1-F-\pi)+kF$. This proves the maximum formula apart from
+locating the zero.
+
+
+\lead{The lower endpoint.} For fixed $k,y$ compare the binomial lower
+tail $C_n=1-G(y)$ at $n$ and $n+1$. Write $p=p(y)$, $p'=2y/(M+2+y)$
+and $\pi_n(z)=\Pr(\operatorname{Bin}(n,z)=k)$. Conditioning on the extra
+trial at $p$, then changing its common probability to $p'$, gives
+\[
+ C_{n+1}-C_n=(n+1)\int_{p'}^p \pi_n(z)\,dz-p\pi_n(p).
+\]
+At $y=k$ one has $p=k/n$, the strict maximum of $\pi_n$,
+and $p-p'=p/(n+1)$. Thus $C_{n+1}<C_n$. Its limit is $1-F(k)$,
+so $F(k)>G(k)$.
+
+\lead{The upper endpoint.} At $y=k+2/3=u$, set $A=n+4/3$,
+$v=r-1/3$, $X=u/v$, so $A=u+v+1$, $p-p'=p/A$ and $p/(1-p)=X$. Substituting $z=p(1-t/A)$,
+the reverse inequality $C_{n+1}>C_n$ is equivalent to
+\[
+  \int_0^1 (1-t/A)^k (1+t X/A)^r\,dt > A/(n+1).
+\]
+The mean logarithm of the integrand is at least
+\[
+ \frac{2/3+X/3}{2A}
+   - \frac{k + r X^2}{6A^2}
+   - \frac{k}{12 A^2(A-1)}
+   + \frac{r X^3}{12 A^2(A+3X/4)} .
+\]
+This uses $\log(1-z)\ge-z-z^2/2-z^3/[3(1-z)]$ for $0\le z<1$
+and $\log(1+z)\ge z-z^2/2+z^3/[3(1+3z/4)]$ for $z\ge0$.
+For the latter bound write the remainder as
+$z^3\int_0^1 w^2/(1+zw)\,dw$ and use Jensen with density $3w^2$.
+The logarithm of the right side is at most
+$1/(3A)+1/[18A(A-1/3)]$. Subtract and multiply by $6A^2$.
+The result is bounded below by
+\[
+  \frac23+X-\frac{X^2}3-\frac{X}{2(1+X)}
+       +\frac{X^3}{3(1+X)}-\frac{A}{3(A-1/3)}>0 .
+\]
+Indeed $XA-k-rX^2=2/3+X-X^2/3$, $k/(A-1)<X/(1+X)$ and
+$A+3X/4\le(3r/2)(1+X)$. The last bound is immediate for $r\ge2$,
+and at $r=1$ it uses $X\ge5/2$. The displayed lower bound is
+\[
+ \frac23-\frac{A}{3A-1}+\frac{X/2+2X^2/3}{1+X}>0 .
+\]
+By Jensen this proves the integral
+bound and hence $F(k+2/3)<G(k+2/3)$.
+
+\lead{A closed bound.} Write $j!=\sqrt{2\pi j}(j/e)^j e^{c_j}$
+with $1/(12j+1)<c_j<1/(12j)$, the usual Robbins bounds. Then
+\[
+ H(k)=s e^{c_n-c_r}\ge s \exp[-k/(12rn)-1/(144n^2)]>1-a^2.
+\]
+For the strict inequality use $a^2/2\le-\log s$ and
+$krn/(k+2r)^2\ge 2/9$ for $k,r\ge1$, by expansion in $k-1,r-1$. Thus $k/(12rn)\le3a^2/8$ and $1/(144n^2)\le a^2/36$, with sum below $a^2/2$.
+Consequently $R(k)>1$ and $\pi-(1-a)b$ is increasing on $[k,k+2/3]$,
+because its derivative is $(k-y)\pi(y)(1-R(y))/y$. It suffices to
+evaluate at $k+2/3$. Integrating $(\log H)'$ from $k$ to $k+2/3$ costs at
+most $2(k+4/9)/(9(2r-2/3)(2n+2/3))$. The integral uses $\int_0^{2/3}(k+t)t\,dt=2(k+4/9)/9$ and the smallest denominator on this interval. The upper bound on $\pi(k+2/3)$ gives (M7).
+\end{proof}
+
+In particular the right side of (M7), divided by $a/\sqrt{k}$,
+is asymptotic for fixed $0<k/n<1$ to
+\[
+       \frac{1-\sqrt{1-k/n}}{\sqrt{2\pi}(1+\sqrt{1-k/n})}.
+\]
+This asymptotic explains why the transfer alone becomes less useful at high shares. We only use the finite bound.

@@ -1,0 +1,254 @@
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Checked StaggerAnalysis
+Checked CountsBase
+Checked LayerLaw
+Checked CountLaws
+Checked CountLog
+Checked CountLimit
+Checked CountLower
+Checked CountAtanh
+Checked CountPoly
+Checked CountRobbins
+Checked LayerDynamics
+Checked CountPolyBound
+Checked Categorical
+Checked CountUpper
+Checked DecisionTree
+Checked CountDeriv
+Checked StaggerPaths
+Checked CountCross
+Checked StaggerGrid
+Checked CountClip
+Checked StaggerTransfer
+Checked CountMaximum
+Checked Staggered
+Checked CountCentral
+Checked StoppedCore
+Checked CountCorrection
+Checked StoppedBetaIntegral
+Checked CountCost
+Checked StoppedBetaLaw
+Checked CountSharp
+Checked StoppedEntropy
+Checked CountScale
+Checked StoppedIntegrals
+Checked CountLow
+Checked StoppedFractions
+Checked CountConstants
+Checked StoppedMidpoint
+Checked CountSmall
+Checked StoppedReference
+Checked CountMargin
+Checked StoppedBinLimit
+Checked CountMonotone
+Checked CountTransfer
+Checked CountAsymptotic
+Checked StoppedScalars
+Checked CountCheck
+Checked StoppedChords
+Checked StoppedShortFormula
+Checked StoppedPoisson
+Checked StoppedHitLimit
+Checked StoppedArrival
+Checked StoppedShort
+Checked StoppedTilt
+Checked StoppedCost
+Checked StoppedDual
+Checked StoppedAllocation
+Checked StoppedEnvelope
+Checked StoppedCheck
+Checked StoppedApprox
+Checked UrnCore
+Checked SwitchMix
+Checked UrnHalf
+Checked ClockPaths
+Checked LayerAccounting
+Checked ClockCoverage
+Checked LayerTransfer
+Checked UrnExcess
+Checked UrnTime
+Checked FiniteMidpoint
+Checked UrnCorrection
+Checked SampleTop
+Checked UrnCentral
+Checked BinomialCash
+Checked UrnBound
+Checked FiniteGuarantee
+Checked UrnProcess
+Checked ClockBellman
+Checked ClockLaw
+Checked GeneralMax
+Checked ClockLimit
+Checked GeneralOnline
+Checked ClockTransfer
+Checked GeneralProphet
+Checked CountBridge
+Checked UrnDifference
+Checked GeneralMap
+Checked UrnGrid
+Checked GeneralApprox
+Checked UrnMoments
+Checked GeneralTransfer
+Checked UrnFourth
+Checked UrnPrimitives
+Checked GeneralEmbed
+Checked UrnSpending
+Checked GeneralPolicy
+Checked UrnCoverage
+Checked GeneralEvaluation
+Checked UrnStandardized
+Checked GeneralOptimal
+Checked UrnMixture
+Checked GeneralCheck
+Checked UrnStop
+Checked UrnBudget
+Checked UrnBinomial
+Checked UrnMargin
+Checked UrnBeta
+Checked UrnMaximum
+Checked StoppedFinite
+Checked UrnCubic
+Checked StoppedWitness
+Checked UrnFlux
+Checked StoppedDirect
+Checked UrnStirling
+Checked StoppedDirectCheck
+Checked UrnBetaODE
+Checked Guarantee
+Checked UrnBetaStop
+Checked UrnComparison
+Checked UrnAnalytic
+Checked HighBellman
+Checked HighUrn
+Checked HighStatic
+Checked HighCentral
+Checked HighShort
+Checked HighCheck
+Checked Horizon
+Checked Spare
+Checked EveryCapacity
+Checked Integrable
+Checked AllHorizons
+Checked Adaptive
+'Selection.Horizons.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.low_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.objectives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.legal_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.adaptive_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.policy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.same_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.all_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.worst_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Clock.clock_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Clock.bellman_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Clock.count_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Clock.finite_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Clock.limsup_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Clock.limsup_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.clock_count_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.clock_count_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.clock_low_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.gap_at_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.gap_at_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.unique_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.max_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.robbins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.count_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.low_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionCounts.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.adaptive_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.every_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.limit_is_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Layers.transformed_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.bestSum_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.prophet_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.finite_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.finite_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Layers.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Layers.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Layers.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.online_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.midpoint_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.midpoint_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.best_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.sample_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.online_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.prophet_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.finite_prophet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.rounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.valid_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.valid_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.embed_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.embed_prophet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.valid_iff_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.valid_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.Policy.joint_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.Policy.gain_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.Policy.expected_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.Policy.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.Policy.bellman_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.Policy.bellman_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.online_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.General.general_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.threshold_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.urn_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.urn_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.static_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.static_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.central_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.short_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.short_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.high_law_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.high_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionHigh.high_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.large_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.small_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.infimum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.finite_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.guarantee_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.all_rewards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Horizons.infimum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.primitive_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Paths.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.midpoint_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.integral_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.integral_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.missing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.early_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.large_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.analytic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.cost_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.competition_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.hit_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.reference_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.beta_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.beta_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.Allocation.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.stopped_of_allocations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.cost_of_allocations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.growth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.Potential.reward_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.Potential.bellman_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.Potential.online_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.prophet_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.witness_prophet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.witness_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.stopped_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.cost_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionStop.hard_instances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.online_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.Midpoint.Law.bestSum_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Adaptive and dependencies in a fresh kernel environment.
+replaying Adaptive with --fresh
+Fresh kernel replay passed.
