@@ -1,0 +1,25 @@
+\section*{A guide to the boundary}
+
+How much worse is the guarantee if one distribution differs only slightly from the others? At one place the \href{https://arxiv.org/abs/2610.34892v2}{Peng--Tang}, \href{https://arxiv.org/abs/2612.23684}{Li} and \href{https://arxiv.org/abs/2612.26700}{Singhal} preprints report that the common-law guarantee holds even for arbitrary independent offers. The two parts identify a local boundary at the fourth place.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Places & Best advance order near i.i.d. & Worst slope as $\omega\downarrow0$\\
+\midrule
+Two or three & Strictly above $\beta_k$ & $c_k/C_*>0$\\
+Four or more & Can fall below $\beta_k$ & $-\beta_k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Two senses of closeness.} In the middle column, measure how far apart the probabilities of exceeding any given amount can be across the offers. A single positive upper bound on this distance works for every horizon at two or three places. From four places on, even one stochastically stronger offer arbitrarily close in total variation can break the guarantee. See Appendix~\ref{a:sec:near}. The last column uses the relative effect $\omega$ of allowing each offer to repeat a Poisson number of times in the hindsight benchmark. These are distinct comparisons.
+
+\lead{What can respond to earlier outcomes?} In all columns the decision to accept an observed offer may use the full past. Only the order is committed. To permit a small departure from that commitment, announce a prefix and two possible ways of ordering the rest. Ask whether anything was accepted in the prefix. This one answer decides which way to proceed. Theorem~\ref{a:th:rare} shows that on the scale of the last column, the possibility of asking just occasionally can restore the entire positive correction. Its sharp power threshold leaves a logarithmic interval between the two proven regimes.
+
+\lead{Why the probability of permission is a distinct resource.} The lottery determining permission is independent of values and occurs before the first inspection. The answer itself can be perfectly accurate. Part II instead measures how much information one answer must contain for a particular pair of inspection dates. Neither calculation charges for remembering inventory when deciding which offers to accept.
+
+\lead{What changes at three places?} Very small offers can improve hindsight at precisely the scale where losing the last place becomes costly. One comparison postpones just the first candidate encountered from a set. A second shifts those same candidates earlier. Together the tests cancel the leading cost of losing the last place.
+
+\lead{Structure of the proof.} The positive comparisons in this paper are analytical and include their homogeneous benchmark proof. The negative ones use the construction in Part II, including its weighted cancellation and its finite approximations. The repository includes a Lean proof of the discrete horizon comparison used in Appendix~\ref{a:sec:near}.

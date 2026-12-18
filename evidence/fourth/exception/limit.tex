@@ -1,0 +1,21 @@
+\subsection{Identifying the limit}
+
+For a mark law $X$ let $B_j^X$ be the expected sum of the best $\min(j,k)$ among $j$ draws. A uniformly chosen subset of $i\le j$ draws retains on average a fraction $i/j$ of the value of the hindsight set, for $j>0$. Its own best choices do at least as well. Thus $B_i^X\ge (i/j)B_j^X$.
+
+Draw a Poisson stream of rate $n$ with marks $X$ and let its count be $J$. A buyer with $n$ actual offers can simulate the count and the times. Feed the first $J$ offers to a Poisson rule if $J\le n$. Otherwise choose $n$ of the $J$ positions uniformly for the real offers and generate the remaining marks independently. Do not disclose their status or the future to the simulated rule. Count only real acceptances.
+
+Conditional on the count the real indicators are independent of the marked stream seen by the rule. For $J>n$ the expected loss is therefore at most $(1-n/J)B_J^X\le(J-n)B_n^X/n$. The expected Poisson prophet is at least $(1-\E(n-J)_+/n)B_n^X$. Using $\beta\le1$, then taking infima, gives
+\[
+                   \gamma_{k,n}\ge\beta-\E|J-n|/n
+                                      \ge\beta-1/\sqrt n .
+\]
+Conversely fix any Poisson instance of rate $\rho$, split time into $n$ equal intervals and keep only the first mark in each, using zero if empty. These offers are i.i.d. Their online optimum is attainable in the Poisson stream. The prophet loses at most $[\rho-n(1-e^{-\rho/n})]\E X$ in expectation. This tends to zero, proving $\limsup\gamma_{k,n}\le\beta$.
+
+\subsection{Fields and comparison}
+
+For finite intensity $\rho$, conditioning on the first arrival gives an integral with integrand
+\[
+   \rho e^{-\rho(t-s)}
+              \{u_j(s)+\E(X-d_j(s))_+\}\qquad (0<s<t).
+\]
+The recursion follows first with a bound on the number considered, then by truncation since the ignored expected reward tends to zero. Differentiating gives~\eqref{b:eq:poisson}. The prophet value follows by integrating the expected capped counts. A mark of height $L$ and rate $D/L$ adds $D(1-v/L)_+$ to the field and contributes $D$ in the limit to the prophet since $P'(0)=1$.

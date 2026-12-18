@@ -1,0 +1,26 @@
+\section{Checking the scalar inequalities}\label{sec:g-verify}
+
+The accompanying \textsf{check\_scalar.py} uses only rational arithmetic. The following steps specify the checks independently of the program. For $\log a$ with rational $a\ge1$, set $t=(a-1)/(a+1)$. The lower and upper bounds used are
+\[
+           S=2\sum_{k=0}^{30}\frac{t^{2k+1}}{2k+1}
+          \ \le\ \log a\ \le\
+              S+\frac{2t^{63}}{63(1-t^2)}.
+\]
+These follow by integrating the geometric series. For $a<1$ use the reciprocal.
+
+\lead{Products.}
+In~\eqref{eq:g-knots}, test all nondecreasing lists of two or four knots, respectively. In both cases the minimum of the left side minus the right side is $1/1000$.
+
+\lead{The spectral estimate.}
+The derivative of the difference in~\eqref{eq:g-f} has the sign on $0<s<1$ of
+\[
+                  h(s)=1-5s+10s^2-15s^4-15s^5+30s^6.
+\]
+The ascending coefficients of $(1+t)^6h(t/(1+t))$ are $(1,1,0,10,10,-24,6)$. By Descartes' rule there are at most two positive roots. There are indeed two since $h(0)>0$, $h(0.7702)<0$ and $h(0.7703)>0$. The only interior local minimum of the original difference lies in $[0.7702,0.7703]$. There the difference is bounded below by $f(0.7702)-\tfrac52(0.7703^2+0.7703^6)>0.003$ by the log bounds. At zero the difference vanishes.
+
+\lead{All integer degrees.}
+Test~\eqref{eq:g-scalar} directly for $D=1,\ldots,29$ at rational inputs, using the same log bounds. For $D\ge30$ one has $0<x\le1/10$ so all inputs are on the first linear segments. Substituting $xy\ge1.45x$ and $xy^2\ge1.45^2x$ shows the left side of~\eqref{eq:g-scalar} is at least
+\[
+                 1.431+3.94x+3x\log x .
+\]
+The tangent $x\log x\ge(1-\log10)x-1/10$ and $\log10<2.31$ give more than $1.12$. This completes the checks for arbitrarily large degrees.

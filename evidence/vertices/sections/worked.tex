@@ -1,0 +1,18 @@
+\subsection{One complete replacement at order 16}
+
+Here is a finite example of the local operation in three dimensions. The two input sheets use weights $1/3,2/3$. A convenient small vertex has the following four slices, shown in units of $1/3$. Each group of four digits is a row.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+2100&0120&1011&0102\\
+0021&2010&0102&1200\\
+0210&1002&0120&2001\\
+1002&0201&2100&0030
+\end{array}
+\]
+The support has 32 positions and its columns have rank 32 modulo 1009, hence over the reals. With coordinates starting at zero, move the entry at $(0,0,1)$ to the origin by a cyclic shift of the third coordinate.
+
+Use two groups of eight on every axis and the four even blocks of the binary cube. In the block $(0,0,0)$ take the two sheets with sums of fine coordinates $0$ and $1$ modulo eight. The 128 occurrence columns have nullity one. Remove the occurrence at the origin on the first sheet. All helpers have fine label zero. Put the displayed vertex, with its anchor removed, on the first four symbols of each axis in block $(1,1,0)$. Put $2/3$ at the fine origin in each of the other two receiving blocks, and $1/3$ at all four odd corners.
+
+To complete each receiving block take the Latin array given by zero bitwise exclusive-or on its three fine labels. Drop the order-four subarray in the block receiving the small vertex, and the origin in each of the other two. This works because the first four fine labels form a subgroup. It supplies exactly the still unfilled lines.
+
+The resulting 338 positive entries are independent over the reals. The archive verifies the 768 line sums and certifies this rank by the same prime. It includes the analogous four-dimensional example with 4,678 positive entries. These examples test the replacement and the role of the erased anchor. The large-order proof uses many simultaneous replacements and a much smaller fraction of receiving blocks.

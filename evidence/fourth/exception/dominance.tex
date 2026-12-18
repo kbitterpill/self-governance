@@ -1,0 +1,16 @@
+\subsection{Improving a single offer can break the guarantee}\label{b:sec:stronger}
+
+In the construction the exceptional law can be made stronger than each ordinary law in the sense of first-order stochastic dominance. Indeed
+\[
+                      p(y)\ \ge\ \tfrac12 b x_c(y)
+                                      \qquad(y\ge0).
+\]
+For $y>\e$ below $c$, the derivative of $p-(b/2)x$ is nonpositive for sufficiently small $\e$ by~\eqref{b:eq:x} and~\eqref{b:eq:der}. The difference vanishes at $c$. Below $\e$ the claim is immediate from~\eqref{b:eq:spike}. Thus for $N>2/b$ the exceptional tail dominates the ordinary tail $(x_c-p)/N$. The large finite reward also has higher probability in the exception, and applying the same monotone rounding map preserves the order.
+
+Given any positive distance bound choose $p_0$ smaller than half that bound before beginning. The exceptional positive probability is at most $\sqrt b+p_0+bD/L_0$. Both laws have a large common atom at zero, so their total variation distance is at most this quantity. For all sufficiently small chosen scales the desired distance bound holds. This argument fixes $p_0$ first in all asymptotic comparisons.
+
+Consequently one can start at a finite i.i.d.\ market and replace just one offer by a stochastically larger one, arbitrarily close in total variation. The old market satisfies the guarantee $\beta_k$ while the new one violates it. Both expected payoffs can only improve under the change. The point is that hindsight improves \emph{more in proportion} than the best advance order.
+
+\lead{Smooth offers.} If desired, both laws can instead be smooth with positive densities on a common bounded interval. First scale the finite example into $[0,1]$. Move each value a small distance into the interior by the same increasing affine map, add the same independent smooth bounded noise law, then mix in a small common uniform component. This preserves stochastic dominance and contracts total variation. Both buyers and hindsight can simulate the original coupled observations conditionally, so the error for a fixed finite market is at most the sum of the expected absolute changes. This holds for the one-bit rule as well, with the same simulated past acceptances. Thus strict inequalities persist for sufficiently small perturbations.
+
+The next result gives a revenue interpretation with smooth, strictly regular buyer values. That construction controls stochastic dominance. Its conclusion does not require a claim about total variation between the buyer laws.

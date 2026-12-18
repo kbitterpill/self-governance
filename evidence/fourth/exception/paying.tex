@@ -1,0 +1,31 @@
+\subsection{An exact information price for the two positions}
+
+Let $\mathcal H$ be the buyer's entire history at $s_*$, including the current inventory and any prior private coins. A fresh randomized decision $D_0$ selects $E$ or $L$. It has no access to future values. Write $V(a)$ for the best total expected reward using at most $a$ nats of mutual information $I(D_0;\mathcal H)$ for this choice. Acceptance policies throughout remain unrestricted. The budget concerns only the dependence of the inspection schedule on earlier outcomes.
+
+\begin{theorem}[Information needed for the two schedules]\label{b:thm:bits}
+For every fixed $s\ge0$, on the constructed sequence,
+\[
+       \frac{V(sT^2)-\beta H_{\rm new}}{\e T}
+                \longrightarrow \sqrt{Ms/2}-\mathcal C .
+                                                                    \tag{27}\label{b:eq:bits}
+\]
+The least information needed to reach the i.i.d.\ benchmark with these two times is asymptotic to $2\mathcal C^2 T^2/M$ nats. The conclusion holds for the finite approximations below, with their actual hindsight values in place of $H_{\rm new}$.
+\end{theorem}
+
+\begin{proof}
+Price information at $\lambda=z\e/T$, $z>0$. For a binary channel its mutual information is the minimum, over reference probabilities $\pi$, of expected divergence from $\Ber(\pi)$. Indeed the excess over the minimum is the divergence of the unconditional decision law from that reference. Thus the optimal penalized value is
+\[
+ \max_{0\le\pi\le1} L\!\left(
+   r^L+\lambda\log(1-\pi+\pi \exp((r^E-r^L)/\lambda))\right),
+\]
+with operations componentwise. For fixed $\pi$, maximizing continuation reward less divergence at each history gives the displayed log sum by exponential tilting. It depends only on inventory. Then optimize the prefix for this terminal vector, which is nondecreasing.
+
+By Taylor expansion uniform in $\pi$, this vector is
+\[
+        (1-\pi)r^L+\pi r^E+
+              \e T\,\frac{\pi(1-\pi)}{2z}S^2+o(\e T).
+\]
+Since $L(r^i)=\beta H+o(\e T)$ at both positions,~\eqref{b:eq:linear} implies that the penalized optimum is
+\[
+                         \beta H+\e T\,M/(8z)+o(\e T).
+\]

@@ -1,0 +1,24 @@
+\subsection{Controlling the errors}
+
+By~\eqref{b:eq:x} and $d_j(s)\gtrsim s^k$,
+\[
+ 0\le A_j\lesssim
+    \min\{z_j^2/d_j,\ |z_j|(1+|\log s|)\}.
+\]
+Integrate the slope difference, bounded by a constant times $|\log(v/d_j)|$ even if $v>c$. For a downward change of relative size $u\in[0,1]$, the integral divided by $d_j$ is $u+(1-u)\log(1-u)\le u^2$. For an upward change use $\log(1+u)\le u$ and bounded marginals. By~\eqref{b:eq:spike}--\eqref{b:eq:der},
+\[
+ C_j\lesssim b |z_j|+\min\{|z_j|,\e\}
+                 \one_{\{\min(m_j,d_j)\le\e\}} .                 \tag{16}\label{b:eq:change}
+\]
+The indicator requires $s\le\poly(R)\e^{1/k}$ by~\eqref{b:eq:early} and is absent above $s_0$ for small $\e$.
+
+On $s\ge s_0$ the integrated error is $O(b^2)$. On $[0,s_0]$ before the insertion use~\eqref{b:eq:early}. Split the $A_j$ integral at $\e^{1/(k-1)}$, using the linear bound below and the quadratic bound above. This costs at most $\poly(R)\e^{1+2/(k-1)}$. The indicator term in~\eqref{b:eq:change} costs at most $\poly(R)\e^{1+2/k}$. Both are $o(\e T)$.
+
+After the insertion below $s_0$, splitting at $\e^{1/k}$ costs at most $\poly(R)\e^{1+1/k}$ for both terms. When $\tau>\e^\sigma$ the indicator is absent there and
+\[
+       \int_{\tau+b}^{s_0} A_j(s)\,ds
+         \le\poly(R)\e^2\tau^{1-k}=o(\e T)
+\]
+if the interval is nonempty, since $\sigma<1/k$.
+
+In~\eqref{b:eq:jump}, changing weights from $w(\tau+b)$ to $w(\tau)$ costs $O(b^2(1+R))$ by the logarithmic rate bound and $\|e\|_\infty=O(b)$. Changing $h(m_j(\tau))$ to $h(d_j(\tau))$ with coefficient $\e$ costs $O(b^2)$ plus at most $\poly(R)\e^{1+1/k}$ when $\tau\le\e^\sigma$, by~\eqref{b:eq:change} and the first bound in~\eqref{b:eq:early}. Finally removing the gap and the factor $1/(1-b)$ from the integrated forcing costs $O(b^2)$ by~\eqref{b:eq:der}. This proves~\eqref{b:eq:mainexp}. \hfill$\square$

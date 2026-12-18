@@ -1,0 +1,15 @@
+\section{Replacing one occurrence}\label{sec:pin}
+
+For every weight $w$ in Theorem~\ref{thm:palette} take a fixed vertex $Z_w$ in dimension $d$ with a distinguished entry $w$, called its anchor. Its entries are multiples of $1/q$. When all weights equal $1/k$, its only entries need be $0,1/k,1-1/k,1$. Lemma~\ref{lem:anchor} below gives the construction. Denote the largest of their orders by $a$.
+
+Let $P$ be the point of a deleted occurrence of weight $w$ in a main block $g$. Choose a direction $x$ as above and a helper symbol on each axis $i$ in group $g_i+x$. Switching between the original symbol and the helper on each axis forms a binary cube. Its corners are indexed by the set of switched axes. Write $T$ for the corner with switched set $\{1,2\}$.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Add $w$ at every odd corner. Add $1-w$ at every even corner other than $P$ and $T$. Add nothing at $P$, where a different occurrence may survive.
+\item Inside the receiving block containing $T$, choose a product of symbol sets of the order of $Z_w$, with $T$ at the anchor. Place $Z_w$ there with the anchor erased. This product may use additional symbols on \emph{every} axis.
+\end{itemize}
+
+Each line through a binary edge is owned by the block at its even endpoint. This follows by completing the fixed $d-1$ coarse coordinates to zero sum. Lines incident to $P$ thus receive precisely $w$ each from this operation. Lines incident to $T$ receive $w$ from the odd neighbor and $1-w$ in the product. At every other even corner, the corner and its odd neighbor supply one on each incident line.
+
+\lead{What to keep disjoint.} In each receiving block reserve the entire product just described or, at an ordinary even corner, the single point there. Each reservation occupies \emph{all} the lines meeting it, including lines through zeros of the small vertex. Within a receiving block different reservations must have disjoint projections on every choice of $d-1$ axes. Sharing a main line between several deletions is allowed.

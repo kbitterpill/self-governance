@@ -1,0 +1,27 @@
+\subsection{The forced step}
+
+Let $\chi(b)$ be the largest absolute entry of the inverse of a nonsingular $b\times b$ matrix with entries in $\{0,1\}$. The \href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf\#page=4}{Main Theorem of Alon and V\~u} gives
+\begin{equation}
+               \log\chi(b)\ge \tfrac12 b\log b-O(b)
+               \label{eq:av}
+\end{equation}
+for all $b$. Fix such a maximizing matrix $A$ of order $B$, with an extremal inverse entry $\alpha=(A^{-1})_{qp}$. Order each group's cells so the chosen output is coordinate $q$.
+
+Fix to zero every network and terminal attachment variable by four-cycles through the roots. For each group, read the binary sum in each row of $A$ by one cycle from Lemma~\ref{lem:rout}. In every group after the first, include its marker in equation $p$ only. Orient all these sums positively. Give the first group's equation $p$ right side one and all other equations right side zero. With $v_a$ the vector of group $a$ and $u_a$ its output, the equations including~\eqref{eq:copies} reduce to
+\[
+        Av_1=e_p,\qquad Av_a=-u_{a-1}e_p\quad (a>1),\qquad
+                         u_a=(v_a)_q.
+\]
+The cycle rows form a basis. Each auxiliary network variable has its own zero equation, each marker and two copy variables have their three equations, and the remaining variables are determined by successive invertible blocks. Thus $|u_Q|=\chi(B)^Q$.
+
+Append the four-cycle reading $u_Q$. The primitive coefficient on the first group's equation $p$ has magnitude at least $|u_Q|$. All cycles involved are induced in the same graph. Lemma~\ref{lem:induced} yields
+\[
+        \log I_{r,L}(m)\ge Q\log\chi(B)
+             \ge \tfrac12 QB\log B-O(QB)
+             =(\tfrac12-o(1))rm\log L.
+\]
+This proves the leading term for every quantity in Theorem~\ref{th:joint}. It is unnecessary to assume that $A^{-1}$ has large denominators. The obstruction comes directly from an absolute entry of the inverse.
+
+The source includes a four-group reconstruction with four cells per group and eight terminals per side. Its $263$ independent equations give an input coefficient of magnitude $16$ and a circuit of $1\,223$ layers. Each cycle can be checked for chords directly in the final graph.
+
+The quantitative loss here is $O(rm\log L/\log\log L)$ for large $L$. The grouping step loses $O(d)=O(\log L/\log\log L)$ in $\log B$. The fractions discarded in the grid and coloring are $O(c^4/d+1/\sqrt{\log L}+2^{-d}+1/\log L)$, each $O(1/\log\log L)$. We next remove that logarithmic loss for Graver complexity. The short argument uses cycles that may have chords, so it does not give the sharper remainder for Markov complexity.

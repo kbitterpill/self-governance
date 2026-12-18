@@ -1,0 +1,54 @@
+\section{The gain from one inspection per label}\label{a:sec:clock}
+
+At every fixed $k\ge2$, a uniform random permutation can give an additional advantage if the buyer uses the realized list of inspection times to set the acceptance prices. With independent uniform remaining times $t_i$ define, for fixed $0<\delta,\epsilon<1$,
+\[
+  S(t)=\sum_{t_i\le t}b_i,\qquad
+  \xi(t)=(1-\epsilon)(1-\delta/t)_+,\qquad
+  s(t)=t+\xi(t)(S(t)-t).
+\]
+Set $\xi(0)=0$. The increasing clock $s$ runs from zero to one and jumps by $b_i\xi(t_i)$ at $t_i$. Its derivative between jumps is $1-\xi+\xi'(S-t)\ge\epsilon$. Inspect in decreasing order of $t_i$ and use thresholds $d_j(s(t_i-))$, just after the offer is removed. All times are known before inspection. Continue using the uncapped trajectories. Write $W(t)$ for the row of pre-arrival inventory probabilities conditional on the times.
+
+\begin{lemma}\label{a:lem:gain}
+With $T_0^*=0$ set
+\[
+               L_*=\tfrac12\int_0^1\sum_j
+                        w_j r_j (T_j^*-T_{j-1}^*)\,dt .
+\]
+Then $V-U\ge L_*\bprime-o(A)$.
+\end{lemma}
+\begin{proof}
+Telescope reward plus remaining value, now in the new clock. Write $z_i=s(t_i-)$ and $T_i(s)=(G_i(d_j(s)))_j$ as before. This gives a lower bound on $V-U$ with two terms,
+\begin{align}
+ &\sum_i\E W(t_i)\cdot[T_i(z_i)-b_i\xi(t_i)T(z_i)]
+       -\int_0^1\E\left[\{1-\xi+\xi'(S-t)\}W(t)\cdot T(s(t))\right]dt,
+                                                               \label{a:eq:match}\\
+ &\sum_i\E W(t_i)\cdot\int_0^{b_i\xi(t_i)}
+                      [T(z_i)-T(z_i+v)]\,dv .                     \label{a:eq:jump}
+\end{align}
+The second term restores the difference between a jump valued at its left endpoint and its true integrated cost.
+
+\lead{The first term.} Condition on all times except that of label $i$. For an integration point $t$ put $z=t+\xi(S_{-i}(t)-t)$. Let $W^+$ denote the inventory row with $t_i=t$, and $W^-$ the average row given $t_i>t$. If $t_i<t$ the row is also $W^+$ because earlier labels still see the full weight of $i$ in the clock. At $t_i=t$ the left clock is $z$. The row $W^+$ stochastically dominates $W^-$, since the processed part omits $i$ and uses weakly higher thresholds at all common inspections. The same coupling as in deletion applies. At $t<\delta$ the clock at $t$ is unchanged, so the integrand in~\eqref{a:eq:match} is nonnegative after summing and averaging over times, by $\sum_i T_i=T$.
+
+At $t\ge\delta$ write $R_i=T_i-b_i T$. Distribute the derivative term by $S-t=\sum_i b_i(\one_{\{t_i\le t\}}-t)$. The contribution from $b_i T$, after factoring out $b_i$, is
+\[
+ \begin{split}
+ &(1-\xi)W^+\cdot T(z)\\
+ &\quad -t[1-\xi+(1-t)\xi']W^+\cdot T(z+b_i\xi)
+       -(1-t)[1-\xi-t\xi']W^-\cdot T(z).
+ \end{split}
+\]
+The subtracted coefficients are nonnegative and sum to $1-\xi$. Hence this is nonnegative since $T$ decreases in time and increases in inventory.
+
+For the errors subtract the zero sum $\sum_i W(t)\cdot R_i(s(t))$. At $t\ge\delta$ all clock arguments are at least $\epsilon\delta$. By~\eqref{a:eq:shape}, the squared sup norms and squared Lipschitz constants of $R_i$ on this interval sum to $o(A)$. This follows by integrating tail differences and using $G_i(1)-b_iG(1)=0$ and uniformly bounded threshold velocities there. Clock displacement due to $i$ is at most $b_i$. Also
+\[
+             \E\|W^+-W(t)\|_1=O_{\delta,\epsilon}(a_i+b_i)
+\]
+uniformly in $t$. Indeed direct removal costs $O(a_i)$ since relevant offers exceed a fixed positive height $y_0$. Another earlier label can change its test only if its clock lies within $b_i$ of a crossing of one of the thresholds with its realized value. The $d_j$ are strictly increasing on the indicated interval for large markets by uniform convergence of their derivatives to positive limits. Conditional on all other times, the clock at the left of that label's time increases with slope at least $\epsilon$ as its own time increases. For each inventory the set of times in the band has length at most $2b_i/\epsilon$, and the value must exceed $y_0$. Sum over inventories and labels using bounded $x(y_0)$, coupling up to the first disagreement. Cauchy--Schwarz therefore bounds the integrated errors by $o(A)$ for fixed $\delta,\epsilon$.
+
+\lead{The second term.} The empirical clock satisfies $\sup_t|S(t)-t|\to0$ in probability by the variance bound $\bprime$ on a finite mesh and monotonicity. On $[\delta,1]$, $\E W(t)\to w(t)$ uniformly. Indeed vanishing clock displacement can alter acceptance only for values in vanishing bands about the original thresholds, with aggregate probability tending to zero by positive-height tail convergence to a continuous function. More precisely use deterministic bands outside an event of vanishing displacement probability, integrate over the individual times, and apply the coupling up to the first changed decision. The row estimate just proved extends convergence to $\E W^+$ uniformly in $i$. The derivatives $-T_j'=x(d_j)(T_j-T_{j-1})$ converge uniformly off null sets on the relevant compact interval to $r_j(T_j^*-T_{j-1}^*)$. Thus~\eqref{a:eq:jump} divided by $\bprime$ tends to
+\[
+             \tfrac12\int_\delta^1\xi(t)^2
+                    \sum_j w_j(t)r_j(t)(T_j^*(t)-T_{j-1}^*(t))\,dt.
+\]
+All the averages here use the uniform bounds on the compact interval and $\max b_i\to0$. Send $\delta,\epsilon$ to zero using integrability of the limiting rates and $\bprime=O(A)$. No bound on the share of the count error at vanishing heights is used here.
+\end{proof}

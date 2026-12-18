@@ -1,0 +1,22 @@
+Indeed the perturbed trajectories differ by at most $|\theta|t\|S\|_\infty$. This follows by comparison, first truncating the original near zero and making the same perturbation. On $[\delta,1]$ the difference quotient solves a linear system with rows
+\[
+             -\widehat r_j(z_j-z_{j-1})+S(d_j^\theta),
+\]
+where $\widehat r_j$ is the secant of $-G$ between the two thresholds. At equality use $r_j$. These rates are uniformly bounded there and converge almost everywhere to $r_j$. The corresponding backward weights converge uniformly on that interval by the integral equations and Gronwall's inequality. Pairing with those weights leaves a boundary term at $\delta$ bounded in magnitude by $\delta\|S\|_\infty$. Send $\theta$ to zero and then $\delta$ to zero. This proves the derivative including for one-sided variations.
+
+Varying $D$ both ways gives $\int_0^1\sum_j w_j(t)dt=\beta$. For $x$, both signs are permitted on compact subintervals of $(0,a)$, and beyond $a$ nonnegative variations are allowed. Fubini and stationarity give
+\[
+  L_0(y):=\int_0^1\sum_j w_j(t)\one_{\{d_j(t)<y\}}dt
+       \begin{cases}
+        =\beta F(x(y))&0<y<a,\\
+        \ge\beta&y>a.
+       \end{cases}
+\]
+Initially this holds almost everywhere. Continuity of $L_0$ by strict increase of the thresholds and right continuity of $x$ extend it throughout these intervals.
+
+Since $d_1$ increases from zero to $c$ and $w_1$ is positive on $(0,1)$, $L_0$ increases strictly from zero to $\beta$ on $[0,c]$. Thus $a=c$. Because $F$ decreases strictly from one to zero, $x$ is continuous and strictly decreasing on $(0,c]$, diverging at zero. For small $y$ all thresholds lie below $y$ when $y^2\le t\le2y^2$. The weight bound then implies
+\[
+ \frac{c' y^2}{1+\log(1/y)}\le L_0(y)
+                 =\beta F(x(y))\lesssim e^{-x(y)/2}.
+\]
+Consequently $x(y)\lesssim 1+\log(1/y)$ near zero, $G(0)<\infty$ and $r_j(t)\lesssim1+\log(1/t)$. The weights extend absolutely continuously to zero and stay strictly positive there by integrability. We may now rescale rewards so $G(0)=1$ without changing the ratio or the optimality identity.

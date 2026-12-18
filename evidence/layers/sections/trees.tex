@@ -1,0 +1,23 @@
+To compute each class probability, sample the root proportionally to degree. Sample every outward edge uniformly among allowed ones, independently at each occurrence given its parent edge. If a degree-one vertex with a parent requires a child, continue by reversing its incident edge artificially and give the configuration weight zero.
+
+Every nonroot vertex of this abstract tree has the same degree law $D$ as its root. Indeed each first edge is uniform on the oriented edges, and a uniform edge stays uniform under the rule choosing a nonreverse edge at the next vertex, or reversing when forced. At a vertex of degree at least two every outgoing edge has $D-1$ eligible predecessors, each choosing it with probability $1/(D-1)$. Induct along each branch. No independence among the sampled degrees is needed.
+
+For a tree with $h$ children of the root write $x_i=3/D_i$, $y_i=(3-x_i)/2$ and let $c_i$ count the children of a nonroot vertex $i$. The class probability equals
+\begin{equation}
+             \rho\,\frac{3^h2^{j-h}}{9^j}\,
+                    \E\left[x_{\rm root}
+                              \prod_{i\ne{\rm root}}x_i y_i^{c_i}\right].
+                                                                  \label{eq:g-tree}
+\end{equation}
+The root change of law costs $\rho x_{\rm root}$, each inward step costs $1/D_i=x_i/3$, and each nonroot outward step costs $(D_i-1)/D_i=2y_i/3$. In the forced reversal case the last factor is zero, as required. A leaf has $y_i^0=1$.
+
+For $j=1$ use~\eqref{eq:g-knots} on the two factors in~\eqref{eq:g-tree}. For $j=3$ the five ordered trees are described below. The weights in the third row are in units of $\rho/729$.
+\[
+ \begin{array}{c|ccccc}
+       h &3&2&2&1&1\\
+       \text{sorted child counts off the root}&000&001&001&002&011\\
+       3^h2^{3-h}&27&18&18&12&12
+ \end{array}
+\]
+The factors $x,xy,xy^2$ are all in $[0,3]$, as is seen by maximizing each polynomial on that interval. The root factor is always $x$. Apply the four-variable inequality in~\eqref{eq:g-knots} and sum over the five trees. The total weight is $87$ and the weighted counts of factors $x,xy,xy^2$ are $276,60,12$, proving~\eqref{eq:g-six}.
+\end{proof}

@@ -1,0 +1,18 @@
+\subsection{Checking the size and the derivatives}
+
+For $q\le q_*$ the right side becomes $(1-\zeta(q/\Delta))B_0(q)\le0$, of weighted cost $O(\Delta\e^{.72/k})=o(T)$. The base costs $O(\e^{.369}+\e^{\sigma+\eta})$. All four corrections cost $o(T)$ even with their polynomial multipliers. For $q\ge\sigma R$ the right side is at most $-\e^\eta$, since $\osc Z_0$ is bounded above by a strictly negative constant there and $\xi$ remains one until $\chi$ reaches one. This proves~\eqref{b:eq:mask}, including $t=0$ by continuity.
+
+On $[0,r_0]$ we have polynomial $|B_0'|$ and $|B_0''|\le\poly(R)/\Delta$. For $q\ge\Delta/2$ in this interval, $|B_0(q)|\le\poly(R)q$. Dividing by $a_1$ and using~\eqref{b:eq:smallweight}, including the cutoff region, gives
+\[
+    |Z|\le\poly(R)\Delta^{2-k},\quad
+    |Z'|\le\poly(R)\Delta^{1-k},\quad
+    |Z''|\le\poly(R)\Delta^{-k}.
+\]
+On $[r_0,q_*]$ use the bounds for $B_0$ and its derivatives with factors $1,1/r_0,1/r_0^2$ respectively, valid since $\Delta^{-1}\le r_0^{-2}$. All three bounds for $Z$ cost at most $\poly(R) r_0^{-(k+1)}$ there.
+
+On $[q_*,.371R]$ the bounds are polynomial apart from the following factors. Each slope term contributes at most $\Delta^{-1}$ for $q\le.273R$. Each narrowed value term contributes at most $r^{-2}$ for $q\le\alpha R+o(1)$. Each correction propagates only toward smaller arguments. For $y=d_1(e^{-q})\asymp e^{-q}$, bounding $|h'|$ and $y|h''|$ costs one further factor $O(e^q)$. Consequently all derivatives in~\eqref{b:eq:der} have the required bounds since for $k\ge4$,
+\[
+ \max\{.368,\ .285(k+1)/k,\ .371,\ .273+.368/k,\ 1.290/k\}
+                         <1-.627 .
+\]
+Here $\alpha+2\tau_0\le (2\cdot1.005-.720)/k$. From $.371R$ onwards~\eqref{b:eq:spike} is exact. The function itself is polynomially bounded away from $c$ by the recursion, since the coefficients there have bounded inverses. This proves Lemma~\ref{b:lem:pert}. \hfill$\square$

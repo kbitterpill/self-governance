@@ -1,0 +1,32 @@
+\subsection{What the prophet gains}
+
+Let $H_{\rm new}$ be the hindsight value after the split in~\eqref{b:eq:split}. At height $y$ use $p=p(y)$ and $z=x_c(y)-p$. The background has a Poisson count of mean $z$. Replacing the other Poisson count of mean $p$ by a single Bernoulli with success probability $p$ raises the expected capped count by
+\[
+ P(z)+p F(z)-P(z+p)
+     =\int_0^p s f(x_c(y)-s)\,ds .                            \tag{11}\label{b:eq:triangle}
+\]
+Indeed the additional unit counts exactly when the background has fewer than $k$ successes. Taylor's formula then gives the equality.
+
+Define the positive constant
+\[
+ \mathcal C=w_k(0)\, k^{2-1/k}
+     \int_0^1 z^{1/k}\left[1+(p_0 g(z)-1)e^{p_0 g(z)}\right]dz .
+\]
+We claim that
+\[
+             \beta (H_{\rm new}-H)=\mathcal C\,\e T+o(\e T).
+                                                                 \tag{12}\label{b:eq:pay}
+\]
+The rare contributions sum to $D$ and the intensity cap has negligible cost. On $y\ge\e$ the integral of~\eqref{b:eq:triangle} is at most
+\[
+              \tfrac12\int_\e^c p(y)^2dy
+                 \lesssim b^2\int_0^c(1+x(y))^2dy=o(\e T)
+\]
+by~\eqref{b:eq:der}. On $y=\e z$ with fixed $0<z\le1$, the cap eventually has no effect and~\eqref{b:eq:opt} gives
+\[
+          f(x(\e z))/T\longrightarrow
+                   w_k(0) k^{2-1/k}z^{1/k}/\beta .
+\]
+Moreover $p(\e z)\to p_0g(z)$, and $f(x(\e z)-s)/f(x(\e z))\to e^s$ uniformly for $0\le s\le1$. In this range $f(x_c(\e z))\le f(x(\e))$ for small enough $\e$ by monotonicity at large arguments. The shifted density is at most $e$ times the unshifted one. Dominated convergence and $\int_0^p s e^s ds=1+(p-1)e^p$ prove~\eqref{b:eq:pay}.
+
+The entire leading gain comes from heights near zero. It is small in absolute value. The issue is how much the best fixed order can recover.

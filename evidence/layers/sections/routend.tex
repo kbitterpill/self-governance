@@ -1,0 +1,23 @@
+Order the chosen edges cyclically. Route each chosen column's input terminal to the output terminal of the next chosen row. Distinct colors give a partial permutation. The paths and attachment edges close the chosen edges into one simple cycle, traversing each chosen edge from row to column.
+
+There are no chords within the chosen matching. Each of its endpoints has just one terminal attachment, and no unused top terminal is visited. An unused network link has no edge between two active vertices by the subdivision. Every internal vertex on a used link has degree two. This proves the induced property. The length bound follows from~\eqref{eq:gpack}.
+\end{proof}
+
+\subsection{Passing one value between successive groups}
+
+We will select one output cell in each group and copy its value into the next group's marker. The copy must not create an extra edge between vertices that occur together on a large cycle.
+
+Choose outputs so each main row is used at most $\lceil r/B\rceil$ times. To see this, any $k$ groups between them offer $kB$ different cells, hence at least $kB/r$ rows. Duplicate each main row $\lceil r/B\rceil$ times and apply Hall's theorem to the groups and the copies.
+
+For a previous output $(i,j)$ and marker $(a,t)$, introduce two cells $(i,c),(a,c)$ in an auxiliary column $c$. Impose
+\begin{equation}
+           z_{ij}=z_{ic},\qquad z_{ic}=z_{ac},\qquad z_{ac}=z_{at}.
+           \label{eq:copies}
+\end{equation}
+Each equation uses a four-cycle with one reference vertex. Choose $c$ to avoid all columns used for earlier copies at $i$ or $a$. Greedy choice uses at most
+\[
+                 \lceil r/B\rceil+\lceil 2r/\sqrt B\rceil+1
+\]
+columns since each marker row has at most the width of its rectangle in uses. No large cycle visits a copy column or a reference vertex.
+
+Include both root stars and just the specified nonroot edges. The added rows and columns fit in the reservation of Section~\ref{sec:pack}, by~\eqref{eq:gpack} and $\sqrt B\gg\log L$. The construction is uniform even when the ratio of the dimensions is unbounded.

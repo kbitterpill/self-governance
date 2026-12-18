@@ -1,0 +1,17 @@
+\subsection{Preserving the comparison}
+
+The exceptional value is larger at every interior upper quantile. Before $q_0$ this follows by strict integrated ordering of the $z_i$. After $q_0$,
+\[
+          q(v_1(q)-v_0(q))=(m_1-m_0)
+                            \left(1-\int_0^q a(t)\,dt\right)>0
+                                    \qquad(q<1).
+\]
+The positive parts of the virtual values still approximate the prescribed offers. The only new change is on the short interval $[q_0,1]$ where $0\le(\phi_i)_+\le z_i$ and the target offers are zero. The values need no atoms, gaps in support or ties of virtual values.
+
+For each finite example the sum over buyers of the $L^1$ approximation errors can be made arbitrarily small. The optimal advance-order values and prophet value change by at most this sum, using independent couplings of each pair of quantiles. The same estimate holds for each suffix vector and the prefix optimization by nonexpansiveness of Bellman updates. Choose accuracy sufficient to preserve both strict comparisons and the strict advantage of the earlier schedule at full inventory.
+
+Conversely for an i.i.d.\ smooth strictly regular law the positive virtual offers are i.i.d. The optimal fixed-order rule for them has a posted-price implementation. Thus the fraction is at least $\beta_k$. To approach equality, use finite i.i.d.\ offers approaching the worst ratio, approximate by finite support if necessary and give each a small common chance of zero. At each fixed horizon these approximations are harmless by the same expected absolute error bound. Apply the single-law version of the construction. This proves Corollary~\ref{b:cor:seller}. \hfill$\square$
+
+\lead{An almost uninformative sales report.} One can even use the same weak dependence on inventory as in Theorem~\ref{b:thm:bits}. For a sufficiently small information price on the indicated scale, the priced optimum at reference probability $1/2$ gives a strict comparison. The terminal vector given by the log sum is increasing weakly in inventory, so the penalized prefix rule is implementable by posted prices. Its expected revenue is at least the penalized objective and the conditional scheduling probability is $1/2+O(T)$. The strict comparison and this bound persist if the smooth approximation errors are chosen $o(\e T)$ before scaling, scaling the information price with rewards. Only how many goods have been sold enters the scheduling probability.
+
+The order of information is essential here. An institution collecting bids from all buyers before making the first allocation could already implement the offline benchmark.

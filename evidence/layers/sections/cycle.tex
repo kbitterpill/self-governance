@@ -1,0 +1,18 @@
+\section{Cycles, circuits and a universal upper bound}\label{sec:cycles}
+
+A \emph{move} is an integer array with zero sum on every line. Each layer is an integer $m\times r$ matrix with zero row and column sums, and the sum of the layers is zero. Its type is the number of nonzero layers. A submove is \emph{conformal} if every entry lies between zero and the corresponding original entry. A nonzero move is Graver if its only conformal submoves are zero and itself. Repeatedly splitting off such submoves connects any two tables by intermediate integer tables between their corresponding entries. This proves $M_r(m)\le g_r(m)$. These are the higher Lawrence conventions of \href{https://arxiv.org/pdf/math/0209326\#page=2}{Santos and Sturmfels}.
+
+Write $g_{r,L}(m)$ for the maximum Graver type with positive mass at most $L$ per layer and $M_{r,L}(m)$ for Markov complexity restricted to layer totals at most $L$. Write $I_{r,L}(m)$ for the largest number of nonempty layers in a fiber of exactly two disjoint matching tables with that bound. Disjoint means no common occupied cell in a given layer. A matching uses any row and column at most once in its layer. Then
+\[
+        I_{r,L}(m)\le M_{r,L}(m)\le g_{r,L}(m)\le g_r(m).
+\]
+
+\lead{Oriented cycles.}
+View each layer as a balanced directed multigraph on the row and column vertices. Positive entries give edges from rows to columns, negative ones the reverse, with multiplicities. Removing directed simple cycles decomposes the layer conformally. Each cycle has length at most $2s$, and at most $2L$ when the positive mass is bounded by $L$.
+
+Choose a root row and column indexed by zero. A cycle gives a row vector in $h=(m-1)(r-1)$ coordinates by deleting both roots. No information is lost on zero-sum tables. Equivalently, use variables $z_{ij}$ at the nonroot cells, setting $z_{i0}=z_{0j}=0$ when writing a linear form. For distinct rows $i_1,\ldots,i_b$ and distinct columns $j_1,\ldots,j_b$, take $j_{b+1}=j_1$. One orientation gives
+\begin{equation}
+        \sum_{a=1}^b (z_{i_a j_a}-z_{i_a j_{a+1}}),\qquad b\ge2 .
+        \label{eq:form}
+\end{equation}
+In particular the four-cycles through both roots supply every coordinate vector. Setting root variables to zero is a convention for evaluating linear forms. Signed entries at those roots are generally nonzero.

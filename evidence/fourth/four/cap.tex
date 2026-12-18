@@ -1,0 +1,80 @@
+\section{A cap that keeps the full lower bound}\label{a:sec:cap}
+
+Fix any $k\ge2$. Use a time-dependent field common to all inventory states,
+\[
+ G_s(v)=D+\int_v^1\min(x(y),R(s))\,dy,\qquad
+ \bar u'_j(s)=G_s(\bar d_j(s)),\qquad \bar d_j=\bar u_j-\bar u_{j-1}
+\]
+with the same boundary values as~\eqref{a:eq:ode}. The cap does not bind at or above one for large markets, since $x(1)\to0$ and $R(1)>0$. The common decreasing field gives ordered, nondecreasing thresholds by the usual Euler comparison, and $\bar u\le u$. Write $\bar U=\bar u_k(1)$.
+
+Declare eligible the highest $R(s)$ units of aggregate rate at $s$, or all positive offers when fewer are available, randomizing independently at ties. More explicitly, cut all distributions at the same height and use a common fractional probability on the boundary to reach the desired rate. Accept eligible offers strictly above $\bar d_j(s)$. Put
+\[
+    \bar T_{ij}(s)=\E[(X_i-\bar d_j(s))_+\one_{\rm eligible}],\qquad
+    q_{ij}(s)=\PP(X_i>\bar d_j(s),\ {\rm eligible}) .
+\]
+Both are zero at inventory zero. Then $\sum_i\bar T_{ij}=G_s(\bar d_j)$ and $\sum_i q_{ij}\le R(s)$. Deletion~\eqref{a:eq:delete} applies verbatim to the capped policy and shows $V\ge\bar U$.
+
+Pair $\bar u$ with the limiting optimal weights in~\eqref{a:eq:rows}. Differentiating $\sum_j w_j\bar u_j$ and applying~\eqref{a:eq:layers} gives
+\begin{align}
+   \bar U-\beta H
+       &=\int_0^1\sum_j w_j(s)
+           \left[G_s(\bar d_j(s))+r_j(s)\bar d_j(s)
+           -D-\int_0^1\min(r_j(s),x(y))\,dy\right]ds .            \label{a:eq:cost}
+\end{align}
+Every bracket is nonnegative since $r_j\le R$. Consequently
+\begin{equation}
+             0\le\bar U-\beta H\le O(A),\qquad
+             0\le V-\bar U\le O(A).                              \label{a:eq:budget}
+\end{equation}
+
+We use three elementary threshold estimates, uniformly for large markets,
+\begin{equation}
+ \bar d_j(s)\ge c_0 s^j,\qquad
+ \bar d_1(s)\le K s(1+L(s)),\qquad
+ \bar d_2(s)\le K s^2(1+L(s))^2.                                 \label{a:eq:rough}
+\end{equation}
+For the first, $\min(x,R)$ is at least a fixed positive constant $b$ throughout some $(0,v_0)$ by positive-height convergence. Use $\bar d'_1\ge b(v_0-\bar d_1)$ and $\bar d'_j\ge b(\min(v_0,\bar d_{j-1})-\bar d_j)$ with integrating factors. For the others integrate $D+R$ and use $\bar d'_2\le R\bar d_1$.
+
+The capped trajectories converge uniformly to the original limiting trajectories. The latter solve the limiting capped equations because $r_j\le R$. Starting at any fixed positive time, all relevant thresholds are bounded below by~\eqref{a:eq:rough} and the capped fields converge uniformly there. The sup norm comparison for decreasing fields bounds the growth of errors by the field difference. The error at the starting time goes uniformly to zero as that time decreases by~\eqref{a:eq:rough}. The inventory convergence in Lemma~\ref{a:lem:small} therefore holds for this policy on each interval away from zero. It extends to zero since the probability of any qualifying arrival below $\delta$ is at most $\int_0^\delta R(s)\,ds=o_\delta(1)$. This last conclusion remains true if arbitrary inspection densities change only below a time tending to zero and stay bounded by two.
+
+\subsection{Intermediate heights}
+
+For any fixed $0<\gamma<1/2$,
+\begin{equation}
+          x(v)=(1/k+o(1))L(v)\qquad(v\to0,\quad v\ge A^\gamma).    \label{a:eq:uniformrate}
+\end{equation}
+Here and below such estimates hold along every sequence in the indicated range. For the lower bound, use $K v^{1/k}\le s\le2K v^{1/k}$ so $\bar d_k(s)\ge2v$. The $k$th bracket in~\eqref{a:eq:cost} is $\int_0^{\bar d_k(s)}(R(s)-x(y))_+dy$. If $x(v)<(1/k-\eta)L(v)$ with fixed $\eta>0$,~\eqref{a:eq:asympt} forces a cost at least $c_\eta v^{1+1/k}L(v)\gg A$ by integrating on $[v,2v]$. Here $\gg$ denotes an unbounded ratio.
+
+For the upper bound choose $0<\xi<k\eta$ with $\gamma(2+\xi)<1$. On $v^{1+\xi}\le s\le2v^{1+\xi}$ we have $\bar d_1(s)<v/2$. If $x(v)>(1/k+\eta)L(v)$, then throughout $[v/2,v]$ the difference $\min(x,R(s))-\min(x,r_1(s))$ is at least $c_\eta L(v)$ for small $v$. Since $w_1(0)>0$, the first bracket costs at least $c v^{2+\xi} L(v)\gg A$, also impossible. This proves~\eqref{a:eq:uniformrate}.
+
+For $s\ge A^{.45}$ tending to zero, $\bar u'_1(s)=\mu+o(1)$. Indeed $y\le\sqrt s$ contributes at most $\sqrt s R(s)=o(1)$, and $\bar d_1(s)<\sqrt s$. Above it~\eqref{a:eq:uniformrate} and convergence at fixed positive heights give uniform integrability. Integrate this estimate, using~\eqref{a:eq:rough} up to $A^{.45}$. As $s\to0$,
+\begin{align}
+  \bar d_1(s)&=(\mu+o(1))s,\quad
+  \sum_i q_{i1}(s)=x(\bar d_1(s))=(1/k+o(1))L(s)
+                             &&(s\ge A^{.40}),                    \label{a:eq:d1}\\
+  \bar d_k(s)&\ge c s^k L(s)^{k-1} &&(s\ge A^{.37}).               \label{a:eq:dk}
+\end{align}
+For~\eqref{a:eq:d1} the cap is strictly above the rate at $\bar d_1$ by~\eqref{a:eq:asympt}. For~\eqref{a:eq:dk} use $\bar d'_j\ge cL(s)(\bar d_{j-1}-\bar d_j)$ for $2\le j\le k$, since all rates up to $\bar d_1$ are at least $cL(s)$. Integrate over successive intervals in $[s/4,s]$ using monotonicity and integrating factors, uniformly bounded there. All these times exceed $A^{.40}$.
+
+\subsection{Keeping the exact logarithm}
+
+Set
+\[
+       W_0(y)=y^{1/k}L(y)^{-(k-1)/k},\qquad
+                           y_0 W_0(y_0)=A
+\]
+with the small solution $y_0$. Fix $0<\delta_0<1$. For $\delta_0 y_0\le y\to0$ we claim
+\begin{equation}
+      F(x(y))\le K_{\delta_0} W_0(y),\qquad
+      x(y)F(x(y))\le K_{\delta_0} W_0(y)L(y).                    \label{a:eq:weight}
+\end{equation}
+Indeed $W_0(y)\ge A^{.37}$ for every fixed $k\ge2$ at sufficiently small $A$, since $W_0(y_0)=A^{1/(k+1)+o(1)}$. On $K W_0(y)\le s\le 2K W_0(y)$ with fixed large $K$,~\eqref{a:eq:dk} gives $\bar d_k(s)\ge2y$ as $L(W_0(y))\sim L(y)/k$. The $k$th bracket in~\eqref{a:eq:cost} therefore forces
+\[
+          x(y)\ge R(2K W_0(y))-O(A/(y W_0(y)))
+                        \ge R(2K W_0(y))-K_{\delta_0}.
+\]
+Both $F(z)$ and $zF(z)$ decrease at large $z$. Apply~\eqref{a:eq:asympt} to obtain~\eqref{a:eq:weight}. The first inequality at $y_0$ has an absolute constant. By monotonicity and~\eqref{a:eq:count},
+\begin{equation}
+                       \int_0^{\delta_0 y_0} C(y)\,dy
+                                          \le K\delta_0 A.          \label{a:eq:bottom}
+\end{equation}

@@ -1,0 +1,24 @@
+\subsection{Distinct terminals for each matching}
+
+There are at most $(2cK)^d=n(2K)^d$ matchings per tile. Break each into groups of
+\[
+    b=\left\lfloor\frac{n}{(4K)^d}\right\rfloor
+\]
+edges and discard remainders. This costs at most $2^{-d}$ of a tile. A group is induced in the union of retained edges, since all its endpoints lie within its own tile. Different tiles may share rows or columns.
+
+Give each main row and column one of $H=\lceil b\log L\rceil$ colors. This is a new coloring, shared by every group. We require distinct row colors and distinct column colors inside each surviving group. Color independently and uniformly. The expected number of pairs that collide on either side, summed over groups, is at most $b^2/H$ times the number of groups. Choose such a coloring. Delete one edge per collision as needed and discard groups losing more than $b/\sqrt{\log L}$ edges. At most an $O(1/\sqrt{\log L})$ fraction of the groups is discarded. Trim all survivors to
+\[
+                    B=\lfloor b(1-1/\sqrt{\log L})\rfloor .
+\]
+
+Write $Q$ for the number of groups. We have
+\begin{equation}
+       QB=(1-o(1))rm,\quad
+       \log B\sim\log L,\quad
+       H\log(2H)=o(L/\log L).
+       \label{eq:gpack}
+\end{equation}
+Indeed $\log n=\log L-O(\log\log L)$ and $d=\Theta(\log L/\log\log L)$. The divisor $(4K)^d$ dominates every fixed power of $\log L$ but is $L^{o(1)}$.
+
+\lead{One more edge.}
+The main groups will be used successively. Give every group after the first a distinct additional cell in a separate rectangle of $\lceil 2m/\sqrt B\rceil$ new rows and $\lceil 2r/\sqrt B\rceil$ new columns. This rectangle has more than $Q$ cells. Include only the chosen edges and call them markers. Give all these vertices color $H+1$ on their respective sides. Include no edge between the main and marker rectangles. Any group with its marker is still an induced matching, with distinct colors on each side.

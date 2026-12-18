@@ -1,0 +1,19 @@
+\section{The revenue cost of committing to a buyer order}\label{b:sec:auction}
+
+A seller has $k$ identical goods and independent unit-demand buyers with quasilinear utilities. Buyers can receive at most one good each. Their distributions are known. In the sequential problem each buyer is first contacted at the time of her visit, and her allocation is final at that visit. Prices may respond to all previous sales. In an advance order the seller must fix the order before any contact. The benchmark is optimal expected revenue when all bids can be considered together.
+
+\begin{corollary}[One stronger buyer]\label{b:cor:seller}
+For every $k\ge4$, there are finitely many independent buyer values with smooth strictly positive densities on $[0,1]$ and strictly increasing virtual values, all identically distributed except for one stochastically stronger buyer, for which
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item every advance order earns strictly less than $\beta_k$ times optimal auction revenue, even with Bayesian incentive compatibility, interim individual rationality and history-dependent payments,
+\item posted prices in a schedule using only whether any sale has occurred at one prescribed time earn strictly more than that fraction.
+\end{itemize}
+The worst fraction for the same advance-order problem with a common smooth strictly regular law, allowing all finite horizons, is $\beta_k$.
+\end{corollary}
+
+\lead{Reduction.} The equivalence of pricing and prophet problems is established prior work, including \href{https://www.dii.uchile.cl/\string~jcorrea/papers/Journals/CFPV2019.pdf}{Correa, Foncea, Pizarro and Verdugo}. We give the argument needed here to keep the order of contact, regularity and dominance explicit.
+
+For a buyer with distribution $F_V$ and positive density $f_V$, write $\varphi(v)=v-(1-F_V(v))/f_V(v)$. If $a(v)$ is the interim allocation probability, incentive compatibility implies it is nondecreasing and the buyer's interim utility equals its value at zero plus $\int_0^v a(t)dt$. To see this, bound each utility increment by the two endpoint allocations times the value increment and sum over partitions. Individual rationality and integration then bound expected revenue from this buyer by $\E[\varphi(V)a(V)]$.
+
+These inequalities apply to any truthful direct rule with the stated timing. A seller may use earlier reports, but she cannot learn unvisited buyers' values before their visits. Thus in an advance order expected revenue is bounded by the online value for the independent offers $\varphi_i(V_i)_+$.

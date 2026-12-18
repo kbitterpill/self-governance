@@ -1,0 +1,28 @@
+\section{The exceptional offer}\label{b:sec:market}
+
+In this section we use Lemma~\ref{b:lem:pert}. We first work in the description with Poisson rates and a limiting rare reward, then recover ordinary finite offers. This separation lets us see the change in each benchmark directly.
+
+\subsection{Two valid tails}
+
+At first write the exceptional and background fields formally as
+\[
+         I=bG+\e h,\qquad K=(1-b)G-\e h .                         \tag{10}\label{b:eq:split}
+\]
+The ordinary tail of the exception should then be $p=bx-\e h'$, and the background tail intensity $x-p$. On $(\e,c)$ the derivatives of both are nonpositive almost everywhere by~\eqref{b:eq:x} and~\eqref{b:eq:der}. Both vanish at $c$ and are locally absolutely continuous, so both are nonnegative. On $(0,\e]$,
+\[
+                        p(y)=b x(y)+p_0g(y/\e).
+\]
+It is decreasing. The background remains decreasing by~\eqref{b:eq:x} and the choice of $p_0$, since $p_0|g'(y/\e)|/\e\le (1-b)c_1/y$. The tails agree continuously at $\e$.
+
+For extremely small heights $b x(y)$ can exceed one. Replace $x$ in both fields by
+\[
+                 x_c(y)=\min\{x(y),1/\sqrt b\},
+               \qquad G_c(v)=D+\int_v^\infty x_c(y)\,dy .
+\]
+By~\eqref{b:eq:x} this changes only $y\le C e^{-c_0/\sqrt b}$ for some $c_0>0$, where $g$ is constant. The modified fields differ from the originals by less than any power of $\e$ uniformly, by integrating the logarithmic upper bound. The change in the Poisson prophet is bounded by the same integral. Continue to write $I,K,p$ for the modified quantities. We now have
+\[
+       0\le p\le \sqrt b+p_0<1,\qquad x_c-p\ge0,
+\]
+with both tails nonincreasing and of finite mass. The exceptional offer leaves unused probability at zero. The two components also carry the rare contributions $bD,(1-b)D$ respectively. These will be replaced by bounded offers in Section~\ref{b:sec:finite}.
+
+The total Poisson field remains $G_c$. Thus any change of order here is the position of the exception in the background stream.

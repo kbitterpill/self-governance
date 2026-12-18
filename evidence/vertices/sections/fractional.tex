@@ -1,0 +1,20 @@
+\subsection{An elementary alternative for the unrestricted count}
+
+To count vertices without restricting their denominators it suffices that each receiving block can be filled fractionally. Here is a direct proof. It avoids any design completion theorem in this step.
+
+For direction $i$, let $y_i$ be the array on the $d-1$ fixed coordinates taking value one for an available line and zero for a reserved line. These arrays agree after summing down to a common set of coordinates, by the balance calculation above. We first invert the line equations without nonnegativity.
+
+For any compatible signed targets $t_i$ with $\|t\|_\infty\le b$, let $M_S$ be their projection deleting all coordinates of $S\ne\varnothing$, starting with any $t_i$ for $i\in S$. Define
+\[
+ (Et)(x)=\sum_{\varnothing\ne S\subseteq[d]}
+       (-1)^{|S|+1}s^{-|S|} M_S(x_{S^c}).
+\]
+On summing over coordinate $i$ the terms for nonempty sets missing $i$ cancel their partners with $i$ adjoined. The singleton $\{i\}$ supplies $t_i$. Each $M_S$ has norm at most $s^{|S|-1}b$, so $\|Et\|_\infty\le Lb/s$, where $L=2^d-1$.
+
+Let $J$ indicate cells all of whose lines are available. Each available line loses at most $\eta s=(d-1)\epsilon s$ cells in passing to $J$, by summing the degree bounds in the other directions. Start with $f_0=J/s$. With $A$ now the line-sum operator of this block, put
+\[
+               t_j=y-Af_j,\qquad f_{j+1}=f_j+J\cdot Et_j.
+\]
+The targets $t_j$ remain compatible and vanish on all reserved lines. Initially $\|t_0\|_\infty\le\eta$. On available lines only the excluded cells can contribute to the next residual, so $\|t_{j+1}\|_\infty\le L\eta\|t_j\|_\infty$. Choose $\epsilon$ with $L\eta<1/2$. The absolute corrections then sum to less than $1/s$ at each allowed cell, proving a nonnegative exact extension.
+
+One may pass to any vertex of the face specified by the constructed array's zeros. The entries of the main blocks have already been forced on that face. In dimension three the unrestricted proof then requires from enumeration only the ordinary Latin square bound.

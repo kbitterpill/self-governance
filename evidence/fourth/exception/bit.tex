@@ -1,0 +1,25 @@
+\section{How much should timing depend on inventory?}\label{b:sec:bit}
+
+We now use two positions that are both within $o(\e T)$ of the best fixed choice. At the earlier position a signal chooses whether to inspect now or wait until the later one. Conditional on inventory, the difference can be much larger than the gap to the i.i.d.\ guarantee.
+
+Choose earlier and later remaining times
+\[
+ \tau_E=\e^{\alpha_E/k},\qquad \tau_L=\e^{\alpha_L/k},\qquad
+          .20<\alpha_E<.23,\quad .48<\alpha_L<.55 .
+\]
+We can use fixed exponents after passing to a subsequence. At $q=-\log\tau_i$, $i=E,L$, each descendant in the recursion before reaching $.371R$ has argument divided by $R$ tending to $(\alpha_i/k)$ times a product of indices from $\{2,\ldots,k\}$. Only bounded depth is needed by~\eqref{b:eq:maps}. The four corrections of Section~\ref{b:sec:construction} each have support within $o(1)$ of one center. For the slope tests this follows by using the narrow starting bump in Section~\ref{b:sec:construction} and retaining only clusters with nonzero slope. Pass to a subsequence so the four centers divided by $R$ converge.
+
+Avoid the finitely many exponents for which a visited argument has limiting ratio equal to any of these centers' limiting ratios, $\sigma$, $.369$, $.370$, $.371$ or $1$. Then $J(\tau_i)=0$ at both positions. The values
+\[
+                H^i_j=\lim h(d_j(\tau_i))
+\]
+exist. Specifically put $g_0=p_0\int_0^1 g$. For ratios $z>.369$ use the limiting value of the prescribed function $Z_0$, namely $Z^*(z)=-1+g_0\one_{\{z>1\}}$. At smaller ratios use
+\[
+ Z^*(z)=-\sum_{\ell>1}w_\ell(0) Z^*(\ell z)/w_1(0).
+\]
+Indeed once $z>.369$ the cutoff $\chi$ is one and $\e^\eta\xi$ tends to zero. Descending induction in~\eqref{b:eq:back} proves the recipe, including near the top of the recursion. Hence $H^i_j=Z^*(j\alpha_i/k)$. In particular
+\[
+ H^L_k=-1,\qquad H^E_k=
+    \sum_{\ell>1}\frac{w_\ell(0)}{w_1(0)}
+                    (1-g_0\one_{\{\ell\alpha_E>1\}})>0 .           \tag{24}\label{b:eq:state}
+\]

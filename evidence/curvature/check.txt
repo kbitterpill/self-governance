@@ -1,0 +1,13 @@
+profile 1 0 stage 0 -3 barred 1/2
+profile 0 0 stage -5 1 barred 1/100
+profile 1 1 stage 5 9 barred 2/5
+profile 41/50 1 stage 277/50 171/25 barred 2009/5000
+profile 0 1 stage 8 -3 barred 41/100
+profile 1 0 stage 0 -3 barred 1/2
+profile 1/4 5/8 stage 25/8 0 barred 487/1600
+profile 0 1 stage 8 -3 barred 41/100
+All eight closed cones, both target endpoints, normal transfers and incentive signs pass.
+Both pure recursions and strict column responses pass.
+box (Fraction(0, 1), Fraction(1, 1000)) spread at least 9984/979 p at most 21779/2000000
+box (Fraction(999, 1000), Fraction(1, 1)) spread at least 300 p at most 800219/2000000
+Lower barrier signs pass. No equilibrium enumeration or precision cutoff is assumed.

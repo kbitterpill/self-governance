@@ -38,10 +38,10 @@ def check_links():
             if re.search(r'\.(?:pdf|py|md|lean|txt|html|tex|sh)(#.*)?$|/$',u):
                 check_link(f,u)
 
-def run(path,*args, expected=None):
+def run(path,*args, expected=None, stdin=None):
     f=ROOT/path
-    flags='-BS' if f.stem in {'check_sample','check_switch','check_examples'} else '-IBS'
-    result=subprocess.run([sys.executable,flags,f.name,*args],cwd=f.parent,text=True,capture_output=True)
+    flags='-BS' if f.stem in {'check_sample','check_switch','check_examples','check_anchor','check_layout','check_diagonal','check_contract'} else '-IBS'
+    result=subprocess.run([sys.executable,flags,f.name,*args],cwd=f.parent,text=True,capture_output=True,input=stdin)
     if result.returncode:
         raise SystemExit(result.stderr or result.stdout or f'{path} failed')
     if expected and expected not in result.stdout:
@@ -93,5 +93,22 @@ if __name__=='__main__':
         actual=run('evidence/walks/'+name+'.py')
         if actual!=(ROOT/'evidence/walks'/(name+'.out')).read_text():
             raise ValueError(f'Walk check differs for {name}')
+    for folder in ('vertices','layers','fourth'):
+        for f in sorted((ROOT/'evidence'/folder/'code').glob('check_*.py')):
+            run(str(f.relative_to(ROOT)))
+    for folder,script,reference in (
+        ('curvature','check','check.txt'),
+        ('colors','slim','slim-check.txt'),
+        ('colors','replay_signed','signed-results.txt'),
+        ('hiring','small','small.txt'),
+        ('hiring','extremes','extremes.txt'),
+        ('hiring','tail','check.txt'),
+        ('hiring','independent_tail','independent-tail.txt'),
+    ):
+        directory=ROOT/'evidence'/folder
+        data=(directory/'trace.big').read_text() if script in ('tail','independent_tail') else None
+        actual=run(f'evidence/{folder}/{script}.py',stdin=data)
+        expected=(directory/reference).read_text()
+        if actual!=expected:
+            raise ValueError(f'Unexpected output from {folder}/{script}.py')
     print('File hashes, links and examples agree. See EVIDENCE.md for the formal proofs.')
-

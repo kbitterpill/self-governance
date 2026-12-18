@@ -1,0 +1,24 @@
+For each pair let $K_P(x,y)$ be $\exp(-\tfrac12(x,y)^\top H_P(x,y))$, with $H_P$ the contribution just described on those two blocks. Integrate on each vector variable against $(2\pi)^{-(m-1)/2}$ times Lebesgue measure. The integral of $K_X(x,y)K_Z(y,z)K_Y(x,z)$ is $(\det\cH)^{-1/2}$. We bound it by the product over the three pairs of the cube roots of the corresponding integrals with \emph{three copies of the same diagonalized kernel}.
+
+In coordinates rotated by $U^\top,V^\top$, a pair kernel becomes
+\[
+              e^{-\sum_i a_i(x_i^2+y_i^2)/4}\prod_i e^{b_i x_i y_i}.
+\]
+Truncate the individual cross-term exponential series at a common degree. The diagonalized truncation is a positive semidefinite finite-rank operator, since its expansion is a sum of products of matching functions with nonnegative coefficients. Independent orthogonal changes of the two arguments preserve singular values. For finite-rank operators $A,B,C$ one has
+\[
+            |\tr(ABC)|\le
+             \prod_{T=A,B,C}\left(\sum_i s_i(T)^3\right)^{1/3}.
+\]
+Indeed expand $A=\sum_i s_i(A)u_i v_i^\top$. Cauchy--Schwarz bounds the absolute trace contribution from term $i$ by $s_i(A)\|B^\top v_i\|\|C u_i\|$. Apply ordinary H\"older and observe that for an orthonormal family $\{v_i\}$,
+$\sum_i\|B^\top v_i\|^3\le\sum_i s_i(B)^3$
+by convexity of the $3/2$ power in a singular basis. The bound for $C$ is identical.
+
+The singular-cube sum for the diagonalized truncation is the trace of its cube by positivity. Expanding the finite sums gives the claimed integral bound for the truncated kernels, with the last kernel transposed in the trace. Dominated convergence applies because even replacing the cross exponents by their absolute values gives integrable Gaussian domination by $a_i>2b_i$.
+
+Using the same diagonalized kernel on all three pairs gives, for each coordinate, a precision matrix with diagonal $a$ and off-diagonal $-b$. This matrix inverts the one of diagonal one and off-diagonal $s$. Its determinant is $\exp f(s)$. Consequently
+\[
+          (\det\cH)^{-1/2}\le
+                 \exp\left(-\frac16\sum_{P,i} f(s_i(P))\right).
+\]
+Combining with $\det\cM\det\cH\le1$ proves the lemma.
+\end{proof}

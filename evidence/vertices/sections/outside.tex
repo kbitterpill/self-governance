@@ -1,0 +1,19 @@
+\subsection{Adding only integral entries}
+
+Use the equal-size case of \href{https://optimization-online.org/wp-content/uploads/2026/10/local_threshold_preprint.pdf#page=17}{Yu, Lemma 5.3 and Figure 8, pp.~17--18}. Regard the partial array as a corner of order $b$ by padding as needed, and enlarge the order to $2b$. Speak of the three indices as row, column and symbol. A covered pair has line sum one, even if the sum consists of several fractional entries.
+
+\lead{First cover old row-column pairs.} For every missing pair of an old row and an old column put one at a new symbol, using cyclic addition modulo $b$ to choose the symbol. The resulting new pairs do not conflict. Each old row now has $b$ covered row-symbol pairs, by summing its entries in the two ways.
+
+\lead{Next cover the remaining pairs at old rows.} In the bipartite graph of missing pairs between old rows and all symbols every old row has degree $b$ and every symbol degree at most $b$. Properly color the edges by the $b$ new columns, putting a one at the indicated position. The bipartite edge-coloring theorem supplies such a coloring. Equivalently pad and add edges with multiplicities to make a regular bipartite graph and take successive perfect matchings.
+
+\lead{Finish on the new rows.} All pairs involving an old row are now covered. Every column-symbol pair is covered at most once, and the graph of missing pairs between columns and symbols is $b$-regular. Properly color its edges by the $b$ new rows, putting one at each indicated position.
+
+This is a tristochastic array. The added ones are forced on its support by their incident lines. The previous argument forces all entries in the original corner. This proves Lemma~\ref{lem:anchor} and completes the count. \hfill$\square$
+
+\subsection{Consequences for typical support}
+
+The number of supports of size at most $(d-\rho)n^{d-1}$ is at most $\exp((d-\rho)n^{d-1}\log n+O_d(n^{d-1}))$. Consequently a uniform vertex has at least
+\[
+            \left(d-C_d\frac{\log\log n}{\log n}\right)n^{d-1}
+\]
+positive cells with probability tending to one for sufficiently large $C_d$. The same deduction applies at fixed denominator $q$, with $d$ replaced in the display by $\min(q,d)$ and the constant allowed to depend on $q$. For $q\le d$ no line can have more than $q$ positive entries. Consequently all but a vanishing fraction of lines must have $q$ entries of value $1/q$. By the symmetry of the uniform distribution on labeled vertices of denominator $q$, any specified line has exactly this form with probability tending to one. For unrestricted denominators the total-support argument alone does not identify the limiting law on a line.

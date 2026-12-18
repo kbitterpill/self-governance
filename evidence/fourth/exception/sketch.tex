@@ -1,0 +1,27 @@
+\section{Why every fixed position can be costly}\label{b:sec:idea}
+
+Start at an extremal Poisson stream. It has a tail intensity $x(y)$ and a constant $D>0$ representing the limiting expected contribution of extremely rare, very large offers. We will give the existence proof. Write
+\[
+      G(v)=D+\int_v^\infty x(y)\,dy,\qquad H=D+\int_0^\infty P(x(y))\,dy .
+\]
+Normalize $G(0)=1$. Then $u_k(1)=\beta H$ in~\eqref{b:eq:poisson}.
+
+Separate a small part of this stream and return it as a single offer. If its expected excess over a price $v$ is
+\[
+                I(v)= bG(v)+\e h(v)
+\]
+the remaining Poisson field is $(1-b)G-\e h$. The constants satisfy $\e\ll b\ll1$. The term $bG$ simply moves a small amount of the original stream to a single time. It cancels to first order regardless of where that time is. Its second-order cost will be negligible.
+
+Write $w_j(t)$ for the probability of holding $j$ places in the original optimal policy at remaining time $t$. Define
+\[
+                     J(t)=\sum_{j=1}^k w_j(t)h(d_j(t)).
+\]
+At an insertion with remaining time $\tau$ the first-order change in online value is
+\[
+         \e\left[J(\tau)-\int_0^1J(t)\,dt\right].                 \tag{2}\label{b:eq:first}
+\]
+The exceptional offer contributes the evaluation, the removed stream the integral. In Section~\ref{b:sec:uniform} we control the error uniformly, including insertions arbitrarily close to the end.
+
+\lead{The difficulty.} We want a material change at prices of order $\e$, enough to help the prophet. But the best order is free to target precisely the date when the buyer could exploit that change. With several places the same date tests the offer at several prices. In particular the smallest price is roughly $t^k$ up to logarithms, whereas the largest is of order $t$. We use the effect at one price to cancel the effect at another. A separate difficulty at the other end of the time interval comes from the vanishing probability of having just one place.
+
+The construction has three parts. We describe exactly what is needed of $h$, prove what this buys, then construct $h$ by solving the weighted equation for $J$. Finally we show that observing the inventory breaks the cancellation.

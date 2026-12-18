@@ -1,0 +1,100 @@
+\section{Poisson facts used in the comparison}\label{a:sec:profile}
+
+This appendix records the common-law arguments in the normalization $H_*=1$. First take a finite-rate stream with integrable marks $X$ and rate $\rho$. Conditioning on its first arrival gives
+\[
+   u_j(t)=\int_0^t \rho e^{-\rho(t-s)}
+                     [u_j(s)+\E(X-d_j(s))_+]\,ds .
+\]
+One can first truncate the number of arrivals considered, then remove the truncation since the omitted expected reward tends to zero. Differentiating gives~\eqref{a:eq:ode}. The capped count formula gives its prophet reward. A mark of height $M$ at rate $D/M$ adds $D(1-v/M)_+$ to the field and contributes $D$ in the limit to the prophet by $P'(0)=1$ for a bounded ordinary support. An integrable law can first be truncated at arbitrarily large heights, with expected loss at most the total expected excess removed.
+
+We have $0<\beta<1$. For a genuine stream let $a=\int\min(1,x)$. Then $G(v)\ge a-v$, $u_1(1)\ge (1-e^{-1})a$ and $H\le ka$. For strict loss take positive rates at one and two. At an early first offer of one, either accepting or rejecting loses on an event of positive conditional probability, according as there are at least $k$ later twos or no further offers.
+
+\subsection{Equivalence to the limiting i.i.d. problem}
+
+For an ordinary law let $B_j$ be hindsight on $j$ draws and $\gamma_{k,n}$ the infimum of i.i.d.\ ratios at $n$. A uniform subset gives $B_i\ge(i/j) B_j$ for $0\le i\le j$, $j>0$. Simulate a Poisson stream with rate $n$ and count $J$. For $J\le n$ use the first $J$ actual draws. For $J>n$ choose $n$ positions uniformly for the real offers and generate the other marks independently. Do not disclose which positions are simulated, or future information, to the stream policy. Count only real acceptances. Conditional on $J$, the real indicators are independent of the marked observations seen by that policy. The lost expected reward on $J>n$ is at most $(1-n/J)B_J\le(J-n)B_n/n$. The Poisson prophet has expected value at least $(1-\E(n-J)_+/n)B_n$. Thus $\gamma_{k,n}\ge\beta-\E|J-n|/n\ge\beta-1/\sqrt n$. Conversely divide any fixed stream into $n$ equal intervals and retain only the first mark of each, with zero if empty. These draws are i.i.d., their online optimum can be executed on the stream, and the prophet loses at most $[\rho-n(1-e^{-\rho/n})]\E X$. This proves $\lim_n\gamma_{k,n}=\beta$.
+
+\subsection{Comparison and compactness}
+
+A profile is $D\ge0$ and a right-continuous nonincreasing tail $x(y)$ finite at every $y>0$ and zero above a finite bound. For bounded rates, Euler steps of size $\Delta$ with $\Delta\sup x\le1$ preserve ordered nonnegative marginals increasing in time. The first increases by $\Delta G(d_1)$ and each later marginal moves toward the preceding old one by a fraction in $[0,1]$. Secants of $-G$ give the same averaging for row differences between two updates. This proves monotonicity in the field and sup norm nonexpansiveness by Euler convergence. A uniform change $\eta$ in the field changes each value by at most $t\eta$. For two fields agreeing at and above $a$, adding $ja$ to row $j$ of one solution makes a supersolution for the other. Reverse roles to see values differ by at most $ja$. These properties hold as well for nonnegative integrands without monotonicity, since the fields still decrease, and for common continuous time-dependent fields with bounded rates.
+
+Thus defining the trajectory by truncations $x\wedge R_0$ as $R_0\to\infty$ gives uniform convergence. The equation holds at positive thresholds and $U\ge\beta H$. On common bounded support, convergence of $D$ and almost everywhere convergence of tails uniformly bounded above each positive height imply convergence of trajectories and prophet values. First cap by a common bound adequate above $a$, apply dominated convergence and the uniform field comparison, then let $a$ decrease to zero.
+
+Take a minimizing sequence of bounded streams. Cut each at its own $u_1(1)$ and put the expected excess into $D$. All thresholds are at most that bound so the online trajectory is unchanged, whereas $P(z)\le z$ implies the prophet value weakly increases. Normalize $H=1$ by scaling heights, so support lies in $[0,1]$ and $0\le D\le1$. For a profile of unit hindsight value, $0<y<1/k$ and $0<t<1$, reserve the final fraction $t$ of time. Optimize on the rest for shifted offers $(X-y)_+$, skipping zeros, and fill unused places on offers above $y$ in the reserve. The shifted prophet retains at least $1-ky$ on the full interval, and shortening to $1-t$ preserves at least the fraction $1-t$ by concavity of $P$. Whenever at least $k$ offers exceed $y$ in reserve, every place contributes an extra $y$ beyond its shifted payment. Hence
+\begin{equation}
+      U\ge\beta(1-t)(1-ky)+ky\PP(\Pois(t x(y))\ge k).
+                                                                \label{a:eq:reserve}
+\end{equation}
+Use finite approximations for unbounded rates and $D$. If $x(y)$ diverges for fixed $y$, choose $t=1/\sqrt{x(y)}$, contradicting $U\to\beta$ and $\beta<1$. The tails are therefore uniformly bounded above every positive height. Diagonal extraction at rational heights and the preceding comparison give an optimizer. The argument works equally when $H\to1$ and $U\to\beta$ with a common bounded support, by rescaling first.
+
+\subsection{Stationarity at the minimizing profile}
+
+Temporarily omit stars on an optimizer. It has ordinary mass since a pure $D$ has ratio one. For $x(v)>0$, comparison gives $d_j(t)\ge c_j t^j$ as in~\eqref{a:eq:rough}, first uniformly on all large truncations. Thus the equations hold for positive times. Put $c=u_1(1)\le\beta<1$. Moving any rate above $c$ into $D$ preserves all trajectories and would strictly improve hindsight by $P(z)<z$ at $z>0$. Solutions with positive marginals are unique by comparison on intervals separated from zero and continuity at zero. Thus $x=0$ on $[c,\infty)$. If $D=0$, once $d_1$ reached $c/2$ its derivative would be at most $x(c/2)(c-d_1)$, preventing arrival at $c$. Hence $D>0$.
+
+Put $a=\sup\{y:x(y)>0\}$. The higher-inventory thresholds stay strictly below $a$ by the same differential inequality applied to $d'_j\le G(d_j)-D$. Since $d'_1\ge D$ and each gap $d_{j-1}-d_j$ has derivative $d'_{j-1}$ minus a nonnegative locally bounded secant rate times the gap, all gaps are positive. Integrating $x$ between successive thresholds then gives $d_j'>0$ inductively.
+
+In~\eqref{a:eq:reserve} take $t=y\min(1/2,k(1-\beta)/(2\beta))$. The Poisson probability is at most $(1+\beta)/2$. Consequently $x(y)\lesssim1/y$ at small heights. Thus $T_j(t)=G(d_j(t))\lesssim1+L(t)$, and $d_1(t)\lesssim t(1+L(t))$. Solve~\eqref{a:eq:rows} on intervals away from zero. Because $r_j>0$ for $j\ge2$, integrating factors give $w_j(t)>0$ for $0<t<1$. Their sum is at most one. The strictly increasing thresholds hit discontinuities on a null set. Therefore $T'_j=-r_j(T_j-T_{j-1})$ almost everywhere with $T_0=0$. It follows that $\sum w_j T_j$ is constant and equal to $T_k(1)\ge D$, so $\sum w_j(t)\gtrsim1/(1+L(t))$.
+
+We can vary the rate without imposing monotonicity. For any nonnegative perturbed integrand $g$ of bounded support, its decreasing rearrangement satisfies
+\[
+            \int_v^\infty g^\downarrow(y)\,dy
+                =\int_0^\infty (|\{g>z\}|-v)_+\,dz
+                \le \int_v^\infty g(y)\,dy .
+\]
+Rearrangement preserves $\int P(g)$ and lowers the field. Comparison, first at bounded rates since rearrangement commutes with truncation, proves $U-\beta H\ge0$ also before rearranging.
+
+Perturb $D$ by $\theta b_0$ and $x$ by $\theta b_1$ with bounded $b_1$ of compact support away from zero, taking admissible signs. Set $S(v)=b_0+\int_v^\infty b_1$. The directional derivative of $U$ is
+\[
+                      \int_0^1\sum_j w_j S(d_j)\,dt .
+\]
+Indeed trajectory changes are bounded by $|\theta|t\|S\|_\infty$. On $[\epsilon,1]$ the difference quotients satisfy linear equations with rows $-\widehat r_j(z_j-z_{j-1})+S(d_j^\theta)$, where $\widehat r_j$ is the secant rate between the two thresholds. At equality take $r_j$. These rates converge almost everywhere and are uniformly bounded there. The backward weights converge by the integral equations. Pairing and sending $\theta\to0$ leaves a possible initial error bounded by $\epsilon\|S\|_\infty$. Let $\epsilon$ decrease to zero.
+
+Vary $D$ both ways, obtaining $\int\sum w_j=\beta$. Pointwise variations of $x$ in the integral sense give
+\[
+  L_0(y)=\int_0^1\sum_j w_j(t)\one_{\{d_j(t)<y\}}dt
+       \begin{cases}
+       =\beta F(x(y)),&0<y<a,\\
+       \ge\beta,&y>a.
+       \end{cases}
+\]
+Indeed both signs are allowed on compact subintervals of $(0,a)$ and nonnegative variations beyond $a$. Fubini gives the relations almost everywhere, then continuity of $L_0$ by strict increase of the thresholds and right continuity of $x$ extend them throughout those intervals. Since $L_0$ increases strictly on $[0,c]$ by the first threshold, we have $a=c$ and $x$ continuous and strictly decreasing from infinity to zero there. At small $y$, all thresholds lie below $y$ at times between $y^2$ and $2y^2$. Thus
+\[
+    \frac{c' y^2}{1+L(y)}\le L_0(y)=\beta F(x(y))\lesssim e^{-x(y)/2}.
+\]
+This proves the logarithmic upper bound, finite $\mu$, and $r_j(t)\lesssim1+L(t)$. Weights extend to zero with positive limits by integrability.
+
+Integrating $d'_j=\int_{d_j}^{d_{j-1}} x$ for $j>1$ and using $d_1\le\mu t$ gives $c_j t^j\le d_j(t)\le K_j t^j(1+L(t))^{j-1}$ by induction. Consequently $\log L_0(y)\sim(\log y)/k$, using the smallest threshold and $w_k(0)>0$. Hence $x(y)\sim L(y)/k$, implying~\eqref{a:eq:asympt}, including $F(R(s))=L_0(d_k(s))/\beta\asymp s$. Differentiating the second integral of~\eqref{a:eq:layers} in $z$, its right derivative at $z=x(y)$ is $L_0(y)=\beta F(z)$. Integrate from zero to prove the identity.
+
+\subsection{Uniqueness}
+
+Every other normalized optimum has the same regularity. Pair its equations with the preceding weights as in~\eqref{a:eq:cost} but without a cap. The integral of the nonnegative brackets is zero. The bracket at inventory $j$ is
+\[
+       \int_0^{\widetilde d_j}(r_j-\widetilde x(y))_+\,dy
+                 +\int_{\widetilde d_j}^\infty(\widetilde x(y)-r_j)_+\,dy .
+\]
+Positivity of weights and continuity imply $\widetilde x(\widetilde d_j(t))=r_j(t)$ for $0<t<1$. Both velocity vectors therefore solve the same linear system $T'_j=-r_j(T_j-T_{j-1})$ with common within-vector initial values $\mu$ or $\widetilde\mu$. Its coefficients are integrable, so the solutions are proportional. Each has final-coordinate integral $\beta$, and thus they agree. Consequently the trajectories agree. The first marginal sweeps the full support, recovering the tail, and $T_1(1)=D$ recovers the rare contribution. This proves uniqueness and the convergence assertions used above.
+
+\section{Finite checks of the two timing comparisons}\label{a:app:checks}
+
+The first-candidate rule uses several labels in one timing test. In particular deleting the candidate selected for deferral can change which other candidate is postponed. The accompanying \texttt{check\_timing.py} checks that coupling directly, with exact integer arithmetic on a small discrete calendar.
+
+Take four labels with independent fair values in $\{1,11\}$, $\{2,8\}$, $\{0,6\}$ and $\{4,7\}$, respectively. Each chooses one of four chronological bins. Resolve ties by label. With $j>0$ places left in bin $b=0,1,2,3$, accept if the value is at least $3-\lfloor b/2\rfloor$ and exceeds $2(5-b)-j$. The candidate set comprises the first, second and fourth labels. The deferral rule moves the first candidate encountered in the last two bins to the end, taking it there if possible. The advance rule changes the candidate time laws from uniform on four bins to uniform on the first two.
+
+For each case the script enumerates every time assignment and every set of values. It checks inventory dominance after deleting each label, pre-inspection equality with its omitted path, and the ordinary continuation on a first deferral. The net jump column subtracts the integrated uniform inspection costs from the expected excess jumps including any deferred end payment. The comparison column uses the corresponding right sides of~\eqref{a:eq:defer} and~\eqref{a:eq:advance} on this calendar.
+\begin{center}
+\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Places & Change of order & Net jump & Comparison & Deletion credit\\
+\midrule
+2 & First deferral & $11981/8192$ & $4557/4096$ & $2867/8192$\\
+2 & Advance & $-951/512$ & $-1999/1024$ & $97/1024$\\
+3 & First deferral & $2117/1024$ & $1797/1024$ & $5/16$\\
+3 & Advance & $-2405/1024$ & $-5071/2048$ & $261/2048$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference equals the nonnegative omitted-label credit. The bin thresholds here are chosen to exercise different decisions. The entries measure the comparison of inspection terms, so a negative entry is compatible with positive total rewards.
+
+The separate \texttt{check\_mixture.py} checks the sorted-mean guarantee and the bound by squared differences in Appendix~\ref{a:sec:near} on a finite menu of rational laws, including laws with a small probability at a much larger value. The files can run with the Python standard library. Neither calculation verifies the asymptotic estimates or the independent discrete horizon theorem.
+
+The program \texttt{check\_grouped.py} verifies the accounting in Lemma~\ref{a:lem:rare-group}. It enumerates membership, dates and offers for each interval and separates the deletion gain, the dependence between dates and the effect of deferring the group for two to four places.

@@ -1,0 +1,15 @@
+\subsection{Which fibers can witness Markov complexity?}
+
+\begin{proposition}\label{prop:refine}
+There is a fiber requiring $M=M_r(m)$ layers in one step with exactly $M$ nonempty layers, each a matching of size at most $s$. In particular $M_{r,s}(m)=M_r(m)$. The analogous equality holds for Graver complexity.
+\end{proposition}
+\begin{proof}
+Choose a fiber disconnected under steps of type below $M$. Pick tables $P,Q$ in different components and subtract their entrywise minimum. They stay disconnected, since adding it back would lift a path. Decompose each signed layer of $P-Q$ into simple cycles. Separate the cycles into matching layers with the same positive and negative parts in aggregate. A path between the refined endpoints under steps of type below $M$ would project to such a path in the original fiber.
+
+To see that exactly $M$ layers suffice, first choose a disconnected fiber of minimum \emph{total mass} among all layer counts. Two tables in different components share no positive cell by the subtraction argument. Refinement preserves total mass, so in the refined fiber this property still holds. Any path connecting its components must therefore change all nonempty layers at once. There are at most $M$ such layers by definition and at least $M$ by disconnection. For Graver complexity separation into cycles preserves indecomposability, since nonempty conformal parts cannot cancel upon recombination.
+\end{proof}
+
+\lead{Two-table refinement and a precedent.}
+Starting with just two disjoint tables, remove a shortest directed cycle at each step. This preserves a two-table fiber after refinement. Indeed, aggregate a competing table. It gives one of the two originals. The first shortest cycle has no chord in the remaining signed support, since either direction of a chord would give a shorter directed cycle. Thus the required side of that first cycle is forced. Remove it and continue inductively.
+
+Already the \href{https://www.math.ucdavis.edu/~deloera/RECENT_WORK/ipcouniversality.pdf\#page=8}{De Loera--Onn construction, pp.~8--11} implies some exponential growth. Apply its last two stages to $x_0+z=1$, $2x_{i-1}-x_i=0$ for $1\le i\le n$, with nonnegative variables. The sum of their box sizes is $2n+3$ and the height is $n+2$. This yields dimensions $(2n+3)^2,5n+8,3$, exactly two integer tables and a cell difference $2^n$. Take the first dimension for layers, subtract common counts and refine. Hence $I_{3,3}(5n+8)\ge2^n$. The direct construction above needs only two observations per layer.

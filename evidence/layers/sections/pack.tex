@@ -1,0 +1,23 @@
+\section{A nearly full array of induced matchings}\label{sec:pack}
+
+We now prove the lower estimate for $I_{r,L}(m)$ as $L\to\infty$. The obstacle is that a long cycle generally offers many other matchings on its vertices. We will give each large group of cells an arbitrary binary linear system, one induced cycle per equation. The groups will occupy $(1-o(1))rm$ cells. Terms denoted by $o(1)$ in this construction depend only on $L$.
+
+Reserve a fraction $1/\log L$ of the rows and columns for later use, rounding up. In the remaining rectangle we need a graph whose edges split into equal induced matchings with almost $L$ cells on a logarithmic scale. We use the geometric method of \href{https://arxiv.org/pdf/1111.0253\#page=4}{Alon, Moitra and Sudakov, Section 2}. Here is a direct version including the size estimates.
+
+Let $c=\lfloor(\log L)^{1/10}\rfloor$, $d=\lfloor\log(L/\log L)/\log c\rfloor$, $n=c^d$. Take $L$ sufficiently large throughout. Tile by squares of side $n$, discarding incomplete strips. The fraction lost is $O(n/L)=o(1)$. In each tile label both sides by $[c]^d$. Keep $(x,y)$ if
+\[
+             |\|x-y\|_2^2-\mu|\le d,\qquad
+             \mu=\E\|X-Y\|_2^2
+\]
+for independent uniform $X,Y$. The variance is at most $dc^4$, so the fraction discarded is at most $c^4/d=o(1)$.
+
+Group first by $x+y$. Within one sum, color the $x$'s so any two at squared distance at most $2d$ differ in color. Greedy coloring needs at most $K^d$ colors, for an absolute constant $K>1$, since
+\[
+  |\{a\in\mathbb Z^d:\|a\|^2\le2d\}|
+       \le e^{2d}\Big(\sum_{j\in\mathbb Z}e^{-j^2}\Big)^d.
+\]
+At fixed sum and color the edges form an induced matching. The crossed distance for distinct pairs satisfies
+\[
+  \|x-y'\|^2=\tfrac12(\|x-y\|^2+\|x'-y'\|^2)-\|x-x'\|^2 <\mu-d .
+\]
+Both crosses therefore lie outside the graph, even before any trimming.

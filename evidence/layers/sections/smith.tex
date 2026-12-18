@@ -1,0 +1,25 @@
+\subsection{Extracting the whole denominator}
+
+It remains to realize the largest Smith invariant as one scalar denominator using only $o(m)$ new row labels. Write $\omega(D)$ for the number of distinct prime divisors of a positive integer $D$.
+
+\begin{lemma}\label{lem:avoid}
+Let $v_1,\ldots,v_t$ be integer vectors. Suppose for each prime $p\mid D$ at least one vector is nonzero modulo $p$. There are nonnegative integers $\ell_i$ such that $\sum_i \ell_i v_i$ is nonzero modulo every such $p$ and
+\[
+                    \sum_i \log(1+\ell_i)=O(\omega(D)).
+\]
+\end{lemma}
+\begin{proof}
+Assign each prime to the last index whose vector is nonzero modulo that prime. Choose the coefficients in increasing order. An index assigned no primes uses zero. At an index with $a$ primes, each excludes at most one residue for the current coefficient, regardless of later choices. Among the integers $1,\ldots,4^a$ at least one avoids the exclusions. Indeed, fill in any missing exclusions and use inclusion-exclusion and the Chinese remainder theorem. The count is at least
+\[
+       4^a\prod_p(1-1/p)-(2^a-1)\ge 1 .
+\]
+The bit bound follows by summing over the indices.
+\end{proof}
+
+Choose $A$ attaining $D=E_m>1$. The integer matrix $W=D A^{-1}$ is nonzero modulo each prime dividing $D$, by minimality. Apply Lemma~\ref{lem:avoid} first to the columns and then to the scalar entries of $W\ell$. We obtain nonnegative integer vectors $\ell,v$ of total cost $O(\omega(D))$ in that lemma with
+\[
+          \gcd(v^\top W\ell,D)=1.
+\]
+In particular $v^\top A^{-1}\ell$ has reduced denominator \emph{exactly} $D$.
+
+The remaining issue is geometric. Giving many equations a nonzero right side and reading a linear combination would change the definition of $T_m$. We implement the same computation with a single input and a single output. The construction uses only four-cycles in addition to the original rows and their relabelings.

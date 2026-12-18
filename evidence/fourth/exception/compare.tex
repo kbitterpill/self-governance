@@ -1,0 +1,26 @@
+\section{Uniform comparison over insertion times}\label{b:sec:uniform}
+
+Run remaining time from zero to one in the Bellman equation. Use a background clock of length $1-b$ with field
+\[
+                    G_c-\frac{\e}{1-b} h .
+\]
+This is precisely $K/(1-b)$. Given $\tau\in[0,1-b]$, run the background until $\tau$. Replace the interval $[\tau,\tau+b]$ by the exceptional offer, updating each positive inventory by
+\[
+                 v_j(\tau+b)=v_j(\tau)+I(m_j(\tau)),
+                       \qquad m_j=v_j-v_{j-1}.
+\]
+Continue the background up to time one. Here $v(0)=0$, $v_0=0$ and $v$ depends on $\tau$. Thus $\tau$ is the amount of background to be seen \emph{after} this offer. A later inspection has smaller $\tau$. The update is monotone and nonexpansive in the maximum norm because secants of $-I$ lie in $[0,1]$. Both the update and the background preserve nonnegative, ordered marginal values. The additive rare component does not affect the secant comparison.
+
+\begin{proposition}\label{b:prop:insertion}
+Uniformly over all insertion positions,
+\[
+ v_k(1)-u_k(1)
+ =\e\left[J(\tau)-\int_0^1 J(t)\,dt\right]
+     +o(\e T)+\one_{\{\tau\le\e^\sigma\}}O(\poly(R)\e^{1+1/k}).    \tag{13}\label{b:eq:mainexp}
+\]
+Consequently $\max_\tau v_k(1)=\beta H+o(\e T)$.
+\end{proposition}
+
+For the last assertion the potentially larger error in~\eqref{b:eq:mainexp} is dominated by the negative term $-\e^{1+\eta}$ in~\eqref{b:eq:mask}, since $\eta<1/k$. An interior time with $J(\tau)=0$ provides the reverse estimate. Such times are constructed below. Alternatively the deletion comparison passes to the split via finite approximation.
+
+\lead{Why pointwise expansion is insufficient.} The residual at a fixed interior time is small enough without the negative term. But a buyer can choose a different time at every scale, including one at which the lowest threshold is itself of order $\e$. On that scale the ordinary Taylor remainder alone would be too large to prove the strict comparison.

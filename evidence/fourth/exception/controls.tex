@@ -1,0 +1,21 @@
+\subsection{Solving the two boundary conditions}
+
+Let $Z_0(q)$ be given by the right side of~\eqref{b:eq:spike} at $y=d_1(e^{-q})$ for all $q$. For $q\ge q_*$ prescribe the nonpositive right side
+\[
+                 \chi(q)\osc Z_0(q)-\e^\eta \xi(q)
+\]
+in~\eqref{b:eq:back}. Use smooth cutoffs in $[0,1]$ with uniformly bounded first and second derivatives. Take $\chi=0$ up to $.369R$ and one from $.369R+1$ onwards. Take $\xi=1$ on $[\sigma R,.370R]$ and zero outside $[\sigma R-1,.371R]$.
+
+Impose $Z=Z_0$ from $.371R$ on. Equivalently solve for $Z-Z_0$ by the recursion with a compactly supported right side. The two derivatives of $Z_0$ are uniformly bounded, since $g$ vanishes above one and~\eqref{b:eq:scales} controls the change of variables in the small transition region. Thus the solution on $[q_*,\infty)$ has polynomial bounds through its second derivative before adding corrections.
+
+Add nonnegative multiples of $U_+,U_-,E_+,E_-$ to the right side. Denote the resulting $\sum_{j>1}a_j(q)Z(Q_j(q))$ on $[0,q_*]$ by $B_0(q)$. We can choose polynomially bounded coefficients so that
+\[
+                      B_0(0)=-\e^{.72/k},\qquad B_0'(0)=0 .       \tag{23}\label{b:eq:target}
+\]
+First correct the value with the $U$ terms, at polynomial cost in the slope. For each $E$ term separately add a nonnegative multiple of a suitable $U$ term to make its value effect zero. By~\eqref{b:eq:slope} this changes its slope effect by at most $\poly(R)\Delta$. The opposite signs and inverse-polynomial magnitudes persist. These combinations can therefore set the remaining slope to zero.
+
+On $[0,2\Delta]$ the Lipschitz constant of $B_0'$ is polynomial, so $B_0$ stays negative there since $\Delta^2=\e^{.736/k}$. For $0<q\le q_*$ define
+\[
+              Z(q)=-\zeta(q/\Delta) B_0(q)/a_1(q),\qquad Z(0)=0 ,
+\]
+where the smooth cutoff $\zeta$ lies in $[0,1]$, equals zero up to $1/2$ and one from one on. The two definitions match with Lipschitz derivative near $q_*$ because all terms with $j>1$ use larger coordinates and the right side vanishes nearby.

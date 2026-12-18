@@ -1,0 +1,23 @@
+\section{A sharper estimate when chords are allowed}\label{sec:sharper}
+
+\begin{proposition}\label{prop:joint}
+For $2\le L\le s$ one has
+\[
+                \log g_{r,L}(m)=\tfrac12rm\log L+O(rm)
+\]
+with an absolute constant. For unrestricted Graver complexity take $L=s$ for the lower bound and use Lemma~\ref{lem:type} for the upper bound.
+\end{proposition}
+
+Only the lower bound needs proof. We may suppose $L\ge8$ since the claimed error covers smaller values. In the complete rectangle reserve, in addition to the two roots, a spare row $*$ and two spare columns $h_1,h_2$. Set all nonroot variables outside the main $(m-2)\times(r-3)$ rectangle to zero by four-cycles.
+
+\lead{One diagonal at a time.}
+List main cells by increasing $t=i-j$. The first diagonal has one cell. Set it to one by a four-cycle, the only nonzero right side. Keep it as the current output $(i_0,j_0)$. For each subsequent diagonal, omit the at most two cells sharing its row or column, fixing them to zero. If no cells remain, go to the next diagonal. Partition the remaining cells into batches of size at most $L-3$, as equal as possible using the minimum number of batches. Within the same diagonal, distinct batches share no row or column. Keep one output per batch for use in the next, including across diagonal changes.
+
+\lead{Encoding the new equations.}
+Take any nonempty selection of cells in a batch. Order the cells by increasing column and append $(0,0)$. Use this list as the positive matching in~\eqref{eq:form}. The negative crossings are all zero or from earlier diagonals, since going from $(i,j)$ to the column $j'>j$ lowers the diagonal index. Thus any nonsingular binary matrix $A$ of the batch size can occur as its diagonal block.
+
+We need two versions of one equation to prevent old values from cancelling the effect of the preceding output. In the following formula $S_-$ lists selected cells with $j<j_0$ and $S_+$ the ones with $j>j_0$, in increasing order. Use the positive matching
+\[
+     S_-,\quad (*,h_1),\quad (i_0,J),\quad S_+,\quad (0,0),
+                \qquad J=j_0\ \text{or}\ h_2 .
+\]

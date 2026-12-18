@@ -1,0 +1,21 @@
+\section{An exponential obstruction with two observations per layer}\label{sec:small}
+
+A cycle is \emph{induced} in a graph if the only edges between its vertices are its own. The following observation extends the two-choice argument of \href{https://arxiv.org/pdf/1405.2676\#page=5}{Koyama, Ogawa and Takemura, Proposition 2.2} to choices forced by the aggregate table.
+
+\begin{lemma}\label{lem:induced}
+Suppose all cycles of a circuit are induced in the same bipartite graph. Orient and repeat them according to the relation, one occurrence per layer. The positive and negative parts are the only two tables in their fiber.
+\end{lemma}
+\begin{proof}
+The aggregate margin is zero off this graph. The other two margins specify a perfect matching on the vertices of each cycle. There are only two, including in layers with many active rows. Changing a proper nonempty subset of these matchings would give a forbidden subrelation.
+\end{proof}
+
+All four-cycles are induced in the complete graph. In fact
+\[
+   I_{r,2}(m)=M_{r,2}(m)=g_{r,2}(m).
+\]
+Every nonzero Graver layer with positive mass at most two is a single four-cycle. The same proof applies, with indecomposability in place of the circuit property.
+
+\lead{Reading a coefficient.}
+On any graph containing the two root stars, use just its nonroot edges as variables. A basis $A$ of cycle rows and an additional cycle $w$ give a unique relation up to scale. Discard zero coefficients. If $Az=e_i$ and $wz=p/q$ in lowest terms, the coefficients on $i$ and on $w$ in the primitive relation have magnitudes at least $|p|$ and $q$, respectively, by evaluation at $z$. The claim for the $i$th row is vacuous at $p=0$. We can take $w$ to read a single coordinate. A large absolute response \emph{or} a large denominator is sufficient.
+
+The reference stars lose no degrees of freedom in this calculation. Each nonroot edge together with the stars makes a four-cycle, so all coordinate tests are available. Edges absent from the graph receive zero total count in the constructed tables. No additional restriction on the fiber is imposed.

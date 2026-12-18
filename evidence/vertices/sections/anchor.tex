@@ -1,0 +1,17 @@
+\section{A small vertex with a specified entry}
+
+\begin{lemma}\label{lem:anchor}
+Fix integers $q>a_0\ge1$ and a dimension $d\ge3$. There is a vertex of some order with all entries multiples of $1/q$ and one entry $a_0/q$. If $a_0=1$ only the four values $0,1/q,1-1/q,1$ are needed.
+\end{lemma}
+
+The order is immaterial here. \href{https://optimization-online.org/wp-content/uploads/2026/10/local_threshold_preprint.pdf#page=3}{Yu, Theorems 1.1--1.4} gives tristochastic universality and efficient denominator constructions under local restrictions. We give the short construction needed for the specified entries and palette, keeping track of the integral exterior.
+
+It suffices to work in three dimensions. From a tristochastic vertex $X$ of order $b$ on labels in $\mathbb Z/b\mathbb Z$, put
+\[
+       Z(i_1,\ldots,i_d)=X(i_1,i_2,i_3+\cdots+i_d).
+\]
+Every line sums to one. Every slice with the last $d-3$ coordinates fixed is a relabeling of $X$ and so is determined on its support. This proves vertexhood and is a special case of \href{https://arxiv.org/pdf/2502.09149#page=9}{Taranenko, Theorem 2}.
+
+\lead{Equations.} A literal is $x$ or $1-x$ for a variable $x\in[0,1]$. Use $q$ variables constrained to have one common value and sum one. Their value is $1/q$. For $a_0>1$ impose that the sum of $a_0$ of them and $1-y$ is one. Thus $y=a_0/q$. Equalities are themselves literal equations $x+(1-x')=1$. Replace repeated uses of a variable by separate copies on a path of equalities. Each resulting variable occurs at most three times. The solution is unique, and every variable and complement is a multiple of $1/q$. In the case $a_0=1$ they are all $1/q$ or $1-1/q$.
+
+We will realize these equations in a partial array. Every line used by the partial array will already have total one. Then a Latin rectangle argument fills the rest with zeros and ones.

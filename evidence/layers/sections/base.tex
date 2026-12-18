@@ -1,0 +1,28 @@
+\section{Why an exponential base exists}\label{sec:base}
+
+Fix $r\ge3$ and $2\le L\le r$. All cycles below have half-length at most $L$. For this section let $C_m=C_{r,m,L}$ and let $A$ range over square bases of the cycle rows on $h$ nonroot cells. Write
+\[
+ E_m=\max_A\min\{d\ge1:d A^{-1}\text{ is integral}\}.
+\]
+The inner quantity is the largest Smith invariant of $A$. To define $T_m$, consider a row $i$ of $A$ whose cycle uses the root row with neighbors the root column and column one. In $Az=e_i$ choose any coordinate $z_{j1}$. Its reduced denominator, maximized over all such choices and matrices, is $T_m$. The denominator of zero is taken to be one.
+
+\begin{theorem}[A finite formula for lower bounds]\label{th:limit}
+Each of $T_m,C_m,E_m$ and $g_{r,L}(m)$ has the same limiting $m$th root,
+\[
+                 \gamma_{r,L}=\sup_{n\ge2} T_n^{1/(n-1)} .
+\]
+For $L=r$ this is also the limiting root of unrestricted $g_r(m)$. For $L=2$ it is the limiting root of $M_{r,2}(m)$ and $I_{r,2}(m)$.
+\end{theorem}
+
+\lead{Repeating a basis.}
+Take disjoint copies of its $n-1$ nonroot rows using the same columns and root. In each copy after the first replace the root row of the designated equation by the preceding output row. The cycle is simple since that label is outside the copy. The only new term is the preceding output up to sign. Thus solving in order multiplies the transfers up to sign. The first equation remains eligible and the last output still lies in column one. Padding unused rows by coordinate equations gives
+\[
+            T_m\ge T_n^{\lfloor(m-1)/(n-1)\rfloor}
+                                      \qquad(m\ge n).
+\]
+Indeed powers of a reduced fraction stay reduced. Taking a lower limit for each $n$ and an upper limit from the supremum proves the formula for $T_m$.
+
+By the coefficient argument on page~\pageref{sec:small}, $T_m\le C_m$. In the other direction, expand a distinguished cycle of a circuit in a basis extending all the others. Its least common denominator is exactly the absolute coefficient on that cycle by primitivity. Hence
+\[
+         T_m\le C_m\le E_m\le\max_A|\det A|\le (2L)^{h/2}.
+\]

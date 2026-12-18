@@ -1,0 +1,20 @@
+\section{A prescribed pattern on almost every line}
+
+A \emph{Latin array} is a member of $\Omega_{n,d}$ with entries zero and one. We use two established results. First the number $L(s,d)$ of Latin arrays of order $s$ satisfies
+\begin{equation}
+             \log L(s,d)=s^{d-1}(\log s+O_d(1)).
+             \label{eq:latin}
+\end{equation}
+This is weaker than \href{https://arxiv.org/pdf/1802.05900#page=5}{Keevash, Theorem 1.8}, where the permutation parameter is $d-1$. For $d=3$ this is the classical Latin square estimate. Section~\ref{sec:latin} gives a direct derivation of the needed count from the decomposition theorem. Second, in the result with a prescribed denominator, we use the partite decomposition theorem from the same paper to fill well-spaced holes. Section~\ref{sec:fill} checks its hypotheses and gives a separate elementary filling argument for the unrestricted count.
+
+\begin{theorem}\label{thm:palette}
+Fix $d\ge3$, $2\le k\le d$ and positive rational numbers $w_1,\ldots,w_k$ summing to one, of least common denominator $q$. There are at least
+\[
+            \exp\!\big(k n^{d-1}\log n-O_{d,q}(n^{d-1}\log\log n)\big)
+\]
+different vertices with entries in $\{0,1/q,\ldots,1\}$ and with precisely the multiset $w_1,\ldots,w_k$ of positive entries on all but an $O_{d,q}(1/\log n)$ fraction of lines. The concentration on these lines forces common denominator exactly $q$. For $w_i=1/k$ all entries may be restricted to $\{0,1/k,1-1/k,1\}$.
+\end{theorem}
+
+\lead{Deduction of Theorem~\ref{thm:count}.} Take $k=\min(q,d)$ and weights $1/q$ on the first $k-1$ sheets and $(q-k+1)/q$ on the last. Use \eqref{eq:latin} for $q=1$, and take $q=d$ for the unrestricted lower bound.
+
+Let $A$ be the line-sum matrix, with a column for each entry and a row for each line. A feasible array is a vertex exactly when the columns on its positive support are independent. A dependence allows both signs of a sufficiently small perturbation. Conversely a nontrivial convex decomposition would give such a dependence, since all zeros persist. Thus a vertex is determined by at most $dn^{d-1}$ support positions. Denominator $q$ also bounds the support by $qn^{d-1}$ since the entries sum to $n^{d-1}$. With $b=d$ or $b=\min(q,d)$, summing $\binom{n^d}{j}$ for $j\le b n^{d-1}$ gives the matching upper logarithm $bn^{d-1}(\log n+O_d(1))$.

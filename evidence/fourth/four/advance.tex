@@ -1,0 +1,55 @@
+\section{Moving the same candidates earlier}\label{a:sec:advance}
+
+Fix $b>2$. Now change the independent inspection densities of labels in $S$ to
+\[
+              1-\one_{[t,2t]}+b^{-1}\one_{[bt,2bt]} .
+\]
+All others retain uniform times. There is no deferral. Write $\widetilde w_j(s)$ for these inventory probabilities and $\widetilde W=\sum_{j>0}\widetilde w_j$. Applying~\eqref{a:eq:delete} to the capped policy gives
+\begin{equation}
+ V-\bar U\ge t\int_1^2\sum_{i\in S}
+       [\widetilde w(btv)\cdot\bar T_i(btv)
+                   -\widetilde w(tv)\cdot\bar T_i(tv)]\,dv .      \label{a:eq:advance}
+\end{equation}
+Uniformly in $1\le v\le2$,
+\begin{equation}
+  \widetilde W(btv)-\widetilde W(tv)
+           \ge (w/3-o_b(1))(b-1)tv L(t).                         \label{a:eq:unwind}
+\end{equation}
+Indeed on $[t,2bt]$ the total inventory-one rate lost by removing all candidates is negligible. There,
+\[
+ \sum_{i\in S}q_{i1}(s)
+       \le\sum_{i\in S}p_i(c t)
+       \le K\big[|S|A/t^2+M(1+L(t))\big]=o(1).
+\]
+Use~\eqref{a:eq:single}--\eqref{a:eq:mean}, $|S|\le1/t$ and $M\le K(A/t+\sqrt{A/t})$. Since $t\ge A^{.30}$ even $A/t^3=o(1)$. By~\eqref{a:eq:d1} the total ordinary rate on this interval is $(1/3+o_b(1))L(t)$. Multiply the noncandidate rates by the probabilities of one free place with those respective labels suppressed, uniformly $w+o_b(1)$. Integrating as in~\eqref{a:eq:rateprice} proves~\eqref{a:eq:unwind}.
+
+For one remaining place, $m_i-\bar T_{i1}(btv)=\lp_i(\bar d_1(btv))$ since the cap does not bind at that price. At every higher inventory the loss is at most $\lp_i(\bar d_1(tv))$. Indeed $\bar d_2(btv)\le K_b t^2 L(t)^2<\bar d_1(tv)$ and all values above $\bar d_1(tv)$ are eligible at $btv$, since $x(\bar d_1(tv))\sim L(t)/3$ while $R(btv)\sim L(t)$. Discard the nonnegative gain from losses avoided at $tv$. By~\eqref{a:eq:budget},~\eqref{a:eq:advance} and~\eqref{a:eq:unwind},
+\begin{equation}
+       (w+o_b(1))B_b\ge (w/2-o_b(1))(b-1)tL(t)M - B_1-K_0 A/t.  \label{a:eq:other}
+\end{equation}
+
+\begin{lemma}[Timing in both directions]\label{a:lem:two}
+For every sufficiently small $\lambda>0$ there is $\theta_\lambda>0$ such that if $A^{.30}\le t\to0$, $y/t\to0$ and $|S|\le\theta_\lambda/t$, then eventually
+\begin{equation}
+             \sum_{i\in S}p_i(y)\le
+                   \frac{K_1 A}{yt}+
+                   \lambda\frac{tL(t)}y\sum_{i\in S}a_i .        \label{a:eq:smallcost}
+\end{equation}
+The constant $K_1$ does not depend on $\lambda$.
+\end{lemma}
+\begin{proof}
+Use concavity of $\lp_i$ at $y<z=\bar d_1(tv)<z'=\bar d_1(btv)$ to bound $\lp_i(y)$ by $[(z'-y)\lp_i(z)-(z-y)\lp_i(z')]/(z'-z)$. Integrate using~\eqref{a:eq:d1} to obtain
+\[
+  \sum_{i\in S}\lp_i(y)\le
+       \left(\frac b{b-1}+o_b(1)\right)B_1-
+       \left(\frac1{b-1}+o_b(1)\right)B_b .
+\]
+Substitute~\eqref{a:eq:other}. The new coefficient on $B_1$ is
+$b/(b-1)+1/((b-1)w)+o_b(1)=1+O(1/b)+o_b(1)$.
+The coefficient on $tL(t)M$ from that substitution is $-1/2+o_b(1)$. In~\eqref{a:eq:oneway} the corresponding coefficient for bounding $B_1$ is $1/2+O(\theta)+o(1)$. Thus the leading logarithmic terms cancel, leaving
+\[
+     \sum_{i\in S}\lp_i(y)
+       \le K_2 A/t+K_2(\theta+1/b+o_b(1))tL(t)M
+\]
+with $K_2$ independent of $b,\theta$. Choose $\theta$ small and $b$ large as functions of $\lambda$ before taking the time limit. Apply $yp_i(y)\le\lp_i(y)$ and~\eqref{a:eq:mean}, absorbing $A|S|tL(t)$ into a constant times $A/t$.
+\end{proof}

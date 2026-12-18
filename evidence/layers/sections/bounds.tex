@@ -1,0 +1,23 @@
+\subsection{The cost of an integer relation}
+
+Consider the list of all oriented simple cycles of half-length at most $L$. A \emph{circuit} here is the relatively prime integer relation, up to sign, on a minimally dependent sublist. Let $C_{r,m,L}$ be the largest absolute coefficient in any such circuit, $D_{r,m,L}$ the largest absolute determinant on $h$ cycle rows, and $J_{r,m,L}$ the number of rows in the list. This counts the two orientations separately.
+
+\begin{lemma}\label{lem:type}
+With subscripts suppressed, for $2\le L\le s$,
+\[
+             C\le g_{r,L}(m)\le J(h+1) C,\qquad
+             C\le D\le(2L)^{h/2}.
+\]
+The same upper bound $J(h+1) C$ holds for unrestricted $g_r(m)$ when $L=s$.
+\end{lemma}
+\begin{proof}
+Use one layer per occurrence in the circuit with signs absorbed in the cycles. A simple cycle has only zero and itself as conformal balanced sublayers. A proper submove would therefore give a smaller integer relation using only the given multiplicities. The kernel on this support has dimension one and the coefficients are relatively prime. This proves the first inequality.
+
+Conversely decompose every layer of a Graver move as above. The count vector over oriented cycles is a nonnegative integer relation with no smaller nonzero integer relation below it, since a proper zero-sum submultiset could be regrouped by the original layers to give a proper conformal submove.
+
+Express this relation as a sum of at most $J$ nonnegative real multiples of nonnegative circuits. On its support choose a support-minimal nonnegative relation. Its kernel has dimension one, since perturbing along an independent relation could reach a smaller support. Normalize to relatively prime integers and subtract the largest multiple possible, eliminating a type. Iterate. If any multiplier is at least one, the original integral vector must itself equal that circuit. Otherwise each multiplier is less than one. A circuit has support at most $h+1$, giving the upper bound.
+
+Extend all but one member of a circuit to a basis of cycle rows and append the omitted member. The signed maximal minors give an integer multiple of the primitive relation, padded by zeros. Hadamard's inequality gives the last bound.
+\end{proof}
+
+Since $J\le 2L(mr)^L$ and $L\le s$, $\log[J(h+1)]=O(rm)$ uniformly. For fixed $r$ this is $O_r(\log m)$. This proves the upper estimates in Theorem~\ref{th:joint}.

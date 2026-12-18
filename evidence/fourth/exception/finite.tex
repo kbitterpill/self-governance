@@ -1,0 +1,16 @@
+\section{Finite independent offers}\label{b:sec:finite}
+
+Fix $\e$ from the construction before taking any approximation. Choose a large finite number $L_0>c$. Realize the rare contributions as a mass $bD/L_0$ at $L_0$ in the exceptional offer and intensity $(1-b)D/L_0$ at $L_0$ in the background. For the first, use the unused probability of zero. The fields converge uniformly on bounded arguments to the stated ones as $L_0\to\infty$. The contribution above $c$ to either prophet tends to $D$ by integrating the capped count at these vanishing rates. Below $c$ use bounded convergence.
+
+For this bounded background with finite intensity measure $\nu$, use $N$ identical independent offers, each with positive-value law $\nu/N$ and remaining probability at zero, independently of the exception. Send $N\to\infty$. At each height the ordinary count is binomial and converges to its Poisson counterpart. This proves convergence for both prophet values by bounded integration. Here the Poisson replacement of the exceptional offer also replaces its rare part by an independent Poisson count.
+
+The ordinary Bellman updates are the Euler scheme for~\eqref{b:eq:poisson} with the stated background field in unit time. Uniform convergence follows by the bounded Lipschitz field and nonexpansiveness of the updates. The error at the exception cannot be amplified. Hence convergence holds uniformly in the insertion position. Every advance order corresponds to just one such position and the grid of positions becomes dense.
+
+The two continuation vectors and the prefix optimization converge as well, using the nearest grid positions. The value of the continuation channel in Section~\ref{b:sec:bit} is nonexpansive in its two payoff arguments for every prior and price, by monotonicity and invariance under a common additive shift. Thus the penalized optima converge too. Finally round bounded offers on a sufficiently fine finite grid. The error in either reward is at most $k$ times the mesh by conditional simulation of the original rewards given the rounded ones. For the penalized comparison one can equivalently pass to the finite Bellman updates, including the nonexpansive channel. The Poisson replacement couples by rounding the individual copies.
+
+Choose all errors below $(\e T)^2$ at each successive scale. Since every individual mean can be made vanishingly small, the resulting sequence satisfies
+\[
+ B=H+\mathcal C\e T/\beta+o(\e T),\quad
+ \PFO=H+o(\e T),\quad \Vfix=\beta H+o(\e T).
+\]
+This gives $\omega\sim\mathcal C\e T/(\beta H)$ and proves Theorems~\ref{b:thm:main}--\ref{b:thm:ratio}. The penalized comparison and the difference-quotient argument give Theorem~\ref{b:thm:bits} on this same sequence.

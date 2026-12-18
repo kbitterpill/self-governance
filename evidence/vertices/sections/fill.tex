@@ -1,0 +1,17 @@
+\section{Filling the remaining lines}\label{sec:fill}
+
+Consider one receiving block. On its $d$ classes of $s$ symbols, view each line as an edge consisting of the $d-1$ fixed symbols. Start with every transversal edge of size $d-1$, then remove every edge belonging to a reservation. A reservation of side $u$ removes the projections of a complete product on $u$ symbols per class, for $u=1$ or $u\le a$ at an anchor. No removed edge is counted twice.
+
+\begin{lemma}\label{lem:fill}
+For $\epsilon$ sufficiently small depending only on $d$, all remaining edges can be partitioned into transversals of size $d$ in the following sense. Each chosen transversal consumes its $d$ edges, and every remaining edge is consumed exactly once.
+\end{lemma}
+
+\begin{proof}
+Use \href{https://arxiv.org/pdf/1802.05900#page=4}{Keevash, Definition 1.6 and Theorem 1.7} with $H=K_d^{d-1}$. We give the checks since small total use alone would not justify the conclusion.
+
+For any choice of $j\le d-1$ symbols in different classes, a reservation that contains these symbols removes $u^{d-1-j}$ extensions to each prescribed edge type containing those classes. All other reservations remove none. Hence the remaining $(d-1)$-graph is $H$-balanced, including at the empty tuple.
+
+Each set of $d-2$ symbols has at least $(1-\epsilon)s$ extensions in each remaining class by Section~\ref{sec:free}. Thus every edge-type density belongs to $[1-\epsilon,1]$. For any $l$ such sets with a common target class, the intersection of the corresponding neighborhoods in that class has size between $(1-l\epsilon)s$ and $s$. Relative to $s$ times the product of the $l$ densities the bounds are $1-l\epsilon$ and $(1-\epsilon)^{-l}$. Take the fixed typicality order of Theorem 1.7. With lower density parameter $1/2$, choose a permitted positive typicality constant there, then choose $\epsilon$ small enough to satisfy its relative errors at every required $l$. The parts are equal and $s$ grows without bound, so the theorem applies.
+\end{proof}
+
+Put one at each chosen transversal, and leave all unused cells zero. This yields the exact line contributions required inside the receiving block. With this choice all filler entries are forced on their support by a single incident line.

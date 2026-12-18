@@ -1,0 +1,25 @@
+\begin{theorem}[Sharp loss under Poisson replacement]\label{b:thm:ratio}
+For all $k$ and all independent offers, $\Vfix/B\ge\beta_k(1-\omega)$. For every fixed $k\ge4$,
+\[
+         \inf_{0<\omega<\delta}
+            \frac{\Vfix/B-\beta_k}{\omega}=-\beta_k
+                         \qquad(\delta>0),
+\]
+even restricting the infimum to finite-valued offers with just one exceptional law. The limit can be approached with $\max_i\E X_i/B\to0$.
+\end{theorem}
+
+\begin{proof}[Proof of the universal inequality]
+Put $G_i(v)=\E(X_i-v)_+$ and $G=\sum_i G_i$. Let $u_j(t)$ be the Poisson online value with $j$ places and remaining time $t$. With $u_0=0$, $u_j(0)=0$ and $d_j=u_j-u_{j-1}$,
+\[
+                        u'_j(t)=G(d_j(t)).                         \tag{1}\label{b:eq:poisson}
+\]
+Conditioning on the first arrival gives the equation. The marginal values $d_j$ decrease weakly in $j$, as detailed in Appendix~\ref{b:sec:benchmark}.
+
+Give each label an independent uniform remaining time in $[0,1]$ and inspect them in decreasing order, accepting an offer if it exceeds $d_j(t)$ when $j>0$ places remain. Consider reward earned plus $u_j(t)$. Between inspections it loses $G(d_j(t))$ per unit time. At inspection $i$ its conditional expected jump is $G_i(d_j(t))$. At zero inventory both expressions mean zero.
+
+Given the time of label $i$ is $t$, the inventory just before that inspection has the law obtained by deleting $i$ entirely and running the other offers down to $t$. With matched times and values this inventory is at least as high as without deletion. Deleting a single acceptance can only raise inventory, and at any subsequent inspection two inventories in order cannot cross. At equality they take the same action. Hence the expected jump of label $i$ integrated over its uniform time is at least the integral of its contribution to the running loss, since $G_i(d_j)$ increases with $j$.
+
+Summing proves $\Vfix\ge u_k(1)\ge\beta_k\PFO$. The sharp examples occupy the rest of the paper.
+\end{proof}
+
+The difference between replacing one fixed offer and a Poisson count matters even when individual means are negligible. What follows shows why no better linear correction in $\omega$ is possible in general.

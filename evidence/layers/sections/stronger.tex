@@ -1,0 +1,29 @@
+\subsection{Combining column sets}
+
+One may use disjoint sets of columns on the \emph{same} stock of row labels. This amplifies the fixed-dimensional result and works even when every layer must have positive mass two.
+
+\begin{proposition}\label{prop:columns}
+For $r,t\ge3$ and $2\le L\le\min(r,t)$,
+\[
+     \gamma_{r+t-1,L}\ge\gamma_{r,L}\gamma_{t,L},\qquad
+     \gamma_{r+t-1}\ge\gamma_r\gamma_t .
+\]
+\end{proposition}
+\begin{proof}
+Take two fixed bases as in Theorem~\ref{th:limit} with nonzero reduced transfers $a/b$ and $c/d$ on $n$ and $k$ row labels. If a denominator is one the inequality for that block follows by ignoring its columns. Use the two disjoint sets of $r-1$ and $t-1$ nonroot columns. On a common stock of $m$ rows form $j$ copies of the first basis and $l$ of the second as on page~\pageref{sec:base}. Reserve a bounded number of rows for a unit input $z$ and scalar calculations, depending on the bases but independent of $m$. Each chain is fed by replacing its first input root by a fresh row carrying the specified scalar in the designated column.
+
+Add $uz$ to the first chain's output, forming
+\[
+                 y=(\pm a^j/b^j+u)z.
+\]
+Choose $u$ to make $\pm a^j+ub^j$ coprime to $d$. For primes in $d$ dividing $b$ this already holds. Every other prime excludes a single residue. The Chinese remainder theorem gives a nonnegative $u\le d$. Feed $y$ to the second chain, then add $vy$ to its output to make $\pm c^l+vd^l$ coprime to $b$, with $0\le v\le b$. The final transfer has denominator $b^jd^l$ without cross cancellation.
+
+Section~7.2 implements all additions and transfers between columns using only four-cycles. Unused coordinates are set to zero. Each chain uses disjoint variables and the combined equations are invertible by substitution. With
+\[
+      j=\lfloor(m-O(1))/(n-1)\rfloor,\qquad
+      l=\lfloor(m-O(1))/(k-1)\rfloor
+\]
+take $m$th roots and then the suprema of the finite bounds. For the unrestricted statement allow each chain its full cycle lengths.
+\end{proof}
+
+In particular $\gamma_r\ge\gamma_3^{\lfloor(r-1)/2\rfloor}$ by ignoring unused columns. This improves the bound $r-1$ for every $r\ge5$.

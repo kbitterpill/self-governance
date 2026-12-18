@@ -1,0 +1,16 @@
+\subsection{Encoding an occurrence}
+
+The third coordinate denotes the layer. A box is a $2$ by $2$ submatrix in its own layer with all four internal rows and columns saturated, so its entries alternate between $x$ and $1-x$. Give each variable a box and use a different corner $P$ for each occurrence, leaving at least one corner unshared. Give each equation a point $B$ in the row-column plane. Use distinct new symbols on each axis for all variable boxes and equation points.
+
+To carry one occurrence from $P$ to $B$, introduce two private points $U,V$ with entirely fresh row and column symbols. Make three boxes in three fresh layers.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Use the rectangle spanned by $P,U$.
+\item Use the rectangle spanned by $U,V$.
+\item Use the rectangle spanned by $R,B$, taking $R$ equal to $V$ or the corner of the middle rectangle with $U$'s row and $V$'s column.
+\end{itemize}
+At each of $P,U,R$ require the line through layers to sum to one. These three junctions complement the entering value. Passing between opposite corners of a box keeps a value, while passing between adjacent corners complements it. The two choices of $R$ therefore deliver the two possible literals at $B$. Choose $R$ by the formal sign of the literal, even when the two numerical values are both $1/2$. Saturate the line at $B$. This enforces exactly the equation.
+
+There are no other shared points. Two first boxes from different occurrences on the same variable differ on an axis where their starting corners differ. Final boxes for the same equation intersect only at $B$. The middle boxes use private symbols. Within one connection the first and last boxes have disjoint column sets, and successive boxes meet at their indicated corner. All remaining comparisons use disjoint symbols on at least one axis.
+
+Every connection box has at most two shared corners. We have obtained an array of boxes with the following properties. In each box the four used in-layer lines are saturated. Every shared vertical line is saturated. Each box has at least one unshared corner. The entire array on this support is forced if these saturations are maintained, by the equations and the parity rules. Only single-occurrence vertical lines still need completion.

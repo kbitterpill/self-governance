@@ -1,0 +1,15 @@
+\section{Two tables and no intermediate table}
+
+There are ten layers. Each contains two ones, on distinct rows and distinct columns. Their labels are fixed in each layer. The counts of the row-column pairs, summed over layers, are also fixed. With rows numbered from zero and columns in the order $0,1,2$, the counts are
+\[
+                   \begin{pmatrix}
+                     3&2&1\\2&2&1\\1&1&1\\1&1&1\\1&1&1
+                   \end{pmatrix}.
+\]
+
+\Fig{ten}{1}{Only two of the $2^{10}$ choices of matchings fit the counts. To move between them one must switch every layer. The two copies at the left are separate layers.}
+
+\lead{Why these two?}
+Record a switch as its signed change of cell counts. Deleting row and column zero leaves eight numbers. The last eight switches are independent. The first two coincide. Their sum cancels the last eight, but using only one of them would require half of every remaining switch. Section~\ref{sec:small} gives the elimination and repeats the construction.
+
+The general phenomenon is that a set of individually feasible switches can balance only at a very large integer scale. For a Markov lower bound we must also rule out alternative switches. We do this by arranging that even the sum over layers forbids every extra choice within any one layer.

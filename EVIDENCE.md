@@ -20,12 +20,18 @@
 | Auction prices | [Formal optimization](evidence/prices/formal/README.md) and [price calculator](evidence/prices/README.md) | Lean checks the extremal profile, renewal equation and price constants. The transfer to finite markets, stability and inventory asymptotics are written proofs. |
 | Random-order selection | [Policy calculations, exact inequalities and control bounds](evidence/order/README.md) | The code certifies the finite parts of the two-slot bound, independently enumerates five unequal offers, and bounds the control constant. The general policy guarantees use written proofs. |
 | Self-avoiding walks | [Enumeration and graph checks](evidence/walks/README.md) | Two calculations agree on the first twelve coefficients. The proof for all lengths in sufficiently high dimensions uses the uniform estimates in Sections 2–5. |
+| Competitive hiring | [Cutoff recursion and tail bounds](evidence/hiring/README.md) | The integer trace encloses the cutoffs through 16,384 employers. Two implementations bound the limiting constant. The equilibrium and asymptotic arguments are written proofs. |
+| Equilibrium geometry | [Stage game and rational checks](evidence/curvature/README.md) | Exact calculations verify local incentive comparisons, supporting directions and drift signs. The continuation and curvature arguments are in the paper. |
+| Counting vertices | [Latin arrays, rank and placement](evidence/vertices/README.md) | The scripts check finite replacements, support ranks, prescribed fractions and layouts. The uniform counting bounds are proved in the paper. |
+| Table complexity | [Seven exact calculations](evidence/layers/README.md) | The checks cover the matching examples, dependence coefficients, graph identities and numerical inequalities used in the upper bound. The paper derives the growth rates and the bound for three rows. |
+| The fourth place | [Timing and transfer calculations](evidence/fourth/README.md) | The two parts give written proofs for heterogeneous distributions. The discrete i.i.d. benchmark uses the existing Lean theorem. Five scripts test the timing examples and inequalities. |
+| Three colors | [Graph construction](evidence/colors/README.md) | Independent reconstruction from the margins checks the affine encoding on 4,160 signed systems. The general reduction to three-way arrays is proved in the paper. |
 
 ## Reproduction
 
-From the repository root, run `python3 -B tools/check.py`. This checks file integrity, cross-links, and numerical examples for all fourteen papers, including the full finite bitrade enumeration. It requires Python 3.11 or later and no third-party packages. The examples use constructed inputs.
+From the repository root, run `python3 -B tools/check.py`. This checks file integrity, cross-links, and numerical examples for all twenty papers, including the full finite bitrade enumeration. It requires Python 3.11 or later and no third-party packages. The examples use constructed inputs.
 
-The [saving](evidence/saving/README.md), [selection](evidence/selection/README.md), [bitrade](evidence/bitrades/README.md), [pricing](evidence/prices/formal/README.md) and [forecast](evidence/forecasts/formal/README.md) packages include Lean replay instructions. They use Lean 4.33.0 and Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`. The pricing and forecast formalizations were replayed for this release. Earlier proofs retain their original verification records. The optional symbolic, optimization and C++ checks are described alongside each paper.
+The [saving](evidence/saving/README.md), [selection](evidence/selection/README.md), [bitrade](evidence/bitrades/README.md), [pricing](evidence/prices/formal/README.md) and [forecast](evidence/forecasts/formal/README.md) packages include Lean replay instructions. They use Lean 4.33.0 and Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`. The pricing and forecast formalizations were replayed for v1.1.0. Earlier proofs retain their original verification records. The hiring checks use the stored trace. To regenerate it, use the [C++17 instructions](evidence/hiring/README.md). Optional symbolic, optimization and C++ checks are described alongside each paper.
 
 Build the papers with Tectonic 0.17.0 from the repository root. The commands below place the outputs in a separate build folder.
 
@@ -45,10 +51,16 @@ mkdir -p build
 (cd evidence/prices && tectonic --untrusted -o ../../build prices.tex)
 (cd evidence/order && tectonic --untrusted -o ../../build order.tex)
 (cd evidence/walks && tectonic --untrusted -o ../../build walks.tex)
+(cd evidence/vertices && tectonic --untrusted -o ../../build vertices.tex)
+(cd evidence/hiring && tectonic --untrusted -o ../../build hiring.tex)
+(cd evidence/curvature && tectonic --untrusted -o ../../build curvature.tex)
+(cd evidence/layers && tectonic --untrusted -o ../../build layers.tex)
+(cd evidence/fourth && tectonic --untrusted -o ../../build fourth.tex)
+(cd evidence/colors && tectonic --untrusted -o ../../build colors.tex)
 ```
 
 ## Research process and attribution
 
-[@kbitterpill](https://x.com/kbitterpill) directed the questions, priorities and comparisons across the research program. GPT‑6.3 Astra, Claude and Gemini contributed across the program. AI agents proposed models, developed proofs and counterexamples, wrote software and manuscripts, and reviewed earlier drafts. Claude developed the original model of The Last Vice. Codex developed the repeated-game construction and prepared both manuscripts. Gemini’s earlier two-place comparison motivated the scheduled cutoff analysis. OpenAI Codex developed the formalizations for auction pricing and saving forecasts and prepared the six additional manuscripts for publication.
+[@kbitterpill](https://x.com/kbitterpill) directed the questions, priorities and comparisons across the research program. GPT‑6.3 Astra, Claude and Gemini contributed across the program. AI agents proposed models, developed proofs and counterexamples, wrote software and manuscripts, and reviewed earlier drafts. Claude developed the original model of The Last Vice. Codex developed the repeated-game construction and prepared both manuscripts. Gemini’s earlier two-place comparison motivated the scheduled cutoff analysis. OpenAI Codex developed the formalizations for auction pricing and saving forecasts and prepared the manuscripts for publication. The competitive hiring paper reconstructs the argument from a description of the result and Bei and Zhang’s model.
 
 An earlier selection calculation missed unused offers when exactly k successes had occurred. The current manuscript explains the correction and the formal sources account for the missing term. The restriction paper credits earlier work on harmful partial commitment and mistaken predictions of temptation frequency. Corrections should identify the affected version and statement so they can be checked against the original argument.

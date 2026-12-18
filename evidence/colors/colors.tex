@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Three Colors Suffice for Universality of Transportation Polytopes}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonempty rational polytope is rationally affinely isomorphic to an entire three-way transportation polytope of format $3\times c\times h$ with line sums in $\{0,1\}$ and at most three available cells per line. This answers both questions posed by Yu in Section 7 of \emph{A Sharp Local Threshold for Integer Feasibility in Three-Way Transportation Polytopes}. We represent equations in three literals as fractional edge colorings of a bipartite graph. For such systems, the inverse is a coordinate projection and the forward map preserves denominators and integer points. Integer feasibility remains NP-complete even when a fractional point positive on every available cell is supplied.
+\meta{transportation polytopes, universality, fractional edge coloring, integer feasibility}{2020 Mathematics Subject Classification: 52B12, 05C15, 90C10}
+\end{abstract}
+
+\section{Universality with binary line sums}
+
+A three-way transportation polytope consists of the nonnegative arrays with prescribed sums on the lines parallel to each axis. A cell is \emph{available} if all three lines through it have positive sums. Even an available cell can be forced to zero by the other equations. In a table with binary line sums the available cells are precisely the triangles of a tripartite graph, with an edge for each line of sum one. The weights of the triangles at each edge sum to one.
+
+Yu~\cite[Sections 1, 5 and 7]{yu} obtains representations by faces with unit line sums and by entire polytopes with a larger set of allowed margins. Section 7 asks whether binary line sums suffice for the entire polytope when at most three triangles meet any edge, and whether this is possible with one side of length three. We give a single construction for both questions.
+
+\begin{theorem}\label{main}
+Every nonempty rational polytope is rationally affinely isomorphic to a three-way transportation polytope of format $3\times c\times h$ with line sums in $\{0,1\}$ and at most three available cells per line. The construction imposes no extra cell restrictions and has polynomial size in a rational inequality description.
+\end{theorem}
+
+We first represent a system of equations $x+y+z=1$, where each literal is a variable in $[0,1]$ or its complement. Occurrences may repeat. For this system every available coordinate of the array will equal a variable or its complement, and each variable can be read from a single coordinate. The construction uses three colors to encode the first axis. Section~\ref{reduction} reduces a general rational polytope to this case.
+
+\section{The array as a fractional edge coloring}
+
+Take a simple bipartite graph with parts $B,C$, degrees two or three. Each vertex $v$ has a palette $S_v\subset\{1,2,3\}$ of cardinality equal to its degree. Declare the $BC$ line sums to be its edge indicators, and the color-vertex line sums to be indicators of the palettes. A nonnegative array satisfying these line sums is exactly an assignment of probability vectors to the graph edges, supported on the intersection of the endpoint palettes, such that at every vertex the vectors sum to the indicator of its palette. All allowed triples are the triangles of the graph enlarged by the color class with palette edges. Every graph edge belongs to at most three triangles. A $BC$ edge has at most three colors available, and either other edge sees only the at most three neighbors of its noncolor endpoint.
+
+Use cyclically ordered pairs $12,23,31$. A wire of type $ij$ between two degree-three nodes is a path with fresh interior degree-two vertices of palette $\{i,j\}$. Use one interior vertex for endpoints on the same side, two for endpoints on opposite sides. Hence the graph remains bipartite and distinct wires always have distinct edges, even if they have the same endpoints. Each port of such a path has canonical value $t$ equal to the weight of color $i$, the first color of the ordered type. The other color has weight $1-t$. At each interior vertex the two adjacent values complement one another. Thus canonical values are complementary for endpoints on the same side and equal for endpoints on opposite sides.
+
+Define the \emph{normalized port value} as $t$ at a node on side $B$, and $1-t$ on side $C$. Across every wire the normalized port values always sum to one. Given compatible port values all internal weights are unique.
+
+A degree-three node with one wire of each type $12,23,31$ is an equality node. Its color equations say $t_{12}+(1-t_{31})=1$, $t_{23}+(1-t_{12})=1$, $t_{31}+(1-t_{23})=1$. Thus its three canonical values are equal and so are its three normalized values.
+
+\section{An equation with a single unrestricted edge}
+
+For literals $x,y,z\in[0,1]$, each an original variable or its complement, make two degree-three nodes $U,V$ on opposite sides, connected by an ordinary edge with all three colors available. The other ports are wires, prescribed to carry the following canonical values.
+\[
+ \begin{array}{c|cc}
+       U & 12:x &31:1-y\\
+       V & 12:1-z &23:y
+ \end{array}
+\]
+At $U$ the remaining edge vector must be $(1-x-y,x,y)$. At $V$ it must be $(z,1-z-y,y)$. They coincide exactly when $x+y+z=1$, and then the vector is $(z,x,y)$, automatically nonnegative and unique.
+
+For each equation use \emph{two copies} of these nodes and edge, reversing the sides of $U,V$ in the second copy. Prescribe the very same canonical literal at corresponding ports. The two normalized values demanded at those ports are complementary, and their wire types coincide. This pairing is what permits arbitrary reuse and signs of variables with just three colors. The following construction implements all prescriptions by ordinary graph edges and palette choices alone.
+
+\section{A connected set of equality nodes for each variable}
+
+For each system variable $x$ make equality nodes in pairs marked $+,-$; all equality nodes may be placed on side $B$. Within the network of a variable, join matching wire types at nodes of opposite marks. Consequently, before imposing the equation constraints, a connected network has one free parameter. Every positive node carries the common normalized $x$ and every negative node $1-x$. All positive nodes are on side $B$, so reading an appropriate incident array coordinate recovers $x$.
+
+Start with one pair joined by three wires, one of each type. For each pair of corresponding equation ports referring to this variable, let their common type be $p$. Add one pair of equality nodes, connecting their type-$p$ ports to the equation ports so the required normalized values are complementary across each wire. This is possible regardless of whether the prescribed canonical literal is $x$ or $1-x$, because the two required normalized values are opposite. To join the new pair to the existing network, let $q,r$ be the other two types. Connect the new pair by a type-$r$ wire. Choose an existing internal type-$q$ wire from an old positive to an old negative. Replace it by a type-$q$ wire from that positive to the new negative, and a type-$q$ wire from the new positive to that old negative.
+
+This replaces an old adjacency by a connected path through the two new nodes. The internal network stays connected with every internal wire joining opposite marks, and there remains at least one internal wire of each type. Every node has exactly one port per type. This can be done at the level of the wiring diagram before inserting the fresh degree-two vertices. The graph construction does not depend on any solution of the equations.
+
+Every array now yields one value per variable, forces the prescribed wires, and hence satisfies all original equations. Conversely any feasible assignment extends uniquely to all equality nodes, wires and unrestricted equation edges. Every potentially nonzero entry in this extension is a variable or its complement. This proves rational affine isomorphism and exact denominator preservation for the literal system.
+
+\section{Reduction and size}\label{reduction}
+
+For $v$ variables and $k$ triple equations, there are $v+4k$ pairs of equality nodes, $4k$ equation nodes and $2k$ unrestricted edges. The $6v+32k$ wire ports give $3v+16k$ paths. At most two interior vertices per path suffice, so $|B|+|C|\le 8v+44k$. This is a linear bound on the sparse graph description. Explicit dense margins have polynomial size.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to reduce an arbitrary nonempty rational polytope to triple equations with a unique extension of each point. A rational affine rescaling puts the polytope in a unit cube. The transformation has polynomial bit length by the determinant bounds on the coordinates of vertices. A singleton of dimension zero can also be represented by the equation $x+x+x=1$.
+
+Clear denominators in each inequality. Replace negative terms by positive multiples of complementary literals, adjusting the right side. Nonemptiness ensures that the resulting right side is nonnegative. For each row, divide by a power of two larger than both the right side and the sum of the coefficients. Thus every required sum lies in $[0,1]$ throughout the cube.
+
+For clarity, the equation $a+(1-a)+a=1$ fixes $a=0$, and $1-a$ supplies the constant one. A halving is given by $u+u+(1-v)=1$, which fixes $u=v/2$. A partial sum uses $u+v+(1-w)=1$. Reading the binary expansion of each scaled coefficient therefore computes the corresponding multiple of a literal by a polynomial number of halvings and additions. All intermediate values are in the unit interval. Compute the scaled right side in the same way from one. Finally, $u+s+(1-v)=1$ imposes $u\le v$ with uniquely determined slack $s=v-u$.
+
+All auxiliary variables are rational affine functions of the original point. Projection followed by the inverse rescaling gives the inverse map. The construction for triples now gives the asserted affine isomorphism.
+\end{proof}
+
+For systems already given as sums of literals equal to one, use partial sums and pad short equations with zeros. This step preserves integer points and common denominators. The preliminary rescaling and binary arithmetic for a general rational polytope need not preserve them.
+
+\begin{corollary}
+For a reduced fraction $p/q\in[0,1]$, $q\ge2$, one can realize a singleton of exact denominator $q$ with a coordinate $p/q$ using $O(\log q)$ vertices in the two larger graph parts. This order of growth is optimal.
+\end{corollary}
+\begin{proof}
+Force $qt=1$ by computing multiples of $t$ along the binary digits of $q$, doubling a partial multiple and adding $t$ when the next bit is one. Use the same procedure for $pt$. All multiples lie between zero and one at $t=1/q$ and are uniquely determined. Every coordinate is an integer multiple of $1/q$, and $t$ itself occurs. Conversely the support of a vertex consists of independent incidence columns, each of Euclidean norm $\sqrt3$. An invertible minor on those columns has determinant divisible by the least common denominator, by Cramer's rule. There are at most $9\min(|B|,|C|)$ available cells. Hadamard's bound on that minor implies the lower bound.
+\end{proof}
+
+\section{An integer feasibility consequence}
+
+\begin{proposition}
+Integer feasibility remains NP-complete for the class in Theorem~\ref{main} when the input includes a feasible fractional array positive on every available cell.
+\end{proposition}
+\begin{proof}
+Apply the construction to positive one-in-three satisfiability, allowing repeated literals. For completeness, reduce from 3-SAT. The Boolean constraint $f+f+t=1$ forces $f=0$. For each variable introduce its complement by $x+\bar x+f=1$. For each clause with literals $\ell_1,\ell_2,\ell_3$, use fresh selectors and slacks with
+\[
+ s_1+s_2+s_3=1,\qquad s_i+\bar\ell_i+u_i=1\quad(i=1,2,3).
+\]
+A selector must pick a true literal, and any true literal can be selected. All constraints are positive triples of Boolean variables.
+
+For the resulting positive triple system the assignment of $1/3$ to every variable satisfies all equations over the reals. Every wire coordinate is $1/3$ or $2/3$ and each unrestricted equation edge has three coordinates equal to $1/3$. This gives the required witness. Integer arrays correspond bijectively to Boolean solutions of the positive triple system, by coordinate recovery. Membership in NP follows because an integer array with binary line sums is itself binary.
+\end{proof}
+
+\paragraph{Checks.} The accompanying code generates the fractional coloring and reconstructs the available cells directly from the line sums. For example, the equation $x+x+x=1$ produces a $3\times16\times21$ table with 90 available cells. Its incidence matrix has rank 90 and the sole feasible point has denominator three. Additional checks cover all signed one- and two-equation systems in two variables.
+
+\paragraph{Research disclosure.} OpenAI Codex developed the construction, proofs and finite checks.
+
+\begin{thebibliography}{1}
+\bibitem{yu} Xiyao Yu (2026).
+\href{https://optimization-online.org/wp-content/uploads/2026/10/local_threshold_preprint.pdf}{A sharp local threshold for integer feasibility in three-way transportation polytopes}. Optimization Online, Section 7.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,40 @@
+\section{Six offers, one timing decision}\label{b:sec:coins}
+
+Here is the scheduling conflict in small numbers. Each of five ordinary offers pays 1 or 5 with equal probability. A sixth offer pays 0 or 2 with equal probability. The buyer can take four. Compare the six possible positions of the exceptional offer, optimizing every acceptance decision.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Position of exception & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Expected reward times 16 & 224 & 225 & 225 & 222 & 222 & 222\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Inspect an ordinary offer first. Take 5 and reject 1. Decide between positions 2 and 3 for the exception. The continuation values depend on the places left.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Places left & Inspect next & Wait one & Better time\\
+\midrule
+Four & $99/8$ & $98/8$ & Position 2\\
+Three & $86/8$ & $87/8$ & Position 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the adaptive rule earns $226/16$, while the best advance order earns $225/16$. In fact $226/16$ is optimal even among fully adaptive orders. To reproduce the tables, an offer of law $X$ transforms a continuation vector $v$ into
+\[
+               (T_X v)_j=v_j+\E(X-v_j+v_{j-1})_+,\qquad j>0,
+\]
+with component zero fixed at zero. Apply these updates in reverse order. For the adaptive optimum take the componentwise better of inspecting the exception now and inspecting an ordinary offer followed by continued optimization. Hindsight earns $457/32$.
+
+\lead{How much does the timing bit reveal?} The first acceptance is optimal for either continuation. Changing it to the stated rule while keeping the same conditional timing choice given the first value cannot raise the information needed. Getting the position right is worth $1/8$ in either state. At $b$ bits, $0\le b\le1$, the optimal value for this two-position decision is exactly
+\[
+               (225+z)/16,\qquad 1-h_2((1+z)/2)=b .
+\]
+Here $h_2$ is binary entropy in bits. Given the timing decision, the correct position is recovered from the error indicator, so its remaining entropy is at most the binary entropy of the error probability. A symmetric error attains equality.
+
+This example isolates the scheduling effect. Both ratios remain near one. The separation across the i.i.d.\ benchmark requires the different construction below.

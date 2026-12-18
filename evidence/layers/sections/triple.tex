@@ -1,0 +1,30 @@
+\section{Three columns and the conjectured base}\label{sec:three}
+
+\begin{theorem}\label{th:graver-main}
+For $m\ge2$, writing $\lambda=3^{3/2}\exp(-14/25)<2.969$, one has
+\[
+ \boxed{\displaystyle
+ g_3(m)\ \le\
+   \frac{m(m-1)(2m-1)^2}{3m-2}\exp(5/2)\lambda^m .}
+\]
+\end{theorem}
+
+Write the root row last for this proof. In the coordinates of Section~\ref{sec:block}, up to sign and written as columns, the cycle list is
+\begin{equation}
+                  \binom{e_a-e_c}{e_b-e_c},
+      \qquad a,b,c\in[m],\qquad e_m=0 ,\quad |\{a,b,c\}|\ge2 .
+      \label{eq:g-cols}
+\end{equation}
+In a six-cycle the first two nonroot columns share a row with opposite signs. Negate the second column and choose the overall sign so this shared entry is negative. A four-cycle uses a repeated index.
+
+Let $D_m$ be the largest absolute determinant on $2m-2$ of these columns. There are $6\binom m2+12\binom m3=m(m-1)(2m-1)$ oriented cycles. Lemma~\ref{lem:type} gives
+\begin{equation}
+             g_3(m)\le m(m-1)(2m-1)^2D_m .
+             \label{lem:g-type}
+\end{equation}
+
+\lead{Tripartite representation.}
+Given a nonsingular full minor, form a tripartite incidence matrix $B$ on three parts of $m$ vertices each, with $N=3m-2$ columns. Include the $m$ triples $(i,i,i)$ and for each selected column include the triple $(a,b,c)$, ignoring its overall sign. Each column has one incidence per part. Delete the last row of each of the first two parts to form $B_0$. Subtract the diagonal triple $(c,c,c)$ from every selected column and expand along the third part. The absolute determinant of $B_0$ is the selected absolute minor.
+
+\lead{Why use the parts?}
+A general bound on binary matrices with three ones per column must allow the Fano incidence matrix, of absolute determinant 24. The seven translates of $\{0,1,3\}$ modulo seven have Gram matrix $2I+\mathbf1\mathbf1^\top$. Direct sums give an exponential rate $24^{3/7}>3$ on the scale above. See also \href{https://hexagonmath.org/pdf/2610.00457v2\#page=1}{Tripodo} for a proposed sharp sparse bound. We exploit the three families and their pair projections.

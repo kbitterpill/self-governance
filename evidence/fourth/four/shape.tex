@@ -1,0 +1,46 @@
+\section{What near equality requires at positive heights}\label{a:sec:shape}
+
+Fix any $k\ge2$ and return to the \emph{uncapped} thresholds $d_j$ of the market. Define $b_i=D_i/D$ and $\bprime=\sum b_i^2$. These weights sum to one and $b_i=O(a_i)$ since $D\to D_*>0$. Discard identically zero labels.
+
+\begin{lemma}[Proportional tails]\label{a:lem:shape}
+For each fixed $\delta>0$,
+\begin{equation}
+              \sum_i\sup_{\delta\le y\le1}
+                     |p_i(y)-b_i x(y)|^2=o(A).                  \label{a:eq:shape}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The fields $F_i=G_i/a_i$ are uniformly bounded and equicontinuous on every compact subinterval of $(0,1]$ by~\eqref{a:eq:weights} and Lemma~\ref{a:lem:small}. For fixed $\delta\in(0,1)$ set
+\[
+       I_i(t)=\sum_j w_j(t) F_i(d_j^*(t)),\qquad
+       \rho_i(t)=1+\kappa a_i(I_i(t)-\bar I_i)\one_{\{t\ge\delta\}},
+\]
+where the bar denotes the average over $[\delta,1]$ and $\kappa=(\max a_i)^{-1/2}$. These are positive densities uniformly approaching one. On this interval inventory convergence, threshold convergence and equicontinuity give
+\[
+  O(A)\ge V-U\ge \kappa\sum_i a_i^2\int_\delta^1(I_i-\bar I_i)^2dt
+                       +o(\kappa A)
+\]
+by~\eqref{a:eq:delete}. Since $\kappa\to\infty$, the variance tends to zero under weights $a_i^2/A$.
+
+The common closure of the $F_i$ is compact in locally uniform convergence on $(0,1]$ by diagonal extraction. Any weak limit of their weighted empirical laws is supported on fields $F_0$ with constant score on $(0,1]$, by applying the preceding result at every $\delta=1/m$, $m\ge2$. We show every such field equals a nonnegative multiple of $G_*$. Since $w_1(0)>0$ and $d_1^*(t)\downarrow0$ as $t\downarrow0$, constancy bounds $F_0(0+)$. Let $\lambda=F_0(0+)/\mu$ and $h_0=F_0-\lambda G_*$. The score of $G_*$ is constant because $\sum w_j T_j^*$ has derivative zero by~\eqref{a:eq:rows} and $T_j^{*\,\prime}=-r_j(T_j^*-T_{j-1}^*)$, $T_0^*=0$. Thus
+\[
+ h_0(d_1^*(t))=-\sum_{j>1}\frac{w_j(t)}{w_1(t)}h_0(d_j^*(t)),
+                                  \qquad 0<t<1 .
+\]
+The positive part satisfies $h_0^+(y)\le\lambda\int_0^y x_*(s)ds=O(\sqrt y)$ by monotonicity. The equation bounds the negative part the same way, since coefficients are bounded at zero. Now $\sup_{0<y\le v}|h_0(y)|/\sqrt y$ is finite, and for sufficiently small $v$ is bounded by a strict fraction of itself since $d_j^*/d_1^*\to0$ for $j>1$. Thus $h_0$ vanishes near zero. It vanishes through $c$ by continuity and strict separation of the thresholds, since the equation extends any initial zero interval ending below $c$. Beyond $c$ use convexity and nonincrease of $F_0$ and the zero left derivative of $G_*$ at $c$.
+
+Consequently on every interior compact interval the weighted mean squared uniform difference between $F_i$ and $(D_i/(a_iD_*))G_*$ tends to zero, since the multiplier is recovered by evaluating at one. The same holds for one-sided derivatives by convexity and uniform convergence to a differentiable limit with continuous derivative, bounding one-sided derivatives between nearby secants. For clarity, on any sequence converging locally to a field with constant score the derivative conclusion holds uniformly on such intervals, and the derivatives are bounded there. Compactness therefore gives the weighted conclusion. Near one use monotonicity of tails and $x_*=0$ on $(c,1)$. Replacing $D_*,x_*$ by $D,x$ and using $-G_i'(y+)=p_i(y)$ proves~\eqref{a:eq:shape}.
+\end{proof}
+
+The proportional-tail lemma only needs $V\le\beta+O(\omega)$ and $\omega\to0$. In particular its proof did not assume~\eqref{a:eq:escape}.
+
+At each fixed $\delta>0$ the intermediate count in each Poisson replacement above $\delta$ is uniformly close to the original Poisson count by the same coupling as in Lemma~\ref{a:lem:small}. Equation~\eqref{a:eq:shape} and Cauchy--Schwarz give
+\[
+   \int_\delta^1 C(y)\,dy
+       =\frac{\bprime}2\int_\delta^1 x_*^2 f(x_*)\,dy+o(A).
+\]
+Also $\int_1^\infty C\le\frac12\sum p_i(1)D_i=o(A)$ by~\eqref{a:eq:shape} and $x(1)\to0$. For all $k\ge2$ the comparison on any fixed $0<\delta<c$ gives $\omega\gtrsim \bprime-o(A)$, so $A\le D^2\bprime+\omega$ and Lemma~\ref{a:lem:small} imply $A\asymp\omega$. At $k=2,3$ we may further use~\eqref{a:eq:escape} and $\bprime=O(A)$ to conclude
+\begin{equation}
+     \omega=C_*\bprime+o(A),\qquad A=A_*\bprime+o(A).             \label{a:eq:mass}
+\end{equation}
+Thus all three quantities are comparable at these two capacities. At higher capacities the count discrepancy from small rewards need not be negligible.

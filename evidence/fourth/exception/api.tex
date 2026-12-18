@@ -1,0 +1,20 @@
+\setcounter{section}{0}\renewcommand{\thesection}{II.\Alph{section}}\renewcommand{\theHsection}{II.appendix.\Alph{section}}
+\section{The homogeneous benchmark}\label{b:sec:benchmark}
+
+This appendix supplies all the continuous-time facts used above. We distinguish them from the discrete result defining the i.i.d.\ comparison.
+
+\subsection{The finite comparison and what is formalized}
+
+Let $b_k$ be the infimum of the finite i.i.d.\ ratios $\gamma_{k,n}$ over positive $n$, using all offers if $n<k$. The discrete theorem in the \href{https://github.com/kbitterpill/self-governance/tree/v1.1.0/evidence/selection}{accompanying Lean development for the i.i.d.\ horizon theorem} gives
+\[
+         \lim_{n\to\infty}\gamma_{k,n}=b_k=\inf_{n\ge k}\gamma_{k,n},
+            \qquad
+         \gamma_{k,n}\ge b_k+\frac{\sqrt{k}}{250n}\quad(n\ge k).
+\]
+In \textsf{src/Adaptive.lean} see \textsf{Selection.Horizons.adaptive\_horizons}. Its only input is $k>0$. The policy class uses measurable history-dependent decisions and allows randomization. The benchmark integrates the best feasible subset of the same sample. The outer infimum ranges over nonnegative Borel laws of finite positive mean.
+
+The formalization is included in the repository so the use of the worst i.i.d.\ guarantee across \emph{all} horizons can be checked independently. The next subsection identifies the limit with $\beta_k$ by a direct argument. Thus even using only the written argument here, the exceptional examples lie strictly below the limiting i.i.d.\ guarantee.
+
+\lead{Verification scope.} The formal result is the discrete horizon comparison. It does not formalize the new order-selection construction. The latter uses Lemma~\ref{b:lem:profile}, the functional equation in Section~\ref{b:sec:construction}, the uniform approximation in Section~\ref{b:sec:uniform} and the passage to finite offers in Section~\ref{b:sec:finite}. The accompanying checks verify the rational inequalities for the construction, small finite decision calculations and the information-price identities on an example. No computed value of the extremal law or numerical solution of the insertion problem is used.
+
+The constant $\beta$ lies strictly between zero and one. If $A=\int_0^\infty\min(1,x)$ for an ordinary Poisson stream, then $G(v)\ge A-v$. Taking just one place in~\eqref{b:eq:poisson} gives $u_1(1)\ge(1-e^{-1})A$, while the prophet earns at most $kA$. For strict loss consider positive rates at one and two. At an early first offer worth one, either choice incurs a positive conditional expected loss, as there may be no further offer or there may be at least $k$ later twos.

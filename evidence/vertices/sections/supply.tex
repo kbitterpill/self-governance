@@ -1,0 +1,19 @@
+Identify all copies of the all-extra subsquare. A pair with exactly one extra symbol has one completion, in the unique exceptional triple containing its other group in the required position. A pair with two extra symbols completes inside the subsquare. A pair with neither has a unique coarse location. This gives one square, also when $t=0$ by ignoring the extra symbols. Denote its operation by $*$.
+
+Use the successive product $((u_1*u_2)*\cdots)*u_{d-1}=u_d$ to form the array. The Latin property follows by solving for a single missing input. A zero-sum block is in $\calG$ if
+\[
+           g_j-\lambda\sum_{i<j}g_i\ne0\qquad (2\le j\le d-1).
+\]
+Then the successive products stay entirely in the prescribed groups and form a Latin array within the block. Each excluded equation costs $m^{d-2}$ blocks. Translation by $x\one_S$ preserves the zero sum since the field has characteristic two. Every forbidden equation at the translated word is affine in $x$ with nonzero constant term. This proves the assertion.
+\end{proof}
+
+\subsection{Which blocks will receive replacements?}
+
+View $\F_m$ as a vector space over $\F_Q$. Index its first $h$ coordinates by $S\in\calE$, writing $x_S$ for such a coordinate. Choose $\alpha_1,\ldots,\alpha_d\in\F_Q$ linearly independent over $\F_2$, possible for all sufficiently large $n$. Put
+\[
+           b_S=\sum_{i\in S}\alpha_i,\qquad
+           F_S(g)=\sum_{i=1}^d\alpha_i(g_i)_S .
+\]
+The $b_S$ are distinct and nonzero. Among the blocks in $\calG$ reserve as \emph{receiving blocks} those satisfying $F_S(g)=0$ for at least one $S\in\calE$. These form at most an $h/Q$ fraction of all $m^{d-1}$ zero-sum blocks, since each equation is a nontrivial linear restriction there. All remaining blocks of $\calG$ are main blocks.
+
+Erase the Latin arrays inside $\calG$, keeping the original ones everywhere else. Every line freed has a unique owner in $\calG$. The $d-1$ fixed groups uniquely specify the missing group by the zero sum. The entries placed below need only use freed lines.

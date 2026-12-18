@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{The Value of Information in Competitive Hiring}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer two questions of Bei and Zhang (2022) in a competitive secretary problem. With precommitted cutoffs, the Nash equilibrium is unique and symmetric for any number of employers, even under independent mixing. When unsuccessful hires are announced and cutoffs can adjust, one constant $C$ determines the leading corrections to the initial cutoff, the risk that the best candidate goes unhired and the ratio of equilibrium to team success. With $k$ employers, the risk of missing the best candidate falls from $1/k+o(1/k)$ to $C/k+o(1/k)$, where $0.3126832553\le C\le0.3128364822$. This is an asymptotic relative reduction of approximately $68.7\%$. The absolute improvement in market success is largest at ten employers.
+\meta{competitive hiring, secretary problem, information disclosure, optimal stopping}{JEL classification: C72, D82, D83}
+\end{abstract}
+
+\section*{Introduction}
+In the continuous random-edge model of \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=7}{Bei and Zhang (AAAI 2022, §5)}, employers with news can change their cutoff whenever a rival exits. Without news they commit to one cutoff. We obtain a constant $C$ with a finite arithmetic enclosure
+\[
+ \boxed{\,0.3126832553\ \le\ C\ \le\ 0.3128364822\,}.
+\]
+The table reports the first term distinguishing the two equilibria as the number of employers $k$ grows.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Fixed cutoff & News of exits\\
+\midrule
+First cutoff, also individual win rate &
+ $1/k-1/k^2+o(k^{-2})$ & $1/k-C/k^2+o(k^{-2})$\\
+Best candidate goes unhired & $1/k+o(k^{-1})$ & $C/k+o(k^{-1})$\\
+Price of anarchy & $1-1/k+o(k^{-1})$ & $1-C/k+o(k^{-1})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{The largest absolute benefit occurs at ten employers.} At that market size the best candidate's risk falls from $8.46\%$ to $6.43\%$. The gain is just over two percentage points. A single employer gains most in a market of five.
+
+This answers both questions in Section 5 of Bei and Zhang. In the fixed-cutoff game every equilibrium is pure and symmetric, including when employers can mix independently over cutoffs. In the adaptive game the announcements improve efficiency strictly for every $k\ge2$. A further term in unemployment is $C\sqrt{2\pi}\,k^{-3/2}$. Its origin is a maximum of a reversed sequence of random record times.
+
+\key{Interpretation.} The market counts one success if any employer hires the best candidate. It assigns no value to the other matches. The cutoff is the time when a firm first becomes willing to hire a record while all are still searching. Actual time to the first hire is random. The comparison values access to announcements and the associated ability to revise a cutoff, in two different equilibria.
+
+\section{A race to find one candidate}
+
+There are $k$ employers. Candidates have a common strict order, with candidate 1 best. Each employer has an independent stream of interviews. For every candidate and every employer the interview time is independent uniform on $[0,1]$. A local ranking is observable, but the global rank is unknown. An employer stops upon hiring. Hiring the best candidate wins one and ends the game for everyone. A different hire earns zero and removes only that employer. These are the rules in \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=3}{Bei and Zhang, §2.2}. In particular we do not remove an unsuccessful hire from the other streams or exchange candidate identities across streams.
+
+We consider their two information arrangements. An employer may either commit to hiring the first new local record after a fixed time or revise the cutoff with the number of active employers after each publicly announced unsuccessful hire. We allow independent random choice of fixed cutoffs in the first game. For the second we establish optimality under one employer's arbitrary stopping deviations and identify the outcome in the pure adaptive threshold class. The ordinal information and independent draws are central assumptions.
+
+\key{Record calculus.} On any interval separated from zero the local record times form a Poisson process with intensity $\dd t/t$, independently across employers. At a record at $t$, the chance it is the best candidate is $t$. This is the probability of no later record. For a direct explanation, look back from $u\le1$. The best seen by $u$ has a uniform interview time in $[0,u]$. Given its time $s$, the earlier records are those of a fresh sequence in $[0,s]$, since all better ranks are absent and the times of the worse ranks are independent. Iterating yields independent uniform ratios in reverse. Their negative logarithms are independent rate-one exponentials. The resulting Poisson process has independent increments. Observing earlier relative orders beyond the record times does not help. Conditional on the set of global ranks already seen at a deterministic time, their interview times in rank order are independent uniforms on the elapsed interval, independent of the unobserved future. Hence the relative time and order history gives no further information about the set. The same continuation law at a record follows by the arrival intensity, or by observing that future records are independent of earlier relative ranks and the current record process. Records accumulate only at zero.
+
+\subsection{Team benchmark}
+
+Let $p(t)$ be the maximum chance of winning alone when still searching at $t$. Then
+\[
+ p(t)=\begin{cases}1/e,&0\le t\le 1/e,\\-t\log t,&1/e<t\le1.\end{cases}
+\]
+Indeed a record is worth taking when $t\ge p(t)$, and $p'(t)=-(t-p(t))_+/t$ with $p(1)=0$. If a team controls all $j$ remaining employers, using the same ordinal histories, the minimum failure probability is
+\[
+                         (1-p(t))^j .
+\]
+At a record, taking it gives failure $(1-t)(1-p(t))^{j-1}$ and passing gives $(1-p(t))^j$. Thus the same $1/e$ rule is optimal in every state. The displayed function satisfies the dynamic equation with record rate $j/t$ and final failure one. This verification is valid on every $[u,1]$, $u>0$, by conditioning at successive records or integrating the conditional drift. At times before $u$ the probability of a success is at most $ku$. A team can ignore any employers that would have made unsuccessful early hires, so letting $u\downarrow0$ gives the full-horizon optimum. Consequently both market arrangements have the same coordinated optimum
+\begin{equation}
+                  W_k^{\opt}=1-(1-1/e)^k .\label{team}
+\end{equation}
+Following \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=6}{Bei and Zhang, p. 4823}, the price of anarchy is equilibrium success divided by this optimum. The reciprocal convention gives a ratio exceeding one. A planner who actually knows global ranks would instead have benchmark one and the same polynomial asymptotics.
+
+\section{Fixed cutoffs are uniquely determined}
+
+An employer using cutoff $r>0$ in isolation would hire the best candidate with time density $r/t$ for $r<t\le1$. This follows from no record on $(r,t)$, record intensity $1/t$ and success probability $t$. Its probability of not yet finding the best candidate at time $t$ is $1-r(\log(t/r))_+$, where the positive part applies to the logarithm only. Define the zero cutoff by continuity, with zero win rate.
+
+\begin{theorem}[Fixed-cutoff equilibrium]\label{fixed}
+For all $k\ge1$ there is exactly one Nash equilibrium in independent distributions over fixed cutoffs. It is pure and symmetric, with cutoff $s_k$ satisfying
+\begin{equation}
+              k s_k=1-(1+s_k\log s_k)^k,\qquad 0<s_k\le1/e .
+              \label{static}
+\end{equation}
+Its unemployment probability $q_k^{\bl}=1-ks_k$ satisfies
+\[
+ q_k^{\bl}=\frac1k+O\left(\frac{\log^2 k}{k^2}\right).
+\]
+\end{theorem}
+\begin{proof}
+Against any independent cutoff distributions for the other players, put
+\[
+   A(t)=\prod_{j\ne i}\big(1-\E[R_j(\log(t/R_j))_+]\big).
+\]
+It is the probability no rival has yet found the best candidate in the independent streams. The objective is $r\int_r^1 A(t)\dd t/t$. Each factor of $A$ is positive and concave as a function of $\log t$ since the positive part of an affine function is convex. Thus $A$ is log-concave in log time. The sign of the payoff derivative is the sign of
+\[
+          \int_0^{-\log r}\frac{A(r e^u)}{A(r)}\dd u - 1 .
+\]
+The integrand is nonincreasing in $r$ for each fixed $u\ge0$ by log-concavity. The upper endpoint falls strictly, and the integrand is positive. The expression ranges continuously from positive to negative since $A\ge(1-1/e)^{k-1}$. Hence the response is unique and interior. Independent mixing in equilibrium is impossible.
+
+Suppose the equilibrium is asymmetric. Write $x$ for the smallest cutoff, $m$ for its multiplicity, and $y$ for the next distinct cutoff. Select one of the firms at $y$. Put $u=\log(y/x)$, $D=1-xu$, $p=x/D$ and $L=\log(1/y)$. The product below runs over the other cutoffs $z\ge y$, excluding the selected firm but retaining ties. In log time $w$ after $y$, let
+\[
+ P(w)=(1-pw)^m\prod_z(1-z(w-\tau_z)_+),\qquad \tau_z=\log(z/y),
+ \quad 0\le w\le L.
+\]
+This is the normalized survival seen by the firm at $y$. In particular $\int_0^L P=1$. Notice $pL<1$ since $x(u+L)<1$, and $p<y$ since $z/(1+z\log(z/y))$ is strictly increasing up to 1 and equals $p$ at $x$.
+
+Write $I=\int_0^L w P(w)/(1-pw)\dd w$. The early firm's condition is
+\[
+ 1=\frac{1-D^m}{mx}+D^{m-1}(1-(y-p)I).
+\]
+Each early firm's win rate is $x$ and the next firm's is $yD^m$, by the first-order condition. Hence $mx+yD^m\le1$. Rearranging gives
+\begin{equation}
+ R:=(y-p)I
+   =\frac{u}{m}+\frac{(1-mx)(D^{1-m}-1)}{mx}
+   \ \ge\ u(1-mx).
+ \label{ear}
+\end{equation}
+The inequality uses $D^{1-m}\ge1+(m-1)xu$. We have $R<1$ by positivity of the early firm's survival integral above $y$. Also $R\le u yL^2/2\le2u/e^2$, because $P(w)/(1-pw)\le1$. It follows that $(1-mx)u<\log(1+u)$. For $u\ge e-1$ use $R<1$, and otherwise use $\log(1+u)>u/e$. In particular
+\begin{equation}
+           yD^m\le x\exp((1-mx)u)<x(1+u).
+           \label{sum}
+\end{equation}
+
+A sharper bound on $I$ completes the argument. Extend $P$ by zero to the right of $L$. For $w,v\in[0,L]$,
+\[
+              P(w+(1-pw)v)\le P(w)P(v).
+\]
+Before truncation this is equality on the first $m$ factors. For a later factor it is immediate if $w\le\tau_z$, since $w+(1-pw)v\ge v$. If $w>\tau_z$, use
+\[
+ 1-pw\ge (1-z(w-\tau_z))(1-p\tau_z),
+ \qquad (1-p\tau_z)v\ge(v-\tau_z)_+ .
+\]
+The first bound follows from $p\le z/(1+z\tau_z)$, and the second from $pv\le1$. Integrate the product inequality in $v$ to get $\int_w^L P\le(1-pw)P(w)$. Integrating $I$ by parts gives
+\[
+ I=\int_0^L\frac{\int_w^L P(v)\dd v}{(1-pw)^2}\dd w
+ \le\int_0^L\frac{P(w)}{1-pw}\dd w=1+pI.
+\]
+On the other hand, using $1-mx\ge yD^m$ in the first equality of \eqref{ear},
+\[
+ R\ge \frac{(1-D)+y(D-D^m)}{1-yD^m}
+   =1-\frac{D(1-y)}{1-yD^m}
+   >1-\frac{1-y}{1-p}.
+\]
+The last inequality is precisely \eqref{sum}, because $D(1-p)=1-x(1+u)$. This contradicts $I\le1/(1-p)$.
+
+All cutoffs must coincide. By symmetry and independence, the common first-order condition is \eqref{static}, and suffices by unique optimal response. Its positive solution exists and is unique since $1-(1+r\log r)^k-kr$ is strictly concave, rises from zero and is nonpositive at $1/e$. This recovers \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=7}{Bei and Zhang, Theorem 4.4}.
+
+To obtain the expansion, at any trial $r=(1-q)/k$ with $0\le q\le 2/k$,
+\[
+ (1+r\log r)^k=\exp[-\log k+O(\log^2 k/k)].
+\]
+Comparing with $q$ at the endpoints brackets the root for large $k$. Apply the same estimate at the root.
+\end{proof}
+
+\section{The adaptive cutoff}
+
+Use inverse time $x=1/t$, running backward from the end of hiring. Let $b_j=1/r_j$ be the inverse cutoff with $j$ employers remaining. Let $Q_j(x)$ be the conditional probability no one wins starting with $j$ at $1/x$, and $q_j=Q_j(b_j)$. Put $Q_0\equiv q_0=1$. Write $V_j(x)$ for failure when all $j$ are ready to take the next record now, reverting to the lower-count prescription after a wrong hire.
+
+From $x$ the inverse time of the next record among $j$ streams has density $j y^{j-1}/x^j$ on $1<y<x$, with mass $x^{-j}$ for no future record. At a record, a wrong hire has probability $1-1/y$. Consequently
+\begin{equation}
+ V_j(x)=\frac{1+j\int_1^x y^{j-1}(1-1/y)Q_{j-1}(y)\dd y}{x^j},
+ \qquad Q_j(x)=V_j(\min(x,b_j)).
+ \label{recur}
+\end{equation}
+This is the market version of \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=4}{Bei and Zhang, Lemma 3.6}. At a record the current employer earns $t$ in expectation by hiring. Under symmetry the win probability upon passing is $(1-Q_j(1/t))/j$. The cutoff equation and its implications are
+\begin{equation}
+ V_j(b_j)=1-j/b_j,\qquad
+ a_j=b_j-j,\qquad q_j=\frac{a_j}{j+a_j},\qquad
+ \Prb(\text{a specified firm wins})=r_j=\frac1{j+a_j}.
+ \label{inverse}
+\end{equation}
+
+\begin{lemma}\label{cutoff}
+The cutoff is uniquely defined by \eqref{recur}--\eqref{inverse}. We have $b_1=e$ and
+\[
+             \max(j,b_{j-1})< b_j < b_{j-1}+1
+                             \qquad (j\ge2).
+\]
+In particular $a_j$ decreases strictly to a nonnegative limit $C$.
+\end{lemma}
+
+\begin{proof}
+For one employer $V_1(x)=1-\log x/x$ and $b_1=e$. Below $e$, $V_j(x)=(1-\log x/x)^j$ by induction. Above $e$, $Q_j$ is nondecreasing and $V_j$ is strictly increasing for $j\ge2$. Indeed
+\[
+       xV_j'(x)=j[(1-1/x)Q_{j-1}(x)-V_j(x)].
+\]
+At $e$ the bracket vanishes. Its first term is strictly increasing for $x>e$ by induction, beginning with constant $Q_1$. The solution at every $x>e$ is a weighted average of earlier values of that term, so is strictly below it. Clipping preserves monotonicity.
+
+Put $p_j=(1-V_j)/j$. On $[1,b_{j-1}]$ one has $Q_{j-1}=V_{j-1}$ and
+\[
+ xp_j'=1/x+(j-1)(1-1/x)p_{j-1}-j p_j.
+\]
+The difference $D=p_{j-1}-p_j$ starts at zero and satisfies
+\[
+ xD'+jD=(j-2)(1-1/x)(\bar p_{j-2}-p_{j-1})+p_{j-1}/x ,
+\]
+omitting the first term for $j=2$. Here $\bar p_i=(1-Q_i)/i$ uses the actual clipped continuation. Up to $b_{j-2}$ the first difference in parentheses is nonnegative by induction. From there to $b_{j-1}$ use $\bar p_{j-2}=1/b_{j-2}\ge 1/x\ge p_{j-1}$. Hence $D>0$ for $x>1$ in this interval. Since $p_{j-1}\le1/x$ up to its own cutoff, $V_j>1-j/x$ there. Positive failure also excludes a root at or below $j$.
+
+At $x=b_{j-1}+1$ the strict inequality $V_j(x)<(1-1/x)q_{j-1}=1-j/x$ gives a crossing. At any root above $b_{j-1}$ the derivative of $V_j-(1-j/x)$ times $x^2/j$ equals $j-2-(x-1)(j-1)/b_{j-1}<0$. This proves uniqueness.
+\end{proof}
+
+Before the cutoff the continuation payoff is $r_j>t$, and after it a record is worth strictly more than passing. Conditioning at each record verifies best response against arbitrary unilateral stopping deviations on $[u,1]$. Let $u$ decrease to zero. This gives the adaptive equilibrium. \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=4}{Bei and Zhang, Theorems 3.5 and 3.8} identify the unique pure threshold profile. Appendix~\ref{strategic} gives a further verification when exiting employers are named.
+
+\begin{proposition}[Strict value of news]\label{strict}
+For every $k\ge2$, $r_k>s_k$ and $q_k<q_k^{\bl}$.
+\end{proposition}
+\begin{proof}
+If a common cutoff never moves after a wrong hire, failure from inverse time $x$ when ready to hire is $(1-\log x/x)^j$. This is exactly \eqref{recur} without clipping the lower counts. Above $e$ clipping reduces failure by Lemma~\ref{cutoff} and its proof, strictly for $x>b_j$ at each count, including one. The integral for $V_k(b_k)$ gives $1-kr_k<(1+r_k\log r_k)^k$, since $b_k>b_{k-1}$. Strict concavity in Theorem~\ref{fixed} yields the result.
+\end{proof}
+
+\section{A positive constant for all three comparisons}
+
+Let $E_1,E_2,\ldots$ be independent mean-one exponentials and $\Gamma_j=\sum_{h=1}^j E_h$. Put
+\[
+ M_{j,k}=\max_{j\le l\le k}\frac{\Gamma_{l+1}}{l+a_l},\qquad
+ M_{j,\infty}=\sup_{l\ge j}\frac{\Gamma_{l+1}}{l+a_l},\qquad
+ H(z)=\log(1-\min\{1/e,z\}).
+\]
+Let $c_1=1$, $c_j=1-1/j$ for $j\ge2$.
+\begin{theorem}[The common constant]\label{main}
+The limit in Lemma~\ref{cutoff} has the representation
+\begin{equation}
+ C=\E\prod_{j\ge1}\frac{1-\min\{1/e,M_{j,\infty}/\Gamma_j\}}{c_j}
+      \ \in (0,1).
+ \label{product}
+\end{equation}
+More precisely,
+\begin{equation}
+ k q_k=C\left(1+\sqrt{2\pi/k}\right)+o(k^{-1/2}).
+ \label{second}
+\end{equation}
+Consequently the cutoff, unemployment and efficiency satisfy
+\begin{align*}
+ r_k &= k^{-1}-Ck^{-2}-C\sqrt{2\pi}\,k^{-5/2}+o(k^{-5/2}),\\
+ q_k &= Ck^{-1}+C\sqrt{2\pi}\,k^{-3/2}+o(k^{-3/2}),\\
+ \frac{1-q_k}{W_k^{\opt}}&=1-Ck^{-1}-C\sqrt{2\pi}\,k^{-3/2}
+                                      +o(k^{-3/2}).
+\end{align*}
+\end{theorem}
+
+In particular the reduction in unemployment relative to the fixed-cutoff risk is
+\[
+ 1-\frac{q_k}{q_k^{\bl}}=1-C-C\sqrt{2\pi/k}+o(k^{-1/2}),
+\]
+while the absolute gain in success probability is
+$(1-C)/k-C\sqrt{2\pi}/k^{3/2}+o(k^{-3/2})$. The reciprocal version of the price of anarchy is $1+C/k+C\sqrt{2\pi}/k^{3/2}+o(k^{-3/2})$.
+
+The first hire time $T$ differs from the first cutoff. Count no hire as $T=1$. For $r_k\le t<1$, $\Prb(T>t)=(r_k/t)^k$. Hence for $k\ge2$,
+\[
+             \E T=\frac{kr_k-r_k^k}{k-1}
+                    =\frac1k+\frac{1-C}{k^2}+o(k^{-2}).
+\]
+
+\subsection{The coupling}
+
+The variables $U_j=\Gamma_j/\Gamma_{j+1}$ are independent with distribution function $u^j$ on $[0,1]$. This follows inductively by the change of variables from two independent variables $\Gamma_j,E_{j+1}$ to their ratio $\Gamma_j/\Gamma_{j+1}$ and sum, which are independent. At $j$ active employers use the next inverse record time given by the current inverse time times $U_j$, then take the minimum with $b_{j-1}$ to allow the next pause. Before that pause the inverse record time is therefore
+\[
+ X_{j,k}=\min_{j\le l\le k} b_l\prod_{h=j}^l U_h
+                   =\frac{\Gamma_j}{M_{j,k}} .
+\]
+When this drops below $e$, stop simulating records. If $j$ players remain at $e$, failure from then on is $(1-1/e)^j$. All remaining simulated times are below $e$ too. Multiplying failure probabilities in \eqref{recur} thus yields
+\begin{equation}
+ k q_k=\E Z_k,\qquad
+ Z_k=\exp\Big(\sum_{j=1}^k L_{j,k}\Big),
+ \qquad L_{j,k}=H(M_{j,k}/\Gamma_j)-\log c_j ,
+ \label{finite}
+\end{equation}
+since $\prod_{j=1}^k c_j=1/k$. The exponentials simulate a recursion for conditional failure. They need not give the realized record law conditional on observing no winner.
+
+\subsection{Convergence and positivity}
+
+Write $S_j=\Gamma_j-j$. For fixed $p\ge2$,
+\begin{equation}
+ \left\|\sup_{l\ge j}
+       \left|\frac{\Gamma_{l+1}}{l+a_l}-1\right|\right\|_p=O(j^{-1/2}),
+ \qquad \|\Gamma_j^{-1}\|_p=O(j^{-1}) \quad(j>2p).
+ \label{moment}
+\end{equation}
+The constants may depend on $p$. Moments of $S_N$ of even order $2m$ are $O_m(N^m)$ by independence and centering in the multinomial expansion. The same bound holds for the maximum absolute partial sum by the martingale maximal inequality. Apply this on successive dyadic blocks above $j$, dividing by the lower endpoint in each block. Use $0<a_l\le e-1$. The second bound follows directly by integrating the gamma density.
+
+The function $H$ is Lipschitz on the positive half-line. By \eqref{moment} and Cauchy--Schwarz,
+\[
+ \|L_{j,k}\|_2\le C_0 j^{-3/2}\qquad(j\le k\le\infty)
+\]
+since $H(1/j)=\log c_j$ for $j\ge3$ and
+$|M_{j,k}/\Gamma_j-1/j|\le (|M_{j,k}-1|+|S_j|/j)/\Gamma_j$.
+The finitely many small indices use boundedness. Thus $\sum_j L_{j,\infty}$ converges absolutely almost surely. Also $L_{j,k}$ decreases in $k$ to $L_{j,\infty}$. Its positive part is bounded deterministically by $(e-1)/(j(j-1))$ for $j\ge2$, since $X_{j,k}\le b_j$. Hence $Z_k$ is bounded by a fixed constant and converges almost surely and in mean square to $Z_\infty>0$. As $k q_k=ka_k/(k+a_k)$ tends to $C$, we get \eqref{product} and positivity. The certified value for five firms in §\ref{numerical} gives $a_5<1$. Also $C\le1$ by Proposition~\ref{strict} and Theorem~\ref{fixed}, and \eqref{second} below excludes equality.
+
+\section{The next term from reversed record times}
+
+The limit $C$ does not by itself say how fast the advantage of news becomes visible. To prove \eqref{second}, write
+\[
+ D_{j,k}=L_{j,k}-L_{j,\infty}\quad (j\le k),\qquad
+ D_{j,k}=-L_{j,\infty}\quad (j>k).
+\]
+For $j\le k$ this difference is nonnegative. By \eqref{moment},
+\[
+ \|M_{j,\infty}-M_{j,k}\|_4\le
+ 2\left\|\sup_{l\ge k}|\Gamma_{l+1}/b_l-1|\right\|_4=O(k^{-1/2}).
+\]
+The Lipschitz bound on $H$ gives $\|D_{j,k}\|_2\le C_1/(j\sqrt k)$ for $9\le j\le k$. For $j<9$ use that $H(\exp z)$ is Lipschitz and that $M_{j,k}\ge\Gamma_{k+1}/b_k$, so $\log(M_{j,\infty}/M_{j,k})$ is bounded by the difference times $b_k/\Gamma_{k+1}$. Enlarge the constant for small $k$. We conclude
+\[
+ \|\log Z_k-\log Z_\infty\|_2=O((1+\log k)/\sqrt k).
+\]
+Both logarithms are bounded above deterministically. Taylor expansion of the exponential now gives
+\begin{equation}
+       \sqrt k(kq_k-C)=\sqrt k\sum_{j\ge1}\E[Z_\infty D_{j,k}]+o(1).
+       \label{taylor}
+\end{equation}
+
+\subsection{Preventing small indices from contributing a spurious logarithm}
+
+We need one improvement to the first moment for $j\ll k$. The event $M_{j,\infty}>M_{j,k}$ is rare then. Here is an elementary estimate.
+
+\begin{lemma}
+For $1\le j\le k$,
+\[
+ \Prb(M_{j,\infty}>M_{j,k})\le C_2(j/k)^{1/16},\qquad
+ \E D_{j,k}\le\frac{C_3}{j\sqrt k}(j/k)^{1/32}.
+\]
+\end{lemma}
+\begin{proof}
+First, for $N\ge1$ and $z\ge0$ the centered exponential walk satisfies
+\[
+ \Prb\{\max_{1\le l\le N} S_l\le z\}
+      \le C_4\left(\frac{1+z}{\sqrt N}\right)^{1/2}.
+\]
+At the first crossing $\tau$ above $z$, the overshoot has conditional mean one by memorylessness. Stopping at $\min(\tau,N)$ gives
+$\E[(z-S_N)\ind_{\{\tau>N\}}]\le z+1$. The gamma density of $\Gamma_N$ is bounded by a constant times $1/\sqrt N$, from its explicit maximum and Stirling's bound. Splitting the event at $z-S_N=w$ gives upper bound $C_5w/\sqrt N+(1+z)/w$. Take $w=\sqrt{(1+z)\sqrt N}$.
+
+It suffices to handle $j\le k/4$. Let $m=\lfloor\sqrt{jk}\rfloor$ and $u=k^{-1/2}(k/j)^{1/8}$. By \eqref{moment}, the chance of any ratio after $k$ exceeding $1+u$ is $O((j/k)^{1/4})$. Otherwise a strict increase of the maximum after $k$ requires
+\[
+     S_{l+1}\le e-2+u(m+e-1)=:z_0,\qquad j\le l\le m .
+\]
+Start the walk at $S_{j+1}$ and use the preceding bound with $N=m-j$, $z=(z_0-S_{j+1})_+$. Averaging and using concavity gives an upper bound of order
+$\big[(1+\sqrt j+u m)/\sqrt m\big]^{1/2}=O((j/k)^{1/16})$.
+Finally $D_{j,k}$ vanishes unless the maximum increases. Cauchy--Schwarz with the previous second-moment bound proves the claim.
+\end{proof}
+
+\subsection{A Gaussian calculation}
+
+Let $j/k\to t>0$. The interpolated process $S_{\lfloor ks\rfloor}/\sqrt k$ converges on compact intervals to standard Brownian motion $B_s$. For completeness, the finite-dimensional limits follow from the independent-increment central limit theorem. Fourth moments of interpolated increments are bounded by a fixed constant times the squared time difference, from the partial-sum fourth-moment estimate and linear interpolation within one step. This gives tightness. On compact intervals in $(0,\infty)$,
+\[
+       \sqrt k(\Gamma_{\lfloor ks\rfloor+1}/b_{\lfloor ks\rfloor}-1)
+                          \ \Longrightarrow\ B_s/s .
+\]
+The bounded shifts $a_l$ and the one-step index change disappear in this scaling. Suprema over $s$ above a large cutoff $R$ have bounded second moment of order $1/R$ for the centered scaled process by \eqref{moment}. This permits an infinite right endpoint.
+
+Expanding $H$ at zero with $H'(0)=-1$, and using $\Gamma_j/j\to1$ in probability, gives
+\[
+ k^{3/2}D_{j,k}\ \Longrightarrow\
+ \begin{cases}
+ t^{-1}\left(\sup_{s\ge t} B_s/s-\sup_{t\le s\le1}B_s/s\right),&0<t\le1,\\
+ t^{-1}\left(\sup_{s\ge t} B_s/s-B_t/t\right),&t>1.
+ \end{cases}
+\]
+At $t=1$ both expressions agree. Convergence holds jointly with any fixed initial block of exponentials, independent of the Gaussian limit, since deleting the centered increments in that block does not affect it. The scaled variables are bounded in $L^2$ for $j/k$ away from zero. Approximate $Z_\infty$ by $Z_m$ for fixed $m$ in $L^2$, use independence in the limit and then send $m\to\infty$. Thus the limit of $k^{3/2}\E[Z_\infty D_{j,k}]$ is $C$ times the mean in the last display.
+
+Time inversion $W_u=u B_{1/u}$, $W_0=0$, gives standard Brownian motion by its covariance and continuity. The expected maximum over an interval $[\alpha,\beta]$ is $\sqrt{2(\beta-\alpha)/\pi}$ by independent increments and reflection. The limiting mean is therefore
+\[
+ \sqrt{2/\pi}\,\frac{\sqrt{1/t}-\sqrt{(1/t-1)_+}}{t}.
+\]
+The lemma bounds the absolute integrands in the Riemann sum \eqref{taylor} near zero by a constant times $t^{-1+1/32}$, and \eqref{moment} bounds them near infinity by a constant times $t^{-3/2}$. Equivalently bound the two omitted tails of the sums by the corresponding integrals. Dominated convergence proves \eqref{second} since
+\[
+ \int_0^\infty \frac{1-\sqrt{(1-t)_+}}{t^{3/2}}\dd t
+       =\int_0^1\frac{\dd t}{\sqrt{t(1-t)}}=\pi
+\]
+by integration by parts. This proves Theorem~\ref{main}. \qed
+
+\section{A finite certificate for the constant}\label{numerical}
+
+An extrapolation from a large number of firms would still be sensitive to unspecified remainders in \eqref{second}. Instead we certify the constant by a positive series, with a different bound for the uncomputed tail. This calculation only uses the first-order part of Theorem~\ref{main}.
+
+\subsection{Averaging over a Poisson number of employers}
+
+Define
+\[
+ T(x)=x e^{-x}\sum_{j\ge0}\frac{x^j}{j!}Q_j(x),\qquad x\ge e.
+\]
+Then $T(e)=1$ and $T(x)\to C$. To check the latter, let $N$ be Poisson of mean $x$. For $|j-x|\le x^{3/4}$ the process in \eqref{finite} starting at $\min(x,b_j)$ changes the last upper limit $b_j$ to $\min(x,b_j)$ in every maximum. It increases each ratio $M_{i,j}/\Gamma_i$ by a factor at most $1+O(x^{-1/4})$. The change in the log factor $H(z)$ is at most a constant times $x^{-1/4}\min(z,1/e)$. By \eqref{moment}, $\E\min(M_{i,j}/\Gamma_i,1/e)=O(1/i)$ uniformly. Exponentiating with the same deterministic upper bound gives $j|Q_j(x)-q_j|=O(x^{-1/4}\log x)$ on this range. Off the range, $x\Prb(|N-x|>x^{3/4})\to0$ by the Poisson exponential moment. Since $x/j\to1$ uniformly in range, the limit follows.
+
+For a term with $x<b_j$, the derivative of $x^j Q_j(x)$ is $j(1-1/x)x^{j-1}Q_{j-1}(x)$. Summed over all terms this would cancel the derivative of $x e^{-x}$. A term with $x>b_j$ instead has constant $Q_j=q_j$ and $Q_{j-1}=q_{j-1}$. Thus away from the cutoffs
+\[
+ -T'(x)=\sum_{j:\,b_j<x}\frac{e^{-x}x^{j-1}}{(j-1)!}
+       \big[x(q_{j-1}-q_j)-q_{j-1}\big].
+\]
+All terms are nonnegative by \eqref{recur} and the monotonicity argument of Lemma~\ref{cutoff}. The exponential series and the differentiated summands converge uniformly on bounded intervals between cutoffs. Integrate and use Tonelli. With $A_j=j q_j$, $A_0=0$, and $N_j$ Poisson of mean $b_j$, put $F_j=\Prb(N_j\le j)$, $p_j=\Prb(N_j=j)$. We get
+\begin{equation}
+ 1-C=\sum_{j\ge1}\left[(A_{j-1}-A_j)F_j+q_{j-1}p_j\right].
+ \label{poisson}
+\end{equation}
+Indeed the two gamma tails integrated from $b_j$ are $F_j$ and $F_j-p_j$.
+
+\subsection{Bounding the tail with no fitted coefficients}
+
+Write
+\[
+ U_n=1-\sum_{j=1}^n
+       [(A_{j-1}-A_j)(F_j-\tfrac12)+q_{j-1}p_j].
+\]
+Since $A_j\to C$, \eqref{poisson} yields
+\[
+ U_n=\tfrac12 C+\sum_{j>n}(A_{j-1}-A_j)(F_j-\tfrac12)
+                        +\sum_{j>n}q_{j-1}p_j .
+\]
+Suppose $a_n\le a\le1$ and put $d=a^2/(n+a)$, $\lambda=1/\sqrt{2\pi(n+1)}$. Since $a_j$ and $a_j-A_j=a_j^2/(j+a_j)$ are decreasing,
+\[
+ \sum_{j>n}|A_{j-1}-A_j|\le a-C+d .
+\]
+At mean $j$, the Poisson cumulative through $j$ exceeds one half, and that through $j-1$ falls short. For the first inequality compare the gamma density proportional to $x^j e^{-x}$ at $j+y$ and $j-y$ for $0\le y<j$. The right side is larger since $\log((1+z)/(1-z))\ge2z$. For the second inequality set $x=j e^y$ in the gamma density proportional to $x^{j-1}e^{-x}$. Its transformed density at $y>0$ is smaller than at $-y$ since $\sinh y>y$. The derivative in the Poisson mean of the cumulative through $j$ is minus the mass at $j$, maximized in magnitude at mean $j$. The shift $a_j\le1$ therefore gives $|F_j-1/2|\le e^{-j}j^j/j!\le\lambda$ for $j>n$.
+
+The factorial bounds $\sqrt{2\pi j}(j/e)^j\le j!\le\sqrt{2\pi j}(j/e)^j e^{1/(12j)}$ and $\log(1+s)\ge s-s^2/2$ for $s\ge0$ yield
+\[
+ \frac{1-(1/12+a^2/2)/j}{\sqrt{2\pi j}}\le p_j\le
+                \frac{1}{\sqrt{2\pi j}} .
+\]
+Combining $C/j\le q_{j-1}\le a(1+1/n)/j$ with the integral bounds on the tail of $j^{-3/2}$ gives
+\begin{align*}
+ g_- C&\le\sum_{j>n}q_{j-1}p_j\le g_+ a,\\
+ g_-&=2\lambda\left(1-\frac{1/12+a^2/2}{n+1}\right),
+ \qquad g_+=\frac{2(1+1/n)}{\sqrt{2\pi n}} .
+\end{align*}
+In particular,
+\begin{equation}
+ \frac{U_n-\lambda(a+d)-g_+a}{1/2-\lambda}\le C\le
+ \frac{U_n+\lambda(a+d)}{1/2+\lambda+g_-}.
+ \label{tail}
+\end{equation}
+
+\subsection{Numerical results}
+
+The accompanying integer checks give the following values. The middle entries are rounded for display. The final bounds on $C$ use outward rounding throughout.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Employers & $a_k=1/r_k-k$ & $U_k$\\
+\midrule
+1 & 1.718282 & .659664\\
+2 & 1.381339 & .507826\\
+3 & 1.165643 & .429241\\
+5 & .922307 & .350340\\
+64 & .426625 & .193704\\
+1,024 & .338011 & .164539\\
+4,096 & .325169 & .160367\\
+16,384 & .318915 & .158349\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=16{,}384$ we get $.3189145536\le a_n\le .3189145631$ and $.1583491344\le U_n\le .1583492610$. Feeding the unrounded intervals into \eqref{tail} gives
+\[
+ .3126832553\le C\le .3128364822,\qquad
+ .6871635178\le 1-C\le .6873167447 .
+\]
+At three employers the recursion gives $r_3=0.24005899298\ldots$. The last digits differ slightly from the approximation $0.240061$ in \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf\#page=5}{Bei and Zhang, Proposition 3.9}. The cutoff equation and the qualitative comparison agree.
+
+\subsection{Where the gain is largest}
+
+The following extrema are strict over all positive integer market sizes. The gain in the chance of finding the best candidate is largest at ten employers. Dividing by the team optimum changes the maximizing size to nine, while dividing by the number of firms changes it to five.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Employers & Value, rounded\\
+\midrule
+Largest absolute increase in success & 10 & .02030557\\
+Largest gain per employer & 5 & .00294399\\
+Largest increase in efficiency & 9 & .02057745\\
+Lowest fixed-cutoff efficiency & 7 & .91608024\\
+Lowest adaptive efficiency & 6 & .93569841\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $k\ge101$, insert $s=(1-2/k)/k$ in \eqref{static}. Then $(1+s\log s)^k\le k^{-1}\exp(2\log k/k)<2/k$. So even the fixed-cutoff risk is below $2/k$ and the team optimum exceeds $.99$. Thus all three gains are bounded above by $2/k$, $2/k^2$ and $2/(.99k)$ respectively, and both efficiencies exceed $1-2/k$. This excludes the whole tail. For the first 100 rows \texttt{extremes.py} certifies strict comparisons with rational intervals. It brackets the fixed-cutoff roots by evaluating their signs. To bound each logarithm write the argument as a power of two times $w\in[1,2]$. For $z=(w-1)/(w+1)$ use the first 23 terms of twice the inverse hyperbolic tangent series with remainder at most $2z^{47}/[47(1-z^2)]$. The same bound at $w=2$ handles the logarithm of two. The floating-point search only proposes endpoints.
+
+\appendix
+\section{Adaptive incentives with observed exits}\label{strategic}
+
+Here is a check that does not require taking symmetry for granted. Suppose each departure identifies the departing employer, and relative-order histories of remaining employers stay private. We allow independent private randomization and public randomization already realized at the start, with no additional public signals beyond the exits. We show uniqueness of the on-path adaptive outcome under optimal stopping. With only counts observed, the symmetric construction, its verification and the calculations above continue to apply directly. No assumption about identities is used to compute them.
+
+Work by induction on the number $m$ remaining. The one-firm case is immediate. At any reached public history with $m$ firms, before another exit, let $v_i(t)$ be the optimum continuation win probability of an active firm and $\alpha_i(t)$ its conditional chance of taking a record, averaging its private history. These are considered along the public history of no subsequent exit up to time $t$. This continuation has positive conditional probability from every positive starting time until the deadline, since no future records is possible. No active employer optimally takes a nonrecord at a time strictly below one. Waiting always has positive value, for instance on the event of a later own winning opportunity and no future rival records.
+
+The continuation problem of an active firm does not depend on its private history. Local record opportunities have fresh increments given local relative ranks. Conditional on public hiring times and identities, the surviving firms' histories are independent. Between public exits, surviving means satisfaction of a separate no-hire restriction on each private history. At a particular firm's exit the density of its unsuccessful hire depends only on that firm's history and the public record. Thus conditioning preserves the factorization. This argument applies at almost every reached history by regular conditioning, independently of how the private decisions are randomized. In particular a private decision to pass at a record does not change rival behavior. A firm can always choose a best future stopping policy based on these continuation data. Optimality at entry therefore gives optimality at almost every subsequent reached decision.
+
+Write $f_{m-1}(t)=(1-Q_{m-1}(1/t))/(m-1)$ for the continuation from induction, and $B(t)=(1-t) f_{m-1}(t)$. Conditioning on record opportunities gives for almost every $t$ along a spell with $m$ active firms
+\[
+ t v_i'(t)=-(t-v_i(t))_+
+         +\sum_{l\ne i}\alpha_l(t)(v_i(t)-B(t)),\qquad v_i(1)=0 .
+\]
+Indeed a rival acceptance ends the game with probability $t$ and otherwise leaves the $m-1$ continuation. The functions are absolutely continuous on intervals separated from zero by the bounded intensity there. Optimality gives $\alpha_i=1$ when $t>v_i$ and zero when $t<v_i$.
+
+Let $t_0=1/(b_{m-1}+1)$. For $t\ge t_0$, $B(t)\le t$. This uses $f_{m-1}=1/b_{m-1}$ before its own cutoff and $f_{m-1}(t)\le t$ after it. Wherever $v_i>v_j$ we have $\alpha_i\le\alpha_j$. Subtracting the equations gives
+\[
+\begin{aligned}
+ t(v_i-v_j)'={}&(t-v_j)_+-(t-v_i)_+
+   +\left(\alpha_i+\sum_{l\ne i,j}\alpha_l\right)(v_i-v_j)\\
+   &+(\alpha_j-\alpha_i)(v_i-B).
+\end{aligned}
+\]
+All terms are nonnegative on this set. In the last term strict inequality of the $\alpha$'s requires $v_i\ge t$. A positive difference could not return to zero at time one. Thus the values coincide after $t_0$.
+
+Starting from time one and going backward, all firms accept records until the common value first meets $t$. By \eqref{recur} and Lemma~\ref{cutoff} that meeting is at $r_m>t_0$ if the spell extends that far. Around the meeting, even the upper bound for $v_i'$ from allowing all the rivals to accept is strictly below one, since at the meeting it is
+\[
+ (m-1)(1-B(r_m)/r_m)=
+          (m-1)\frac{a_{m-1}-a_m}{b_{m-1}}<1 .
+\]
+The last inequality uses $b_m>b_{m-1}$. Hence just before the meeting all prefer to pass. Then the values are constant. This continues back to the start of the spell by continuity, including before $t_0$. The induction establishes the outcome at every reached spell up to null events. It does not restrict postulated actions at irrelevant private histories.
+
+\section{Arithmetic and reproducibility}\label{code}
+
+Use the files \texttt{bounds.cpp} and \texttt{tail.py} together. They require an ordinary C++17 compiler with signed 128-bit integer arithmetic, assertions enabled, and Python 3.8 or later. The floating-point displays of intermediate rows play no role in the checks. No simulation is involved.
+
+\subsection{Moving the table one interval forward}
+
+Let $y=b_{m-1}$, $x=b_m$, $d=(x-y)/x$, $p=y/x$, $r=1/x$ and $\Phi(v)=v-\log v$. For $j=m+k$, variation of constants in \eqref{recur} gives
+\begin{align}
+ V_j(x)&=\sum_{l=0}^k \binom{j}{l}p^{j-l}
+              \left(\frac{\Phi(x)-\Phi(y)}x\right)^l V_{j-l}(y)+J_k ,
+                    \label{update}\\
+ J_k&=q_{m-1}\,m\binom{m+k}{k} d^{k+1}
+       \int_0^1 t^k (1-r-dt)(1-dt)^{m-2}P(t)^k\dd t,\notag\\
+ P(t)&=1-r-r\sum_{l\ge1}\frac{(dt)^l}{l+1}.\notag
+\end{align}
+To derive it, differentiate $x^jV_j(x)$ and repeatedly integrate the higher rows with driver $\Phi'=1-1/x$. The ordered $l$-fold integral of that driver equals its integrated increment to power $l$ divided by $l!$. When the lower constant row is hit at $v$, the remaining integral has integrand proportional to $v^{m-1}(1-1/v)[\Phi(x)-\Phi(v)]^k$. Substitution $v=x(1-dt)$ gives \eqref{update}, with $(\Phi(x)-\Phi(y))/x=dP(1)$.
+
+For the candidate next cutoff, just the first row is needed, in simpler form
+\[
+ V_m(x)=p^m V_m(y)+q_{m-1}
+       \left[1-p^m-\frac{m}{(m-1)x}(1-p^{m-1})\right].
+\]
+All formulas apply also to prescribed increasing inverse cutoffs, replacing $q$ by the failure achieved at each prescribed cutoff.
+
+\subsection{Why the rounded rows are safe}
+
+The two tracks in \texttt{bounds.cpp} give lower and upper inverse cutoffs. Both start at the \emph{same exact} $b_1=e$, using a common interval enclosing it, with $V_j(e)=(1-1/e)^j$. In the step to $m=2$, both tracks pass that entire interval for the previous cutoff, including in the step length $d$. Only the initial row values are rounded in opposite directions. No prescribed cutoff below $e$ is used. The two prescribed cutoff sequences start differing at $m=2$. If all lower-count inverse cutoffs in a track are reduced, its ready-to-hire failure at a fixed $x\ge e$ is weakly smaller. This follows by induction from positivity of the integral in \eqref{recur} and monotonicity above $e$, which also holds for prescribed cutoffs at least $e$. The opposite holds for the upper track. A tested lower bound for $V_m(x)$ at least $1-m/x$ therefore certifies $x\le b_m$ for the true root. An upper bound below the line certifies $x>b_m$. This is why a track is free to use its own previous cutoff. The search tests its returned endpoint explicitly. The lower track may then store the line itself rounded down for the newly frozen row, and the upper track the line rounded up. Higher rows still use \eqref{update}.
+
+All real quantities are bounded outward on a grid of step $2^{-58}$. The code tests $0<d\le1/4$ and $md\le1$ at every update. For the integral, the series defining $P$ is stopped once the next power of $d$ is at most four grid units. Subtracting between zero and eight units from the constant term then brackets its value on $[0,1]$. For the two bounding polynomials the sum of absolute coefficients weighted by $2^l$ is at most one, since $\sum_{l\ge1}(2d)^l/(l+1)\le1$ and the constant term stays positive. The corresponding sum for $(1-r-dt)(1-dt)^{m-2}$ is at most $2e^2$. Degrees 72 and above in their product therefore contribute less than one grid unit. The termwise polynomial integral, rounded in both directions, includes that extra unit.
+
+The multiplier $m\binom{m+k}{k}d^{k+1}$ starts at most one and its successive ratio is at most $1/(k+1)+1/4$. From $k=46$ onward this bounds $J_k$ by a single grid unit, since the remaining integral is at most one. The first sum in \eqref{update} is positive. Its successive ratios decrease, so after the bound on a ratio is at most one half, the remaining tail is bounded by the current term's weight. Any omitted high row from the previous interval is bounded between zero and one. This makes the finite width of the stored table a computational choice with no unaccounted tail.
+
+\subsection{Replay}
+
+The integer trace gives $j$ followed by lower and upper numerators for $a_j$ in units of $2^{-58}$. The Python verifier brackets the initial $e$ by the factorial series, computes $F_j,p_j$ from the ratios of Poisson masses to the mass at $j$ with geometric bounds on each remaining tail, and sums the intervals for $U_n$. It brackets $\pi$ by the alternating arctangent series in Machin's formula and uses integer square roots in \eqref{tail}. The final brackets are printed with outward decimal rounding.
+
+\begin{verbatim}
+clang++ -O3 -std=c++17 -fsanitize=undefined \
+  -fno-sanitize-recover=all bounds.cpp -o bounds
+./bounds 16384 > trace.big
+python3 -IBS tail.py < trace.big
+python3 -IBS extremes.py
+\end{verbatim}
+
+The calculation establishes the stated bracket conditional on the analytic proof. It does not use the Brownian correction, which is a separate limiting theorem. The model and the two questions are from \href{https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf}{Bei and Zhang, The Secretary Problem with Competing Employers on Random Edge Arrivals, AAAI 2022, pp. 4818--4825}.
+
+\paragraph{Research disclosure.} This paper reconstructs the results from a description of an earlier derivation and the model of Bei and Zhang. OpenAI Codex developed the proofs and the numerical certificates in this version.
+\end{document}

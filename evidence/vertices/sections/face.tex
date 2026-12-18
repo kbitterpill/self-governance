@@ -1,0 +1,21 @@
+\section{How often does a given face occur?}\label{sec:faces}
+
+The block construction gives a consequence for higher-dimensional faces. It concerns a given affine type, which may be specified in advance. Count distinct faces of the labeled polytope.
+
+\begin{corollary}\label{cor:face}
+Fix $d\ge3$ and any nonempty polytope $P$ affinely isomorphic to a face of $\Omega_{b,d}$ for some $b$. Let $N_P(n,d)$ count the faces of $\Omega_{n,d}$ affinely isomorphic to $P$. Then
+\[
+          \log N_P(n,d)=dn^{d-1}\log n+O_{d,P}(n^{d-1}\log\log n).
+\]
+In particular this holds at $d=3$ for every nonempty rational polytope.
+\end{corollary}
+
+\begin{proof}
+A face is determined by the support of any point in its relative interior. If that support has size $u$ and the restricted line matrix has rank $v$, the dimension is $u-v$, by strict positivity on the support. Thus $u\le dn^{d-1}+\dim P$. The support count of Section~1 gives the upper bound.
+
+Any fixed $\Omega_{b,d}$ occurs as a face at all orders $s\ge2b$. Indeed use a Latin square of order $s$ containing a subsquare of order $b$ on a common subset of labels, as in Lemma~\ref{lem:layout}. Compose the operation as there. In the resulting Latin array the subcube has every line through it covered inside it. Permit the full subcube and just the exterior ones, which are forced. The remaining choices give exactly $\Omega_{b,d}$.
+
+Take now a power of two $m$ between $\log n$ and $2\log n$. With $n=ms+t$ as before, Lemma~\ref{lem:layout} supplies at least $(1-O_d(1/m))m^{d-1}$ good blocks. Allow all entries of these blocks and just the exterior ones. This face is a product of independent copies of $\Omega_{s,d}$. Put the given face in one factor and arbitrary vertices in all others. Theorem~\ref{thm:count}, applied at order $s$, gives the claimed lower bound. The last assertion follows from \href{https://optimization-online.org/wp-content/uploads/2026/10/local_threshold_preprint.pdf#page=3}{Yu, Theorem 1.2}.
+\end{proof}
+
+Quotienting by permutations of axes and by independent permutations of the symbols changes these logarithmic counts by at most $\log(d!(n!)^d)$, within the stated errors.

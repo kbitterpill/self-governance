@@ -1,0 +1,20 @@
+Consider first a buyer with four places to fill. All offers are independent. All but one have the same known distribution. The buyer knows the exceptional distribution too, chooses when to inspect that offer, then decides after each inspection whether to accept. The benchmark is the expected sum of the four best offers in hindsight.
+
+How much could one different offer hurt? For a buyer with a single place, three recent papers report the same answer. Even when \emph{every} distribution is different, choosing the order in advance secures the sharp guarantee for independent, identically distributed offers.
+
+\begin{theorem}[One exception]\label{b:thm:main}
+For every fixed $k\ge4$ there is a finite list of independent, nonnegative, finite-valued offers, all but one identically distributed, such that
+\[
+ \boxed{\
+  \frac{\text{best advance-order payoff}}
+       {\text{expected sum of the best }k}
+       <\beta_k<
+  \frac{\text{payoff with one timing choice}}
+       {\text{expected sum of the best }k}.\ }
+\]
+The exceptional law can stochastically dominate the ordinary law and be arbitrarily close to it in total variation. Payoffs are expectations. Here $\beta_k$ is the worst guarantee over all horizons and all common laws in the i.i.d.\ problem. The extra decision uses only whether all $k$ places remain free at one prescribed time. The acceptance decisions can use the entire observed history in both comparisons.
+\end{theorem}
+
+In fact this works along a sequence where the largest individual mean tends to zero relative to the benchmark. We obtain the sharp first-order loss when replacing the independent counts by Poisson counts would make little difference to the benchmark. On these same examples even a nearly uninformative signal can reverse the inequality. We compute how much information is needed if the buyer must choose between two specified inspection times.
+
+\lead{Why the order matters.} The best time for the exceptional offer depends on how many places remain. We construct an offer whose gains and losses in different inventory states almost cancel at \emph{every} fixed insertion time. Hindsight still benefits. The same separation applies to auction revenue with one stochastically stronger buyer among otherwise identical buyers, even with smooth regular values.

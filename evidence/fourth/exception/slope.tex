@@ -1,0 +1,20 @@
+\subsection{Changing the slope at low integral cost}
+
+The adjustments to $\osc Z$ must be nonpositive so no insertion position can exploit them. For the integral in~\eqref{b:eq:mask} a change $E(q)$ costs $\int |E(q)|e^{-q}dq$. We need two corrections of opposite effect on the slope, each using very little area.
+
+Set $\Delta=\e^{.368/k}$. With the last test $\phi$ of the preceding page, construct two smooth nonpositive functions $E_+,E_-$ supported in $[.267R/k,.273R]$ such that
+\[
+ \begin{split}
+   |E_\pm|&\le\poly(R)\Delta,\quad
+   |E_\pm'|\le\poly(R),\quad |E_\pm''|\le\poly(R)/\Delta,\\
+   |B_{E_\pm}(0)|&\le\poly(R)\Delta,\qquad
+   B_{E_\pm}'(0)=\pm M_1(\phi)+O(\poly(R)\Delta).
+ \end{split}                                                       \tag{22}\label{b:eq:slope}
+\]
+In addition $B_{E_\pm}'$ has polynomial Lipschitz constant on $[0,2\Delta]$.
+
+List all the coordinates used to evaluate $B$ at zero up to coordinate $R$, starting from \emph{every} initial branch, including those with initial weight zero. Larger coordinates cannot move into the support because the maps increase. Over starting points $q\in[0,2\Delta]$ each listed coordinate moves at most $R^C\Delta$ for a fixed large $C$.
+
+Put $\ell=R^{C+2}\Delta$. Join successive listed coordinates at distance at most $6\ell$ into clusters. Each cluster has diameter at most $\poly(R)\Delta$. On its interval extended by $\ell$ at both ends use an affine function with slope $\pm\phi$ evaluated at a representative point. Subtract a constant of size at most $\poly(R)\Delta$ making the function nonpositive even on the interval extended by $2\ell$. Multiply by a smooth cutoff equal to one on the smaller interval and zero off the larger one, with derivatives bounded by $O(1/\ell)$ and $O(1/\ell^2)$. Skip zero slopes.
+
+The pieces are disjoint. The slopes at the listed coordinates differ from the requested slopes by at most $\poly(R)\Delta$. Their paths stay in affine regions near zero, giving~\eqref{b:eq:slope} and the local Lipschitz bound by the signed recursion. Total support length is at most $\poly(R)\Delta$, so the weighted cost is at most $\poly(R)\Delta^2\e^{.267/k}=o(T)$ since $2(.368)+.267>1$.

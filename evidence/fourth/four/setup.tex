@@ -1,0 +1,51 @@
+\section{The benchmark and the sharp slope}\label{a:sec:setup}
+
+A market is a finite independent list $X_1,\ldots,X_n$ with nonnegative integrable values. In a random permutation drawn independently of values, the buyer may use the seed. Conditioning on it cannot beat the best deterministic permutation. Hence all the orders constructed below are admissible.
+
+Let $p_i(y)=\PP(X_i>y)$, $x(y)=\sum_i p_i(y)$ and
+\[
+\begin{gathered}
+ P(z)=\E\min(k,\Pois(z)),\qquad F(z)=P'(z)=\PP(\Pois(z)<k),\\
+ f(z)=-F'(z)=\PP(\Pois(z)=k-1).
+\end{gathered}
+\]
+By integrating the expected capped count of offers exceeding $y$,
+\[
+  B_P=\int_0^\infty P(x(y))\,dy,\quad B-B_P=\int_0^\infty C(y)\,dy,\qquad
+  C(y)=\E\min\big(k,\sum_i\Ber(p_i(y))\big)-P(x(y)).
+\]
+All displayed counts are independent within a sum. For one replacement, vary $v$ from zero to one in $\Ber(vp)+\Pois((1-v)p)$. The derivative of the expected capped count is $v p^2$ times the probability that the remaining count, including the residual Poisson, equals $k-1$. This follows by differentiation, since an extra success is paid exactly below $k$. At each stage that remaining count has mean at least $x-1$. Its probability of being at most $k-1$ is bounded by $z^{1-k}\exp(-(1-z)(x-1))$ at $z=1/(1+x)$, by the probability generating function. This is at most a constant times $F(x)$. Together with $C\le k-P(x)$ it proves
+\begin{equation}
+     0\le C(y)\le K F(x(y))\min\left(1,\sum_i p_i(y)^2\right),
+          \qquad C(y)\le \tfrac12\sum_i p_i(y)^2.                \label{a:eq:count}
+\end{equation}
+The first replacement is strict at any height with $x>0$ and some $p_i>0$, since $x-vp_i>0$ for $0<v<1$. Thus $B>0$ implies $\omega>0$. Constants $K$ may change.
+
+\lead{The Poisson comparison.} A homogeneous stream with intensity tail $x$ on $[0,1]$ has optimal values $u_j(t)$ for inventory $j$ and remaining time $t$ given by
+\begin{equation}
+ u_0=0,\qquad u_j(0)=0,\quad u'_j(t)=G(d_j(t)),\qquad
+ d_j=u_j-u_{j-1},\quad G(v)=D+\int_v^\infty x(y)\,dy .            \label{a:eq:ode}
+\end{equation}
+Here $D\ge0$ is the limiting expected contribution of extremely rare high offers. Hindsight receives $H=D+\int P(x)$. We use $U=u_k(1)$ and $\beta=\beta_k=\inf U/H$ over genuine positive finite-rate streams with positive finite mean. Appendix~\ref{a:sec:profile} proves the facts below, including equality with the limiting i.i.d.\ constant. Only the comparison of the limit with \emph{every} finite i.i.d.\ guarantee uses a separate discrete horizon theorem.
+
+There is a unique extremal profile with $H_*=1$, $U_*=\beta$. Denote its data by stars. We have $0<D_*<1$, $x_*$ continuous, strictly decreasing on $(0,c]$, zero above $c=d_1^*(1)<1$, and $\mu=\mu_k=G_*(0)<\infty$. Write $r_j(s)=x_*(d_j^*(s))$, $R=r_k$, $T_j^*(s)=G_*(d_j^*(s))$ and $w_j(s)$ for the probabilities of retaining $j\ge1$ places. In remaining time,
+\begin{align}
+ w_j'&=r_j w_j-r_{j+1} w_{j+1},\qquad
+ w_j(1)=\one_{\{j=k\}},\qquad r_{k+1}w_{k+1}=0,                 \label{a:eq:rows}\\
+ \int_0^1\sum_j w_j(s)\,ds&=\beta,\qquad
+ \int_0^1\sum_j w_j(s)\min(r_j(s),z)\,ds=\beta P(z).
+                                                                    \label{a:eq:layers}
+\end{align}
+For $k\ge2$, $R(1)>0$. All $w_j(0)>0$. With $L(s)=\log(1/s)$,
+\begin{equation}
+ x_*(s)\sim L(s)/k,\qquad r_1(s)\sim L(s)/k,\quad
+ R(s)\sim L(s),\qquad F(R(s))\asymp s\quad(s\downarrow0).           \label{a:eq:asympt}
+\end{equation}
+Define the constants
+\[
+ C_*=\tfrac12\int_0^1 x_*(y)^2 f(x_*(y))\,dy,\qquad
+ A_*=D_*^2+C_*,\qquad c_k=\tfrac12 k(1-\beta)\mu .
+\]
+They are positive and finite.
+
+\lead{Strategy.} Normalize $B=1$ from now on. To prove the lower bound take any sequence with $\omega\to0$, $\omega>0$ and $V\le\beta+O(\omega)$. For every fixed $k\ge2$ the contributions at positive heights must have tails approaching multiples of the same limiting profile. At two and three places we also show that very small heights carry a negligible share of the count discrepancy. A single advance order can then realize the discrete gain from not repeating labels. The sharp examples recover the coefficient by direct approximation.

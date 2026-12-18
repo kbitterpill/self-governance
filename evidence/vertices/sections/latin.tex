@@ -1,0 +1,19 @@
+\section{The Latin enumeration input}\label{sec:latin}
+
+For completeness this section derives the weaker estimate \eqref{eq:latin} directly from the partite decomposition theorem. It spells out the random greedy step for this accuracy. Fix the dimension $d$. Write $D=s^{d-1}$, $y_j=1-j/D$, $\xi=1/\log s$, $T=\lfloor(1-\xi)D\rfloor$.
+
+Start with the complete $d$-partite $(d-1)$-graph with $s$ vertices per class. At each step take a uniform full transversal whose $d$ edges are available and erase those edges. The remaining graph is balanced and all edge types have density $y_j$ after step $j$. The aim is to complete a typical prefix of $T$ steps by Theorem 1.7 of Keevash.
+
+Take a fixed $H$ at least $d-1$ and at least the typicality order required there. For every choice of target class and $1\le l\le H$ distinct transversal $(d-2)$-sets that can extend in that class, track their common neighborhood size $X(j)$. Put
+\[
+         E_j=\max_{X}\left|\frac{X(j)}{s y_j^l}-1\right|.
+\]
+Stop provisionally on reaching $E_j>1/2$. Before that time, through $T$, each remaining edge has $s y_j^{d-1}(1\pm E_j)$ completions. Indeed the $d-1$ subfaces of that edge give the required common neighborhood in its missing part. Thus there are $s^d y_j^d(1\pm E_j)$ available choices by summing over any one edge type. The process cannot run out of choices first.
+
+A specified present edge is deleted with probability $(1+O_d(E_j))/(D y_j)$. Two distinct specified edges disappear together with probability at most $2/(s^d y_j^d)$, as their union determines at most one transversal. Summing the union probability of the $l$ possible deletions at each current candidate gives
+\[
+ \E[\Delta X\mid\text{past}]
+   =-\frac{lX(j)}{D y_j}
+       +O_{d,H}\!\left(\frac{X(j)E_j}{D y_j}+\frac{s}{s^d y_j^d}\right).
+\]
+The decrement is at most one, since the selected transversal uses only one symbol of the target class. Its conditional variance is at most $O_{d,H}(s/D)$ by the same deletion bound and $l\ge1$.

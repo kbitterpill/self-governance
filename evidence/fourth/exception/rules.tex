@@ -1,0 +1,21 @@
+\section{What is compared}\label{b:sec:rules}
+
+For independent nonnegative integrable offers $X_i$, $1\le i\le n$, $1\le k\le n$, write $B$ for the expected sum of the $k$ largest, with $B>0$. The buyer knows the laws and chooses a permutation before seeing any draws. On seeing an offer she accepts or discards it irrevocably, subject to the quota $k$. Her largest expected sum is $\Vfix$. A lottery over advance permutations cannot improve this value. Decisions within an order may be adaptive and randomized.
+
+For a single common law the order is immaterial. Write $\gamma_{k,n}$ for the infimum of $\Vfix/B$ over these i.i.d.\ laws. Let $\beta=\beta_k$ be the analogous infimum over homogeneous Poisson streams on $[0,1]$ with positive finite intensity and independent nonnegative marks of positive finite mean. A buyer sees the arrival times and marks as they occur. The prophet takes the best $k$ marks or all if fewer arrive.
+
+We prove the strict separation against this Poisson infimum. Appendix~\ref{b:sec:benchmark} shows it is the limit of $\gamma_{k,n}$. The equality to $\inf_{n\ge k}\gamma_{k,n}$ uses a separate discrete horizon theorem whose complete Lean proof accompanies this manuscript. We do not assume the solution of any order-selection problem.
+
+\lead{A natural measure of the size of the departure.} Write
+\[
+ p_i(y)=\PP(X_i>y),\quad x(y)=\sum_i p_i(y),\quad
+ P(z)=\E\min(k,\Pois(z)).
+\]
+Replace each offer by a Poisson number of independent copies of it, with mean count one. The new expected sum of the best $k$ is $\PFO$. Define the relative loss from this replacement by
+\[
+       \PFO=\int_0^\infty P(x(y))\,dy,\qquad
+                  \omega=1-\PFO/B .
+\]
+This is observable from the given laws. Indeed, at each height $y$ the prophet gets the number above $y$ capped at $k$, integrated over heights. Splitting a Bernoulli count into independent pieces of smaller success probabilities summing to the original cannot increase the expected capped count by concavity. Taking the Poisson limit yields $\PFO\le B$.
+
+The change in $B$ matters because the online buyer can always secure at least the optimal online reward for the Poisson replacement, by choosing a random order. The loss $\omega$ measures how much this guarantee alone could deteriorate.

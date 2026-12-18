@@ -1,0 +1,21 @@
+\section{Counting the resulting vertices}\label{sec:end}
+
+Choose $\epsilon$ as in Section~\ref{sec:fill}, then the tolerances of Section~\ref{sec:free}, then $c$ as in Lemma~\ref{lem:old}. Fix a layout with $M$ main blocks. Since $t<m$,
+\[
+ M\ge m^{d-1}(1-O_{d,q}(1/\log n)),\qquad
+ M s^{d-1}=n^{d-1}(1-O_{d,q}(1/\log n)).
+\]
+Every choice of the lists supplies at least one output vertex. Indeed the remaining Latin entries and the integral fillers are determined on the given support. The argument of Section~\ref{sec:pin} forces the replacement configurations and the entries of the main blocks there. Thus the entire completed array is a vertex.
+
+By Lemma~\ref{lem:rank} and \eqref{eq:latin} the logarithm of the number of input choices is at least
+\[
+       M\big(k\log L(s,d)-\log 2\big)
+          = k n^{d-1}\log n-O_{d,q}(n^{d-1}\log\log n).
+\]
+To bound how many inputs can give the same vertex, look just at its restrictions to the main blocks. These positive positions are exactly the retained occurrences. Assign one of $k$ sheet indices to each such position. List also, in each block, the omitted occurrences with their positions and sheet indices. Finally specify the common relabeling used in that block. This suffices to recover the ordered input lists. Writing $l=\lceil K_d s^{d-1}/\log s\rceil$, an upper bound on the multiplicity per block is
+\[
+                 k^{k s^{d-1}}(l+1)(k s^d)^l(s!)^d .
+\]
+Its logarithm is $O_d(s^{d-1})$. In particular the extra relabeling cost $O_d(s\log s)$ is harmless precisely in the dimensions under consideration.
+
+On each main line unaffected by deletions the entries have the prescribed weights. The proportion of lines outside main blocks or affected by deletions is $O_{d,q}(1/\log n)$, since each deletion meets just $d$ main lines. The palette follows from the small vertices, the remaining main occurrences, and the complementary entries on the cubes. This proves Theorem~\ref{thm:palette} subject only to the following fixed-size lemma.

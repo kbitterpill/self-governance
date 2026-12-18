@@ -1,0 +1,20 @@
+\section{Space for the replacements}\label{sec:block}
+
+Let $\calE$ be the family of nonempty even subsets of $[d]$, $h=|\calE|=2^{d-1}-1$. Use a power of two $Q$ in the range $[c\log n,2c\log n]$ where the small constant $c>0$ will be fixed later, and write
+\[
+         m=Q^{h+4}, \qquad n=ms+t,\qquad 0\le t<m.
+\]
+Thus $\log s=\log n-O_d(\log\log n)$ and $t\le s$ for large $n$. On every axis use $m$ groups of $s$ symbols, indexed by the field $\F_m$, and $t$ extra symbols. A coarse word $g\in\F_m^d$ specifies a product block of side $s$.
+
+\begin{lemma}\label{lem:layout}
+The following conclusion holds more generally for any power of two $m\ge4$ and $n=ms+t$ with $0\le t<m$ and $t\le s$.
+A Latin array of order $n$ contains a complete Latin array of side $s$ in each of a family $\calG$ of $(1-O_d(1/m))m^{d-1}$ blocks with $\sum_i g_i=0$. For every $g\in\calG$, all but $O_d(1)$ elements $x\in\F_m$ satisfy
+\[
+                  g+x\one_S\in\calG\qquad(S\in\calE).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $\lambda\in\F_m\setminus\{0,1\}$. First construct a Latin square on the $n$ symbols. In the addition table of $\F_m$, replace a triple $(a,b,a+b)$ by an arbitrary Latin square on the three corresponding groups if $b\ne\lambda a$. The exceptional triples form a transversal, meaning each coarse symbol occurs exactly once in each of the three positions.
+
+On each exceptional triple include the $t$ extra symbols on every axis. Use a Latin square of order $s+t$ with a common Latin subsquare on the $t$ extras. Such a square exists. In the $t$ extra rows put the subsquare and, on the $s$ other columns, $t$ different cyclic shifts of the other symbols. Complete the rectangle row by row using perfect matchings in the regular bipartite graph of missing column-symbol pairs.

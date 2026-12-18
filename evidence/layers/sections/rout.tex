@@ -1,0 +1,14 @@
+\section{Realizing binary sums by induced cycles}\label{sec:rout}
+
+\begin{lemma}\label{lem:rout}
+By adding $O(H\log(2H))$ rows and columns one can put every nonempty subset of any group, optionally with its marker, on one induced cycle of length $o(L)$. All selected edges have the same sign. The remaining edges in each such cycle are from a common set of auxiliary edges.
+\end{lemma}
+
+\Fig{network}{2}{Two main edges and an optional marker. Inside the network three disjoint paths link the columns back to the next rows. Crossings in the drawing are not vertices.}
+
+\begin{proof}
+Use a \href{https://www.cse.iitb.ac.in/~ranade/408/archive/benes.pdf}{Bene\v{s} permutation network} with $P$ terminals per side, where $P$ is the least power of two at least $H+1$. For clarity, start with one link at size one. At size $P$ take two disjoint size-$P/2$ networks. Pair the new inputs. Join both members of pair $i$ to input $i$ of each copy. Do the same with outputs. There are $O(P\log(2P))$ vertices and links.
+
+Every permutation can be routed on vertex-disjoint paths. Contract the input pairs and output pairs in the requested connections. The resulting bipartite multigraph is two-regular, so color each cycle alternately. The two colors each require a permutation in their respective copy. Apply induction. Top terminals occur only as endpoints. A partial permutation is routed by extending it and dropping unwanted paths.
+
+Make inputs row vertices and outputs column vertices. Assign the remaining vertices either part. Replace each network link by a path of length two or three with private internal vertices so the graph is bipartite. Join each main or marker column to the input of its color, each row to the output of its color.

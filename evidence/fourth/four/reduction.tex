@@ -1,0 +1,49 @@
+\section{Why a small loss suffices}\label{a:sec:reduce}
+
+For the market write
+\[
+ G_i(v)=\E(X_i-v)_+,\quad m_i=\E X_i,\quad
+ \lp_i(v)=\E\min(X_i,v),\quad D_i=G_i(1),\qquad D=\sum_iD_i.
+\]
+The uncapped Poisson field is $\sum G_i$. The thresholds in~\eqref{a:eq:ode} are bounded by its offline value $B_P=1-\omega$. Thus the same trajectories result if rates are restricted to $y<1$ and the excess put into $D$, with
+\[
+          G(v)=D+\int_v^1 x(y)\,dy\quad(0\le v\le1),\qquad
+          H=D+\int_0^1P(x(y))\,dy .
+\]
+
+\lead{Deletion.} Give each label an independent remaining time in $[0,1]$ with density $\rho_i$, processing them in decreasing time. Accept above $d_j(s)$ at positive inventory $j$, never at zero. Let $W_j(s)$ denote the actual pre-arrival probabilities at $s$ under the time law and $W_j^{-i}(s)$ those with $i$ absent. Let $T_{ij}(s)=G_i(d_j(s))$, $T_j=\sum_i T_{ij}$, with all these vectors zero at inventory zero. Telescope reward earned plus $u_{J(s)}(s)$, where $J(s)$ is the pre-arrival inventory. Between inspections its loss per unit time is $T_{J(s)}(s)$. At label $i$ the conditional expected jump at inventory $j$ is $T_{ij}(s)$. Conditional on the time of $i$ being $s$, the pre-arrival inventory has the omitted-label law. Omitting a label can only raise inventory pathwise, since at equal inventories subsequent decisions agree and at unequal inventories one acceptance cannot reverse their order. The $T_{ij}$ are nondecreasing in $j$. Hence
+\begin{equation}
+ V-U\ge\int_0^1\left(\sum_i\rho_i W^{-i}\cdot T_i-W\cdot T\right)ds
+           \ge\int_0^1 W\cdot\sum_i(\rho_i-1)T_i\,ds .             \label{a:eq:delete}
+\end{equation}
+Uniform times give $V\ge U$, proving the universal $V\ge\beta B_P$.
+
+In particular $1-\omega\le H\le U/\beta\le V/\beta\le1+O(\omega)$. The compactness and uniqueness argument in Appendix~\ref{a:sec:profile} gives $D\to D_*$, $x\to x_*$ uniformly on compact subintervals of $(0,1)$, and uniform trajectory convergence. Define
+\begin{equation}
+ A=\sum_iD_i^2+\int_0^1 C(y)\,dy,\qquad
+ a_i^2=D_i^2+\int_0^1 \frac{p_i(y)^2}{\sum_l p_l(y)^2}\,C(y)\,dy ,
+                                                                    \label{a:eq:weights}
+\end{equation}
+using zero at zero denominator. Thus $\sum a_i^2=A$.
+
+\begin{lemma}[Small labels along a potentially violating sequence]\label{a:lem:small}
+For every fixed $v>0$, $\max_i p_i(v)\to0$ and $p_i(v)\le K_v a_i$. Also $\max_i m_i\to0$, $A\to0$ and $\omega=O(A)$.
+\end{lemma}
+\begin{proof}
+Take a compact interval strictly inside $(0,\min(c,v))$. Here the aggregate rate is bounded above and away from zero. In the replacement calculation for each height, replace the largest probability first and integrate over the first half of the interpolation. The remaining Poisson rate is at least half the original rate. Thus $C\gtrsim\max_i p_i^2$. Its integral tends to zero, so the maximum tends to zero uniformly on a slightly shorter interval by monotonicity. At every subsequent replacement the remaining count is now uniformly close to $\Pois(x)$ in total variation. Indeed a Bernoulli of mean $p$ can be coupled to a Poisson of the same mean with error $O(p^2)$ and $\sum p_i^2\le x\max p_i$. The omitted mean is negligible. Thus $C\gtrsim\sum p_i^2$ on that shorter interval. Integration proves $p_i(v)\le K_v a_i$. It also follows by dominated convergence that $\max_i \lp_i(1)\to0$.
+
+We record the inventory convergence used here and below. On $[s_0,1]$ with $s_0>0$, only labels above a fixed positive height $v$ can matter. Replacing the one possible relevant arrival of each by a Poisson process of the same intensity costs $O(\sum p_i(v)^2)=o(1)$ in total variation by the count coupling, matching conditional times and marks when the count is one. Omitting up to two labels is harmless. For uniform times the resulting inventory transition rates $x(d_j(s))$ converge uniformly to $r_j(s)$ by positive-height convergence. Thus the inventory probabilities converge uniformly to $w_j$ on that interval, by the linear equations. The same holds for densities tending uniformly to one, by coupling the relevant times.
+
+The remaining possible concentration is a large $D_i$ carried by an extremely rare label. Inspect this label first at threshold $d_k(1)$, then all others at uniform times. By deletion for those other labels,
+\[
+        V-U\ge G_i(d_k(1))-\int_0^1 \E T_{i,J(s)}(s)\,ds .
+\]
+The first term is at least $D_i$, and $G_i(v)=D_i+o(1)$ uniformly for $0\le v\le1$. The first acceptance probability tends to zero since $d_k(1)$ stays positive. For any choice of the distinguished label along the sequence, inventory convergence and~\eqref{a:eq:layers} give $V-U\ge(1-\beta)D_i-o(1)$. Hence $\max D_i\to0$, so $\max m_i\to0$ and $A\to0$ since $D$ stays bounded. Finally $\int_1^\infty C\le\frac12\sum p_i(1)D_i=O(A)$ by~\eqref{a:eq:count} and Cauchy--Schwarz.
+\end{proof}
+
+We can therefore work with $V\le\beta+O(A)$. For $k=2,3$ the key remaining boundary estimate is
+\begin{equation}
+             \lim_{\delta\downarrow0}\limsup
+                 \frac1A\int_0^\delta C(y)\,dy=0 .                 \label{a:eq:escape}
+\end{equation}
+It concerns the share of the count error coming from vanishingly small offers. At four places this share can tend to one.

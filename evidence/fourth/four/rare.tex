@@ -1,0 +1,177 @@
+\section{How rarely must the order respond?}\label{a:sec:rare}
+
+Fix $k\ge4$. Independently of all rewards, an advance lottery gives permission to consult the acceptance history with probability $\pi$. Without permission the order is fixed in advance. With permission the buyer may specify an initial segment and two orders for the rest, choosing between them by asking once, at the end of that segment, whether \emph{all} places remain. Draw the segment, the alternatives and any auxiliary coins before seeing rewards. Acceptance decisions are adaptive throughout. Write $V_{\pi,1}$ for the optimum and $V_{\pi,\infty}$ if permission allows fully adaptive ordering. Equivalently,
+\[
+ V_{\pi,l}=(1-\pi)V+\pi V_{1,l},\qquad l\in\{1,\infty\}.
+\]
+One may design a joint lottery over schedules that consults on a set of seeds of probability at most $\pi$. Conditioning on the two branches gives the independent permission coin and the corresponding conditional schedule laws.
+
+\begin{theorem}[Rare consultation]\label{a:th:rare}
+Set $\psi(z)=z^{1/(k+1)}(\log(1/z))^{-(k-1)/(k+1)}$ near zero. There exists $K_k<\infty$ such that for either $l=1$ or $l=\infty$,
+\[
+ \lim_{\delta\downarrow0}\ \inf_{0<\omega<\delta}
+       \frac{V_{\pi,l}/B-\beta}{\omega}
+ =\begin{cases}
+     c_k/C_* & \pi=\pi(\omega),\quad \pi\ge K_k\psi(\omega)\text{ near zero},\\
+     -\beta  & \pi=\omega^\eta,\quad \eta>1/(k+1).
+   \end{cases}
+\]
+The second line can be attained in the limit with just one exception to a common law. In particular the power $1/(k+1)$ itself belongs to the positive case. The theorem concerns permission frequency. It imposes no mutual information bound within the permission branch.
+\end{theorem}
+
+\subsection{A preliminary bound for a group of offers}
+
+Normalize $B=1$, write $a=c_k/C_*$ and let $Q=V_{1,1}-V$. It suffices to consider sequences with $V\le\beta+(a+1)\omega$ and $\omega\to0$. Sections~\ref{a:sec:reduce} and~\ref{a:sec:cap} apply unchanged. In particular $W_0(y_0)=A^{1/(k+1)+o(1)}\ge A^{.37}$ also here. Use Lemma~\ref{a:lem:shape}. Its proof works for all fixed $k\ge2$ and does not use~\eqref{a:eq:escape}. At a fixed height $0<\delta<c$ its count comparison gives
+\[
+ \omega\ge \tfrac12\bprime\int_\delta^1 x_*^2 f(x_*)\,dy-o(A).
+\]
+Since $A\le D^2\bprime+\omega$, this and Lemma~\ref{a:lem:small} give $A\asymp\omega$. Thus $W_0(y_0)=A/y_0\asymp\psi(\omega)$. The comparison constants depend only on $k$, since the positive-height integral can be fixed and $D\to D_*$. If $Q>y_0$ the universal $V\ge\beta(1-\omega)$ gives $V+K_k\psi(\omega)Q\ge\beta+a\omega$ for a large enough fixed $K_k$. We henceforth take $Q\le y_0$, so $V_{1,1}-\bar U=O(y_0)$. We will prove that the first-order shortfall in the fixed-order comparison is at most a constant times $\psi(\omega)Q$.
+
+Write
+\[
+ M(v)=\Big(\sum_i p_i(v)^2\Big)^{1/2},\quad
+ N(v)=\sqrt A+\int_v^1M(z)\,dz,\qquad
+ m_i^+(v)=\E[X_i\one_{\{X_i>v\}}].
+\]
+For fixed $\delta>0$, $N(\delta)=O_\delta(\sqrt A)$ by Lemma~\ref{a:lem:small}. For $\theta_i\in[0,1]$ layer integration and Cauchy--Schwarz give
+\begin{equation}
+           \sum_i\theta_i m_i^+(v)\le\|\theta\|_2[vM(v)+N(v)] .
+                                                               \label{a:eq:rare-l2}
+\end{equation}
+Fix $(k-1)/(2k)<\alpha<1/2$. Uniformly on $c_1 y_0^\alpha\le v\le\delta$ for any fixed $c_1>0$ and sufficiently small fixed $\delta$, we claim
+\begin{equation}
+       N(v)+vM(v)=O(\sqrt A),\qquad \sqrt A\,M(v)=o(y_0).
+                                                               \label{a:eq:rare-pre}
+\end{equation}
+
+Give the labels independent uniform times. Independently nominate $i$ with probability
+$\theta_i=p_i(v)/(M(v)\max(1,M(v)))$ when $M(v)>0$, taking zero otherwise. Thus $\sum\theta_i p_i(v)\le1$. Use the single consultation to check full inventory at $s=2(v/c_0)^{1/k}$, using~\eqref{a:eq:rough}. On success defer every nominated label dated in $[s/2,s)$ to the end, taking them in a fixed order above $v$ if room remains. Otherwise follow the capped policy at the original dates, as also for all nondeferred offers. Then
+\begin{equation}
+          v\sum_i\theta_i p_i(v)
+          \le K y_0/s+K s^k L(s)^k\sum_i\theta_i m_i^+(v).
+                                                               \label{a:eq:rare-band}
+\end{equation}
+Indeed deletion in the ordinary phase can trigger additional deferrals but cannot undo any, since the check requires full inventory. Thus inspection terms before subtraction for deferrals cover the potential cost as in~\eqref{a:eq:delete}. Given that $i$ is nominated in the band, the check succeeds with probability bounded below, by the event of no full-inventory qualifications by other labels. The independent chances have bounded sum by $\int R$ and vanishing maximum, by~\eqref{a:eq:rough}, Lemma~\ref{a:lem:small} and discarding an arbitrarily short final interval. On success the lost inspection term is at most $m_i^+(v)-vp_i(v)$, since all thresholds in the band are at least $v$. To lack room at the deferred turn requires $k$ other labels qualifying after the check. Count a label if it would qualify at full inventory below time $s$ or if it is nominated in the band and above $v$. Before conditioning on the check these indicators are independent with total mean at most $\int_0^sR+s/2=O(sL(s))$. Their probability of reaching $k$ is at most the $k$th power of this bound divided by $k!$. This possible loss is independent of $i$'s value. Multiplying the resulting gain by $\theta_i s/2$ and summing proves~\eqref{a:eq:rare-band}.
+
+Use~\eqref{a:eq:rare-l2} and multiply by $\max(1,M(v))$. Absorb the terms proportional to $vM(v)$, since $vL(v)^k$ is small and $y_0/v^{1+1/k}=o(1)$ on this range. Thus
+\[
+       M(v)\le K y_0 v^{-1-1/k}+K L(v)^k N(v).
+\]
+Integrate to $\delta$. The first term costs $O(y_0v^{-1/k})=o(\sqrt A)$ since $(k-\alpha)/(k+1)>1/2$. The second costs at most $N(v)/2$ by choosing $\delta$ small since $L^k$ is integrable. This bounds $N(v)$, and the displayed inequality gives~\eqref{a:eq:rare-pre} since $\sqrt A/v^{1+1/k}=o(1)$ by $\alpha<1/2$ and $AL(v)^k=o(y_0)$.
+
+\subsection{Coordinating the dates}
+
+Fix $0<\delta_0<1$. For $\delta_0 y_0\le y$ sufficiently small put
+\[
+       t=y^{\alpha/k},\qquad v=c_0(t/2)^k,\qquad
+       \theta_i=\frac{p_i(y)}{M(y)\max(1,2M(y))}.
+\]
+We need only $M(y)>0$. Here $v\ge y$, $t\gg W_0(y_0)$ and~\eqref{a:eq:rare-pre} applies at $v$. We have $\|\theta\|_2\le1$ and $\sum\theta_i p_i(y)\le1/2$.
+
+Use the late interval $I=[t/2,t)$ and early interval $E=[1/2,1]$. Denote their lengths by $b,e$, put $d=b+e$ and $\rho=b/d$. Label $i$ joins a group independently with probability $d\theta_i$. Members draw times uniformly in a \emph{common} interval, chosen to be $I$ with probability $\rho$ and $E$ otherwise. A nonmember has time density
+\[
+                 (1-\theta_i\one_{E\cup I}(s))/(1-d\theta_i).
+\]
+Given the common interval, membership and time pairs are independent across labels. Each individual date is uniform after mixing over the interval.
+
+Only when the common interval is $I$, check full inventory at $t$. On success move the whole group to the end, processing it in a fixed order. Take payments above $v$ whenever possible. Also take at most one payment in $(y,v]$, and only with two or more places left. This protects the last place for a larger payment. Otherwise retain the capped rule at the original dates, as also for all nondeferred offers.
+
+This lottery consults with probability $\rho$. Hence its reward is at most $V+\rho Q$. The common interval lets many nominated offers move together on a rare occasion.
+
+\begin{lemma}\label{a:lem:rare-group}
+The resulting gain over $\bar U$ is at least
+\[
+ b\left[c_2 y\sum_i\theta_i p_i(y)
+ -K\left(t^k L(t)^k+\sum_\ell\theta_\ell p_\ell(v)\right)
+                                      \sum_i\theta_i m_i^+(v)\right]
+\]
+for a fixed $c_2>0$.
+\end{lemma}
+\begin{proof}
+Consider the grouped lottery. Let $a_i^H(s)$ be the expected $\bar T_{i,J(s)}(s)$ with label $i$ absent, conditional on common interval $H=E,I$ and retaining the check on the late branch. Write $\bar a_i=(1-\rho)a_i^E+\rho a_i^I$. Deletion conditional on $H$ bounds the integrated potential cost for $i$ by $\int\bar a_i$. The nonmember arrival term has density $1-\theta_i\one_{E\cup I}$ times $\bar a_i$. Member arrivals have unconditional density $\theta_i$ on each interval $H$ and use score $a_i^H$, before subtracting deferred inspection terms. Conditional independence given $H$ gives these omitted-label formulas.
+
+Hence the ordinary mismatch for $i$ before that subtraction is
+\[
+ \theta_i\left[\rho\int_E(a_i^E-a_i^I)\,ds+
+                     (1-\rho)\int_I(a_i^I-a_i^E)\,ds\right].
+\]
+Match memberships, rewards and nonmember dates on the two branches. The ordinary inventories agree through these intervals unless some other member exceeds $v$, since all relevant thresholds are at least $v$. This event has probability at most $d\sum_\ell\theta_\ell p_\ell(v)$. Also $\bar T_{ij}\le m_i^+(v)$ there. Since $\rho e=(1-\rho)b$, the mismatch is at least
+$-K b\theta_i m_i^+(v)\sum_\ell\theta_\ell p_\ell(v)$.
+
+Given $H=I$ and membership of $i$, let $F_0$ denote a successful check. At each possible date for $i$ the subtracted inspection term is at most
+$\PP(F_0)[m_i^+(v)-vp_i(v)]$. On $F_0$ an own payment above $v$ is taken unless $k$ ordinary qualifying arrivals occur after the check or another group payment exceeds $v$. The smaller payment permitted by the rule cannot take the last place. Before restricting to $F_0$ the first loss probability is at most $Kt^k L(t)^k$, by the independent indicators argument since the nonmember time subdensities are at most one. The second is at most $d\sum_\ell\theta_\ell p_\ell(v)$.
+
+With probability bounded below no other nonmember qualifies at full inventory at any date and no other member exceeds $y$. Indeed the excluded independent events have summed probabilities at most $\int R+d/2$ and each has probability at most $o(1)+d/2$, as in~\eqref{a:eq:rare-band}. This event ensures $F_0$ and room even for an own payment in $(y,v]$. All these tests of other labels are independent of $X_i$. Adding the small-payment benefit to the retained $vp_i(v)\PP(F_0)$ gives at least $c_2 y p_i(y)$ before the two losses just bounded. Multiply by $b\theta_i$ and sum with the ordinary mismatch.
+\end{proof}
+
+\subsection{The value of one answer}
+
+By~\eqref{a:eq:rare-l2},~\eqref{a:eq:rare-pre} and Lemma~\ref{a:lem:rare-group}, using $V-\bar U=O(A)$ and $\rho/b=1/d$,
+\[
+       y\min(M(y),1/2)\le K Q+o_{\delta_0}(y_0)
+                                  +K_{\delta_0} y^\alpha L(y)^k\sqrt A .
+\]
+Indeed $\sum\theta_i p_i(v)\le M(v)$, $\sum\theta_i m_i^+(v)=O_{\delta_0}(\sqrt A)$ and $A/t=o_{\delta_0}(y_0)$. Here the coefficient of $Q$ is independent of $\delta_0$. The little-oh terms tend to zero relative to $y_0$ for each fixed $\delta_0$. By~\eqref{a:eq:count}, with $Z=Q+o_{\delta_0}(y_0)$ enlarged by a nonnegative error if needed,
+\[
+ C(y)\le F(x(y))\left[K\min(1,Z^2/y^2)
+                  +K_{\delta_0}A y^{2\alpha-2}L(y)^{2k}\right].
+\]
+Below $y_0$ use $F(x(y))\le K W_0(y_0)$ by monotonicity and~\eqref{a:eq:weight} at $y_0$. Above $y_0$ use $F(x(y))\le K W_0(y)$, with both constants independent of $\delta_0$. On $[\delta_0y_0,\delta]$ the integral of the first term is thus at most
+\[
+         K W_0(y_0)(Z+Z^2/y_0)
+             \le K'\psi(\omega)Q+o_{\delta_0}(A).
+\]
+Indeed $\int_0^\infty \min(1,Z^2/y^2)dy=2Z$ and
+$\int_{y_0}^\delta W_0(y)y^{-2}dy=O(W_0(y_0)/y_0)$ by differentiating $W_0(y)/y$. We used $Q\le y_0$. For the second term one may instead use~\eqref{a:eq:weight} on the entire interval with a constant depending on $\delta_0$. After dividing by $A$ this gives a fixed integrable majorant since $2\alpha+1/k>1$.
+
+Consequently the positive-height comparison following Lemma~\ref{a:lem:shape} gives
+\begin{equation}
+                    \omega-C_*\bprime\le K'\psi(\omega)Q+o(A).
+                                                          \label{a:eq:rare-mass}
+\end{equation}
+Indeed above any fixed $\delta$ the count gap equals
+$\bprime\int_\delta^1 x_*^2 f(x_*)/2+o(A)$ including the negligible part above one. For the bottom use~\eqref{a:eq:bottom}. Take the upper limit after subtracting $K'\psi(\omega)Q$ and dividing by $A$, then send $\delta$ and finally $\delta_0$ to zero.
+
+Lemma~\ref{a:lem:gain} and~\eqref{a:eq:constant} work here without~\eqref{a:eq:escape}. The last step of the clock proof needs only $\bprime=O(A)$ to pass from an error $o(\bprime)$ to $o(A)$. Thus
+\[
+   V-\beta\ge (c_k+\beta C_*)\bprime-\beta\omega-o(A)
+    = a\omega-(a+\beta)(\omega-C_*\bprime)-o(\omega).
+\]
+In view of~\eqref{a:eq:rare-mass}, $V+\pi Q$ has the claimed lower bound for $\pi\ge K_k\psi(\omega)$ with a sufficiently large fixed constant. The common-law approximations of Section~\ref{a:sec:end} attain the slope under either form of permission.
+
+\subsection{Why an even rarer permission can fail}
+
+Use the finite examples of Part II, in the units of Part II until dividing by $B$. We recall precisely the inputs. For $\epsilon\downarrow0$ on its sequence write
+\[
+ R_0=\log(1/\epsilon),\qquad b=\epsilon^{.627},\qquad
+ T=\epsilon^{1/k}R_0^{-(k-1)/k},\qquad \Delta=\epsilon^{.368/k}.
+\]
+Here a polynomial factor means at most $K R_0^K$. The extremal profile has $G_*(0)=1$ in these units, with $u_k^*(1)=\beta H_*$. There are $n$ identical ordinary offers and one exception. Their fields, the ordinary ones in aggregate, are
+\[
+        (1-b)G_*-\epsilon h,\qquad bG_*+\epsilon h
+\]
+up to uniform $o(\epsilon^2)$ errors on bounded arguments. These are the split and the finite approximation in the construction in Part II. The cap near zero has smaller error than every power of $\epsilon$, and the finite rare reward and $n$ may be taken arbitrarily large at each scale. We need no rounding. That construction gives
+\begin{equation}
+ B\longrightarrow H_*>0,\qquad
+ \omega\asymp\epsilon T,\qquad
+ V=\beta H_*+o(\epsilon T),\qquad
+ (V/B-\beta)/\omega\longrightarrow-\beta.                       \label{a:eq:rare-example}
+\end{equation}
+The function $h$ is polynomially bounded away from the top ordinary height $c=d_1^*(1)$, and $\epsilon\|h\|_\infty=o(b)$. For small $v=1-s>0$, $h(d_1^*(s))$ is zero for $v\le\Delta/4$ and bounded in magnitude by a polynomial times $v^{1-k}$ otherwise. Indeed the construction in Part II near $q=-\log s=0$ divides a polynomially bounded numerator by $w_1(s)\asymp q^{k-1}$ with a cutoff vanishing up to $\Delta/2$.
+
+We claim $V_{1,\infty}\le u_k^*(1)+K R_0^K\epsilon$. With $m$ ordinary offers left use the clock $s=(1-b)m/n$, adding $b$ if the exception is still unopened. Telescope against $u_j^*(s)$. Each ordinary inspection consumes $a=(1-b)/n$ of clock time. At positive inventory $j$ its conditional expected payment plus potential change is bounded above by
+\[
+     -(\epsilon/n)h(d_j^*(s-a))
+       +O(n^{-2}(1+\log n))+o(\epsilon^2)/n .
+\]
+At the exceptional inspection the bound is
+\[
+             \epsilon h(d_j^*(s-b))+O(b^2(1+R_0))+o(\epsilon^2).
+\]
+Indeed maximize gain at the next potential threshold and integrate the potential velocity over the step. The velocities have modulus $O(z(1+|\log z|))$ by bounded threshold speeds and the logarithmic tail. Take $n$ so the summed ordinary discretization error is $o(\epsilon^2)$. At zero inventory the gain is zero.
+
+It remains to control the expected maximum of $|h|$ at these arguments along an optimal path. Only inventory one close to $s=1$ matters, since $d_j^*(1)<c$ for $j\ge2$. Every actual acceptance while at least half the ordinary offers remain requires a fixed positive minimum reward $a_0$. Indeed the continuation with the exception available lies between the ordinary-only value and that value plus the exceptional mean $O(b)$. The upper bound follows by simulating the exception privately and omitting its acceptance. The ordinary-only values with $m$ offers are within $O(b)$ of $u_j^*((1-b)m/n)$ by field comparison and Euler convergence. Thus the optimal continuation thresholds in this range exceed $d_k^*(1/3)/2$ for sufficiently large $n,R_0$.
+
+For small $v\ge\Delta/4$, reaching one remaining place by elapsed clock time $2v$ requires $k-1$ qualifying offers among the first $O(vn+1)$ ordinary draws and possibly the exception. We may couple the ordinary draws as an i.i.d.\ list independent of the exception. The chances of exceeding $a_0$ are $O(1/n)$ and $O(b)$ respectively, by the fields at $a_0/2$. Thus the probability is $O((v+b+1/n)^{k-1})=O(v^{k-1})$ since $b=o(\Delta)$. For threshold arguments with elapsed clock time in $[v,2v]$, this cancels the factor $v^{1-k}$. Summing over dyadic intervals from $\Delta/4$ to a small constant bounds the expected maximum by a polynomial, proving the claim.
+
+For $\eta>1/(k+1)$, $\omega^\eta K R_0^K\epsilon=o(\omega)$ by~\eqref{a:eq:rare-example}. Hence even full adaptation when permitted adds $o(\omega)$ to the normalized payoff. Together with the universal bound $V/B\ge\beta(1-\omega)$ this proves the second line of Theorem~\ref{a:th:rare}.

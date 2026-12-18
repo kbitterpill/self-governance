@@ -1,0 +1,32 @@
+\subsection{A Fibonacci recurrence in the switch equations}
+
+Choose integers $n\ge2$ and $h\ge1$. Use rows $R_{d,i}$, $0\le d\le h$, $0\le i\le n$. Chain $d=0$ is a reference. The costs on every chain are
+\[
+                  W_i=(-1)^i 2^{-i},\qquad Y_i=10i,\qquad X_i=Y_i+W_i .
+\]
+For $i\ge2$ let $j$ and $k$ be the even and odd predecessors in $\{i-1,i-2\}$. Thus $W_k<W_i<W_j$. Use two extra rows per $i$, shared by all chains, with
+\[
+   (X_{A_i},Y_{A_i})=(Y_i+W_k,Y_i+1),\quad
+   (X_{B_i},Y_{B_i})=(X_i+1,X_i-W_j).
+\]
+In each chain impose the ties
+\begin{equation}
+         x_{d,i}=w_{d,j}+y_{B_i},\qquad
+         y_{d,i}=x_{A_i}-w_{d,k}.
+         \label{eq:fibties}
+\end{equation}
+The triples are $(R_{d,i},B_i,R_{d,j})$ and $(A_i,R_{d,i},R_{d,k})$. The displayed strict inequalities hold by the ordering of the $W$'s and the gaps of ten between successive $Y$'s. Subtracting the reference gives
+\[
+  u_{d,i}:=w_{d,i}-w_{0,i},\qquad u_{d,i}=u_{d,i-1}+u_{d,i-2}.
+\]
+
+\lead{Passing a difference to the next chain.}
+Set $w_{d,0}=w_{0,0}$ for $d\ge1$ and use $w_{1,1}-w_{0,1}=0$ as source. Add two rows $D_t,E_t$ for $0\le t<h$ and impose
+\[
+ w_{D_t}=w_{t,n},\quad y_{D_t}=y_{0,1},\quad x_{E_t}=x_{D_t},\quad
+ w_{E_0}=w_{0,1},\quad y_{E_t}=y_{E_0}\ (t>0),
+\]
+where the equation for $E_0$ is taken once. Finally use $w_{d,1}=w_{E_{d-1}}$ for $2\le d\le h$. These are four-cycle ties, with costs $(Y_1+W_n,Y_1)$ on the $D$ rows and $(Y_1+W_n,Y_1+W_n-W_1)$ on the $E$ rows. Subtracting the definitions for $E_t,E_0$ gives
+\[
+                        u_{d,1}=u_{d-1,n}\qquad(2\le d\le h).
+\]

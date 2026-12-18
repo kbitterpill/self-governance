@@ -1,0 +1,37 @@
+\section{The strict gap}
+
+We need two further scalar bounds, verified in Section~\ref{sec:g-verify}. For $0\le s<1$ one has
+\begin{equation}
+                       f(s)\ge\tfrac52(s^2+s^6).              \label{eq:g-f}
+\end{equation}
+For $x=3/D$ with $D$ a positive integer and $y=(3-x)/2$, one has
+\begin{align}
+   3(x\log x-x+1)
+      &+\frac52\left[\frac{110}{243}+\frac23 u(x)
+               +\frac{92v(x)+20v(xy)+4v(xy^2)}{243}\right]
+         \notag\\
+      &\hspace{45mm} -\frac{62}{25}(x-1)\ \ge\ \frac{28}{25}.
+                                                               \label{eq:g-scalar}
+\end{align}
+The discrete degree restriction matters for~\eqref{eq:g-scalar}.
+
+\begin{proof}[Proof of Theorem~\ref{th:graver-main}]
+For each projected graph take expectations in~\eqref{eq:g-scalar} and multiply by $\rho$. Using~\eqref{eq:g-degrees} and Lemma~\ref{lem:g-walk} gives
+\[
+  3\rho\,\E[x\log x]+\frac{5}{2m}\sum_{i=1}^m(s_i^2+s_i^6)
+        \ge \rho\frac{28}{25}+
+                             \left(3+\frac{62}{25}\right)(1-\rho).
+\]
+Subtract the polynomial contribution $5$ of $s_1=1$ after multiplying by $m$. Using~\eqref{eq:g-f} on the remaining terms and $\rho\le1$ gives
+\[
+  \frac32\sum_v\log d_v-\sum_{i=2}^m f(s_i)
+                  \le m(3\log3-28/25)+5 .
+\]
+Average over the three choices of two parts. Each vertex degree appears twice, so~\eqref{eq:g-base} and Lemma~\ref{lem:g-block} give
+\[
+   \log|\det B_0|^2\le m(3\log3-28/25)+5-2\log(3m-2).
+\]
+Hence $D_m\le e^{5/2}\lambda^m/(3m-2)$. This proves~\eqref{eq:trip}, since nothing in the estimate required the diagonal matching in the hypergraph. Inequality~\eqref{lem:g-type} proves the stated bound.
+
+Finally $\log3<1.10$ gives $\lambda/3<e^{-1/100}$. The ratio of our upper bound to $3^{m-1}$ is less than $12m^3 e^{5/2-m/100}$. This is decreasing for $m\ge4096$ and below one there, using $\log 2<0.7$ and $\log12<3$ at $m=2^{12}$.
+\end{proof}

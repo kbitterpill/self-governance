@@ -1,0 +1,23 @@
+Taking the infimum of $M/(8z)+zs$ over $z>0$ gives the upper bound $\sqrt{Ms/2}$ on the limiting scaled gain above $\beta H$.
+
+For the reverse inequality, at any fixed $z>0$ take a policy within $o(\e T)$ of the penalized optimum. Its information divided by $T^2$ tends to $M/(8z^2)$. Indeed the same policy evaluated at $z\pm h$ bounds the two difference quotients of the scaled optimum from the corresponding sides. Take limits first along the sequence and then as $h\downarrow0$, using differentiability of $M/(8z)$. Restoring the information payment gives a scaled gain $M/(4z)$.
+
+Choose $z$ with $M/(8z^2)<s$ and approach equality. At $s=0$ use either fixed order. Subtract~\eqref{b:eq:pay} to obtain~\eqref{b:eq:bits}. Taking budgets a fixed amount above and below the zero of this strictly increasing limit proves the threshold statement.
+\end{proof}
+
+\lead{How weak is the signal?} For the lower bound one can use the reference $\pi=1/2$, which already attains the scaled penalized optimum. At inventory $j$ its probability of the earlier inspection is
+\[
+       \frac{1}{1+\exp(-(r^E_j-r^L_j)/\lambda)}
+                    =\frac12+\frac{T S_j}{4z}+o(T).
+\]
+This probability tends uniformly to one half. Its dependence on inventory is enough to repair the first-order loss. A truly independent draw leaves the worst fixed-order conclusion intact.
+
+On the finite sequence the information scale has a direct expression in terms of the observable cost of Poisson replacement. Since $\omega\asymp\e T$ as shown next,
+\[
+          T^2\asymp
+             \omega^{\,2/(k+1)}
+               \left(\log\frac1{\omega}\right)^{-2(k-1)/(k+1)} .
+\]
+The information is small because the deficit to be repaired is itself small. The lower bound in Theorem~\ref{b:thm:bits} is for the two specified positions. It places no lower bound on all possible adaptive ways of ordering the offers.
+
+The result also holds if only information between the scheduling decision and the remaining inventory is charged. For any fixed prefix policy average the scheduling channel conditional on inventory. The resulting rule has the same reward with optimal continuations and uses exactly that much information about the whole history.

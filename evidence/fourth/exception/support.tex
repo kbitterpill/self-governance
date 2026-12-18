@@ -1,0 +1,18 @@
+The shifted prophet on the full interval retains at least $1-ky$, and on the shorter interval at least a fraction $1-t$ of that by concavity of $P$. Approximate rare rewards by finite marks. Thus
+\[
+                U\ge\beta(1-t)(1-ky)+ky\PP(\Pois(t x(y))\ge k).
+                                                                  \tag{28}\label{b:eq:reserve}
+\]
+If $x(y)$ were unbounded along a subsequence for a fixed such $y$, use $t=1/\sqrt{x(y)}$ to contradict $\beta<1$ as $U\to\beta$. Monotonicity then gives uniform bounds above all positive heights. Extract $D$ and a monotone limiting tail by a diagonal subsequence at positive rationals and the right-continuous version. Convergence holds at continuity points, giving $H=1$ and $U=\beta$. There must be some ordinary mass since a pure rare contribution has ratio one.
+
+\subsection{Basic bounds before taking variations}
+
+For $j\ge1$ there are positive constants $c_j'$ such that $d_j(t)\ge c_j' t^j$. Choose $v>0$ with $x(v)>0$. On all sufficiently high truncations $d_1'\ge x(v)(v-d_1)$. Given the preceding bound,
+\[
+ d'_j\ge x(v)\left(\min(v,c'_{j-1})t^{j-1}-d_j\right)
+\]
+by integrating between the two thresholds. Integrating factors and passage to the limit prove the assertion. Thus the equations hold for all $t>0$.
+
+For the resulting optimizer put $c=u_1(1)$. Again move any ordinary rate above $c$ to the rare contribution. The unchanged trajectories still solve the equations at positive times and are unique by comparison from any positive time and continuity at zero. The prophet would increase strictly if any rate were removed since $P(z)<z$ for $z>0$. Hence $x=0$ on $[c,\infty)$. If $D=0$ then above $c/2$ we would have $d_1'\le x(c/2)(c-d_1)$, precluding arrival at $c$. Thus $D>0$.
+
+Write $a=\sup\{y:x(y)>0\}\le c$. Higher inventory thresholds $d_j$ for $j\ge2$ stay below $a$, by the same inequality at a putative hit. For strict ordering start with $d'_1\ge D$. Each gap $d_{j-1}-d_j$ has derivative $d'_{j-1}$ minus a nonnegative secant rate times that gap, with the rate bounded on intervals away from zero. Thus the gap is strictly positive by induction. Integrating $x$ between the two thresholds gives $d_j'>0$.

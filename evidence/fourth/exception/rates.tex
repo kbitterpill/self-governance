@@ -1,0 +1,25 @@
+\section{Constructing the offer}\label{b:sec:construction}
+
+We now prove Lemma~\ref{b:lem:pert}. The equation for the insertion score is linear. In a logarithmic time coordinate one inventory state evaluates the unknown function here, while all others evaluate it at strictly larger arguments. We can therefore solve from large arguments down. The coefficient of the remaining unknown vanishes at the origin, so a naive solution can fail even to be bounded. Two adjustments at larger arguments will control both the value and the slope there.
+
+Put $q=-\log t$ and
+\[
+\begin{split}
+  Q_j(q)&=-\log d_1^{-1}\big(d_j(e^{-q})\big),\qquad
+  a_j(q)=w_j(e^{-q}),\\
+  Z(q)&=h(d_1(e^{-q})),\qquad
+  \osc Z(q)=\sum_{j=1}^k a_j(q)Z(Q_j(q)).
+\end{split}                                                       \tag{17}\label{b:eq:maps}
+\]
+Then $J(e^{-q})=\osc Z(q)$. The maps $Q_j$ are ordered strictly increasingly in $j$, with $Q_1(q)=q$. They have bounded first and second derivatives, the first bounded away from zero, and $Q_j(q)/q,Q_j'(q)\to j$ as $q\to\infty$. Indeed $-\log d_j(e^{-q})$ has derivative $t d_j'/d_j$ and bounded second derivative by~\eqref{b:eq:scales} and
+\[
+            d_j''=-r_jd'_j+r_{j-1}d'_{j-1}
+\]
+with the second term absent at $j=1$. In particular $t^2r_{j-1}d'_{j-1}/d_j=O(1)$. Compose with the inverse for $j=1$.
+
+The $a_j$ have bounded Lipschitz first derivatives by~\eqref{b:eq:x} and~\eqref{b:eq:adj}, since $t r_j(t)$ and its derivative in $q$ are bounded. At infinity they have positive limits. At zero the weight estimates and the differential equations give
+\[
+ a_1(q)\asymp q^{k-1},\quad |a_1'(q)|\lesssim q^{k-2},
+      \quad |a_1''(q)|\lesssim q^{k-3}\quad\text{a.e.}             \tag{18}\label{b:eq:smallweight}
+\]
+Fix $q_*>0$ so small that $2q_*<Q_2(0)$. On $q\ge q_*$ all the $a_j$ are bounded away from zero. Also $Q_j(q)\ge(1+\rho)q$ for $j>1$ there for some $\rho>0$, by strict ordering and the limits of the ratios.

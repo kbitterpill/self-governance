@@ -1,0 +1,20 @@
+Let $\Omega_{n,d}$ consist of nonnegative arrays on $[n]^d$ in which every line sums to one. A line varies one coordinate and fixes all the rest. Write $V(n,d)$ for the number of vertices, counting labeled arrays. All logarithms are natural.
+
+\begin{theorem}\label{thm:count}
+For every fixed $d\ge3$, as $n\to\infty$ through all integers,
+\[
+  \boxed{\quad \log V(n,d)=(d+o(1))n^{d-1}\log n.\quad}
+\]
+In fact, for a fixed integer $q\ge1$, the number $V_q(n,d)$ of vertices of \emph{least common denominator exactly $q$} satisfies
+\[
+ \log V_q(n,d)=\min(q,d)\,n^{d-1}\log n
+                  +O_{d,q}(n^{d-1}\log\log n).
+\]
+The same error order holds for the unrestricted count.
+\end{theorem}
+
+This gives $c_d=d$ in \href{https://arxiv.org/pdf/2406.14160#page=4}{Potapov and Taranenko, Conjecture 1} for $d\ge3$. At $d=2$, the Birkhoff--von Neumann theorem gives $n!$ vertices and $c_2=1$. For three dimensions \href{https://arxiv.org/pdf/2604.09290#page=17}{Linial, Luria and Trakhtman, Section 4} ask for the count, with respective leading constants $2$ and $3$ in their lower and upper bounds. We obtain $3$ even using only entries in $\{0,1/3,2/3,1\}$.
+
+\lead{Why the constant is $d$.} Choosing $d$ Latin arrays supplies the right number of possibilities. Their average is usually far from a vertex in a very simple sense. It already has $d$ explicit constituents. Nevertheless the dimension of its perturbations is small. A tree argument finds a vanishing fraction of entries whose values determine all the others. We replace those entries by small configurations that force their values through the line equations. Many such configurations can be accommodated at once, with a negligible loss in the logarithm of the count.
+
+\lead{What remains undetermined.} The result gives logarithmic asymptotics. It does not give a multiplicative estimate for $V(n,d)$ or the denominator distribution of a uniformly chosen vertex.

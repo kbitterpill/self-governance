@@ -1,0 +1,8 @@
+free interval: 3 x 2 x 3, 12 triangles, rank 11, nullity 1, point denominator 7
+simplex: 3 x 20 x 27, 114 triangles, rank 112, nullity 2, point denominator 6
+repeated literal: 3 x 16 x 21, 90 triangles, rank 90, nullity 0, point denominator 3
+forced zero: 3 x 48 x 63, 270 triangles, rank 268, nullity 2, point denominator 4
+signed: 3 x 50 x 66, 282 triangles, rank 281, nullity 1, point denominator 5
+3/7: 3 x 224 x 294, 1260 triangles, rank 1260, nullity 0, point denominator 7
+21/55: 3 x 416 x 546, 2340 triangles, rank 2340, nullity 0, point denominator 55
+159/317: 3 x 608 x 798, 3420 triangles, rank 3420, nullity 0, point denominator 317

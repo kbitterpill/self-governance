@@ -1,0 +1,24 @@
+\subsection{The smallest probability that repairs the guarantee}
+
+For a fixed market and $l\in\{1,\infty\}$, define $\pi^*_l$ as the least ex ante probability of permission that raises expected reward to $\beta B$. Set $\pi^*_l=0$ if no repair is needed, $\pi^*_l=+\infty$ if the benchmark cannot be reached. In a market where $V<\beta B\le V_{1,l}$,
+\[
+                         \pi^*_l=\frac{\beta B-V}{V_{1,l}-V}.
+\]
+The formula follows by conditioning on the permission coin. Permission is valuable because the order may change, even though acceptances were allowed to adapt all along.
+
+\begin{corollary}[Critical power]\label{a:cor:repair}
+At two or three places both probabilities are zero throughout some interval $0<\omega<\delta_k$. At each fixed $k\ge4$, throughout a sufficiently small such interval,
+\[
+                        0\le \pi^*_\infty\le \pi^*_1\le K_k\psi(\omega).
+\]
+Moreover there is a single sequence of markets with one exceptional offer, $\omega\to0$ and
+\[
+          \pi^*_\infty=\omega^{1/(k+1)+o(1)},\qquad
+                 \pi^*_1=\omega^{1/(k+1)+o(1)} .
+\]
+\end{corollary}
+\begin{proof}
+The upper bounds follow from the strictly positive worst limiting slopes in Theorems~\ref{a:th:main} and~\ref{a:th:rare}. On the sequence in~\eqref{a:eq:rare-example}, the deficit is asymptotic to $\beta B\omega$. The improvement under full permission is at most $K R_0^K\epsilon$. Consequently $\pi^*_\infty$ is at least a positive constant times $T/R_0^K$. Since $\omega\asymp\epsilon T$ and $R_0=\log(1/\epsilon)$, this bound and $K_k\psi(\omega)$ have the same logarithmic exponent $1/(k+1)$.
+\end{proof}
+
+The result compares two kinds of authority over the order. With the first one the buyer can choose between two predetermined continuations on learning whether any acceptance has occurred. The second lets the buyer change every later decision on which label to inspect. Granting the larger discretion cannot improve the worst necessary probability by any power of $\omega$. The proof leaves room for a logarithmic improvement.

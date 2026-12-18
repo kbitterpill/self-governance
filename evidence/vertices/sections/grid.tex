@@ -1,0 +1,11 @@
+Set $R=\lfloor c_d'\log s\rfloor$ for a sufficiently small positive constant. A cycle in the ball of graph radius $2R$ gives a nonbacktracking walk from the root to a repeated vertex of length at most $4R+2$ edges, using a breadth-first spanning tree and a remaining edge. With fresh symbols no occurrence repeats. A line cannot repeat either. Between two visits to the same line another axis must have changed, and it could never have returned to its old symbol. Extend a walk by one edge if needed. A union bound over at most $O_d(d^{4R+4})$ walks therefore gives probability $O_d(s^{-1/2})$ of such a cycle.
+
+At a root $v$ with a tree neighborhood and for $z\in\ker D$, each line carries sum zero. At each outward line the $k-1$ successor entries have total square at least the incoming entry's square divided by $k-1$. Each occurrence has at least $d-1$ outward lines through the first $R$ generations. Since $(d-1)/(k-1)\ge1$, no generation through the $R$th has less squared mass than $|z_v|^2$. Hence
+\[
+              \sup_{0\ne z\in\ker D}\frac{|z_v|^2}{\|z\|_2^2}
+                              \le \frac{1}{R+1}.
+\]
+The left side, interpreted as zero for trivial kernel, is the corresponding diagonal entry of the orthogonal projector onto the kernel. Bound it by one at the remaining roots and sum. Taking expectations bounds the expected nullity by $O_d(s^{d-1}/\log s)$. A uniform list remains uniform under relabeling, so Markov's inequality concludes the proof.
+\end{proof}
+
+\lead{What will be retained.} In every selected list keep any basis of the columns. Delete the complementary occurrences, at most $K_d s^{d-1}/\log s$ of them. In particular no two retained occurrences occupy the same location. If we fix any $p\le d-1$ coordinates to arbitrary symbols, each sheet has $s^{d-1-p}$ occurrences there by the Latin property. Thus no more than $k s^{d-1-p}$ deletions can satisfy those specifications, even when the basis choice is highly asymmetric.

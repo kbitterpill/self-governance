@@ -1,0 +1,26 @@
+\subsection{Stationarity of the optimum}
+
+For the minimizing profile,~\eqref{b:eq:reserve} at $t=y\min(1/2,k(1-\beta)/(2\beta))$ gives $\PP(\Pois(t x(y))\ge k)\le (1+\beta)/2$ and thus $x(y)\lesssim 1/y$ for small $y$. The lower bounds on thresholds imply
+\[
+      T_j(t)=G(d_j(t))\lesssim 1+\log(1/t),\qquad
+      d_1(t)\lesssim t(1+\log(1/t)).
+\]
+Here $T_j$ are velocities, distinct from the scale $T$ in the construction.
+
+Solve~\eqref{b:eq:adj} on intervals away from zero. The entries $w_j(t)$ are positive for $0<t<1$ by integrating factors because $r_j>0$ for $j\ge2$. Their sum is at most one since its derivative is $w_1 r_1$. Set $T_0=0$. Each strictly increasing threshold encounters discontinuities of $x$ on a null set, so $T'_j=-r_j(T_j-T_{j-1})$ almost everywhere. Thus $\sum_jw_j T_j$ is constant, equal to $T_k(1)\ge D$, and
+\[
+             \sum_jw_j(t)\gtrsim 1/(1+\log(1/t)).
+\]
+
+\lead{Removing the order constraint on the tail.} Make a bounded perturbation away from zero with compact support, leaving the rate nonnegative. For the resulting function $\tilde x$, its decreasing rearrangement $\tilde x^\downarrow$ satisfies
+\[
+ \int_v^\infty \tilde x^\downarrow(y)\,dy
+   =\int_0^\infty (|\{y:\tilde x(y)>z\}|-v)_+\,dz
+    \le \int_v^\infty\tilde x(y)\,dy.
+\]
+Rearrangement preserves the prophet integral and lowers the field, so weakly lowers online value. Apply the comparison first with truncated rates, for which rearrangement commutes with truncation. Thus $U-\beta H\ge0$ even for the unordered functions used for variation.
+
+Perturb $D$ by $\theta b_0$ and $x$ by $\theta b_1$ with $b_1$ bounded and supported in a compact subinterval of $(0,\infty)$, using admissible signs. Put $S(v)=b_0+\int_v^\infty b_1(y)\,dy$. The directional derivative of $U$ is
+\[
+                       \int_0^1 \sum_j w_j(t) S(d_j(t))\,dt .
+\]

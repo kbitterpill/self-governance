@@ -1,0 +1,26 @@
+\section{Why the third observation matters}\label{sec:expose}
+
+Fix three columns. The growth rate for compulsory changes increases strictly when a layer is allowed three observations instead of two. Put $\varphi=(1+\sqrt5)/2$.
+
+\begin{theorem}\label{th:expo}
+For three columns,
+\[
+  \lim_m M_{3,2}(m)^{1/m}\ \le\ \sqrt3\, e^{-14/75}
+      <1.438<\varphi\le\liminf_m I_{3,3}(m)^{1/m}
+      \le\liminf_m M_3(m)^{1/m}.
+\]
+\end{theorem}
+
+The first inequality follows from the determinant estimate below. Here is the lower bound. We allow chords, but make them too costly to appear in \emph{any} completion.
+
+\lead{A common cost.}
+Use true evaluation variables $0,x_i,y_i$ at row $i$ in columns $0,1,2$, and write $w_i=x_i-y_i$. Lowercase letters vary freely, including on a reference row. Capital letters designate a particular cost vector. A four-cycle tie equates the $x$'s, the $y$'s or the $w$'s of two rows. For rows $a,b,c$ compare assignments $(1,0,2)$ and $(0,2,1)$. Their difference is $x_a-y_b-w_c$. They are exactly the two minimum-cost assignments if
+\[
+   X_a=Y_b+W_c,\qquad X_b>X_a>X_c,\qquad Y_a>Y_b>Y_c .
+\]
+The other four costs exceed the common minimum by $X_a-X_c$, $X_b-X_a$, $Y_a-Y_b$, and $(X_b-X_a)+(Y_a-Y_c)$.
+
+A primitive circuit on any list of ties exposed this way by a \emph{single} cost vector gives a two-table fiber. The aggregate cost is fixed, so any compatible table must be minimizing in every layer. As in Lemma~\ref{lem:induced}, no proper subset can switch. Identity of forms gives equality of both nonreference cell counts at every row, hence also the omitted column by the layer margins.
+
+\lead{Aim.}
+We seek many independent ties with one further tie implied. Changing the right side of just one equation for the purpose of elimination will make the last form grow as a Fibonacci number. The original equations all have zero right side at the common exposing cost.

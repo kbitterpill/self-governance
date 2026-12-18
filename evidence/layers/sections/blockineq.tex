@@ -1,0 +1,16 @@
+\begin{lemma}[Three-block inequality]\label{lem:g-block}
+For any positive definite $\cM$ of the displayed form, put
+$f(s)=-2\log(1-s)-\log(1+2s)$, $0\le s<1$. Then
+\begin{equation}
+      -\log\det\cM\ \ge\ \frac13
+                  \sum_{P\in\{X,Y,Z\}}\sum_i f(s_i(P)),           \label{eq:g-block}
+\end{equation}
+where $s_i(P)$ denote the singular values, with the three blocks counted with multiplicity.
+\end{lemma}
+\begin{proof}
+For a pair block $P=U\diag(s)V^\top$ put
+\[
+         a(s)=\frac{1+s}{(1-s)(1+2s)},\qquad
+         b(s)=\frac{s}{(1-s)(1+2s)} .
+\]
+Construct $\cH$ as the sum of three pair contributions. On a pair, use diagonal blocks $U\diag(a/2)U^\top$ and $V\diag(a/2)V^\top$ and off-diagonal block $-U\diag(b)V^\top$ with its transpose. Each contribution is positive definite on its two blocks since $a>2b$. Since $a-2sb=1$, $\tr(\cM\cH)=3(m-1)$. Arithmetic-geometric mean for the eigenvalues of $\cH^{1/2}\cM\cH^{1/2}$ gives $\det\cM\det\cH\le1$.

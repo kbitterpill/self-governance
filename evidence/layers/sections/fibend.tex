@@ -1,0 +1,12 @@
+\lead{The coefficient.}
+The equations so far are independent. Start with free anchor costs and free first two rows of the reference chain. Equation~\eqref{eq:fibties} defines every subsequent pair of coordinates of that chain successively. Then define $D_0,E_0$. In chain one use $(w,y)$ as coordinates for the first two rows, with $y$ free. Define their $w$'s, then use~\eqref{eq:fibties}, and continue this way. Each equation defines a fresh variable with a unit coefficient.
+
+Append $w_{h,n}-w_{0,n}=0$. This is implied and is a four-cycle tie at the stated costs. The primitive dependence has coefficient one on this last equation up to sign, by the unit eliminations. Change only the source right side to one. Then $u_{1,0}=0$, $u_{1,1}=1$ and hence $u_{h,n}=F_n^h$ for $F_0=0,F_1=1,F_{i+2}=F_{i+1}+F_i$. The source coefficient has absolute value $F_n^h$. The exposing costs were used for the original equalities throughout.
+
+There are $h(n+3)+3n-1$ rows. Take $n=\lfloor\sqrt m\rfloor$ and the largest fitting $h$, padding by unused rows. For instance $n=7$, $h=5$ uses $70$ rows. Exact elimination gives source coefficient $13^5=371\,293$ and $3\,372\,562$ indispensable layers. The logarithm of $F_n^h$ divided by $m$ tends to $\log\varphi$. This proves the lower half of Theorem~\ref{th:expo}.
+
+\subsection{Reducing the four-cycle upper bound}
+
+In a full basis of $2m-2$ four-cycles, the equalities of $x$, $y$ and $w$ form three forests on the $m$ rows. A monochromatic cycle would give dependence. Set each root variable to zero. Introduce the $m-1$ variables $w_i$ off the root by the equations $x_i-y_i-w_i=0$. This preserves the absolute determinant. Contract each forest by its equality equations, using unit pivots along edges oriented toward a component representative. Each color's component containing the root is fixed at zero.
+
+There remain $3m-(2m-2)=m+2$ components including the three fixed ones. The resulting square matrix has one row per nonroot original label. After column signs it records which three components contain that label, omitting the three fixed components. Its absolute determinant is the original four-cycle determinant.

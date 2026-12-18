@@ -1,0 +1,50 @@
+\section{A neighborhood of the common-law case}\label{a:sec:near}
+
+There is a direct contrast with improving one offer by an arbitrarily small change of law. For any list set
+\[
+          \Delta=\max_{i,j}\sup_{y\ge0}|p_i(y)-p_j(y)|.
+\]
+This is the largest pairwise Kolmogorov distance, bounded by the largest pairwise total variation distance. We impose no continuity or common support. The following conclusion about bounded horizons also uses the separate discrete i.i.d.\ comparison.
+
+\begin{corollary}\label{a:cor:near}
+For $k=2,3$ and $n\ge k$,
+\begin{equation}
+ \lim_{\delta\downarrow0}\inf_{\Delta\le\delta}
+            n(V/B-\beta_k)
+       = \inf_{n\ge k} n(\gamma_{k,n}-\beta_k)>0 .                 \label{a:eq:near}
+\end{equation}
+The same equality holds with total variation in place of Kolmogorov distance. Along $n\to\infty$, $\Delta\to0$, the sharp lower limit is $c_k$. For $k\ge4$ the left side of~\eqref{a:eq:near} is $-\infty$ in either distance by the construction in Part II, even when just one law differs.
+\end{corollary}
+
+In particular some fixed positive radius works for every horizon at two and three places. The radius is existential. We first prove a finite estimate valid for all capacities, which also handles extremely rare large rewards invisible to weak comparisons of laws.
+
+\begin{lemma}[A common mixture]\label{a:lem:mix}
+If $n\ge k$ and $n\Delta\le1$, then
+\[
+             V/B\ge \gamma_{k,n}(1-n\Delta)(1-n\Delta/k).
+\]
+\end{lemma}
+\begin{proof}
+Use the common law that is the equal mixture of all the offers. Write $p=x/n$, $\widehat V,\widehat B$ for the corresponding i.i.d.\ values and $\widehat m$ for the common mean. Use the optimal i.i.d.\ thresholds while inspecting the actual offers in decreasing order of their means. Each threshold $v$ is between zero and $\widehat V$. At label $i$ with a free place, the expected payment plus change of the i.i.d.\ continuation value is
+\[
+ G_i(v)-\frac1n\sum_\ell G_\ell(v)
+       =m_i-\widehat m-\int_0^v(p_i-p)\,dy
+       \ \ge\ m_i-\widehat m-\widehat V\Delta .
+\]
+With no place the change is zero. The sum of the differences $m_i-\widehat m$ over inspections with a free place is nonnegative pathwise, since these inspections form a prefix of the sorted list. Telescoping gives $V\ge(1-n\Delta)\widehat V$.
+
+At one height, averaging any two success probabilities $u,v$ lowers the expected capped count by $(u-v)^2/4$ times the probability that all other labels give exactly $k-1$ successes. This follows by conditioning on the other count. The sum of squared deviations from $p$ drops by $(u-v)^2/2$. Repeatedly average a largest and smallest probability. The sum of squares converges to zero since the squared range dominates the average squared deviation. Consequently
+\[
+  0\le B-\widehat B\le\tfrac12\int_0^\infty\sum_i(p_i-p)^2
+      \le \Delta\sum_i m_i\le(n\Delta/k)B .
+\]
+Here $\int|p_i-p|\le m_i+\widehat m$ and the largest $k$ entries carry at least $k/n$ of any nonnegative list's total. Combine the bounds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{a:cor:near}]
+Normalize $B=1$. If $n\to\infty$ and $\Delta\to0$, then $\omega\to0$. Indeed at any fixed height with bounded aggregate rates along a subsequence, $p_i\le x/n+\Delta$ vanishes uniformly, while along diverging rates $k-P(x)\to0$. Dominated convergence applies on $[0,1]$. At height one the total rate is bounded for $k\ge2$ by normalization and the variance bound for sums of independent indicators. Above one $\int_1^\infty x$ is thus bounded, and the count gap integrates to at most $\frac12\max_i p_i(1)\int_1^\infty x\to0$. Theorem~\ref{a:th:main} and the finite-size conclusion in the opening statement of Part I give the sharp lower limit $c_k$, attained by the i.i.d.\ construction.
+
+For bounded horizons pass to a constant horizon and apply Lemma~\ref{a:lem:mix}. Since the i.i.d.\ construction also gives $\inf_n n(\gamma_{k,n}-\beta_k)\le c_k$, these two cases give the lower bound of~\eqref{a:eq:near}. The reverse inequality holds because all common laws are admitted. Strict positivity uses the companion discrete theorem in \emph{A Uniform Horizon Bound for Multi-Choice Prophet Inequalities}, used in Part II under the name \texttt{Selection.Horizons.adaptive\_horizons}. For $n\ge k$, $\gamma_{k,n}\ge\beta_k+\sqrt k/(250n)$, using Appendix~\ref{a:sec:profile} to identify the limit.
+
+For $k\ge4$, fix the distance bound first and choose a strict exceptional-offer example at a sufficiently small but fixed construction scale, as in Sections II.3--II.8. In that construction the number of ordinary offers can tend to infinity at this fixed scale. Their positive probabilities vanish, the exceptional positive probability is below the prescribed bound and the limiting ratio is strictly below $\beta_k$. Thus $n(V/B-\beta_k)$ is unbounded below. The same argument works for the smaller Kolmogorov distance.
+\end{proof}

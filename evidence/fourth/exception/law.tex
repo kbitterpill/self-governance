@@ -1,0 +1,23 @@
+\subsection{What a single change of date can buy}
+
+Set $S_j=H^E_j-H^L_j$ and $S_0=0$. Since both insertion scores are zero,
+\[
+          \sum_j w_j(0)S_j=0,\qquad
+             M=\sum_j w_j(0) S_j^2>0
+\]
+by~\eqref{b:eq:state}. At the common decision point, clock $s_*=\tau_E+b$, denote by $r^E,r^L$ the vectors of optimal continuation values under the two prescribed schedules. Then
+\[
+                     r^i=u(s_*)+\e H^i+o(\e),\qquad i=E,L,       \tag{25}\label{b:eq:states}
+\]
+with all components zero at inventory zero.
+
+Indeed the error before either insertion is $o(\e)$ by~\eqref{b:eq:early}, and the jump formula~\eqref{b:eq:jump} yields the stated first-order change. The replacement of $m_j$ by $d_j$ costs $o(\e)$ by~\eqref{b:eq:change}. For the late choice carry the error through the remaining background interval of length at most $s_*$. By~\eqref{b:eq:early} and the logarithmic modulus of $G$, each component changes by at most $\poly(R)\e s_*=o(\e)$.
+
+Write $L(r)$ for the value after optimizing the common prefix with terminal vector $r$ at $s_*$. Uniformly for nondecreasing vectors with zero component at inventory zero and $r-u(s_*)=O(\e)$,
+\[
+       L(r)=L(u(s_*))
+               + w(s_*)\cdot(r-u(s_*))+o(\e T).                 \tag{26}\label{b:eq:linear}
+\]
+To see this, restart the paired comparison in Section~\ref{b:sec:uniform} at $s_*$. Each trajectory is within $O(b)$ of the base, within $\poly(R)\e$ up to $s_0$. Its marginals stay nonnegative by comparison and exceed $\e$ there since $s_*^k\gtrsim \e^{\alpha_E}$ and $\alpha_E<.23$. On the whole prefix the integrated error is bounded by $O(b^2)+\poly(R)\e^2 s_*^{1-k}=o(\e T)$. The integrated forcing is common. Subtraction gives~\eqref{b:eq:linear}.
+
+Use schedule $E$ exactly when all places remain at $s_*$, otherwise $L$. Changing just the highest entry of $r^L$ to the higher entry of $r^E$ preserves monotonicity. By~\eqref{b:eq:states}--\eqref{b:eq:linear} this earns $\beta H+\e w_k(0) S_k+o(\e)$, strictly above $\beta H_{\rm new}$ by~\eqref{b:eq:pay}.

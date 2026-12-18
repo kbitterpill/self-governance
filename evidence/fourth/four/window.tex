@@ -1,0 +1,58 @@
+\section{Deferring the first candidate}\label{a:sec:window}
+
+Fix a set $S$ of labels and $I=[t,2t]$ with $0<t<1/2$. Draw all remaining times independently and uniformly. Move just the \emph{first} arrival from $S$ in $I$ to the end. If a place remains, take it there. Use the same capped policy at the original times for every other offer. This permutation uses times alone and so can be committed to before observing any values.
+
+For each $i\in S$ and $s\in I$ let $E_i(s)$ be the event that no other member of $S$ has a time in $(s,2t]$. Write $J^{-i}_0$ for inventory with $i$ omitted and no deferral. Then
+\begin{equation}
+ V-\bar U\ge\sum_{i\in S}\int_I
+  \E\left[\one_{E_i(s)}\left(
+       m_i\one_{\{J^{-i}_0(0)>0\}}-\bar T_{i,J^{-i}_0(s)}(s)\right)\right]ds .
+                                                                    \label{a:eq:defer}
+\end{equation}
+To prove this telescope reward plus $\bar u_J$. Deleting an offer from the deferring policy cannot lower inventory before the end payment. If it was the deferred label, deletion can induce one additional deferral. Otherwise one ordinary inspection is removed. In both cases all other processed inspections are identical and inventory order cannot reverse. Conditional on $i$ arriving at $s$, pre-arrival inventory has the omitted-label law, since the decision to defer uses only the prior part of the order. Thus the unadjusted inspection term covers the integrated potential cost by the same argument as~\eqref{a:eq:delete}.
+
+Subtract the inspection term for each actual deferral. On $E_i(s)$ the pre-arrival inventory equals $J^{-i}_0(s)$. Once $i$ is deferred, no other element is deferred. Its end payment has conditional expectation $m_i\one_{\{J^{-i}_0(0)>0\}}$ given the others. This proves~\eqref{a:eq:defer}. Only one offer can be deferred, so several late candidates never compete with each other for that last payment.
+
+\lead{The one-label estimate.} Write $w=w_1(0)>0$. For $S=\{i\}$ the probability of one free place stays above $w/2$ at small times by Section~\ref{a:sec:cap}. Then $m_i-\bar T_{i1}(s)\ge\lp_i(\bar d_1(s))\ge\lp_i(c t)$ on $I$. All other positive inventories give nonnegative gains before subtracting the cost of losing the last place before time zero. That probability is at most $\int_0^{2t} R$. Equations~\eqref{a:eq:budget} and~\eqref{a:eq:defer} give
+\begin{equation}
+             \lp_i(c t)\le K[A/t+m_i t(1+L(t))]                 \label{a:eq:single}
+\end{equation}
+for all sufficiently small $t$, uniformly in $i$. Taking a small fixed $t$ and bounding $m_i-\lp_i(c t)\le K_t a_i$ by Lemma~\ref{a:lem:small}, absorb the coefficient of $m_i$ to get
+\begin{equation}
+                              m_i\le K(A+a_i).                   \label{a:eq:mean}
+\end{equation}
+
+\lead{Two places.} For small $y$, set $t=y^{3/8}$ in~\eqref{a:eq:single}. Since $yp_i(y)\le\lp_i(ct)$,~\eqref{a:eq:mean} implies
+\[
+                 p_i(y)\le K[A/(ty)+a_i tL(y)/y].
+\]
+Separate labels by the larger term. In the first group keep one factor of $p_i$ in the square and sum to at most $x(y)$. In the second use $\sum a_i^2=A$. By~\eqref{a:eq:count} and~\eqref{a:eq:weight}, for $y\ge\delta_0 y_0$,
+\[
+     \frac{y C(y)}{A}\le K_{\delta_0}
+            \left[\frac{W_0(y)L(y)}t+\frac{t^2 W_0(y)L(y)^2}{y}\right].
+\]
+At $k=2$ the powers of $y$ are $1/8,1/4$, both positive. Integrate against $dy/y$, use~\eqref{a:eq:bottom} and then let $\delta_0\downarrow0$. This proves~\eqref{a:eq:escape} for two places.
+
+\lead{Why three is critical.} At $k=3$ the first term would require a power in $t=y^\alpha$ below $1/3$, the second one above $1/3$. Even the logarithmic factors at equality go the wrong way. We must use a common error budget and remove the leading logarithm from the coefficient of $m_i$.
+
+\subsection{The cost of losing the last place at three}
+
+Hereafter take $k=3$ until~\eqref{a:eq:escape} is proved. Let $t\to0$ with $t\ge A^{.30}$ and let $0<\theta<w/4$, $|S|\le\theta/t$. The probability of losing the last place from time $s\in I$ to zero is
+\begin{align}
+ \PP(J^{-i}_0(s)>0,\ J^{-i}_0(0)=0)
+     &=\int_0^s\sum_{\ell\ne i}q_{\ell 1}(v)
+                   \PP(J_0^{-i,-\ell}(v)=1)\,dv\notag\\
+     &\le(w/3+o(1))s L(t).                                      \label{a:eq:rateprice}
+\end{align}
+The equality partitions exhaustion by the last accepted label, using the omitted-label law at its own arrival. The part below $A^{.40}$ costs $O(A^{.40}L(A))=o(tL(t))$ by the cap. On the rest use~\eqref{a:eq:d1} and inventory convergence.
+
+For $b\ge1$ define
+\[
+            B_b=\int_1^2\sum_{i\in S}\lp_i(\bar d_1(btv))\,dv,
+                     \qquad M=\sum_{i\in S}m_i .
+\]
+Since $\PP(E_i(s)^c)\le\theta$, inventory one and $E_i(s)$ occur together with probability at least $w-\theta-o(1)$. In~\eqref{a:eq:defer} retain just inventory one for the gains before loss of the last place. By~\eqref{a:eq:budget} and~\eqref{a:eq:rateprice},
+\begin{equation}
+        (w-\theta-o(1))B_1\le(w/2+o(1))\,t L(t)M+K_0 A/t .        \label{a:eq:oneway}
+\end{equation}
+The factor $1/2$ is $(1/3)\int_1^2 v\,dv$. The constant $K_0$ is independent of $S,\theta$.

@@ -1,0 +1,17 @@
+\section{An almost independent list}\label{sec:rank}
+
+Form a matrix $D$ with a row for each line and a column for each occurrence, retaining distinct copies even at a repeated position. A column has ones on its incident lines. The bipartite incidence graph has degree $d$ at each occurrence and $k$ at every line.
+
+\begin{lemma}\label{lem:rank}
+For at least half the ordered lists of $2\le k\le d$ Latin arrays of order $s$, and all sufficiently large $s$,
+\[
+        \dim\ker D\le K_d s^{d-1}/\log s.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix any list and independently permute each of the $d$ symbol sets on each sheet. Root the incidence graph at a uniform occurrence. A nonbacktracking walk from this root prescribes a sequence of coordinate changes and new sheets. Successive coordinates differ and successive sheets differ. A step from an occurrence through a line to the next occurrence keeps all but one coordinate and uses the unique entry on the specified new sheet.
+
+For a fixed prescription of length $l$ such steps, the probability of ever producing an already seen symbol on the changed coordinate is $O_d(l^2/s)$ for $l\le s/2-2$. To see this, expose a permutation only on the pairs used so far, beginning with the image of the root. At the first change the incoming sheet is untouched. At any later change on axis $i$, the symbol just produced on axis $j\ne i$ is fresh on that axis until the first repetition. It was produced by a different sheet. Its preimage on the incoming sheet is therefore uniform over at least $s-l-1$ unused possibilities.
+
+Condition temporarily on the other axes' permutations on the incoming sheet. With the other $d-2$ inputs fixed, the Latin property makes the required symbol on $i$ a bijection of that preimage on $j$. Thus the conditional probability of hitting one of at most $l+1$ seen symbols is at most $(l+1)/(s-l-1)$. This bound also holds without the temporary conditioning. Retain only the mappings for this step in the exposure history. At the first change use any input axis different from $i$ in the same calculation. A union bound gives the estimate.

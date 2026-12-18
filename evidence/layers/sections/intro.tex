@@ -1,0 +1,22 @@
+You know all three two-way margins of a three-way table. Can you get from any completion to any other, keeping those margins fixed, by changing a modest number of layers at a time? Even when \emph{each layer consists of just two ones and zeros elsewhere}, exponentially many layers can have to change in a single step. We determine the leading growth of the worst obstruction as the two dimensions of a layer increase. A fiber with just two tables attains it.
+
+For nonnegative integer $m\times r\times N$ tables let $M_r(m)$ be the least number of layers one must allow a step to change in order to connect every such fiber, uniformly in $N$. This is the Markov complexity of the vertex-edge incidence matrix of $K_{r,m}$. Write $g_r(m)$ for its Graver complexity, the largest number of nonzero layers in a move with no proper conformal submove. Put $s=\min(r,m)$. All logarithms are natural.
+\begin{theorem}[A compulsory step]\label{th:joint}
+Uniformly as $s\to\infty$,
+\[
+\boxed{\displaystyle \log M_r(m)\sim \log g_r(m)\sim \tfrac12 rm\log s .}
+\]
+In fact $\log g_r(m)=\tfrac12 rm\log s+O(rm)$. If the sum in each layer is at most $L$, $2\le L\le s$, the leading term for both restricted quantities is $\tfrac12rm\log L$ as $L\to\infty$. Both lower bounds hold in two-table fibers of disjoint matchings.
+\end{theorem}
+
+\begin{theorem}[One fixed dimension]\label{th:fixed}
+For each fixed $r\ge3$ the limit $\gamma_r=\lim_{m\to\infty}g_r(m)^{1/m}$ exists. It satisfies $\log\gamma_r=\tfrac12 r\log r+O(r)$ as $r\to\infty$, and
+\[
+              2.425459 < \gamma_3 \le 3^{3/2}e^{-14/25}<2.969 .
+\]
+In particular $g_3(m)<3^{m-1}$ for all $m\ge4096$.
+\end{theorem}
+
+A separate transition occurs at three columns. With at most two observations per layer the exponential growth rate for Markov complexity is below $1.438$. Allowing three raises the lower exponential rate to at least the golden ratio (Section~\ref{sec:expose}).
+
+The inequality for $g_3$ disproves the formula recorded as a conjecture by \href{https://arxiv.org/pdf/1809.09932\#page=1}{Kosta and Thoma, p.~1}. The argument leaves both the exact base and the first exception unsettled. The results concern the number of layers, with no upper bound on the third dimension $N$.

@@ -1,0 +1,16 @@
+The rows are distinct and so are the columns. The incoming crossing to $J$ is from the spare row. The crossing out of row $i_0$ is to a larger column or to zero. The last crossing from $S_-$ goes to a spare column. Hence both equations are legitimate, even with an empty group, and differ by just $z_{i_0j_0}$. The number of positive edges is at most the batch size plus three.
+
+For batch size $b$ take a binary matrix attaining $\chi(b)$ and use the two versions for an equation $p$ with $|(A^{-1})_{qp}|=\chi(b)$. The two possible new outputs at coordinate $q$ differ in absolute distance by $\chi(b)|z_{i_0 j_0}|$. Keep a version with absolute output at least half that. This choice can be made in order. After deleting zero variables the system is block triangular with one equation per variable and nonsingular diagonal blocks. Its final output has absolute value at least
+\[
+                           \prod_{\rm batches}(\chi(b)/2)
+\]
+where the factor $1/2$ applies in every batch. Append the four-cycle reading the final output and use the primitive coefficient of the input row, as in Section~\ref{sec:small}. Inducedness is no longer required.
+
+\lead{Counting.}
+We have $\sum b=rm-O(r+m)$. For a diagonal with $k\ge1$ remaining cells, each batch size is at least $\min(k,L)/4$. Indeed if $k>L-3$, the average size is greater than $(L-3)/2$ and the smallest size is its floor. For $k\le L-3$ there is only one batch. Consequently the loss from replacing $\log L$ by $\log b$ in the sum is at most
+\[
+                  O(rm)+\sum_{0<k<L} k\log(L/k).
+\]
+Each summand is at most $L/e$ and there are at most $m+r$ diagonals. Since $L\le s$, this is $O(rm)$, as is $(r+m)\log L$. By~\eqref{eq:av} the logarithm of the product is at least $\tfrac12rm\log L-O(rm)$. This proves Proposition~\ref{prop:joint} and completes Theorem~\ref{th:joint}.
+
+In particular the same leading scale is forced by an inverse entry, a primitive circuit coefficient and a full determinant. A determinant estimate by itself would only give an upper bound on complexity.

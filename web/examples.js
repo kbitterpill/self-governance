@@ -147,3 +147,77 @@ for (const [id,fn] of Object.entries({prizeAmount:prizeChoice,patiencePoint:dile
   byId(id).addEventListener(byId(id).tagName==="SELECT"?"change":"input",fn);
   fn();
 }
+
+// Stage payoffs and the probability of the barred public signal, Table 1 of the game.
+function showSignals() {
+  const [a,b,s]=[[5,9,40],[0,-3,50],[8,-3,41],[-5,1,1]][+byId("stagePair").value];
+  byId("stagePay").textContent="("+a+", "+b+")";
+  byId("stageSignal").textContent=s+"%";
+}
+// Fixed and adaptive probabilities of missing the best candidate.
+// From small.txt and the ten-employer calculation in extremes.txt.
+const hiringRisks = {
+  2:[0.40934061,0.40851830],3:[0.28520055,0.27982302],
+  8:[0.10562971,0.08576029],10:[0.08456823719,0.06426266462],
+  16:[0.05346165,0.03519030],64:[0.01423603,0.00662187],
+  256:[0.00373976,0.00142454],1024:[0.00095930,0.00032998],
+  4096:[0.00024252,0.00007938],16384:[0.00006089,0.00001946]
+};
+function showHiring() {
+  const k=+byId("firmCount").value;
+  const [a,b]=hiringRisks[k];
+  const digits=k<256?2:k<1024?3:4;
+  const pct=x=>(100*x).toFixed(digits);
+  byId("fixedMiss").textContent=pct(a)+"%";
+  byId("newsMiss").textContent=pct(b)+"%";
+  byId("missChange").textContent="A drop of "+pct(a-b)+" percentage points, or "+(100*(1-b/a)).toFixed(1)+"% of the original risk.";
+}
+function showTiming() {
+  const p=+byId("exceptionSlot").value;
+  const v=[226,224,225,225,222,222,222][p];
+  byId("timingValue").textContent=String(v/16);
+  byId("timingNote").textContent=p===0?
+    "After a 1, reject it and inspect the exception next. After a 5, accept it and wait one more offer." :
+    "The best fixed positions are second and third. Try deciding after the first offer.";
+}
+function showVertices() {
+  const d=+byId("arrayDimension").value, q=+byId("arrayDenominator").value;
+  byId("dimLabel").textContent=d;
+  byId("denLabel").textContent=q;
+  byId("limitedRate").textContent=Math.min(d,q);
+  byId("fullRate").textContent=d;
+}
+const pairs=[[1,0,1,0],[1,0,1,0],[0,1,2,0],[0,2,1,0],[2,1,1,2],
+  [3,1,1,0],[2,3,2,0],[4,0,2,0],[4,3,1,2],[0,4,1,0]];
+function layerCounts(n){
+  const totals=Array(15).fill(0);
+  pairs.forEach(([a,b,u,v],i)=>{
+    if(i<n)[a,b]=[b,a];
+    ++totals[3*a+u];++totals[3*b+v];
+  });
+  return totals;
+}
+function showMargins(){
+  const n=+byId("layerCount").value;
+  byId("layerShow").textContent=n+" of 10";
+  const baseline=layerCounts(0);
+  let errors=0;
+  byId("marginGrid").replaceChildren(...layerCounts(n).map((x,i)=>{
+    const box=document.createElement("span");
+    box.textContent=x;
+    box.title="Required total: "+baseline[i];
+    if(x!==baseline[i]){box.className="different";errors++;}
+    return box;
+  }));
+  byId("marginResult").textContent=errors ? errors+" totals differ" : "All totals match";
+}
+function showTable(){
+  const [b,c,m]=[[16,21,90],[224,294,1260],[416,546,2340],[608,798,3420]][byId("forcedValue").selectedIndex];
+  byId("tableSize").textContent="3 × "+b+" × "+c;
+  byId("tableCells").textContent=m.toLocaleString("en-US");
+}
+for(const [id,fn] of Object.entries({stagePair:showSignals,firmCount:showHiring,exceptionSlot:showTiming,arrayDimension:showVertices,arrayDenominator:showVertices,layerCount:showMargins,forcedValue:showTable})){
+  const el=byId(id);
+  el.addEventListener(el.tagName==="SELECT"?"change":"input",fn);
+  fn();
+}

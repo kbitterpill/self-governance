@@ -1,0 +1,16 @@
+\section{A determinant inequality for three blocks}
+
+Write $d_v\ge1$ for the degrees of the vertices of $B$. Divide each incidence row by $\sqrt{d_v}$. Within each part these rows are orthonormal, and their span contains the common unit vector $N^{-1/2}\mathbf1$. Choose orthonormal bases of its orthogonal complements within the three spans. Their combined Gram matrix is
+\[
+   \cM=\begin{pmatrix}
+   I&X&Y\\ X^\top&I&Z\\ Y^\top&Z^\top&I
+   \end{pmatrix}\succ0
+\]
+with blocks of size $m-1$. The rank follows from the nonsingularity of $B_0$. For each off-diagonal block, its singular values are those of the corresponding degree-normalized biadjacency matrix with the constant direction removed. Indeed the row cross products before removal are the edge multiplicities divided by the square roots of the two degrees. The complementary singular values are all below one by positive definiteness.
+
+One has
+\begin{equation}
+                   |\det B_0|^2=\frac{\prod_v d_v}{N^2}\det\cM .
+                                                               \label{eq:g-base}
+\end{equation}
+Keep the constant direction in the third part. In each of the other two parts project the retained rows off that direction. The Gram determinant within that projected family is $d_v/N$ for its omitted row $v$, by subtracting a rank-one matrix whose trace is $1-d_v/N$ from the identity. Multiplying the two squared volumes by $\det\cM$ and restoring the normalization factors proves~\eqref{eq:g-base}.

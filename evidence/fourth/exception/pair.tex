@@ -1,0 +1,31 @@
+\subsection{Error before and after the insertion}
+
+Write $e_j(s)=v_j(s)-u_j(s)$, $e_0=0$, with $s$ the clock coordinate. The cap error in $G$ is smaller than any power of $\e$ and is absorbed throughout. By~\eqref{b:eq:x},
+\[
+   |G(v)-G(y)|\lesssim z(1+|\log z|)\quad
+       (|v-y|\le z\le 1/2,\ v,y\ge0).
+\]
+The thresholds $d_j$ have bounded speed. On the first segment $\|e(s)\|_\infty\le o(b)s$ by~\eqref{b:eq:der} and the maximum norm comparison of flows. In that comparison the row difference from a common decreasing field is $-r(e_j-e_{j-1})$ with a nonnegative secant rate $r$, so the largest absolute difference can increase at most at the size of the forcing. One may start at a positive time and pass down to zero.
+
+Across the interval occupied by the exception,
+\[
+ e_j(\tau+b)-e_j(\tau)=\e h(m_j(\tau))+O(b^2(1+R)).             \tag{14}\label{b:eq:jump}
+\]
+Indeed the term $bG(m_j(\tau))$ cancels the integral of $G(d_j)$ over that length up to the indicated modulus error. It follows that $\|e\|_\infty=O(b)$ throughout. At a sufficiently small fixed $s_0>0$ and all earlier clock coordinates,
+\[
+  \|e(s)\|_\infty\le
+  \begin{cases}
+     \poly(R)\e s & s\le \tau,\ s\le s_0,\\
+     \poly(R)\e   & \tau+b\le s\le s_0 .
+  \end{cases}                                                    \tag{15}\label{b:eq:early}
+\]
+The coarse bound keeps all these marginals below $c'<c$ where $h$ is polynomially bounded. Apply the same comparison and~\eqref{b:eq:jump} there.
+
+\lead{Pairing with the inventory weights.} On the background intervals differentiate $\sum_j w_j e_j$ using~\eqref{b:eq:adj}. For $z_j=m_j-d_j=e_j-e_{j-1}$, the linear change $-x(d_j)z_j$ cancels. Besides the prescribed term $-\e J(s)/(1-b)$, the absolute residual is bounded by the sum over $j$ of
+\[
+ \begin{split}
+    A_j&=G(m_j)-G(d_j)+x(d_j) z_j,\\
+    C_j&=2\e|h(m_j)-h(d_j)| ,
+ \end{split}
+\]
+and the negligible cap error.

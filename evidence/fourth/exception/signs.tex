@@ -1,0 +1,23 @@
+\subsection{Access to both signs at large arguments}
+
+For a sequence $R\to\infty$ we can find two nonnegative tests $\phi_+,\phi_-$ supported within $o(1)$ of points strictly inside the band
+\[
+                         [.720R/k,\ .366R]                       \tag{21}\label{b:eq:band}
+\]
+such that $M(\phi_+)$ and $M(\phi_-)$ have opposite signs and magnitudes at least $1/\poly(R)$. The tests, their derivatives and the Lipschitz constants of the derivatives are polynomially bounded.
+
+Start with a nonnegative smooth bump of height one centered at $x_0$ meeting no other node. Its evaluation by $M$ is positive. Given a test $\phi$ centered at $x$, take
+\[
+                    \psi=(\phi/v_k)\circ Q_k^{-1}
+\]
+on the image support and zero elsewhere. For small enough starting width this support lies above $x_0$. In~\eqref{b:eq:cancel} the $k$th term equals $S(\phi)$. Some $j<k$ has the opposite sign and magnitude at least $|S(\phi)|/(k-1)$. The new nonnegative test $v_j\,\psi\circ Q_j$ is centered at $Q_j^{-1}(Q_k(x))$.
+
+Each step increases the center by a factor bounded above and bounded away from one, by the ordering and asymptotic ratios of the maps. Widths and derivative norms grow by at most a fixed factor per step. To take $m$ steps use initial width $\rho_0^m$ with $\rho_0>0$ sufficiently small. The widths throughout are $o(1)$ and the norms are $\exp(O(m))$. The final center grows exponentially in $m$, so all these bounds and the reciprocal magnitude of the evaluation are polynomial in that center.
+
+For one last step use branch 2 in place of $k$ to define $\psi$. The opposite sign is obtained at some center $x'$ with $x'/x=2/j+o(1)$ for $j\ne2$. These last two centers and their supports fit strictly inside~\eqref{b:eq:band} for some $R\asymp x$ because
+\[
+                   \max(2,k/2)< .366 k/.720\qquad(k\ge4).
+\]
+This proves the sign assertion.
+
+For the same $R$, apply the growing steps with $S=M_1$ until the center first crosses $.270R/k$. It lands below $(.270+o(1))R$. Use starting width $R^{-C}$ for a sufficiently large fixed $C$. We obtain a nonnegative Lipschitz test $\phi$ of polynomial norm with $|M_1(\phi)|\ge 1/\poly(R)$ supported within $[.268R/k,.272R]$.

@@ -1,0 +1,56 @@
+\section{Evaluating the constant and attaining it}\label{a:sec:end}
+
+The integral in Lemma~\ref{a:lem:gain} has the simple form
+\begin{equation}
+                            L_*=c_k+\beta C_* .                  \label{a:eq:constant}
+\end{equation}
+Indeed differentiate $w_j T_j^*$ to obtain conservation of $\sum_j w_j T_j^*=T_k^*(1)$ and
+\[
+        \frac d{dt}\sum_j j w_j T_j^*=\sum_j w_j r_j T_{j-1}^* .
+\]
+By~\eqref{a:eq:layers}, $\int\sum w_j r_j=\beta k$, so integrating~\eqref{a:eq:rows} with weights $j$ gives $\sum j w_j(0)=k(1-\beta)$. The integral of the last display is therefore $k T_k^*(1)-k(1-\beta)\mu$.
+
+Differentiating~\eqref{a:eq:layers} for positive $z$ gives $\int\sum w_j\one_{\{r_j>z\}}=\beta F(z)$, also by a right derivative at zero. Combining this with the same identity before differentiation gives
+\[
+       \int_0^1\sum_j w_j r_j\one_{\{r_j>z\}}dt
+        =\beta(k-P(z)+zF(z))=\beta k\PP(\Pois(z)\le k).
+\]
+Expand $T_j^*=D_*+\int_{d_j^*}^\infty x_*$. In
+$\int\sum_j w_j r_j T_j^* - k T_k^*(1)$, write the second term as
+$k\int\sum_j w_j T_j^*$. The $D_*$ terms cancel. At height $y$ inside the support, $d_j^*<y$ exactly when $r_j>x_*(y)$. The remaining difference is
+\[
+           \beta k\int_0^1 x_*(y)\PP(\Pois(x_*(y))=k)\,dy=2\beta C_* .
+\]
+This proves~\eqref{a:eq:constant} at every capacity. For $k=2,3$, by~\eqref{a:eq:mass} and the Poisson lower bound we obtain
+\[
+         V-\beta\ge L_*\bprime-o(A)-\beta\omega
+                  =c_k\bprime-o(A)
+                  =\frac{c_k}{C_*}\omega-o(\omega).
+\]
+This proves the lower bound in Theorem~\ref{a:th:main}.
+
+For the finite-size conclusion in the opening statement of Part I at $k=2,3$ take $n\to\infty$, $\omega\to0$, and any subsequence with $V\le\beta+O(1/n)$. First $U\to\beta$ and $H\to1$ by the same sandwich in Section~\ref{a:sec:reduce}, so the compactness argument and the positive-height part of Lemma~\ref{a:lem:small} still apply. On a fixed interval inside $(0,c)$ we thus have $C(y)\gtrsim\sum p_i(y)^2\ge x(y)^2/n$ with $x$ bounded away from zero. Hence $\omega\gtrsim1/n$. The subsequence satisfies $V\le\beta+O(\omega)$ and all preceding arguments now apply, giving $V-\beta\ge(c_k-o(1))\bprime$ with $\bprime\ge1/n$.
+
+\subsection{Sharpness by a common law}
+
+This sharpness argument works at all fixed $k\ge2$. Use $n$ identical independent draws. Their ordinary positive tail is $\min(n^{1/4},x_*)/n$, together with probability $D_* /(nM_n)$ at $M_n=n^4$ added from the unused mass at zero. The total positive probability is below one for large $n$. Denote by $G_n,x_n$ the aggregate field and total tail, including that high offer. The logarithmic tail bound gives superpolynomially small integrated truncation error at zero. Thus the Poisson replacement has $B_P=1+o(1/n)$ and $G_n$ differs from $G_*$ on bounded arguments by $o(1/n)$, using the high reward's contribution $D_*(1-v/M_n)_+$. For hindsight this follows from the Lipschitz count function on the ordinary support and $P(z)=z+O(z^2)$ at zero above it.
+
+For each fixed $y>0$, $n C(y)\to x_*(y)^2 f(x_*(y))/2$ by the replacement derivative, since each intermediate count is within $o(1)$ of Poisson and $p_i=x_n/n$. On the ordinary support these integrands are uniformly bounded by~\eqref{a:eq:count} and boundedness of $z^2F(z)$. Above it the integral of $n C$ is $O(D_*^2/M_n)$. Therefore
+\[
+                         B=1+C_*/n+o(1/n).
+\]
+
+The online values are Euler updates of~\eqref{a:eq:ode} for $G_n$ with step $\Delta=1/n$. For completeness compare the iterates $v_{i,j}$ with the Poisson trajectories $u_j^n(i\Delta)$. Let $T_j^n$ denote the Poisson velocities and $e_{i,j}=v_{i,j}-u_j^n(i\Delta)$. Then
+\[
+ \begin{split}
+ e_{i+1,j}&=(1-\Delta r_{ij}^n)e_{i,j}+\Delta r_{ij}^n e_{i,j-1}+l_{ij},\\
+ l_{ij}&=\Delta T_j^n(i\Delta)-\int_{i\Delta}^{(i+1)\Delta}T_j^n(t)\,dt ,
+ \end{split}
+\]
+where $r_{ij}^n$ is the secant rate of $-G_n$ between the two marginals. At equality take the tail rate. The update matrices are substochastic and $l_{ij}\ge0$ by decreasing velocities. Thus $\max|e_{i,j}|\le\sum l_{ij}\le k\Delta G_n(0)=O(1/n)$. On every time interval away from zero the secant rates converge uniformly to the limiting continuous $r_j$ and $-T_j^{n\,\prime}$ converge uniformly off null sets to $r_j(T_j^*-T_{j-1}^*)$. The backward products of those matrices from the final $k$th row converge uniformly there to $w$ by Euler convergence of~\eqref{a:eq:rows}. Hence the weighted sum of the $l_{ij}$, multiplied by $n$, tends on $[\delta,1]$ to the integral for $L_*$ restricted to that interval. The earlier contribution is bounded by $\sum_j(T_j^n(0)-T_j^n(\lceil\delta n\rceil/n))$, which vanishes as $n\to\infty$ and then $\delta\downarrow0$ since $G_n(0)\to\mu$. The field comparison gives $u_k^n(1)=\beta+o(1/n)$. We conclude that
+\[
+          V=\beta+L_*/n+o(1/n),\qquad
+          \frac{V/B-\beta}{\omega}
+           =\frac{V-\beta B}{B-B_P}\longrightarrow\frac{c_k}{C_*}.
+\]
+Rounding the bounded market at each $n$ on an arbitrarily fine common mesh preserves these asymptotics. The two reward sums and the Poisson hindsight reward change by at most $k$ times the mesh, by coupling and conditional simulation. This completes the proof of Theorem~\ref{a:th:main}.

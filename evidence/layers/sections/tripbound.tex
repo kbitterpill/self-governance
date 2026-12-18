@@ -1,0 +1,20 @@
+\lead{Balancing the three parts.}
+Make three copies of this incidence description with the component colors cyclically permuted. In each part identify the three fixed components into one vertex. There are now $m$ vertices per part. Add one triple containing the three fixed vertices. The resulting tripartite graph of triples has $N=3m-2$ edges and positive degrees throughout.
+
+Delete the fixed vertex in each of the first two parts of its incidence matrix, keeping the third fixed vertex. Expansion on the new triple gives a direct sum of three copies of the contracted determinant, up to row and column permutations and transpose. Hence its absolute determinant is the cube of the original four-cycle one.
+
+Below we will prove, for \emph{any} such tripartite incidence matrix $B$ with submatrix $B_0$ obtained by deleting one vertex in each of two parts,
+\begin{equation}
+    |\det B_0|\le \frac{e^{5/2}}{3m-2}
+             \big(3^{3/2} e^{-14/25}\big)^m.
+       \label{eq:trip}
+\end{equation}
+Applying~\eqref{eq:trip} to the three copies, taking cube roots and using Lemma~\ref{lem:type} gives the upper half of Theorem~\ref{th:expo}.
+
+\lead{A converse comparison.}
+The four-cycle growth constant also satisfies $\gamma_{3,2}^3\ge\gamma_3$. To see this, represent an arbitrary three-column cycle basis on $n$ labels by $3n-2$ triples as in the next section. Regard the triples as new row labels, with the diagonal root triple as reference. For each vertex connect all incident triples by a tree of equalities in the corresponding color $x,y,w$. These are $3((3n-2)-n)=2(3n-3)$ four-cycles. Eliminating as above gives the triple matrix with the root triple and the three root vertices omitted.
+
+Adding back the root triple and the third root vertex adds a single unit pivot. As in the next section, the diagonal triples then give unit pivots leaving the original basis up to transpose and signs. All operations are integral with integral inverses, so the largest Smith invariant is preserved, and the new four-cycles are independent. Theorem~\ref{th:limit} gives the claim. In particular
+\[
+                      1.343 <\gamma_{3,2}<1.438 .
+\]

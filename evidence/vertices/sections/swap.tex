@@ -1,0 +1,9 @@
+\subsection{Why every replacement is forced}
+
+Assume the reservations are disjoint in the specified sense, and the remaining lines can be filled using only cells incident to unreserved lines inside receiving blocks. Every odd cell belongs to a line owned by a receiving block. Thus two different replacements cannot use the same odd cell. An odd cell cannot belong to any zero-sum block, since its group sum is $x\ne0$. Inside a single replacement the block labels of the even corners are all distinct.
+
+\Fig{cube}{1}{The solid edges connect all six remaining corners. Their endpoints must be complementary. The dashed lines incident to $T$ also involve entries of the small vertex. The dashed lines through $P$ include the rest of the main block.}
+
+Consider any feasible array on the support of our completed array. The binary edges avoiding \emph{both} $P,T$ have only their two endpoints permitted on the corresponding full line. These edges connect the remaining cube. Indeed neither removed corner has switched the third axis. The half-cube where that axis is switched is intact, and every remaining vertex in the other half has a neighbor there. Hence all odd values equal some $z$ and ordinary even values equal $1-z$.
+
+Inside the small array each line through $T$ must now have sum $1-z$. All its other lines have sum one. Restore $z$ at $T$ in a separate copy. This gives a feasible array on the support of $Z_w$, so it must be $Z_w$. In particular $z=w$. Every replacement is forced, as are all surviving entries of each main block by Lemma~\ref{lem:rank} and the basis choice. This argument uses no rank assumption on the filler.

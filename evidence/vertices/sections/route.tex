@@ -1,0 +1,11 @@
+\section{How to force almost all entries}
+
+A configuration inside a larger array can be fixed by its line equations even if the rest of the array can vary. Once a feasible completion exists, impose the zeros needed for those equations. This selects a nonempty face. Every vertex of the face is a vertex of the original polytope. This observation lets us separate two tasks, forcing entries and completing the unused lines.
+
+\lead{The obstacle.} Within a smaller block of order $s$, choose an ordered list of $k$ Latin arrays, which we call sheets. Give every occurrence of a one on sheet $i$ the value $w_i$, adding contributions at repeated positions. There are $ks^{d-1}$ occurrences. Any mixture of the sheets is feasible. Merely having many support positions gives no lower bound of the desired size on the number of vertices.
+
+\lead{The repair.} For a large fraction of lists one can delete $O_d(s^{d-1}/\log s)$ occurrences so that the remaining columns are independent. Suppose each deleted occurrence is replaced by an external configuration intercepting each of its $d$ lines with exactly the old weight. With all other positions forbidden on those lines, the surviving entries must solve the same system, with independent columns. Every surviving value is forced.
+
+\lead{Why space matters.} We must find these extra positions using a negligible fraction of the total number of lines. Divide each axis into many groups of size $s$. A Latin array on the groups prescribes which product blocks supply which lines. Almost all prescribed blocks can be used for the list construction. The others supply space for the repair. A change at one site in a main block is routed through the corners of a binary cube. The unused lines in each receiving block can then be filled separately.
+
+\lead{Reading the proof.} Sections~\ref{sec:rank}--\ref{sec:block} establish the rank and space estimates. Sections~\ref{sec:pin}--\ref{sec:fill} implement and verify the simultaneous replacements. Section~\ref{sec:end} counts how many input lists one vertex could encode. The final sections construct the only fixed-size ingredient needed in a replacement, a small vertex with an entry of the prescribed rational value. Its size is independent of $n$.

@@ -1,0 +1,37 @@
+\section{Two walk moments in a projected graph}
+
+Take two of the parts. Their projection is a bipartite multigraph with $m$ vertices on each side, $N=3m-2$ edges and no isolated vertices. Let $s_1=1,s_2,\ldots,s_m$ be the singular values of its degree-normalized biadjacency matrix. Only $s_1$ is one by the rank argument above. Write $\rho=N/(3m)$. Draw a vertex from both sides together with probabilities $d_v/(2N)$. For its degree $D$ put $x=3/D$ and $y=(3-x)/2$. Thus
+\begin{equation}
+    \E x=1/\rho,\qquad
+       \frac1{2m}\sum_v\log d_v=\log3-\rho\,\E[x\log x].     \label{eq:g-degrees}
+\end{equation}
+
+Define two continuous piecewise linear functions $u,v$ on $[0,3]$ by interpolation between the given knots.
+\[
+\begin{array}{c|rrrrrrrrr}
+ z&0&1/4&1/2&3/5&3/4&1&9/8&3/2&3\\ \hline
+ 1000u(z)&-1760&-1010&-626&-476&-251&-1&93&374&759\\
+ 1000v(z)&-1883&-1052&-596&-433&-283&-1&95&294&294
+\end{array}
+\]
+For arbitrary $z_i\in[0,3]$ one has
+\begin{equation}
+ z_1 z_2\ge1+u(z_1)+u(z_2),\qquad
+ z_1 z_2 z_3 z_4\ge1+\sum_{i=1}^4 v(z_i).                   \label{eq:g-knots}
+\end{equation}
+The assertions are affine separately in each input between consecutive knots, so knot comparisons suffice. Section~\ref{sec:g-verify} describes the arithmetic verification.
+
+\begin{lemma}[Walk estimate]\label{lem:g-walk}
+The full singular lists satisfy
+\begin{align}
+ \frac1m\sum_i s_i^2
+   &\ge \rho\left(\frac13+\frac23\E u(x)\right),\label{eq:g-two}\\
+ \frac1m\sum_i s_i^6
+   &\ge \frac{\rho}{243}\left(29+
+            \E[92v(x)+20v(xy)+4v(xy^2)]\right).               \label{eq:g-six}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use simple random walk on the multigraph, choosing uniformly among incident edge copies. Its transition matrix is conjugate to the symmetric normalized adjacency with eigenvalues $\pm s_i$. Thus the return probability at time $2j$ from a uniformly random starting vertex is $m^{-1}\sum_i s_i^{2j}$.
+
+Count only returns following a stack of edges, indexed by an ordered rooted tree with $j$ edges. In depth-first contour order choose on each outward step any incident edge except the current parent edge, if present. On each inward step follow the parent edge. When the stack is empty every edge is allowed. These classes for different trees are disjoint. An edge trajectory identifies its tree by a push unless traversing exactly the top edge backwards, in which case the step is a pop. Parallel edges are distinguished.

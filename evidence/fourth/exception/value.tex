@@ -1,0 +1,19 @@
+\subsection{Changing the value at low cost}
+
+For each of the two sign tests $\phi_\pm$ of~\eqref{b:eq:band}, write $\alpha R$ for its center, so $.720/k<\alpha<.366$. Construct two nonpositive functions $U_\pm$ as follows.
+
+If $\alpha\ge1.003/k$, use $-\phi_\pm$ itself. Its weighted cost is at most $\poly(R)\e^{1.003/k}=o(T)$.
+
+Otherwise set
+\[
+              \tau_0=1.005/k-\alpha,\qquad r=\e^{\tau_0}.
+\]
+Use the same cluster construction as for~\eqref{b:eq:slope}, now with $r$ replacing $\Delta$. On each inner interval use the \emph{constant} given by minus the value of the original test at a representative point. Multiply by the smooth cutoff and skip zero values. Each evaluation changes from that of $-\phi_\pm$ by at most $\poly(R)r$. This is exponentially small since $\tau_0>.002/k$. Thus the opposite signs and inverse-polynomial magnitudes of $M(U_\pm)$ survive.
+
+The modified tests still have support within $o(1)$ of their centers. A narrowed test has first and second derivative bounds $\poly(R)/r,\poly(R)/r^2$ and total support length at most $\poly(R)r$. Its weighted cost is $o(T)$ since $\alpha+\tau_0=1.005/k$.
+
+Put $r_0=\e^{.285/k}$. Every narrowed test has $r\ge r_0\gg\Delta$. All relevant evaluation paths stay in the constant regions of the narrowed tests for $0\le q\le 2r_0$. Hence $B_{U_\pm}$ and its first derivative and the derivative's Lipschitz constant have polynomial bounds on this interval, including for the unmodified tests. On $[0,q_*]$ we have polynomial bounds with the additional factors $1/r_0,1/r_0^2$ for the two derivatives respectively.
+
+\lead{Why narrow the tests?} Their values at the relevant coordinates determine the endpoint correction. Their areas determine its cost. Keeping those values on short intervals is what allows the argument to work with four places. The bandwidth in~\eqref{b:eq:band} would be insufficient if both corrections had to be placed entirely beyond $R/k$.
+
+The constructions for both the value and slope use only polynomially many coordinates. The size of these lists can depend on $k$. No arithmetic noncoincidence condition on the thresholds is being imposed.

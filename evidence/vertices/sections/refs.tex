@@ -1,0 +1,17 @@
+\section*{Sources and scope}
+
+The fixed-dimension enumeration problem is distinct from counting at fixed order while dimension grows. The constants and the choice of fields depend on dimension. The denominator refinement keeps $q$ fixed as $n$ grows.
+
+\refitem{V. N. Potapov and A. A. Taranenko}{https://arxiv.org/pdf/2406.14160\#page=3}{Asymptotic bounds on the numbers of vertices of polytopes of polystochastic matrices, Proposition 3 and Conjecture 1, pp.~3--4} The \href{https://doi.org/10.1016/j.disc.2025.114653}{journal article} appeared in \emph{Discrete Mathematics}. We use the numbering of the arXiv text.
+
+\refitem{N. Linial and Z. Luria}{https://arxiv.org/abs/1208.4218}{On the vertices of the $d$-dimensional Birkhoff polytope} Their three-dimensional lower bound uses half-integral entries.
+
+\refitem{N. Linial, Z. Luria and M. Trakhtman}{https://arxiv.org/pdf/2604.09290\#page=17}{More vertices of the tristochastic polytope, Section 4} The count there is the three-dimensional comparison. The greatest support on a single line is a separate question.
+
+\refitem{P. Keevash}{https://arxiv.org/pdf/1802.05900\#page=4}{The existence of designs II, Definition 1.6 and Theorems 1.7--1.8} The partite decomposition theorem gives integral filling. Section~\ref{sec:latin} uses it to recover the enumeration estimate needed here, since the source states Theorem 1.8 with the counting details omitted. The unrestricted three-dimensional argument is independent of both inputs.
+
+\refitem{A. A. Taranenko}{https://arxiv.org/pdf/2502.09149\#page=9}{Enumeration and constructions of vertices of the polytope of polystochastic matrices, Theorem 2} This includes the dimension lift used for the small vertex.
+
+\refitem{X. Yu}{https://optimization-online.org/wp-content/uploads/2026/10/local_threshold_preprint.pdf\#page=3}{A sharp local threshold for integer feasibility in three-way transportation polytopes, Sections 1 and 4--6} The prescribed-denominator construction in that work and its face representations are relevant to our local equations. The enumeration here uses simultaneous placement and independence of almost all columns.
+
+\lead{Verification.} The accompanying code provides exact finite checks of the equations, the small vertex and the replacement in a cube. The asymptotic and probabilistic arguments are written proofs.

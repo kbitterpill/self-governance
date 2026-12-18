@@ -1,0 +1,33 @@
+\subsection{The required perturbation}\label{b:sec:pert}
+
+Fix a smooth nonincreasing $g$ on $[0,\infty)$ equal to one on $[0,1/2]$ and zero from one on. Choose $0<p_0<1/4$ so small that $p_0\|g'\|_\infty<c_1/2$ in~\eqref{b:eq:x}. We use a sequence $R\to\infty$ and set
+\[
+ \begin{gathered}
+  \e=e^{-R},\qquad b=\e^{.627},\qquad
+              T=\e^{1/k} R^{-(k-1)/k},\\
+       \sigma=.936/k,\qquad \eta=.48/k .
+ \end{gathered}
+\]
+A polynomial factor, written $\poly(R)$, is bounded by $C R^C$ for some constant $C$. In particular $\poly(R)b^2=o(\e T)$ for $k\ge4$. The scale $T$ measures when the lowest acceptance price is of order $\e$.
+
+\begin{lemma}[Simultaneous control of all insertion times]\label{b:lem:pert}
+For each fixed $k\ge4$, along such a sequence there are functions $h=h_\e$ with Lipschitz derivative, zero in a neighborhood of $[c,\infty)$, satisfying
+\[
+\begin{gathered}
+ J(t)\le0\quad(0\le t\le1),\qquad
+ \int_0^1|J(t)|\,dt=o(T),\\
+ J(t)\le-\e^\eta\quad(0\le t\le\e^\sigma).                       \tag{7}\label{b:eq:mask}
+\end{gathered}
+\]
+For $0\le y\le d_1(\e^{.371})$ the function is prescribed exactly by
+\[
+       h(y)=-1+p_0\int_{y/\e}^{\infty}g(z)\,dz .                  \tag{8}\label{b:eq:spike}
+\]
+On every fixed interval $[0,c']$ with $c'<c$ it is polynomially bounded. Globally,
+\[
+ \e\|h\|_\infty=o(b),\quad
+ \e |h'(y)|+\e y|h''(y)|=o(b)\quad\text{uniformly a.e.\ for }y>\e .
+                                                                     \tag{9}\label{b:eq:der}
+\]
+\end{lemma}
+The derivative restrictions ensure that both parts really are nonnegative offer distributions. The last inequality in~\eqref{b:eq:mask} covers a potentially consequential error near the end. We prove the lemma in Section~\ref{b:sec:construction}. Its construction will also supply two special insertion times for the scheduling decision.

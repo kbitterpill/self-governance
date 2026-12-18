@@ -1,0 +1,21 @@
+\subsection{Relative errors down to logarithmic density}
+
+Set $Z_j=X(j)/(s y_j^l)$, stopped at the provisional stopping time. Since $y_{j+1}=y_j-1/D$, the leading term in the preceding drift cancels upon division by the next target. For $j<T$ before the stop,
+\[
+  |\E[\Delta Z_j\mid\text{past}]|
+   \le C\left(\frac{E_j}{D y_j}
+         +\frac{1}{s^d y_j^{d+H}}+\frac{1}{D^2 y_j^2}\right).
+\]
+Here and below $C$ may depend on $H,d$. The centered increments have absolute value at most $C(\log s)^H/s$ and total conditional variance at most $C(\log s)^{2H}/s$. Thus with probability tending to one all centered partial sums are bounded in absolute value by $s^{-1/3}$, simultaneously for all tracked variables and times. Indeed for a centered increment $R$ use $\E e^{\theta R}\le\exp(2\theta^2\E R^2)$ conditionally for $|\theta R|\le1$. Iterate with $\theta$ a small constant times $s^{2/3}/(\log s)^{2H}$ and both signs. The exponential tail in $s^{1/3}/(\log s)^{2H}$ beats the polynomial union bound.
+
+Up to and including the stop, summing the drift gives
+\[
+                E_i\le 2s^{-1/3} + C\sum_{j<i}\frac{E_j}{D y_j}.
+\]
+Iteration bounds $E_i$ by $2s^{-1/3}\exp(C\sum_{j<T}1/(D y_j))=s^{-1/3}(\log s)^{O(1)}$ up to a constant. Thus there is no stop. At $T$ this meets the relative typicality tolerance of \href{https://arxiv.org/pdf/1802.05900#page=5}{Theorem 1.7} with lower density $\xi/2$. The theorem's density floor decays as a fixed power of $s^{-1}$ and its permitted typicality parameter as a fixed power of the chosen density times a positive constant.
+
+Every such trajectory extends to a Latin array. At least half the probability lies on good trajectories for large $s$. Since each completed array accounts for at most $D^T$ ordered prefixes,
+\[
+        L(s,d)\ge \tfrac12 D^{-T}\prod_{j<T}(s^d y_j^d/2).
+\]
+The sum of $\log y_j$ is at least $-D$ by integration. Hence $\log L(s,d)\ge D\log s-O_d(D)$. Choosing one symbol per line in a fixed direction gives the reverse inequality needed for \eqref{eq:latin}.

@@ -1,0 +1,19 @@
+\subsection{Saturating the vertical lines}
+
+Call the boxes constructed so far the original boxes. For box $l$ give each of its two columns $b$ a new row $i_{lb}$ and each of its two rows $a$ a new column $j_{la}$. All new symbols are private to their indicated labels.
+
+For each projected point $p=(a,b)$ used by one or more original boxes create one layer. For each incidence of $p$ with box $l$, write $z=z_{lp}$ for its original entry. In the new layer put
+\[
+\begin{array}{c|cc}
+ & b&j_{la}\\ \hline
+a & * &z\\
+i_{lb}&z&1-z
+\end{array}
+\]
+where the star is $1-z$ if $p$ is unshared and zero if shared. The star is a single cell even at a shared point. On a shared point the incident $z$'s sum to one, so all used rows and columns in this layer are saturated.
+
+Finally give each $l$ one further layer, putting $z_{lp}$ at $(i_{lb},j_{la})$ for the four corners $p$ of $l$. This is a transposed copy of the original box and hence has saturated rows and columns. The old vertical lines are now saturated by the stars or by the original equations. Mixed vertical lines are saturated by the original row or column equations. For example at $(i_{lb},b)$ the total is the sum of the two values in column $b$ of box $l$. Each new-new vertical line used is saturated by $1-z$ and $z$.
+
+\lead{Uniqueness on this support.} Consider another assignment satisfying those same saturated lines. Its original boxes are forced by their in-layer sums and shared vertical sums, since stars at shared positions are zero. In a layer $p$ the two mixed values for $l$ must coincide by the row and column equations involving its new symbols. Call this value $z'_{lp}$. It equals $z_{lp}$ at every unshared $p$ by the old vertical sum and the star. The mixed vertical sums require the $z'_{lp}$ for each $l$ to have the same row and column sums as the original box. One unshared corner fixes all four entries. Subtraction fixes the transposed copies.
+
+Thus all lines have total zero or one, and the values are forced by the support and the lines of total one. All nonzero entries are original values or complements.

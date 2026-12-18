@@ -1,0 +1,19 @@
+\subsection{Computing with four-cycles}
+
+Use fresh row labels. At each allocate exactly $r-1$ equations. A four-cycle can set any coordinate to zero, copy a value within a column, or equate two coordinates in one row. Thus one can move a scalar into a chosen column of a fresh row, copying first in its old column and then within the row. Unused coordinates can be set to zero.
+
+To subtract two scalar values, place them on one fresh label $a$ in distinct columns $u,v$ by copying from previously prepared labels. On a fresh $b$ set all coordinates other than $u$ to zero and use
+\[
+                    z_{bu}-z_{bv}=z_{au}-z_{av}.
+\]
+This is a four-cycle, giving the required difference. The assumption $r\ge3$ ensures two nonroot columns. A zero operand gives negation. Consequently sums, duplication, and multiplication by a positive integer $k$ via binary doubling and addition cost $O_r(\log(1+k))$ labels.
+
+Start with input $z_{s1}=1$ on a fresh row $s$, setting its other entries to zero. This is an eligible input equation. Implement $Az=\ell z_{s1}$ on the old coordinates as follows. In each row $i$ with $\ell_i>0$ choose a nonroot cell $(a,u)$ of coefficient $\sigma=\pm1$. Make a copy of the whole label $a$ on a new label, replacing just its $u$ entry by
+\[
+                       z_{au}-\sigma\ell_i z_{s1}.
+\]
+Use the fresh label in place of $a$ in cycle $i$. The length and simplicity are unchanged. The homogeneous equation for that cycle is exactly the desired one after substitution. Finally compute $v^\top z$ by the same arithmetic and copy it to column one. Only the original input has nonzero right side.
+
+Eliminating the new definitions leaves the invertible old system. This proves nonsingularity of the enlarged square basis. The number of added labels is $O_r(1+\omega(D))=o(m)$, since $\omega(D)!\le D$ and $\log D=O_r(m)$. Thus $E_m\le T_{m+o(m)}$, also trivially when $E_m=1$.
+
+The inequalities on page~\pageref{sec:base} now identify the limits for $C_m,E_m$. The polynomial factor in Lemma~\ref{lem:type} identifies the limit for Graver complexity. Section~\ref{sec:small} supplies the last assertion of Theorem~\ref{th:limit}. Taking $L=r$ in Proposition~\ref{prop:joint} and then $m\to\infty$ gives $\log\gamma_r=\tfrac12r\log r+O(r)$.

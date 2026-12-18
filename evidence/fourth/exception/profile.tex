@@ -1,0 +1,34 @@
+\subsection{The properties of the starting stream}\label{b:sec:facts}
+
+Here and below $k$ is fixed. Use $F(z)=P'(z)=\PP(\Pois(z)<k)$ and $f(z)=-F'(z)=\PP(\Pois(z)=k-1)$. The following facts are proved in the appendix. We use comparison notation $\lesssim$ and $\asymp$ with constants independent of the small parameter.
+
+\begin{lemma}[Profile and thresholds]\label{b:lem:profile}
+An extremal field as above exists. For $c=d_1(1)$, the intensity $x$ is continuous and strictly decreasing on $(0,c]$, vanishes from $c$ onward and is locally Lipschitz up to $c$ away from zero. For almost all $0<y<c$,
+\[
+       0<c_1\le -y x'(y)\le c_2,\qquad
+                    x(y)\sim \tfrac1k\log(1/y)\quad (y\downarrow0).
+                                                                     \tag{3}\label{b:eq:x}
+\]
+The thresholds $d_1>\cdots>d_k>0$ have positive derivatives for $t>0$, and as $t\downarrow0$,
+\[
+ d_j(t)\sim \frac{t^j(\log(1/t))^{j-1}}{j k^{j-1}},\qquad
+                   t d'_j(t)/d_j(t)\longrightarrow j .             \tag{4}\label{b:eq:scales}
+\]
+Write $r_j(t)=x(d_j(t))$. With $r_{k+1}w_{k+1}=0$, the inventory weights obey
+\[
+      w'_j=r_j w_j-r_{j+1}w_{j+1},\qquad w_j(1)=\one_{\{j=k\}} .
+                                                                     \tag{5}\label{b:eq:adj}
+\]
+They are positive at every $0\le t<1$ and $w_j(t)\asymp (1-t)^{k-j}$ near one. The optimality identity and its consequence at small $y$ are
+\[
+\begin{split}
+ \sum_j\int_0^1 w_j(t)\one_{\{d_j(t)<y\}}dt
+    &=\beta F(x(y))\quad (0<y\le c),\\
+ f(x(y)) &\sim
+   \frac{w_k(0) k^{2-1/k}}{\beta}\,
+             y^{1/k}(\log(1/y))^{-(k-1)/k}.
+\end{split}                                                          \tag{6}\label{b:eq:opt}
+\]
+\end{lemma}
+
+The $w_j$ serve as the adjoint weights of~\eqref{b:eq:poisson}. In particular they measure how much of a perturbation in a given inventory state reaches the objective. These properties are limiting identities. All the eventual counterexamples have ordinary finite laws.

@@ -1,0 +1,26 @@
+A buyer knows the distributions of independent nonnegative offers. She fixes their order, then accepts or rejects each offer when she sees it. Write $V$ for her optimal expected reward with $k$ places and $B$ for the expected sum of the $k$ best offers in hindsight. Assume $0<B<\infty$.
+
+Replace each offer by a Poisson number of independent copies with mean count one. This can only lower the hindsight value. Denote the new value by $B_P$ and measure the relative loss by $\omega=1-B_P/B$.
+
+Let $\beta_k$ be the limiting worst ratio for identically distributed offers with $k$ places. Part II shows that for every $k\ge4$ even one exceptional distribution can drive the ratio strictly below $\beta_k$ for arbitrarily small $\omega$. With three places the answer changes.
+
+\begin{theorem}\label{a:th:main}
+For $k=2,3$,
+\[
+ \boxed{\displaystyle
+       \lim_{\delta\downarrow0}\ \inf_{0<\omega<\delta}
+                    \frac{V/B-\beta_k}{\omega}
+          =\frac{k(1-\beta_k)\mu_k}{2 C_*}>0 .}
+\]
+Here $\mu_k$ and $C_*$ are determined by the normalized worst Poisson law in Section~\ref{a:sec:setup}. Identically distributed offers attain the limiting slope. No bound on the largest individual mean is assumed.
+\end{theorem}
+
+In particular the ratio stays strictly above the limiting benchmark whenever the loss $\omega$ is sufficiently small and positive. With four or more places Part II gives the slope $-\beta_k$. The unrestricted comparison for two or three places remains open.
+
+\lead{No first-order penalty for different offers.} At two and three places, along every sequence of $n$ offers on which $n\to\infty$ and $\omega\to0$,
+\[
+          \liminf n(V/B-\beta_k)\ge k(1-\beta_k)\mu_k/2 .
+\]
+This includes every sequence with a vanishing largest individual mean relative to $B$. Common laws attain the coefficient. By Appendix~\ref{a:sec:near}, at two and three places a single positive bound on pairwise distribution distance suffices to guarantee $V/B>\beta_k$ at \emph{every} horizon.
+
+\lead{One question, rarely asked.} At four or more places, let an independent advance lottery allow a single question about remaining inventory with probability $\pi$. This suffices to restore the same positive slope when $\pi=\omega^{1/(k+1)}$. For any strictly larger exponent the worst slope stays negative, even if the occasional permission allows the order to respond freely to the entire history.

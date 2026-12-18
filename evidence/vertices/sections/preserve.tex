@@ -1,0 +1,15 @@
+\subsection{Choosing the free symbols}\label{sec:free}
+
+Fix a small $\epsilon>0$ depending only on $d$. We will require that at most $\epsilon s$ line indices of any one direction in a receiving block be reserved through any specified $d-2$ symbols on other axes.
+
+In each receiving block, initialize \emph{all} its reservations. A pending one has a singleton set on each unswitched axis and the empty set on each switched axis. Once processed it has its full symbol sets, each of size at most $a$. Write $D_I(v)$ for the number of reservations whose specified sets contain the tuple $v$ on axes $I$, ignoring all other axes even when their sets are empty. In particular the empty projection counts every reservation. For $i\in I$,
+\begin{equation}
+                 \sum_u D_I(v_{-i},u)\le aD_{I\setminus\{i\}}(v_{-i}).
+                 \label{eq:deg}
+\end{equation}
+
+Put $K=h(1+a)^d$. Take $0<\gamma\le\min\{\epsilon/a,1/(8Ka)\}$, define $\gamma_j=\gamma(8Ka)^{j-(d-2)}$ for $0\le j\le d-2$, and use $\tau=\gamma_0$ in Lemma~\ref{lem:old}. Maintain $D_I\le \gamma_j s^{d-1-j}$ for $|I|=j\le d-2$, and $D_I\le1$ for $|I|=d-1$. These hold initially since at least two axes are switched.
+
+Process one deletion at a time. Sample each helper symbol uniformly and independently across axes. At $T$ choose the additional symbols on \emph{each} axis uniformly without replacement, excluding the aligned symbol. A receiving block sees at most one reservation in this step. In any newly added projected tuple there is a free symbol whose law, conditional on the other axes, is uniform on at least $s-1$ choices. This applies also to tuples using an added symbol on an unswitched axis of the anchor product.
+
+For $j\le d-2$, by \eqref{eq:deg} the chance its previous count exceeds half the cap is at most $4a\gamma_{j-1}/\gamma_j\le1/(2K)$. Adding one below that level is safe for large $s$. For $j=d-1$ the probability of a collision is at most $a\gamma s/(s-1)\le1/(4K)$. At most $K$ projected tuples are tested across all reservations of this step. A union bound gives a legal choice. At completion \eqref{eq:deg} gives the required $\epsilon s$ bound since $a\gamma\le\epsilon$.

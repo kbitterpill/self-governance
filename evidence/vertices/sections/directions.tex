@@ -1,0 +1,27 @@
+\subsection{Many ways out and few ways in}
+
+Call $x$ a direction for a main block $g$ if its coordinates satisfy
+\[
+                    x_S=F_S(g)/b_S\qquad (S\in\calE)
+\]
+and $g+x\one_S\in\calG$ for every $S\in\calE$. These equations ensure $x\ne0$ and
+\[
+                F_S(g+x\one_S)=F_S(g)+b_S x_S=0.
+\]
+Every one of the $h$ other even corners therefore belongs to a receiving block. Different corners give different blocks.
+
+\begin{lemma}\label{lem:directions}
+Each main block has at least $Q^4/2$ directions for large $n$. A receiving block $b$ can arise from at most $h Q^5$ possible triples $(g,x,S)$, and these triples have distinct sources $g$.
+\end{lemma}
+
+\begin{proof}
+There are four free field coordinates over $\F_Q$ and Lemma~\ref{lem:layout} discards at most $O_d(1)$ choices. Conversely fix $b$ and $S$. A possible source is $g=b+x\one_S$. The equations for its direction become
+\[
+                (b_U+b_S)x_U=F_U(b)\qquad (U\in\calE).
+\]
+For $U\ne S$ they determine $x_U$, leaving at most five coordinates free. Finally $b-g$ uniquely displays its nonempty support $S$ and the common nonzero value $x$.
+\end{proof}
+
+\lead{Purpose of the two estimates.} An individual deletion will use one direction. We can spread deletions from a main block over order $Q^4$ directions. A receiving block has only order $Q^5$ possible sources. The ratio $O(Q)$ is the price of using so few receiving blocks. The bound in Lemma~\ref{lem:rank} can afford this price since $Q$ is a small constant times $\log n$.
+
+The field construction only organizes the blocks. The line equations inside them, and all ranks used for vertices, are over the reals.

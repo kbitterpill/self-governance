@@ -1,0 +1,23 @@
+\subsection{A signed recursion with exact cancellation}
+
+For a compactly supported function $\phi$ on $[q_*,\infty)$ solve $\osc Z_\phi=\phi$ by
+\[
+ Z_\phi(q)=\frac{\phi(q)-\sum_{j=2}^k a_j(q)Z_\phi(Q_j(q))}{a_1(q)}
+       \quad (q\ge q_*),                                         \tag{19}\label{b:eq:back}
+\]
+setting $Z_\phi=0$ above its support. For $0\le q\le q_*$ define the contribution from the terms already determined by
+\[
+       B_\phi(q)=\sum_{j=2}^k a_j(q)Z_\phi(Q_j(q)),\quad
+                      M(\phi)=B_\phi(0).
+\]
+For supports up to $O(R)$ the recursion has depth $O(\log R)$, with at most $k^{O(\log R)}$ terms. Each step costs at most a fixed factor in the norm controlling the function, its derivative and the derivative's Lipschitz constant. In particular the number of evaluations, their coefficients and their first two derivative bounds are polynomial in $R$, using almost-everywhere second derivatives. The same holds for the evaluation coordinates as functions of the starting point.
+
+Only $a_k(0)=1$ contributes directly at zero. Thus $M$ is a locally finite signed sum of point evaluations, starting at $x_0=Q_k(0)$ with coefficient $1/a_1(x_0)$. From a coefficient $v$ at $x$, branch $j\ge2$ contributes the coefficient $-v a_j(x)/a_1(Q_j(x))$ at $Q_j(x)$. Count all paths with multiplicity.
+
+Write $M_1$ for the coefficients on $\phi'$ in $B_\phi'(0)$, so $B_\phi'(0)=M_1(\phi')$ plus a signed sum of evaluations of $\phi$. Its root coefficient is $Q_k'(0)/a_1(x_0)$ and the descendant multipliers acquire the extra factor $Q_j'(x)$. Branches with initial weight zero contribute only to the terms on $\phi$.
+
+For $S=M$ take $v_j=a_j$, and for $S=M_1$ take $v_j=a_j Q'_j$. Then for every test $\psi$ supported compactly above $x_0$,
+\[
+                     \sum_{j=1}^k S(v_j\,\psi\circ Q_j)=0 .       \tag{20}\label{b:eq:cancel}
+\]
+Each evaluation of the first summand cancels a term from its parent except the root, where $\psi$ vanishes. This counting identity permits exact coincidences between coordinates of different paths.

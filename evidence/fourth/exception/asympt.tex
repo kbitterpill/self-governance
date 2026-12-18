@@ -1,0 +1,19 @@
+\subsection{Endpoint estimates}
+
+Integrating $d'_j=\int_{d_j}^{d_{j-1}}x$ for $j>1$ yields
+\[
+             t^j\lesssim d_j(t)\lesssim
+                 t^j(1+\log(1/t))^{j-1}.
+\]
+The lower estimate is from above. For the upper estimate start with $d_1\le t$ and integrate the previous upper bound using the logarithmic bound on $x$. Consequently $\log L_0(y)\sim(\log y)/k$ since $w_k(0)>0$ and $d_k$ is the smallest threshold. The identity in~\eqref{b:eq:opt} gives $x(y)\sim\log(1/y)/k$.
+
+Now $d'_1(0)=1$, $d_j/d_{j-1}\to0$ for $j>1$ and $\int_0^v x(y)dy\sim v\log(1/v)/k$. Thus $d'_j\sim d_{j-1}(j-1)\log(1/t)/k$ for $j>1$. Integration proves~\eqref{b:eq:scales}. Inverting it gives
+\[
+       d_k^{-1}(y)\sim k^{2-1/k}y^{1/k}
+                           (\log(1/y))^{-(k-1)/k}.
+\]
+Indeed substitution into~\eqref{b:eq:scales} gives ratio one. Earlier indexed inverse times are of lower order. Thus $L_0(y)\sim w_k(0)d_k^{-1}(y)$ and $f(x(y))/F(x(y))\to1$, giving the last part of~\eqref{b:eq:opt}.
+
+It remains to bound the derivative in~\eqref{b:eq:x}. On interior compact intervals differentiate the identity using the integrals stopped at the inverse thresholds. The $j=1$ term gives a strictly positive lower bound for $L_0'$ and all active terms are bounded. Jumps of the derivative at threshold endpoints do not affect local Lipschitz continuity. At zero,~\eqref{b:eq:scales} gives $y L_0'(y)\asymp L_0(y)$, and $f(x(y))\sim F(x(y))$.
+
+Near $t=1$ the equations for the weights give $w_j(t)\asymp (1-t)^{k-j}$ by integration since $r_j(1)>0$ for $j\ge2$. Also $d'_1(1)=D>0$. Consequently $\beta-L_0(y)\asymp(c-y)^k$ and $L_0'(y)\asymp(c-y)^{k-1}$ near $c$. As $1-F(z)\asymp z^k$ near zero, $x(y)\asymp c-y$ there. Differentiation using $f(z)\asymp z^{k-1}$ at zero proves the derivative bounds at this end too, completing Lemma~\ref{b:lem:profile}. \hfill$\square$

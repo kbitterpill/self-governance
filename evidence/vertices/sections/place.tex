@@ -1,0 +1,23 @@
+\section{Making the replacements simultaneously}
+
+We first choose directions, then the helper symbols. Let $0<\tau<1$ be a fixed tolerance, to be made small in the second step. All constants in these two steps can depend on $d$ and on the maximum anchor order $a$.
+
+\begin{lemma}\label{lem:old}
+Start with any list satisfying Lemma~\ref{lem:rank} in each main block, with the indicated deletions. After a common relabeling of the sheets \emph{within each main block} and a choice of direction for each deletion, the following holds. In any receiving block, for any $p\le d-2$ axes and any specified fine symbols on them, at most
+\[
+                             \tau s^{d-1-p}
+\]
+pending reservations already specify all those symbols through unswitched coordinates of the corresponding original points. This includes $p=0$.
+\end{lemma}
+
+\begin{proof}
+The relabelings use independent uniform permutations on the axes of each main block, independent between blocks. They preserve the chosen column basis and are legal since each line has only one owner. Fix a receiving block and a specification in the lemma. Consider the possible source triples of Lemma~\ref{lem:directions} which do not switch these $p$ axes.
+
+In a possible source let $Y$ be the number of deletions matching the specified symbols after relabeling, divided by $s^{d-1-p}$. We have $Y\in[0,k]$ by the last observation of Section~\ref{sec:rank}, and $\E Y\le K_d/\log s$ by uniform relabeling. There are at most $hQ^5$ such variables, all independent since the sources are distinct. Choose $c$ in the definition of $Q$ small enough that the expected sum is at most $\tau Q^4/8$. Hoeffding's inequality gives
+\[
+             \PP\Big\{\sum Y>\tau Q^4/4\Big\}\le \exp(-c_1Q^3)
+\]
+with $c_1>0$. This permits a union bound over the polynomially many specifications.
+
+Fix successful relabelings. Each deletion independently chooses a uniform direction among its available ones. For our specification the expected number reaching the target is at most $\tau s^{d-1-p}/2$, since each eligible match has probability at most $2/Q^4$. A Chernoff bound gives failure probability at most $\exp(-c_2 s^{d-1-p})$. Even the smallest exponent is linear in $s$, so another union bound proves the assertion.
+\end{proof}
