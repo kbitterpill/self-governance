@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Twenty-three papers on self-control, game theory, market design and mathematics. Explore the cost of willpower and the count of four-dimensional self-avoiding walks.">
+<meta name="description" content="Twenty-four papers on self-control, game theory, market design and mathematics. Explore the cost of willpower and the count of four-dimensional self-avoiding walks.">
 <title>The Economics of Self-Governance</title>
 <link rel="stylesheet" href="web/style.css">
 <script defer src="web/examples.js"></script>
@@ -16,25 +16,46 @@
 <div><span class="kicker">Research preprints · December 2026</span>
 <h1>The Economics of <em>Self-Governance</em></h1>
 <p>Which promises to yourself can you keep? We study how rewards, information and the right to change your mind determine whether a plan survives.</p>
-<p>Seven papers on self-control, plus independent results in game theory, market design and mathematics.</p>
-<a class="primary" href="#papers">Explore all 23 papers and interactive examples ↓</a>
-<div class="feature"><span class="kicker">Selected result · Probability</span><a href="#count">Counting self-avoiding walks in four dimensions →</a></div>
+<p>Eight papers on self-control, plus independent results in game theory, market design and mathematics.</p>
+<a class="primary" href="#papers">Explore all 24 papers and interactive examples ↓</a>
+<div class="feature">
+<a href="#count"><strong>Self-avoiding walks.</strong> The normalized count diverges in four dimensions and converges in every higher dimension.</a>
+<a href="#ranges"><strong>Bernheim, Ray &amp; Yeltekin.</strong> Is there one wealth threshold for saving? There can be arbitrarily many.</a>
+<a class="all-questions" href="#questions">14 questions from the literature and their answers ↓</a>
+</div>
 </div>
 <div class="illustration">
 <span class="kicker">A saving decision</span><h2>What difference does $1 make?</h2>
-<p>At a 4% return, how much can you spend today? Move the slider to compare two amounts left for tomorrow.</p>
+<p>In this example, Cao and Werning’s proposed rule calls for leaving $97.75 at both $100 and $101. One extra dollar changes the saver’s choice. We prove their high-return saving theorem without the extra curvature assumption.</p>
+<p>At a 4% return, compare what the saver can spend today for each amount left for tomorrow.</p>
 <div class="row"><label for="wealth">Starting balance</label><output id="starting" for="wealth">$101.00</output></div>
 <input id="wealth" type="range" step=".25" min="100" max="102" value="101">
 <div class="cells" aria-live="polite"><div>Leave $97.75<b id="lo">Spend $7.29</b></div><div id="winning" class="win">Leave $100<b id="hi">Spend $5.04</b></div></div>
 <p id="difference">Leaving $100 wins. Giving up $2.25 hurts less as your budget grows, and the future benefit stays the same.</p>
-<a href="#saving">Why this changes the argument →</a>
+<a href="#saving">See the argument →</a>
 </div></section>
+<details id="questions"><summary>14 questions from the literature</summary>
+<div class="results"><div><a href="https://debrajray.com/wp-content/uploads/2017/12/BernheimRayYeltekin2.pdf#page=19">A single wealth threshold for saving</a><small>Bernheim, Ray &amp; Yeltekin, §5.4, footnote 32</small><a class="response" href="#ranges">Saving can occur in arbitrarily many separate wealth ranges. →</a></div>
+<div><a href="https://arxiv.org/pdf/1603.08177#page=15">Minimum completion reward</a><small>Kleinberg, Oren &amp; Raghavan, §3.3</small><a class="response" href="#prize">The minimum is NP-hard to find. The present-bias factor gives the sharp approximation ratio. →</a></div>
+<div><a href="https://sites.duke.edu/toddsarver/files/2021/07/Ahn-Iijima-Sarver-naive-self-control.pdf#page=46">Identifying mistaken saving forecasts</a><small>Ahn, Iijima &amp; Sarver, Appendix B</small><a class="response" href="#forecasts">Two purchases and a balance can identify overconfidence about self-control. →</a></div>
+<div><a href="https://cowles.yale.edu/sites/default/files/2022-08/d1848.pdf#page=17">Equilibrium geometry</a><small>Hörner, Takahashi &amp; Vieille, third closing question</small><a class="response" href="#curvature">The equilibrium payoff set has a curved boundary at every sufficiently high fixed discount factor. →</a></div>
+<div><a href="https://arxiv.org/pdf/2205.00588#page=6">Multi-choice prophet inequalities</a><small>Jiang, Ma &amp; Zhang, §1.2</small><a class="response" href="#selection">For every capacity, each finite horizon beats the limiting guarantee. →</a></div>
+<div><a href="https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf#page=3">Truthful fair division</a><small>Han et al., Question 2</small><a class="response" href="#gains">The sharp welfare guarantee is 82.84% for two agents with normalized additive values. →</a></div>
+<div><a href="https://personal.ntu.edu.sg/xhbei/papers/secretary_aaai22.pdf#page=7">Competitive hiring</a><small>Bei &amp; Zhang, §5</small><a class="response" href="#hiring">The fixed-cutoff equilibrium is unique and symmetric for any number of employers. →</a></div>
+<div><a href="https://arxiv.org/pdf/2611.29933#page=23">Coarse price discrimination</a><small>Jin &amp; Li, §7</small><a class="response" href="#prices">The sharp guarantee with three prices is 82.3657% of optimal revenue in the large-market limit. →</a></div>
+<div><a href="https://github.com/ordos-problems/ordos-problems.github.io/blob/main/build/problems_source.json#L7928-L8029">Random-order selection</a><small>Ma, as cited by ORdős</small><a class="response" href="#order">One scheduled cutoff change improves the guarantee for every capacity above one. →</a></div>
+<div><a href="https://arxiv.org/pdf/2406.14160#page=4">Counting polystochastic vertices</a><small>Potapov &amp; Taranenko, Conjecture 1</small><a class="response" href="#vertices">The leading coefficient in the logarithm of the vertex count is the dimension, for fixed dimensions of at least three. →</a></div>
+<div><a href="https://arxiv.org/pdf/2102.11142#page=17">Minimum 1-perfect bitrades</a><small>Sotnikova &amp; Valyuzhenich, Problem 4 (5.6 in print)</small><a class="response" href="#bitrades">The known construction is optimal at every admissible length. →</a></div>
+<div><a href="https://personal.math.ubc.ca/~slade/clisby_slade.pdf#page=19">Sign alternation for self-avoiding walks</a><small>Clisby &amp; Slade, §6.1</small><a class="response" href="#walks">The signs alternate from the second term onward in all sufficiently high dimensions. →</a></div>
+<div><a href="https://arxiv.org/pdf/1809.09932#page=1">Graver complexity</a><small>Conjecture recorded by Kosta &amp; Thoma</small><a class="response" href="#layers">The conjectured formula fails for every m ≥ 4,096. →</a></div>
+<div><a href="https://optimization-online.org/wp-content/uploads/2026/10/local_threshold_preprint.pdf#page=22">Universality of transportation polytopes</a><small>Yu, §7</small><a class="response" href="#colors">Three colors suffice for every nonempty rational polytope. →</a></div></div></details>
 <section id="papers" aria-labelledby="papers-title">
-<div class="bar"><h2 id="papers-title">Twenty-three papers</h2><a href="https://github.com/kbitterpill/self-governance#published-questions-answered">Published questions and results ↗</a></div>
+<div class="bar"><h2 id="papers-title">Twenty-four papers</h2><a href="https://github.com/kbitterpill/self-governance#published-questions-answered">Results on GitHub ↗</a></div>
 <nav class="contents" aria-label="Papers by subject">
 <div><h3 class="topic-title">Behavioral economics and self-control</h3>
-<a href="#the-divided-self">The divided self · The Last Vice</a>
+<a href="#the-divided-self">The divided self</a>
 <a href="#willpower">The price of self-control</a>
+<a href="#ranges">Saving thresholds</a>
 <a href="#saving">Saving under present bias</a>
 <a href="#restrictions">Paid restrictions</a>
 <a href="#patience">Temporary patience</a>
@@ -91,6 +112,20 @@
 <div class="actions"><a class="paper" href="papers/willpower.pdf">Read paper · 7 pp.</a><a href="papers/willpower.pdf#page=3">Cost curves</a><a href="papers/willpower.pdf#page=5">Two tasks</a><a href="evidence/willpower/README.md" data-source>Proof and checks ↗</a></div></div>
 </article>
 </div>
+<article id="ranges">
+<a class="cover" href="papers/ranges.pdf"><img loading="lazy" src="preview/ranges.png" width="949" height="1228" alt="First page of How Many Times Can Saving Disappear?"></a>
+<div><span class="kicker">Saving and wealth</span><h3>How Many Times Can Saving Disappear?</h3>
+<p><a href="https://debrajray.com/wp-content/uploads/2017/12/BernheimRayYeltekin2.pdf#page=19">Bernheim, Ray and Yeltekin</a> ask whether one wealth threshold separates saving from spending down. We show that the number of separate saving ranges has <strong>no finite upper bound</strong>, even with a fixed credit limit, a constant return and the same preferences at every balance.</p>
+<p>A withdrawal changes what future selves will do with the remaining assets. When that consequence becomes less costly, an agreement to save can break down. A further increase in wealth can restore it.</p>
+<div class="mini">
+<div class="row"><label for="rangeIndex">Starting wealth, from lowest to highest</label><output for="rangeIndex" id="balanceRank">2 of 21</output></div>
+<div id="rangePoints" aria-hidden="true"></div>
+<input id="rangeIndex" type="range" min="1" max="21" step="1" value="2">
+<div id="rangeSummary" aria-live="polite"><strong id="rangeResult">Saving is possible</strong><p id="rangeDetail"></p></div>
+<small>Each mark is a verified balance in one constructed economy. The chart shows the balances in rank order. The ten green marks lie in separate saving ranges.</small>
+</div>
+<div class="actions"><a class="paper" href="papers/ranges.pdf">Read paper · 15 pp.</a><a href="papers/ranges.pdf#page=2">Theorem and figure</a><a href="papers/ranges.pdf#page=12">Ten ranges</a><a href="evidence/ranges/README.md" data-source>Proof and checks ↗</a></div>
+</div></article>
 <article id="saving">
 <a class="cover" href="papers/saving.pdf"><img src="preview/saving.png" width="949" height="1228" alt="First page of the saving preprint"></a>
 <div><span class="kicker">Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
@@ -323,6 +358,6 @@
 </section>
 <section id="evidence"><h2>About the research</h2>
 <p><a href="https://x.com/kbitterpill">@kbitterpill</a> directed the research. GPT‑6.3 Astra led the development of the models, proofs and computational checks, with additional contributions from Claude and Gemini.</p>
-<div class="actions"><a href="https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-three-preprints.zip">Download all 23 papers and code</a><a href="EVIDENCE.md" data-source>Reproduction guide ↗</a><a href="README.md" data-source>GitHub ↗</a><a href="#top">Back to top ↑</a></div></section>
+<div class="actions"><a href="https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-four-preprints.zip">Download all 24 papers and code</a><a href="EVIDENCE.md" data-source>Reproduction guide ↗</a><a href="README.md" data-source>GitHub ↗</a><a href="#top">Back to top ↑</a></div></section>
 </main>
 </body></html>

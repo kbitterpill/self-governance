@@ -267,3 +267,37 @@ for (const [id, update] of [["stake", taskCosts], ["walkFour", countPaths], ["bu
   byId(id).addEventListener("input", update);
   update();
 }
+
+const questions = byId("questions");
+function showQuestions() {
+  if (location.hash === "#questions") questions.open = true;
+}
+document.querySelector('.all-questions').addEventListener("click", () => {questions.open = true;});
+window.addEventListener("hashchange", showQuestions);
+showQuestions();
+
+// Increasing wealth, in the order certified in evidence/ranges/ten-ranges.txt.
+// Each height is the normalized gain from a withdrawal, rounded to 3 decimals.
+const lapseGain = [0.966,-0.759,0.971,-0.759,0.971,-0.759,0.971,-0.756,0.960,-0.774,0.976,-0.836,1.115,-1.087,1.301,-0.750,1.293,-0.757,1.128,-0.558,0.687];
+const marks = lapseGain.map((value,index) => {
+  const mark = document.createElement("span");
+  mark.className = value < 0 ? "allows" : "declines";
+  mark.style.height = Math.abs(value) * 32 + "%";
+  mark.addEventListener("click", () => {
+    byId("rangeIndex").value = index + 1;
+    rangeExample();
+  });
+  byId("rangePoints").append(mark);
+  return mark;
+});
+function rangeExample() {
+  const i = Number(byId("rangeIndex").value) - 1;
+  const gain = lapseGain[i];
+  marks.forEach((m,j) => m.classList.toggle("chosen",i === j));
+  byId("balanceRank").textContent = (i + 1) + " of " + marks.length;
+  byId("rangeResult").textContent = gain < 0 ? "Saving is possible" : "Every equilibrium requires a decline";
+  byId("rangeDetail").textContent = "Normalized gain from a withdrawal: " + (gain < 0 ? "−" : "+") + Math.abs(gain).toFixed(3) +
+    (gain < 0 ? ". The saver can raise the balance and then hold it steady." : ". The incentive to withdraw defeats every plan to maintain or raise the balance.");
+}
+byId("rangeIndex").addEventListener("input", rangeExample);
+rangeExample();

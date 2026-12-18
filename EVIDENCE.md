@@ -14,6 +14,7 @@
 | The Last Vice | [Exact eight-game comparison](evidence/vice/certificate.py) and [numerical equilibrium calculations](evidence/vice/README.md) | Theorems 2–4 are written proofs. The reopening interval assumes a particular order of control and permits indifference. |
 | Repeated games | [Stage table](evidence/games/checks/two-people.json), [independent verifier](evidence/games/checks/verify_game.py) and [formal lemmas](evidence/games/lean/) | The reduction to the halting problem is a written argument. The worked example uses 193 rows and 136 columns. It illustrates the incentives in a smaller program. |
 | Equal gains | [Honest.lean](evidence/gains/lean/Honest.lean) and [the finite upper-bound calculation](evidence/gains/check_disposal.py) | Lean covers feasibility, truthfulness and welfare of the construction. The sharp upper bound across item counts uses a written argument. |
+| Saving ranges | [Proof, interval certificate and independent checks](evidence/ranges/README.md) | Theorem 1 gives arbitrarily many ranges. Integer inequalities check the example with ten ranges in the appendix. |
 | Temporary patience | [Duration](evidence/patience/duration_check.py), [calendar](evidence/patience/calendar_check.py) and [random expiry](evidence/patience/hazard_check.py) | Integer intervals verify numerical inputs. The existence and optimality arguments are in the paper. |
 | Completion prizes | [Two independent implementations and price checks](evidence/prize/README.md) | Both compute completion intervals. The graph reduction, complexity classifications and approximation bounds are written proofs. |
 | Prisoner’s dilemma | [Thresholds and equilibrium incentives](evidence/dilemma/README.md) | Exact algebra and rational intervals establish the numerical crossings. The frontier and minimum counts use the arguments in Sections 1–10. |
@@ -32,7 +33,7 @@
 
 ## Reproduction
 
-From the repository root, run `python3 -B tools/check.py`. This checks file integrity, cross-links, and numerical examples for all twenty-three papers, including the full finite bitrade enumeration. It requires Python 3.11 or later and no third-party packages. The examples use constructed inputs.
+From the repository root, run `python3 -B tools/check.py`. This checks file integrity, cross-links, and numerical examples for all twenty-four papers, including the full finite bitrade enumeration. It requires Python 3.11 or later and no third-party packages. The examples use constructed inputs.
 
 The [self-control](evidence/willpower/README.md), [saving](evidence/saving/README.md), [selection](evidence/selection/README.md), [bitrade](evidence/bitrades/README.md), [pricing](evidence/prices/formal/README.md) and [forecast](evidence/forecasts/formal/README.md) packages include Lean replay instructions. They use Lean 4.33.0 and Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`. The pricing and forecast formalizations were replayed for v1.1.0. Earlier proofs retain their original verification records. The hiring checks use the stored trace. To regenerate it, use the [C++17 instructions](evidence/hiring/README.md). Optional symbolic, optimization and C++ checks are described alongside each paper.
 
@@ -48,6 +49,7 @@ mkdir -p build
 (cd evidence/vice && tectonic --untrusted -o ../../build vice.tex)
 (cd evidence/games && tectonic --untrusted -o ../../build games.tex)
 (cd evidence/gains && tectonic --untrusted -o ../../build gains.tex)
+(cd evidence/ranges && tectonic --untrusted -o ../../build ranges.tex)
 (cd evidence/patience && tectonic --untrusted -o ../../build patience.tex)
 (cd evidence/prize && tectonic --untrusted -o ../../build prize.tex)
 (cd evidence/dilemma && tectonic --untrusted -o ../../build dilemma.tex)
@@ -67,6 +69,6 @@ mkdir -p build
 
 ## Research process and attribution
 
-[@kbitterpill](https://x.com/kbitterpill) directed the questions, priorities and comparisons across the research program. GPT‑6.3 Astra led the development of the models, proofs and computational checks, with additional contributions from Claude and Gemini. Claude developed the initial model for *The Last Vice* and the original cost representation in *The Price of Self-Control*. Codex developed the two-task comparison at finite stakes and the repeated-game construction. Gemini’s earlier two-place comparison motivated the scheduled cutoff analysis. OpenAI Codex developed the formalizations for auction pricing and saving forecasts and prepared the manuscripts for publication. The competitive hiring paper reconstructs the argument from a description of the result and Bei and Zhang’s model.
+[@kbitterpill](https://x.com/kbitterpill) directed the questions, priorities and comparisons across the research program. GPT‑6.3 Astra led the development of the models, proofs and computational checks, with additional contributions from Claude and Gemini. Claude developed the initial model for *The Last Vice* and the original cost representation in *The Price of Self-Control*. Codex developed the two-task comparison at finite stakes and the repeated-game construction. Gemini’s earlier two-place comparison motivated the scheduled cutoff analysis. OpenAI Codex developed the formalizations for auction pricing and saving forecasts and prepared the manuscripts for publication. The competitive hiring paper proves uniqueness and symmetry for any number of employers and quantifies the effect of disclosure. Codex reconstructed these results from a summary of an earlier derivation and the model of Bei and Zhang. Claude identified the pattern of multiple saving ranges, and Codex developed the unboundedness proof.
 
 An earlier selection calculation missed unused offers when exactly k successes had occurred. The current manuscript explains the correction and the formal sources account for the missing term. The restriction paper credits earlier work on harmful partial commitment and mistaken predictions of temptation frequency. Corrections should identify the affected version and statement so they can be checked against the original argument.

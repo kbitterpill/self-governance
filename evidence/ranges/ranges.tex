@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{How Many Times Can Saving Disappear?}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+Is there a single wealth threshold above which a present-biased saver can accumulate assets? We show that the number of saving ranges has no finite upper bound in the continuous model of Bernheim, Ray and Yeltekin (2015). For any positive integer $m$, we construct an economy with $m$ separate open intervals of initial wealth in which an equilibrium permits strict saving. Every equilibrium requires assets to fall in the intervening intervals. All these changes can occur within an arbitrarily small proportional change in wealth. The construction uses a fixed borrowing limit, constant returns and constant relative risk aversion. A separate example exhibits ten saving ranges in one economy.
+\meta{present bias, saving, borrowing constraints, history-dependent equilibrium}{JEL classification: D15, D91, C73}
+\end{abstract}
+
+\section*{Introduction}
+
+A saver may be able to put money aside at one balance and be forced to draw down a larger balance. The reason is that a withdrawal today also changes what future selves will do with the remaining assets. If the consequence of a withdrawal becomes less severe, a saving plan can lose its force.
+
+In \href{https://debrajray.com/wp-content/uploads/2017/12/BernheimRayYeltekin2.pdf\#page=19}{Section 5.4 and footnote 32}, Bernheim, Ray and Yeltekin (2015) ask whether a single threshold separates the two outcomes. They prove a single crossing in a simplified two-action model. In the continuous model they show that, in a nonuniform economy, the poorest households must spend down to the floor and the sufficiently wealthy can accumulate indefinitely. We show that between those extremes the direction of feasible saving can change arbitrarily many times.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{regions.pdf}
+\caption{The payoff advantage of a withdrawal over holding assets constant, in the normalization of the appendix. The dots are 21 certified comparisons. The curve interpolates between them. At $t=0$ wealth is $10^{9984}$ times the borrowing floor. The full horizontal range corresponds to a relative change in wealth below $10^{-14}$.}
+\end{figure}
+
+\section{The saving game and the main result}
+
+Assets are measured in multiples of a positive borrowing floor. At $x\ge1$ choose the next balance $y\in[1,a(1-\nu)x]$, leaving $x-y/a$ for consumption. The gross return is $a>1$. A consumption stream has \emph{value} equal to the expected sum of period utilities discounted at $d$. The acting self has \emph{payoff} equal to current utility plus $e=bd$ times continuation value. Here $0<b,d<1$. Period utility is $c^s$, a positive rescaling of the paper's power utility, with relative risk aversion $\gamma=1-s\in(0,1)$. Assume $da>1$, $da^s<1$ and $0<\nu<1-(da^s)^{1/\gamma}$. A plan must be optimal at every public history. Continuations may depend on the entire history, including a public lottery after the choice.
+
+Write $\mathcal X(x)$ for the supremum of initial next balances in equilibrium. A \textbf{saving range} is a connected component of $\{x:\mathcal X(x)>x\}$. This is the opportunity to increase assets. It need not be possible to escape to arbitrarily high wealth.
+
+\par\medskip\noindent\textbf{Theorem 1.} Given any integer $m\ge1$ and $\eta>0$, there is an admissible economy and a balance $B>1$ with $m$ ordered nonempty open subintervals of $(B,(1+\eta)B)$ on which $\mathcal X(x)>x$, separated by nonempty open intervals on which $\mathcal X(x)<x$. We can place a strict failure interval on both ends as well. We can impose $1-\eta<\gamma<1$.
+
+A deterministic plan suffices for the positive result. Make a small increase and hold the new balance forever. After any departure, switch permanently to one and the same declining wealth-only equilibrium. The negative result allows every history and public draw in the game. Thus the same alternations hold if one restricts to deterministic subgame-perfect equilibria. The growing plan uses a single extra bit recording whether a departure has occurred. The bit distinguishes two ways of reaching the same balance. Each forced-decline point in this construction also prevents a jump across that balance from below.
+
+The parameters can vary across economies. The construction moves toward the patient return threshold and uses large wealth relative to the credit limit. It does not establish infinitely many components in one economy, or unbounded counts at exactly log utility. The size of the strict incentive margins can be very small.
+
+\subsection*{Why the crossings multiply}
+
+At the bottom a whole interval of balances is run down to the floor. At the first point where the saver starts leaving more, the next self's valuation develops a corner. A little higher up the best choice switches abruptly between two sides of that corner. The acting self is indifferent there, but the two plans differ in value to a preceding self. This creates a jump in the value of leaving a slightly higher balance.
+
+At progressively higher balances the question repeats. Choose the best transfer in view of the new jump, then value what the choosing self did using the preceding self's discounting. After a change of scale these two operations have a particularly simple form. The first takes a maximum against a quadratic cost. The second takes the displacement of the maximizing choice. Repeating the pair spreads the region affected by the original switch. Section 2 shows that a bounded number of crossings is incompatible with that spread.
+
+The other half of the argument is economic. A bad opportunity for one stationary rule can disappear when future selves can arrange different consequences for a lapse. Sections 3--5 place the oscillations where all the relevant lower balances are still forced to follow the declining rule, up to ties. This makes it possible to compare the best deviation with the best continuation under any agreement.
+
+\section{An elementary iteration with unbounded crossing counts}
+
+For a bounded, right-continuous function $f$ on the line having only upward jumps define
+\[
+U_f(x)=\max_{z\in\mathbb R}\left\{ f(z)-\tfrac12(z-x)^2\right\},
+\qquad
+Tf(x)=\max\operatorname*{argmax}_{z\in\mathbb R}\left\{ f(z)-\tfrac12(z-x)^2\right\}-x .
+\]
+We use piecewise affine functions with finitely many pieces. Start with $f_0=\mathbf1_{[0,\infty)}$, write $f_{j+1}=Tf_j$ and $U_j=U_{f_j}$. The first iterate is $-x$ on $[-\sqrt2,0)$ and zero elsewhere.
+
+A strict alternation about a level $c$ means a finite increasing list of positions at which the values are alternately strictly below and strictly above $c$. Count changes of side, one fewer than the number of positions.
+
+\textbf{Oscillation lemma.} The maximum number $M_N$ of strict changes of side for a single $U_j$, $1\le j\le N$, about a single level of one's choice, is at least $\sqrt N/32$.
+
+\textbf{Geometry.} Starting with the first iterate, $f_j$ has compact support, values in $[-1,3]$, only upward jumps, descending pieces of slope $-1$ and horizontal pieces only at $0,-1$. To check preservation, the largest maximizer $z(x)$ is nondecreasing by increasing differences and right-continuous by upper semicontinuity and local boundedness. On a linear piece of slope $a_0$ the optimizer is $x+a_0$ clipped to the piece. For a missing right endpoint take its left limit when computing suprema. The true value at that endpoint is at least as high. The finite upper envelope of the clipped quadratics is piecewise quadratic and continuous. Hence the new displacement is piecewise affine of the stated kind. Since $f_j(z+h)\ge f_j(z)-h$ for $h>0$, no maximizer has $z-x<-1$. Comparison to $z=x$ gives $|z-x|\le\sqrt8$ for the upper bound. Away from the support the maximizer is $x$ once sufficiently far out. At all points of differentiability $U_j'=f_{j+1}$ by the optimizing inequalities. Multiple maximizing positions occur at most at a finite set because distinct optimizers give distinct slopes. At a jump of $f_{j+1}$, both one-sided maximizing positions attain the maximum.
+
+\textbf{Spread.} Let $[l_j,r_j]$ be the hull of the support for $j\ge1$. Its length is at least $j$. Indeed the height at $l_1$ exceeds one. If $f_j(l_j)=H\ge1$, the offer $l_j$ beats zero for $l_j-\sqrt{2H}<x<l_j$. Thus $l_{j+1}\le l_j-\sqrt{2H}$ and the largest optimizing position at the new left edge is at least $l_j$ by passage to a limit from the right. Hence the new height is again at least one. Also $r_{j+1}\ge r_j$. If $f_{j+1}$ were identically zero on a right ray, then $U_j$ would be constant zero there and $z=x$ would maximize, giving $f_j(x)=0$ there too.
+
+\textbf{The cost of having few crossings.} Put $M=\max(1,M_N)$. For every $1\le j\le N$, the total variation of $U_j$ is at most $4M$. In any finite partition sum, write the absolute difference across each edge as the integral over the levels it straddles. Except at the finitely many endpoint levels, at most $M$ edges straddle any one level. All values are in $[-1,3]$. Consequently $I_j=\int |f_j|\le4M$ for $1\le j\le N+1$, using $I_1=1$.
+
+Let $Z_j$ count maximal open intervals of constancy at zero of $f_j$, including the two exterior rays. We have $Z_j\le2(M+1)\le4M$. For $j=1$ this is immediate. On any such interval $U_{j-1}$ is constant and equals $f_{j-1}$, since the displacement is zero. Its level is either $0$ or $-1$. Distinct zero intervals at a common level belong to distinct intervals of constancy of $U_{j-1}$, by the derivative identity and right continuity. At any one level there can be at most $M+1$ constant intervals. Between consecutive such intervals choose one point off the level. At least half point to the same side, and shifting the level slightly toward that side gives two strict changes for each selected gap.
+
+Every bounded zero interval of $f_j$ between the support edges has length at most 4. If inherited from a flat at $-1$, use $U_{j-2}'=-1$ on the interval and the range bound of 4. This case requires $j\ge3$. If inherited from a zero flat, iterate back. No internal zero interval can be inherited from an exterior ray. At a point of the ray where staying put is optimal, moving still farther from the old support only weakens offers from it, so the new zero interval extends outward forever. The first iterate has no internal zero interval.
+
+\textbf{Counting jumps.} Let $J_j$ be the number of jumps. Then
+\[
+J_{j+1}\le J_j+Z_j+Z_{j+1}. \tag{1}
+\]
+At a jump of $f_{j+1}$ at $x$, let $u<v$ be the two one-sided maximizing positions. The intervals $(u,v]$ are disjoint for distinct jumps by monotonicity. Charge to $J_j$ if there is an old jump in $(u,v]$. Otherwise the input is continuous at $v$. Its left slope at $v$ must be zero. Indeed the maximum condition requires that slope to be at least $v-x>u-x\ge-1$. If its right slope is $-1$, this ends a zero flat of $f_j$ since the input cannot descend below $-1$. Charge that right endpoint to $Z_j$. Otherwise the input is locally constant, hence $v=x$. Immediately to the right the maximizing position stays in that flat by right continuity, so $f_{j+1}$ is zero there, while its left limit at $x$ was negative. Charge the new zero interval to $Z_{j+1}$. Each charge is used at most once. This proves (1).
+
+Since $J_1=1$, there are at most $8MN$ descending pieces of $f_N$. Indeed each starts at a jump or at the right end of a zero flat, and (1) gives $J_N+Z_N\le 1+8M(N-1)+4M$. On a descending piece of length $q$, the integral of the absolute value is at least $q^2/4$, minimized by centering the line at zero. Cauchy--Schwarz bounds the sum of these lengths by $2\sqrt{8MN I_N}$. The total length at $-1$ is at most $I_N$ and the interior zero flats cost at most $4Z_N$. We have proved
+\[
+N\le r_N-l_N \le 4M\sqrt{8N}+20M\le32 M\sqrt N.
+\]
+There are strict changes already for $U_1$, so $M=M_N$. This proves the lemma. In particular the index $j$ at which an arbitrarily long alternation is achieved can be taken arbitrarily large. Each fixed iterate has only finitely many pieces.
+
+\section{The economy and a complete declining equilibrium}
+
+Choose a fixed integer $n\ge7$ and a real number $c$ for the crossing level. Both will be selected using the lemma. Put
+\[
+s=\frac{1}{n-2-1/4},\quad \gamma=1-s,\quad
+d=1-\varepsilon,\quad k=\varepsilon+\varepsilon^4,\quad
+a=\frac{1}{1-k},\quad \nu=\varepsilon/2 .
+\]
+Take $\varepsilon>0$ sufficiently small. Define
+\[
+D=\varepsilon^s,\quad h=D/\gamma,\quad
+J=s D h,\quad R=\varepsilon J,\qquad
+P=1+\gamma\varepsilon+cR,\quad
+e=\varepsilon(P/k^s-1),\quad b=e/d .
+\tag{2}
+\]
+In particular $e=\varepsilon^\gamma(1-D+O(\varepsilon))$, $0<b<1$, $ad>1$ and $da^s=1-\gamma\varepsilon+O(\varepsilon^2)<1$. The patient consumption share $1-(da^s)^{1/\gamma}=\varepsilon+O(\varepsilon^4)$ exceeds $\nu$. Holding wealth forever has value $H x^s$ and payoff $P x^s$ with $H=k^s/\varepsilon$. All limits below take $\varepsilon$ to zero at fixed $n,c$. Constants may depend on them. In particular $\varepsilon=o(D^2)$.
+
+We construct a declining stationary equilibrium $g$ with actual value $V$ and payoff $W$. At every $x>1$ it leaves less than $x$. It selects the largest maximizing choice, is right-continuous and has
+\[
+0\le B(x)=\frac{V(x)-H}{x^s}\le2,\qquad
+g(x)\le\max\{3/2,C\varepsilon x\} \tag{3}
+\]
+for a fixed $C$. To see why a construction from below works, any action $y$ that is at least as good as 1 must satisfy, using the proposed bound,
+\[
+\frac{s}{a}x^{s-1}(y-1)\le e[V(y)-H]\le2e y^s.
+\]
+This follows by concavity from the utility lost by reducing current consumption. For $y>3/2$ it implies $y/x\le (6ae/s)^{1/\gamma}\le C\varepsilon$. The bound is strict enough to exclude any as yet undefined larger action in the following construction.
+
+On $[1,3/2]$ prescribe 1 and set $V(x)=H+(x-1/a)^s-k^s$. Among actions in this interval the objective is strictly concave with negative right derivative at 1, since $e k^{-\gamma}\to1$ and $(3/2-1/a)^{-\gamma}/a\to2^\gamma>1$. The preceding estimate excludes every larger action against any extension satisfying (3).
+
+Given the rule through $M\ge3/2$, extend to $(M,2M]$ by maximizing over transfers through $M$. These are all feasible. Monotonicity of optimal actions follows from strict increasing differences. On the new interval $V=W+(d-e)V(g(x))$ is nondecreasing. Right continuity of the choices and values follows from upper semicontinuity of the known nondecreasing, right-continuous value, continuity of the maximum and selection of the largest maximizer. More explicitly, at states decreasing to a given state, any limiting choice maximizes at that state, and monotonicity forces it to be the largest one. This also works at the joining endpoint since all previously excluded higher transfers lose strictly there. The bound on $g$ holds by comparison with 1. Since all old values are at least $H$, we get $V(x)\ge H+(x-1/a)^s-k^s$. If $g(x)\le3/2$ then $V(g(x))-H\le g(x)^s\le x^s$. Otherwise it is at most $2(C\varepsilon x)^s$. This proves (3) on the new interval. Taking $2C\varepsilon<1$ ensures all later extensions preserve all choices. Every state reaches 1 in finite time, so these are actual values. The maximum $W$ is continuous. Locally a compact menu containing every optimizer is strictly below the consumption cap, and the optimized expression is uniformly continuous in current wealth there. Distinct states with multiple maximizers span disjoint open intervals of transfers, so there are at most countably many ties.
+
+\subsection*{Two estimates over the whole wealth domain}
+
+Let
+\[
+K=\frac{(1-\varepsilon/a)^s}{1-dD},
+\qquad \Phi(r)=(1-r/a)^s+e r^s K.
+\]
+Here $K=1+D+D^2+o(D^2)$ is a reference coefficient. No claim is made that leaving the ratio $\varepsilon$ is optimal. For any target $y=rx$ the normalized acting payoff relative to holding, with continuation $g$, is exactly
+\[
+\Phi(r)-P+e r^s[B(y)-K]+eH x^{-s}. \tag{4}
+\]
+We will need
+\[
+\begin{aligned}
+B(x)&=1+O(D) && (x\ge c_1/\varepsilon),\\
+g(x)/(\varepsilon x)&=1+O(\sqrt D),\qquad
+B(x)=1+D+O(D^{3/2}) && (x\ge c_1/\varepsilon^2),
+\end{aligned}
+\tag{5}
+\]
+uniformly for any fixed $c_1>0$. The first follows immediately from (3) and
+\[
+B(x)=(1-r/a)^s+d r^s B(rx)-k^s x^{-s},\qquad r=g(x)/x. \tag{6}
+\]
+For the second, put $q=r/\varepsilon$. This stays bounded above by (3). Compare with $q=1$. After subtracting $1+eH x^{-s}$ from normalized absolute payoff and dividing by $\varepsilon$, the objective is
+\[
+-\frac{s q}{a} + O(\varepsilon)+(eD/\varepsilon)q^s B(\varepsilon q x).
+\]
+At 1 the expression tends to $1-s>0$, while (3) bounds it near zero by $2(1+o(1))q^s+O(\varepsilon)$. The optimum is bounded away from zero. On this compact range the first part of (5) makes the expression $q^s-sq+O(D)$. The smooth part has a strict quadratic maximum at 1, which proves the ratio estimate. Substitution into (6) proves the last assertion.
+
+\section{Where history cannot undo the answer}
+
+The patient upper bound on every equilibrium value at $y$ is $H_* y^s$ with
+\[
+H_*=[1-(da^s)^{1/\gamma}]^{-\gamma}.
+\]
+For instance the maximized value of $(1-r/a)^s+d H_* r^s$ is $H_*$ by differentiation. Iterating gives the bound on every path. Since $k=\varepsilon+\varepsilon^4$, we have $e(H_*-H)=O(\varepsilon^3)$. For $r\ge1$, the upper offer $(1-r/a)^s+e H_* r^s$ is decreasing. Its derivative at 1 has the sign of $e H_*-k^{-\gamma}/a$, negative for small $\varepsilon$. Thus the best possible normalized payoff from any nondecrease is at most
+\[
+P+e(H_*-H). \tag{7}
+\]
+\textbf{Every history near the floor.} At 1 the infimum of all equilibrium values is at least $H$. If it is $L$, the acting payoff there is at least $k^s+eL$ by leaving 1. It is at most $bV+(1-b)k^s$ for the value $V$ being implemented. Taking infima gives $L\ge H$. For any $x\le1+\varepsilon$ an equilibrium action must therefore satisfy
+\[
+\frac{s}{a}(x-1/a)^{-\gamma}(y-1)\le e(H_*y^s-H)
+\le e(H_*-H)+s e H_*(y-1).
+\]
+This implies $y-1=O(\varepsilon^{3+\gamma})<\varepsilon$. Thus the band is invariant under all equilibrium actions. Let $N$ be the supremum of next assets minus 1 in that band. After any such choice, every asset on the continuation path is between 1 and $1+N$. Support $u$ by its tangent at $k$. The discounted sum of consumption in excess of $k$ is at most
+\[
+N+(d-1/a)N/(1-d)=kN/\varepsilon
+\]
+by summing the budget. The excess value is therefore at most $s k^{-\gamma}kN/\varepsilon$. Using that bound on the right of the first comparison gives $N\le a e\, 3^\gamma(k/\varepsilon)N$. The coefficient tends to zero. Hence all histories there choose 1 and have the specified $V$.
+
+\textbf{A strict margin up to the preceding scale.} Let $M=2\varepsilon^{-(n-1)}$. On $[1+\varepsilon,M]$ we have
+\[
+W(x)/x^s>P+e(H_*-H). \tag{8}
+\]
+Up to $\varepsilon^{-3}$ the floor offer suffices. Its gain over holding is
+\[
+(1-1/(a x))^s+(P-k^s)x^{-s}-P ,
+\]
+concave in $1/x$. At $1+\varepsilon$ it is $(2^s-1)D+o(D)$ and at $\varepsilon^{-3}$ it is $(1+o(1))D^3$ since $3s<1$. On the rest of the interval use the transfer $y=\varepsilon x$. By (5), $B(y)-K=O(D^{3/2})$. Also $\Phi(\varepsilon)=1+\gamma\varepsilon+O(\varepsilon^2)$, since $(eD/\varepsilon)K=1+O(\varepsilon)$. Formula (4) is bounded below by $eH x^{-s}-O(\varepsilon D^{3/2})$. Its positive term is at least a fixed positive multiple of $\varepsilon^{(n-1)s}=\varepsilon D^{5/4}$, which dominates both the error and (7)'s premium.
+
+\textbf{Induction through the entire band.} At every balance through $M$, every equilibrium continuation has value at most $V(x)$, with equality where the stationary maximizer is unique. To prove this, start with the invariant band. At any state where the stationary target is strictly inside the known region, every self can secure $W(x)$. If necessary approach the target from above through balances with a unique maximizing choice. There are only countably many exceptions, and the selected value is right-continuous. This also applies when the target itself is the recommendation.
+
+The margin in (8) is uniformly positive on this compact interval for fixed $\varepsilon$. By continuity of the patient upper offer, all prescribed transfers must therefore be below $x$ by a uniform proportion whenever the comparison is available. The stationary target also has a uniform proportional gap from $x$ here. This follows from (3) away from $3/2$ and from right continuity, monotonicity and strict decline on any compact interval above 1. Consequently the known region can be extended in uniformly small multiplicative steps so that both the comparison target and every possible prescribed transfer lie strictly inside the preceding region. Against the bound $V$, attaining $W$ requires a stationary maximizing choice with its full corresponding continuation value. At a tie the largest maximizer gives the highest exponential value, since the payoff is unchanged and current consumption is smaller. The bound persists under mixtures. This closes the induction.
+
+As a result, at any greater wealth with $g(x)<M$, the payoff $W(x)$ is still guaranteed against \textbf{any} assignment of continuations. Hence a gain over holding of more than $e(H_*-H)$ in normalized units forces $\mathcal X(x)<x$. Conversely $W(x)/x^s<P$ gives $\mathcal X(x)>x$. To see this, holding at $x$ strictly beats every offer using $g$ as the response to a lapse. The strict inequality persists for holding at nearby higher balances. A sufficiently small initial increase followed by holding then works by continuity, using $g$ forever after any lapse. Each strict sign persists in a neighborhood when the comparison transfer stays inside the band.
+
+The same proof makes a forced-decline point $x$ an upper barrier. For a transfer $z\ge x$, even the patient continuation at $z$ loses at $x$ to the guaranteed lower offer. At every smaller wealth where $z$ is feasible, the lower offer is still feasible and wins by more, by strict increasing differences. The comparison uses the same guaranteed continuation at the lower balance, or its right-hand limit. Thus the next saving range cannot be reached from the preceding one by taking a large step.
+
+\section{Why the quadratic iteration describes the actual game}
+
+Use coordinates
+\[
+x_i(X)=\varepsilon^{-i}\exp(hX),\qquad
+v_i^\varepsilon(X)=\frac{B(x_i(X))-K}{J}.
+\]
+We claim
+\[
+\boxed{\
+\frac{ W(x_n(X))/x_n(X)^s-P }{R}
+\longrightarrow U_{n-2}(X-3/2)-c .
+\ } \tag{9}
+\]
+Convergence is locally uniform. Optimizing at this last scale sends the balance into the region of Section 4. The next paragraphs verify both claims, including the jumps in the value function.
+
+\subsection*{First choice near the floor}
+
+Put $M_0=(ae)^{1/\gamma}=\varepsilon(1-D)^{1/\gamma}(1+O(\varepsilon))$. On any fixed bounded range of balances $y$, any optimal transfer in the declining equilibrium is at most $3/2$ by (3) and its proof. Maximizing against the first cell gives
+\[
+g(y)=\max\left\{1,\ \frac1a+\frac{M_0}{1+M_0/a}(y-1/a^2)\right\}.
+\]
+The unclipped optimizer meets 1 at $1/a+k/M_0=2+h+o(h)$. For $y$ in a compact subset of $(1,\infty)$, substituting the formula into the actual value gives
+\[
+V(y)-H=(y-1)^s-D+D\big[(1-D)^{s/\gamma}(y-1)^s-1\big]_+
++O(\varepsilon). \tag{10}
+\]
+Indeed current consumption differs from $y-1$ by $O(\varepsilon)$ and the continuation increment above $H$ is $d[(g(y)-1/a)^s-k^s]$. The displayed correction is this clipped term up to $O(\varepsilon)$. On compacts including 1 the leading approximation $(y-1)^s+o(1)$ still holds by continuity of the power. Away from 1 the difference between $V(y)-H$ and $(y-1)^s$ has Lipschitz constant $O(D)$ on each fixed compact interval. This follows directly by differentiating the two explicit pieces, which join continuously at the clipping point.
+
+\subsection*{The first jump}
+
+For $x=l/\varepsilon$, with $l$ in a compact subset of $(0,\infty)$, the chosen $y$ stays bounded by (3). Subtract the constant $1+eH/x^s$ from normalized payoff and divide by $\varepsilon$. As a function of $y$ the leading objective is
+\[
+-\frac{s y}{l}+l^{-s}(y-1)^s.
+\]
+It has the unique interior maximizer $1+l$. The actual maximizer is $1+l+O(D)$ uniformly. Indeed uniform convergence first localizes it away from 1. On that smaller compact range the error has Lipschitz constant $O(D)$ by (10) and the smooth current-consumption term. A quadratic loss from the leading maximum can be offset only within $O(D)$. Consequently $B(l/\varepsilon)=1+D+O(D^2)$ uniformly, by substituting the chosen target into (6) or directly into the value.
+
+Now take $l=\exp(hX)$ with $X$ bounded, and put $y=2+hz$. The maximizing $z$ remains bounded. Formula (10) becomes
+\[
+V(y)-H=(1+hz)^s-D+sDh(z-1)_++o(D^2).
+\]
+Up to terms independent of $z$, normalized payoff divided by $R=\varepsilon sDh$ is therefore
+\[
+(X-1)z-\tfrac12 z^2+(z-1)_++o(1). \tag{11}
+\]
+In detail, the two linear terms in $z$ before dividing are $s\varepsilon h z[(1-D)\exp(-s hX)-\exp(-hX)]$ up to $o(R)$. The bracket is $D(X-1)+O(D^2)$. The second-order term in $(1+hz)^s$ gives $-z^2/2$ after normalization. These expansions are uniform on compact sets. The limiting maximizer is $X-1$ for $X<3/2$ and $X$ for $X>3/2$, with both choices at equality. The corner itself is never a strict maximum.
+
+For the actual exponential value at $x_1(X)$, substitution gives
+\[
+B(x_1(X))=1+D-2D^2+sDh(z-X)+o(D^2).
+\]
+As $K=1+D+D^2+o(D^2)$, the limiting upper value of $v_1^\varepsilon$ is
+\[
+-3\gamma/s-1+ f_0(X-3/2).
+\]
+The precise meaning is that for every $X_\varepsilon\to X$ the upper limit is no greater than the displayed value and there is convergence to it except possibly at $3/2$. This follows from (11) by taking convergent subsequences of the bounded maximizers. In particular the larger value is recoverable by approaching the switch from the right \textbf{after} taking the limit. We need no claim about which action maximizes at an exact tie in an approximating economy.
+
+\subsection*{All further choices}
+
+For each fixed $i\ge2$, and $x=l\varepsilon^{-i}$ on compact positive $l$ ranges, we have
+\[
+g(x)/(\varepsilon x)=1+O(D),
+\qquad B(x)=K+O(D^2). \tag{12}
+\]
+Induct from the compact estimate at the first scale. By (5) the ratio is initially $1+O(\sqrt D)$, so the chosen transfer lies in a compact range of the preceding scale. In (4) the error $e r^s[B(y)-K]$ is now $O(\varepsilon D^2)$ there and at $r=\varepsilon$. The derivative in $q$ of $\Phi(\varepsilon q)$ at 1 is $O(\varepsilon^2)$ and the second derivative near 1 is negative with magnitude at least a positive constant times $\varepsilon$. Comparing with $q=1$ forces $q=1+O(D)$. Formula (6), with $k^s x^{-s}=O(D^{i+1})$, then proves (12).
+
+At $x_i(X)$ we may thus write any optimal transfer as $x_{i-1}(Y)$ with $Y$ bounded when $X$ stays bounded. Write $t=Y-X$, so $r=\varepsilon\exp(ht)$. Uniformly on compacts,
+\[
+\frac{\Phi(r)-P}{R}=-c-\tfrac12 t^2+o(1),\qquad
+\frac{e r^s}{\varepsilon}=1+o(1).
+\]
+The quadratic coefficient follows because the second derivative of $\Phi(\varepsilon\exp u)$ at zero is $-s\gamma\varepsilon+O(\varepsilon^2)$ and its first derivative is $O(\varepsilon^2)$. Thus the relevant maximization in (4) after dropping the common terms reduces to
+\[
+\max_Y\left\{v_{i-1}^\varepsilon(Y)-\tfrac12(Y-X)^2+o(1)\right\} . \tag{13}
+\]
+Every fixed $Y$ is feasible for small $\varepsilon$. At an actual maximizer (6) gives
+\[
+v_i^\varepsilon(X)=Y-X+o(1). \tag{14}
+\]
+Indeed after subtracting $K$, the current consumption change costs $O(\varepsilon h)$, and the leading continuation term is $dD K[\exp(sht)-1]=J t+o(J)$. The two remaining terms $d r^s[B(y)-K]$ and $k^s x^{-s}$ are $O(D^3)$. Thus the next scale inherits the maximizing displacement. The acting self's payoff was used only to select it.
+
+For clarity, suppose the preceding upper limit is a right-continuous profile $f$ with finitely many jumps, in the sequential sense proved for the first jump. At any $X_\varepsilon\to X$ take a convergent subsequence of maximizing $Y_\varepsilon$. The upper limit in (13) is at most the limiting objective at its limit position. For the lower bound test every fixed continuity point of $f$, then approach any missing position from the right. This recovers the entire maximum $U_f(X)$. Every cluster point of optimal positions must maximize that limiting objective. By (14) the new upper limit is bounded by $Tf(X)$, with equality and convergence wherever the limiting optimizer is unique. The exceptional positions are finite and the right-continuity property repeats. The constant in the first jump drops out of (14) because the argument of a maximum is invariant to a common shift.
+
+We obtain $f_{i-1}(X-3/2)$ as the upper profile of $v_i^\varepsilon$ for $i\ge2$. At $i=n$, $eH x_n(X)^{-s}=O(\varepsilon D^{9/4})=o(R)$, so (13) gives (9). The sequential argument proves local uniform convergence of the maxima, whose limits are continuous. The transfer estimate (12) places every maximizing target below $2\varepsilon^{-(n-1)}$ on these compact ranges.
+
+\subsection*{Completing the proof}
+
+Choose $j\ge 5$ large enough and a level $c$ for which $U_j-c$ has at least $m$ strictly negative test positions with strictly positive ones between them and on the two ends. The oscillation lemma permits this, discarding at most the first and last positions of a longer alternation. Take $n=j+2$ and use (2). At the finitely many positions shifted by $3/2$, (9) transfers all signs for sufficiently small $\varepsilon$. The positive margins have order $R$, which dominates $e(H_*-H)=O(\varepsilon^3)$. By Section 4 every negative test position permits a strict increase, and every positive one forces strict decline even allowing all public histories. These statements hold on open intervals. Finally the largest and smallest tested balances have ratio $\exp(h\,\mathrm{span})$ where the coordinate span is fixed. The ratio tends to one. Choosing $j$ large also makes $1-\gamma=s$ as small as desired. This proves the theorem.\nobreak\hfill\rule{.65em}{.65em}
+
+\clearpage
+\section*{Appendix. Ten saving ranges in one economy}
+
+The proof of Theorem 1 uses a limiting argument. We now specify a single economy and verify the incentives directly. The certificate uses integer bounds for algebraic operations on the continuous menu of choices.
+
+There are \textbf{at least ten separate intervals} where assets can rise, each with balances on either side where all equilibria reduce assets. This holds with history and public randomization. The positive plans use neither on-path lotteries nor more than one fixed declining fallback.
+
+The scales are extreme. The central assets are $10^{9984}$ in floor units, and the ratio between the highest and lowest test balances differs from one by less than $10^{-14}$. The example illustrates the number of possible reversals in the model.
+
+\subsection*{Parameters and claims}
+
+Use the notation and the full game of the main paper. Take
+\[
+s=1/24,\quad \gamma=23/24,\quad
+D=10^{-16},\quad \varepsilon=D^{24},\quad
+h=D/\gamma,\quad R=\varepsilon D^2/23 .
+\]
+Use $d=1-\varepsilon$, $k=\varepsilon+\varepsilon^4$, $a=1/(1-k)$ and $\nu=\varepsilon/2$. Set
+\[
+P=1+\varepsilon\left(\gamma+\frac{24}{23}D^2\right),
+\quad e=\varepsilon(P/k^s-1),\quad b=e/d.
+\]
+Here $n=26$. The final reference balance contributes a nonvanishing constant in scaled units. The extra $D^2$ inside the parentheses accounts for it. Nothing in the finite verification uses the limiting iteration.
+
+Write $x(t)=\varepsilon^{-26}(1+ht)$ and $F(t)=[W(x(t))/x(t)^s-P]/R$ for the normalized payoff gain under the declining equilibrium of Section 3 in the main paper. Every test in the left and right columns has $F>1/2$. Every test in the middle column has $F<-1/2$.
+
+\begin{center}\small\begin{tabular}{rrr}\toprule Forced decline & Saving possible & Forced decline\\\midrule
+-45 & -43 & -41\\
+-41 & -38.5 & -36.5\\
+-36.5 & -34 & -32\\
+-32 & -29.5 & -27.5\\
+-27.5 & -25 & -23\\
+-23 & -20.5 & -18\\
+-18 & -15.5 & -13\\
+-13 & -10.5 & -7.5\\
+-7.5 & -5 & -2\\
+-2 & 0 & 3\\
+\bottomrule\end{tabular}\end{center}
+
+These conclusions hold throughout a radius of .005 in $t$ around each point. Since $F$ measures the best offer a lapse can secure under the declining rule, a negative sign permits a small initial increase. The next section verifies why the positive signs bind every possible agreement.
+
+\subsection*{Explicit bounds for the economic reduction}
+
+Put $G=e D/\varepsilon$, $H=k^s/\varepsilon$ and $H_*=[1-(da^s)^{1/\gamma}]^{-\gamma}$. The definitions give $1-D<G<1$ since $k^s/D=(1+\varepsilon^3)^s$. Also
+\[
+d\le(da^s)^{1/\gamma}=d\left(1-\varepsilon^4/d\right)^{-s/\gamma}
+\le d+2\varepsilon^4 .
+\]
+This verifies admissibility and gives $0\le e(H_*-H)\le 5\varepsilon^3$. A nondecrease pays at most $P+5\varepsilon^3$ in normalized units by the derivative test of Section 4 of the paper, as $e H_*<2$ and $k^{-\gamma}/a>10$.
+
+The declining equilibrium construction works with $C=300$. Indeed $(6a e/s)^{1/\gamma}=(6aG/s)^{1/\gamma}\varepsilon<300\varepsilon$. The initial derivative test holds because $e k^{-\gamma}\le1$ and $(3/2-1/a)^{-\gamma}/a>1.5$. We have $2(300\varepsilon)^s<1$. The proof forcing all choices to 1 on $[1,1+\varepsilon]$ applies directly. Its first inequality gives $y-1\le 5\varepsilon^3/[s(2\varepsilon)^{-\gamma}/a-s e H_*]<\varepsilon$ and its contraction coefficient is below $1/2$.
+
+For $y\ge 2.5\cdot10^{-11}/\varepsilon$, the bound on the declining action ratio in (3) is $10^{11}\varepsilon$. By (6),
+\[
+|B(y)-1|\le 10 D
+\]
+since $2(10^{11}\varepsilon)^s<6D$, the current loss is at most $10^{11}\varepsilon$ and $k^s y^{-s}<6D^2$. Now let $x\ge .25\varepsilon^{-2}$ and write the choice as $q\varepsilon x$. We have $q\le300$. The normalized objective with the common constant removed and divided by $\varepsilon$ is
+\[
+\frac{(1-\varepsilon q/a)^s-1}{\varepsilon}+G q^s B(q\varepsilon x).
+\]
+At $q=1$ this exceeds .95, whereas $q\le10^{-10}$ gives at most $2(10^{-10})^s<.8$. Over the remaining range it differs from $q^s-sq$ by at most $30D$ by the preceding bound, $300^s<2$ and Taylor's inequality for the first term. The magnitude of the negative second derivative of $q^s-sq$ exceeds $4\cdot10^{-7}$ there. Its maximum is at 1, so $|q-1|<.0002$ and (6) gives $|B(x)-1-D|<.001D$.
+
+These estimates verify the strict comparison up to $M=2\varepsilon^{-25}$. For $x\in[1+\varepsilon,\varepsilon^{-3}]$ check the same concave floor offer as in Section 4. At $1+\varepsilon$ it is greater than $.02D$ since $(2/(1+\varepsilon))^s>1.025$, $k^s\le D(1+\varepsilon^3)$ and $1-(1+\varepsilon)^{-s}\le\varepsilon$. At the other endpoint it exceeds $.9D^3$ by $(1-\varepsilon^3/a)^s\ge1-\varepsilon^3$ and $P-1<2\varepsilon$. For $\varepsilon^{-3}\le x\le M$ choose $y=\varepsilon x$. Using $(1-\varepsilon/a)^s\ge1-s\varepsilon-\varepsilon^2$, $G B(y)>1-.002D$ and $eH x^{-s}\ge(1-D)2^{-s}\varepsilon D$, the gain exceeds $.9\varepsilon D$. Thus (8) holds, and the same induction proves the right-limit guarantee for every target below $M$.
+
+\subsection*{How the checker optimizes over every action}
+
+Run \texttt{python3 -I -B ten\_ranges.py} beside \texttt{switches.txt}. No packages, solver or large external data files are needed.
+
+For $i=0,\ldots,25$ tabulate complete formulas for $B_i(u)=D^i[V(\varepsilon^{-i}u)-H]$. The starting interval is $[1,5]$. For $1\le i\le25$ it is $[.25+.01i,2-.01i]$. The next balance has the form $\varepsilon^{-(i-1)}z$. All optimizers are inside the preceding interval. For $i\ge2$ this follows from $|z/u-1|<.0002$. For $i=1$ the bound $300\varepsilon x$ restricts targets to at most 600. Throughout $[1,600]$ the rule chooses at most $3/2$, so the two formulas for the first choice near the floor in the paper are exact. For the higher formula the unconstrained target is below 5 even at $u=2$, as the checker verifies. The optimizer over the full feasible set is therefore covered. All included targets are feasible.
+
+Each cell has formula $A(z-m)^s+C$. At level 0 the lower cell has coefficients $(1,1/a,-k^s)$. Write $q_0=(aG)^{1/\gamma}$. The join is $1/a+(1+\varepsilon^3)/q_0$. The upper formula has coefficients
+\[
+\left((1+dD q_0^s)/(1+\varepsilon q_0/a)^s,\quad a^{-2},\quad -(1+d)k^s\right).
+\]
+Over an input cell, maximize the score
+\[
+S_i(u,z)=\frac{(u-\varepsilon z/a)^s-u^s}{\varepsilon}+G B_{i-1}(z).
+\]
+The unique maximizer on the closure is
+\[
+z=\frac{m+qu}{1+\varepsilon q/a},\qquad q=(aGA)^{1/\gamma},
+\]
+clipped to its endpoints. Each score uses that cell's own limiting values. An interior winner produces new coefficients
+\[
+\left((1+dD A q^s)/(1+\varepsilon q/a)^s,\quad
+\varepsilon m/a,\quad dD C-k^sD^i\right).
+\]
+A fixed left endpoint $z$ gives $(1,\varepsilon z/a,dD B_{i-1}(z)-k^sD^i)$. The checker excludes use of a missing right endpoint whenever the cell wins.
+
+Each line of the data proposes an ordered sequence of winning cells after cell zero and a center for each switch. These proposals need not be trusted. The bracket radius at stage $i$ is $10^{-90+2i}$. At its ends the checker proves opposite strict score orderings, with separated targets throughout, and proves every skipped intermediate cell loses on the bracket. Increasing differences for ordered sets of targets extend these comparisons to either side and give a unique switch. Indeed below that switch the skipped cells lose to the lower winner and above it they lose to the higher one. Chaining the switches orders all cells. The checker also verifies every clipping event relative to these endpoints and propagates the larger maximizing transfer at ties.
+
+At stage 26 only payoffs are needed. With $u=1+ht$ the quantity enclosed is exactly
+\[
+F(t)=\frac{\big[\max_z S_{26}(u,z)+G(k^s/D)D^2\big]/u^s-(P-1)/\varepsilon}{D^2/23}.
+\]
+The fixed integer scale is $10^{140}$. Very small quantities such as $\varepsilon$ are enclosed between zero and one unit of that scale. All divisions by such quantities are eliminated algebraically or by the mean value theorem before evaluating. In particular the divided difference at a fixed $z$ is bracketed by $-sz/a$ times the endpoint powers with exponent $s-1$. The code evaluates the center of each clipped-target interval and adds an interval derivative bound for the \textbf{whole score} to cover location uncertainty. Every root is verified by integer powering and every assertion uses outward bounds. A wrong list of switch centers that fails any comparison is rejected.
+
+Finally at $t=-46$ and 4, the checker encloses every possible normalized winning target between $1-46h$ and $1+4h$. Order of optimal actions gives the same bounds throughout. Thus these balances are below $M$. For a fixed such target $z$, the derivative of its contribution to $u^sF(t)$ is
+\[
+\frac{s h}{R}u^{s-1}\left[(1-\varepsilon z/(a u))^{-\gamma}-P\right].
+\]
+Its absolute value is below 60 since $|z/u-1|\le51h$, $s h/R=1/(\varepsilon D)$ and the quadratic remainder in the bracket is at most $10\varepsilon^2$. This bounds the maximum as well by comparison at each endpoint's optimizer. Over .005 the change is at most .3, so the certified margins at the listed points remain strict, including the small patient premium in the failure regions. The ratio of the endpoint balances is less than $1+10^{-14}$ even on the larger interval $[-46,4]$.
+
+
+\section*{References}
+\noindent Bernheim, B. Douglas, Debraj Ray and \c{S}evin Yeltekin (2015). \href{https://doi.org/10.3982/ECTA11374}{Poverty and Self-Control}. \emph{Econometrica} 83(5), 1877--1911.
+
+\paragraph{Research disclosure.} Claude identified the pattern numerically. OpenAI Codex developed the general proof and the interval calculations.
+\end{document}

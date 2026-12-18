@@ -63,3 +63,26 @@ select{display:block;font:inherit;color:var(--ink);width:100%;border:1px solid #
 #willpower .mini p,#bubble .mini p{margin:11px 0 3px}
 #bubbleScale{font:28px/1.2 var(--serif)}
 @media(max-width:440px){.feature a{font-size:20px}#count .cells,#willpower .cells{gap:7px;font-size:13px}#count .cells b,#willpower .cells b{font-size:clamp(16px,5vw,20px)}}
+
+.opening{padding:40px 0 46px}
+.opening>div:first-child p{margin:17px 0}
+.feature{margin-top:20px;padding-top:5px}
+.feature a{font:16px/1.42 var(--serif);letter-spacing:0;display:block;text-decoration:none;color:var(--copy);margin-top:10px}
+.feature strong{font-weight:600;color:var(--jade)}
+.feature .all-questions{font:600 14px/1.5 system-ui,sans-serif;color:var(--jade)}
+.feature a:hover,.feature a:focus-visible{color:#934020;text-decoration:underline}
+#questions{border-block:1px solid var(--edge);scroll-margin-top:10px}
+#questions summary{cursor:pointer;padding:17px 0;color:var(--jade);font:22px/1.35 var(--serif)}
+#questions summary:focus-visible{outline:3px solid #a75230;outline-offset:3px}
+.results{padding-bottom:15px}
+.results>div{border-top:1px solid var(--edge);padding:13px 0;display:grid;grid-template-columns:37% 1fr;gap:3px 3%;font-size:15px;line-height:1.45}
+.results>div>a:first-child{font-weight:600;text-decoration-color:#a0bdb2}
+.results small{grid-column:1;color:#50665d}
+.results .response{grid-area:1/2/3/3;align-self:center;text-decoration:none;color:var(--copy)}
+.results .response:hover{text-decoration:underline;color:var(--jade)}
+#rangePoints{position:relative;display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:clamp(2px,0.6vw,6px);height:115px;margin-top:10px;background:linear-gradient(transparent calc(50% - .5px),#7a9e8b calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+#rangePoints span{position:relative;cursor:pointer;align-self:start;top:50%;background:var(--jade);border-radius:0 0 2px 2px}
+#rangePoints .declines{transform:translateY(-100%);background:#a54723;border-radius:2px 2px 0 0}
+#rangePoints .chosen{outline:2px solid var(--ink);outline-offset:2px}
+#rangeSummary p{margin:4px 0 0}
+@media(max-width:730px){.opening{padding:24px 0 25px}.results>div{display:block}.results small{display:block;margin:2px 0 5px}#questions summary{font-size:20px}.feature a{font-size:16px}}

@@ -4,20 +4,21 @@
 
 **Which promises to yourself can you keep?** A person who makes a plan today may want to revise it tomorrow. The economics of self-governance asks how rewards, information and the right to change a decision determine which plans survive.
 
-The collection includes seven papers on self-control and sixteen on game theory, market design and mathematics.
+The collection includes eight papers on self-control and sixteen on game theory, market design and mathematics.
 
-[Selected results](#selected-results) · [The divided self](#the-divided-self) · [Game theory](#cooperation-and-game-theory) · [Market design](#market-design-and-online-decisions) · [Mathematics](#mathematics) · [Published questions](#published-questions-answered)
+[Selected results](#selected-results) · [The divided self](#the-divided-self) · [Game theory](#cooperation-and-game-theory) · [Market design](#market-design-and-online-decisions) · [Mathematics](#mathematics) · [14 questions from the literature](#published-questions-answered)
 
 ## Selected results
 
-- [**Self-avoiding walks in four dimensions**](papers/count.pdf). Let $c_n$ count the *n*-step nearest-neighbor walks from the origin that never revisit a site, and let $\mu$ be the exponential growth constant. In [five or more dimensions](https://doi.org/10.1007/BF02099530), $c_n/\mu^n$ converges to a finite positive constant. **In four dimensions it tends to infinity.** [Proof of the key divergence](papers/bubble.pdf#page=12) · [Interactive examples](https://kbitterpill.github.io/self-governance/#count)
+- [**Self-avoiding walks in four dimensions**](papers/count.pdf). Let $c_n$ count the *n*-step nearest-neighbor walks from the origin that never revisit a site, and let $\mu$ be the exponential growth constant. In [five or more dimensions](https://doi.org/10.1007/BF02099530), $c_n/\mu^n$ converges to a finite positive constant. **In four dimensions it tends to infinity.** [Critical bubble proof](papers/bubble.pdf#page=12) · [Interactive examples](https://kbitterpill.github.io/self-governance/#count)
+- **[Saving under present bias](papers/ranges.pdf)**. [Bernheim, Ray and Yeltekin](https://debrajray.com/wp-content/uploads/2017/12/BernheimRayYeltekin2.pdf#page=19) ask whether a single wealth threshold separates saving from spending down. **There is no upper bound on the number of separate saving ranges.** Between them, every equilibrium requires assets to fall. [Ten ranges in one economy](https://kbitterpill.github.io/self-governance/#ranges)
 - **[The price of self-control](papers/willpower.pdf)**. A fixed willpower budget, linear costs and rising marginal costs emerge from one model of self-control. Two monitoring systems can cost exactly the same for either task alone. When the tasks share a reward, **the cheaper system depends on the size of that reward**. [Compare the two rules](https://kbitterpill.github.io/self-governance/#willpower)
 - **[Multi-choice prophet inequalities](papers/selection.pdf)**. For **every capacity**, the worst-case guarantee with finitely many i.i.d. offers strictly exceeds its infinite-horizon limit. This answers [Jiang, Ma and Zhang, §1.2](https://arxiv.org/pdf/2205.00588#page=6). [Lean proof](evidence/selection/README.md)
 - **[Truthful fair division](papers/gains.pdf)**. For two agents with normalized additive values, a truthful rule for divisible goods guarantees **82.84% of optimal total value**, up from [67.776%](https://arxiv.org/pdf/1604.05243#page=11). It allocates every good without transfers. The bound is sharp. [Construction](evidence/gains/lean/Honest.lean) · [Example](https://kbitterpill.github.io/self-governance/#gains)
 
 [![Explore the papers and interactive examples, including a saving decision at balances of $100 and $101.](preview/reader.png)](https://kbitterpill.github.io/self-governance/)
 
-[Download all 23 papers and code](https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-three-preprints.zip) · [Proofs and verification](EVIDENCE.md) · [Release notes](https://github.com/kbitterpill/self-governance/releases/tag/v1.3.0)
+[Download all 24 papers and code](https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-four-preprints.zip) · [Proofs and verification](EVIDENCE.md) · [Release notes](https://github.com/kbitterpill/self-governance/releases/tag/v1.3.0)
 
 ## Behavioral economics and self-control
 
@@ -25,23 +26,25 @@ The collection includes seven papers on self-control and sixteen on game theory,
 
 Suppose you promise yourself Monday morning off if you delete a game on Sunday. Once the game is gone, why honor the promise?
 
-[**The Last Vice**](papers/vice.pdf) models this exchange as a repeated bargain. A planner controls rewards and a doer controls consumption. The option to reinstall the game gives the planner a reason to pay. Making reversal harder initially lowers the cost of permanent abstinence. **Beyond a sharp threshold, no agreement can sustain it.** In an eight-game example, guaranteeing the first reward removes one game. Guaranteeing the last removes all eight. [Try the example](https://kbitterpill.github.io/self-governance/#the-divided-self) · [Reversal theorem](papers/vice.pdf#page=5)
+[**The Last Vice**](papers/vice.pdf) models this exchange as a repeated bargain. A planner controls rewards and a doer controls consumption. The option to reinstall the game gives the planner a reason to pay. Making reversal harder initially lowers the cost of permanent abstinence. **Beyond a sharp threshold, no agreement can sustain it.** In the model, the doer deletes one of eight phone games if the first reward is guaranteed, and all eight if the last is guaranteed. [Try the example](https://kbitterpill.github.io/self-governance/#the-divided-self) · [Reversal theorem](papers/vice.pdf#page=5)
 
 [**The Price of Self-Control**](papers/willpower.pdf) asks what happens when compliance is hard to observe. A rule can deter lapses by withholding a reward after a warning. False alarms make the rule costly even when followed. We characterize which self-control costs arise from a fixed monitoring system as the value of the reward changes. [Theorem 1](papers/willpower.pdf#page=3) · [Lean and numerical checks](evidence/willpower/README.md)
 
-The remaining five papers study the consequences of present bias and mistaken beliefs for saving, demand for commitment and the design of incentives.
+The other six papers study the consequences of present bias and mistaken beliefs for saving, demand for commitment and the design of incentives.
 
-### A stronger theorem about saving
+### Saving and wealth
+
+[**How Many Times Can Saving Disappear?**](papers/ranges.pdf) answers [Bernheim, Ray and Yeltekin’s single-threshold question](https://debrajray.com/wp-content/uploads/2017/12/BernheimRayYeltekin2.pdf#page=19). With constant returns and fixed preferences, even a small increase in wealth can make saving impossible and a further increase can restore it. For any positive integer *m*, we construct an economy with at least *m* separate saving ranges in an arbitrarily narrow proportional band of wealth. [Theorem 1](papers/ranges.pdf#page=2) · [Interval certificate](evidence/ranges/README.md)
 
 [**Saving and Dissaving under Present Bias**](papers/saving.pdf) removes the curvature restriction from [Cao and Werning’s high-return theorem](https://faculty.georgetown.edu/dc448/SavingDissavingHyperbolic.pdf#page=16). Above their return threshold, every pure stationary equilibrium exhibits strict saving at every positive wealth level.
 
-A [two-line argument](papers/saving.pdf#page=4) identifies a profitable deviation from the policy in equation (8). The general theorem follows from a separate proof. [The extra-dollar example](https://kbitterpill.github.io/self-governance/#top) · [Lean and numerical checks](evidence/saving/README.md)
+Cao and Werning’s proposed counterexample prescribes the same next balance over a range of balances. A [two-line argument](papers/saving.pdf#page=4) shows why a saver just above the lower endpoint prefers to leave more. [The extra-dollar example](https://kbitterpill.github.io/self-governance/#top) · [Lean and numerical checks](evidence/saving/README.md)
 
 ### Commitment, beliefs and incentives
 
 - [**The Welfare Effects of Partial Commitment under Forecast Errors**](papers/restrictions.pdf). We characterize when every accepted restriction weakly improves welfare net of fees. With a common monetary scale, four options suffice to exhibit a violation. Four is sharp. [Example](https://kbitterpill.github.io/self-governance/#restrictions)
 - [**If Patience Has an End Date**](papers/patience.pdf). In the same economy a saving target is attainable for every announced finite treatment duration and unattainable under permanent treatment. Three periods of greater patience cut the minimum time from **38 decisions to four**. [Duration calculator](https://kbitterpill.github.io/self-governance/#patience)
-- [**What Did the Household Expect to Save?**](papers/forecasts.pdf). In the two-rate example, every forecast consistent with the first choice exceeds **17⅓**. The realized balance is **1.04**. [Forecast bounds](https://kbitterpill.github.io/self-governance/#forecasts)
+- [**What Did the Household Expect to Save?**](papers/forecasts.pdf). The first purchase implies that the household expected to have more than **17⅓** left after the second purchase. It actually had **1.04** left. The gap identifies overconfidence about future self-control in this example. [Forecast bounds](https://kbitterpill.github.io/self-governance/#forecasts)
 - [**The Cheapest Prize for a Sophisticated Present-Biased Agent**](papers/prize.pdf). Testing a fixed reward takes one backward pass. Deciding whether any reward within a given budget induces completion is **NP-complete**. [Prize calculator](https://kbitterpill.github.io/self-governance/#prize)
 
 ## Cooperation and game theory
@@ -73,6 +76,7 @@ A [two-line argument](papers/saving.pdf#page=4) identifies a profitable deviatio
 
 | Behavioral economics and game theory | Result |
 |---|---|
+| [A single wealth threshold for saving](https://debrajray.com/wp-content/uploads/2017/12/BernheimRayYeltekin2.pdf#page=19) · Bernheim, Ray & Yeltekin, §5.4, footnote 32 | The continuous model admits **arbitrarily many** separate saving ranges. One explicit economy has at least ten. [Paper](papers/ranges.pdf) · [Exact bounds](evidence/ranges/README.md) |
 | [Minimum completion reward](https://arxiv.org/pdf/1603.08177#page=15) · Kleinberg, Oren & Raghavan, §3.3 | Finding the minimum is **NP-hard**, even with two choices per step. For any fixed rational present-bias factor *b* > 1, the optimal polynomial-time approximation factor is **b** unless P = NP. [Paper](papers/prize.pdf) · [Checks](evidence/prize/README.md) |
 | [Identifying mistaken saving forecasts](https://sites.duke.edu/toddsarver/files/2021/07/Ahn-Iijima-Sarver-naive-self-control.pdf#page=46) · Ahn, Iijima & Sarver, Appendix B | **Two purchases and an account balance** can identify overestimation of self-control. This resolves the identification question beyond isoelastic utility. [Paper](papers/forecasts.pdf) · [Lean proofs](evidence/forecasts/formal/README.md) |
 | [Equilibrium geometry](https://cowles.yale.edu/sites/default/files/2022-08/d1848.pdf#page=17) · Hörner, Takahashi & Vieille, third closing question | The perfect public equilibrium payoff set in their example is **nonpolygonal at every sufficiently high fixed discount factor**. A strictly concave arc converges to a straight segment. [Paper](papers/curvature.pdf) · [Incentive checks](evidence/curvature/README.md) |
@@ -95,12 +99,14 @@ A [two-line argument](papers/saving.pdf#page=4) identifies a profitable deviatio
 
 ## Reproduce the results
 
-[Download the archive](https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-three-preprints.zip) and run the following command from the extracted folder with Python 3.11 or later.
+[PDFs](papers/) · [Proofs and calculations by paper](EVIDENCE.md)
+
+The [build commands](EVIDENCE.md#reproduction) list the LaTeX file for each paper. Sources and checks are under [evidence](evidence/), with the selection manuscript in [manuscripts/selection](manuscripts/selection/).
+
+[Download the archive](https://github.com/kbitterpill/self-governance/releases/download/v1.3.0/self-governance-twenty-four-preprints.zip) and run the following command from the extracted folder with Python 3.11 or later.
 
 ~~~sh
 python3 -B tools/check.py
 ~~~
-
-[Proof files and replay instructions](EVIDENCE.md)
 
 [@kbitterpill](https://x.com/kbitterpill) directed the research. GPT‑6.3 Astra led the development of the models, proofs and computational checks, with additional contributions from Claude and Gemini. [Contributions by paper](EVIDENCE.md#research-process-and-attribution)

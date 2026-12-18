@@ -105,6 +105,7 @@ if __name__=='__main__':
         ('count','verify_volume','verify_volume.txt'),
         ('bubble','check_bubble','check_bubble.txt'),
         ('bubble','check_glue','check_glue.txt'),
+        ('ranges','ten_ranges','ten-ranges.txt'),
         ('willpower','checks','checks.txt'),
         ('willpower','joint','joint.txt'),
         ('curvature','check','check.txt'),
