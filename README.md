@@ -1,8 +1,8 @@
 # The Economics of Self-Governance
 
-**[Six working papers](#papers)** · Curated by [@kbitterpill](https://x.com/kbitterpill) · December 2026 · [Verification and AI contributions](EVIDENCE.md)
+**[Eight working papers](#papers)** · Curated by [@kbitterpill](https://x.com/kbitterpill) · December 2026 · [Verification and AI contributions](EVIDENCE.md)
 
-What makes a promise to yourself credible when your future self can change the plan? Three papers study saving, temptation and the value of commitment. Three related papers address optimal selection, repeated games and coding theory.
+What makes a promise to yourself credible when your future self can change the plan? Four papers study saving, temptation and the value of commitment. Four related papers address fair division, online selection, repeated games and coding theory.
 
 Each preprint comes with source files and a guide to the evidence.
 
@@ -16,6 +16,8 @@ Each preprint comes with source files and a guide to the evidence.
 | Can someone benefit from every single restriction they buy and still lose from a bundle? | [The Welfare Effects of Partial Commitment under Forecast Errors](papers/restrictions.pdf) | [Example, bounds and proof scope](evidence/restrictions/README.md) |
 | Why can a reversible restriction help someone quit for good? | [The Last Vice](papers/vice.pdf) | [Payment schedules and reopening costs](evidence/vice/README.md) |
 | Can anyone compute the best agreement when both players see every move? | [Computing Optimal Equilibrium Payoffs in Two-Player Repeated Games](papers/games.pdf) | [Game generator and independent verifier](evidence/games/README.md) |
+| What does equal treatment cost when people can misreport what they want? | [The Price of Equal Gains](papers/gains.pdf) | [Allocation proof and welfare checks](evidence/gains/README.md) |
+| Can temporary patience make a goal attainable when permanent patience cannot? | [If Patience Has an End Date](papers/patience.pdf) | [Duration bounds and arithmetic certificates](evidence/patience/README.md) |
 
 ## Saving and the extra dollar
 
@@ -67,6 +69,18 @@ Imagine two partners who observe every move, know the rules and can randomize pr
 [Theorems 1 and 2](papers/games.pdf#page=2) give a negative answer for general finite action sets. The construction encodes a program in two payments. Distinguishing a value of 0.65 from one at most 0.60 would decide whether the program halts. The incentive constraints must hold exactly.
 
 [Try the finite example](evidence/games/README.md). An independent verifier checks every unilateral move at each of twelve instructions. Two unused payments change whether a deviation pays even though the path itself earns exactly the same amount.
+
+## Dividing goods without money
+
+Two people value different days in the same studio. Can both gain equally over a half share of each day while neither has an incentive to lie? How much combined value would that leave on the table?
+
+[Han and coauthors](https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf#page=3) ask for a truthful guarantee above 50% across all item counts. Our rule reaches **82.84%** of the best combined value, rounded, for any finite number of divisible goods with normalized additive values. The uniform upper bound even allows disposal. [The construction](papers/gains.pdf#page=3) can jump when reports tie, which explains how it avoids the [earlier ceiling for smooth rules](https://www.rupertfreeman.com/wagering-fair-division-journal-full.pdf#page=16).
+
+## What happens when patience expires?
+
+A saver starts at 145 and wants to get above 159.50. The [fastest credible plan](papers/patience.pdf#page=3) takes 38 decisions. Raising the weight on future utility from 0.13 to 0.141 for three decisions cuts that wait to four. With a permanent increase the goal becomes unreachable. More patient successors make an unscheduled withdrawal less costly, weakening the incentive to stay on plan today.
+
+The two saving papers differ in what a future self remembers. The first paper uses one rule at each balance. Here the response at the same balance can depend on how it was reached.
 
 ## Reproduce and challenge the results
 

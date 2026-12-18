@@ -47,6 +47,7 @@ def run(path,*args, expected=None):
     if expected and expected not in result.stdout:
         raise SystemExit(f'{path} did not reproduce {expected}')
     print('OK',path)
+    return result.stdout
 
 if __name__=='__main__':
     if not __debug__:raise SystemExit("Use Python without -O or -OO")
@@ -66,4 +67,12 @@ if __name__=='__main__':
         run('evidence/games/checks/compile_game.py','--export',str(rebuilt))
         if rebuilt.read_bytes() != (ROOT/'evidence/games/checks/two-people.json').read_bytes():
             raise ValueError('Regenerated game differs from the included table')
+    for case in ('agendas','angles','disposal','individual','mixtures','rights_ratio','subdivision_frontier'):
+        run('evidence/gains/check_'+case+'.py')
+    for case in ('baseline','tomorrow','duration','calendar','hazard'):
+        name='saving_certificate' if case=='baseline' else case+'_check'
+        actual=run('evidence/patience/'+name+'.py')
+        saved=(ROOT/'evidence/patience'/(case+'-verified.txt')).read_text()
+        if actual!=saved:
+            raise ValueError(f'Patience {case} check differs from the recorded result')
     print('Release files and examples agree. Lean replay is separate. See EVIDENCE.md.')

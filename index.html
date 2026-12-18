@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Six research preprints on self-government, repeated games, online selection and coding theory, with worked examples and proof files.">
+<meta name="description" content="Eight research preprints on saving, commitment, fair division, repeated games, online selection and coding theory, with worked examples and proof files.">
 <title>The Economics of Self-Governance</title>
 <link rel="stylesheet" href="web/style.css">
 <script defer src="web/examples.js"></script>
@@ -14,8 +14,8 @@
 <section class="opening">
 <div><span class="kicker">Research preprints · December 2026</span>
 <h1>The Economics of <em>Self-Governance</em></h1>
-<p>How much would you save today if you couldn’t tell tomorrow’s self what to do? What would you pay to take a choice away from yourself? Three papers study how people make agreements with themselves. Three more explore the mathematics of choosing, cooperating and correcting errors.</p>
-<a class="primary" href="#papers">Read the six papers ↓</a>
+<p>How much would you save today if you couldn’t tell tomorrow’s self what to do? What would you pay to take a choice away from yourself? Four papers study agreements we make with ourselves. Four more explore how people divide goods, sustain cooperation, choose among offers and correct errors.</p>
+<a class="primary" href="#papers">Read the eight papers ↓</a>
 </div>
 <div class="illustration">
 <span class="kicker">A saving decision</span><h2>What difference does $1 make?</h2>
@@ -26,7 +26,10 @@
 <p id="difference">Leaving $100 wins. Giving up $2.25 hurts less as your budget grows, and the future benefit stays the same.</p>
 <a href="#saving">Why this changes the argument →</a>
 </div></section>
-<section id="papers"><div class="bar"><h2>Six papers</h2><span class="kicker">Theory · Proofs · Worked examples</span></div>
+<section id="papers"><div class="bar"><h2>Eight papers</h2><span class="kicker">Theory · Proofs · Worked examples</span></div>
+<nav class="contents" aria-label="Jump to a paper">
+<a href="#saving">01 Saving</a><a href="#selection">02 Selection</a><a href="#restrictions">03 Restrictions</a><a href="#bitrades">04 Bitrades</a><a href="#vice">05 The Last Vice</a><a href="#games">06 Repeated games</a><a href="#gains">07 Fair division</a><a href="#patience">08 Temporary patience</a>
+</nav>
 <article id="saving">
 <a class="cover" href="papers/saving.pdf"><img src="preview/saving.png" width="949" height="1228" alt="First page of the saving preprint"></a>
 <div><span class="kicker">01 · Behavioral economics</span><h3>Saving and Dissaving under Present Bias</h3>
@@ -76,7 +79,37 @@
 <p>In the paper’s construction, a payoff of 0.65 is possible if a program runs forever. If it stops, the best payoff is at most 0.60. A reliable estimate within 0.02 would decide the halting problem.</p>
 <p class="scope"><strong>Evidence.</strong> The result uses large action sets and exact incentives. Lean checks parts of the argument. The numerical verifier checks a 12-instruction agreement directly from a rational payoff table.</p>
 <div class="actions"><a class="paper" href="papers/games.pdf">Read paper · 18 pp.</a><a href="papers/games.pdf#page=2">Theorems 1–2</a><a href="evidence/games/README.md" data-source>Verifier ↗</a></div></div>
-</article></section>
+</article>
+<article id="gains">
+<a class="cover" href="papers/gains.pdf"><img src="preview/gains.png" width="949" height="1228" alt="First page of The Price of Equal Gains"></a>
+<div><span class="kicker">07 · Fair division</span><h3>The Price of Equal Gains</h3>
+<p>Two people share a studio. One wants Monday more, the other Friday. Can they get equal gains over splitting each day in half, while neither has a reason to lie?</p>
+<p>Yes. With additive values, the rule guarantees at least <strong>82.84% of the best combined value</strong>, rounded. That is the sharp guarantee across any number of divisible goods. <a href="https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf#page=3">Han and coauthors asked if a rule could beat 50%</a>.</p>
+<div class="mini">
+<div class="row"><label for="preferred">Value of each person’s favorite day</label><output id="day" for="preferred">70.7%</output></div>
+<input type="range" min="500" max="1000" step="1" value="707" id="preferred">
+<div class="cells" aria-live="polite"><div>Split each day in half<b id="equalSplit">70.72%</b></div><div class="win">Equal gains rule<b id="equalGains">82.84%</b></div></div>
+<small id="divisionNote">Each percentage compares total value to the best possible allocation. Each person values the other day at 29.3%.</small>
+</div>
+<p class="scope"><strong>Proof scope.</strong> Lean checks the allocation and the incentives to tell the truth. The paper proves the upper bound even when a rule can leave some goods unused.</p>
+<div class="actions"><a class="paper" href="papers/gains.pdf">Read paper · 44 pp.</a><a href="papers/gains.pdf#page=2">Theorem 1</a><a href="evidence/gains/README.md" data-source>Proof files ↗</a></div></div>
+</article>
+<article id="patience">
+<a class="cover" href="papers/patience.pdf"><img src="preview/patience.png" width="949" height="1228" alt="First page of If Patience Has an End Date"></a>
+<div><span class="kicker">08 · Saving and self-control</span><h3>If Patience Has an End Date</h3>
+<p>A saver starts with 145 and wants to get above 159.50. At first, the fastest credible plan takes 38 decisions. Put a little more weight on the future for three decisions and it takes four. Make the change permanent and no plan reaches the goal.</p>
+<p>Why? After an early withdrawal, a more patient successor takes better care of what remains. That makes withdrawing today more attractive. The last day of a temporary change preserves a reason to resist.</p>
+<div class="mini">
+<div class="row"><label for="duration">How long does the change last?</label><output id="durationText" for="duration">3 decisions</output></div>
+<input type="range" min="0" max="40" step="1" value="3" id="duration">
+<label class="permanent"><input id="always" type="checkbox"> Make the change permanent</label>
+<div class="row"><span>Earliest time above the target</span><strong aria-live="polite" id="arrival">4 decisions</strong></div>
+<small>The saver knows the end date. During treatment the weight on future utility rises from 0.13 to 0.141. The balance, credit limit and return are otherwise held fixed at the start.</small>
+</div>
+<p class="scope"><strong>Evidence.</strong> Theorem 1 gives the full schedule. Interval calculations check the numerical bounds. The proof allows future responses to depend on past withdrawals.</p>
+<div class="actions"><a class="paper" href="papers/patience.pdf">Read paper · 31 pp.</a><a href="papers/patience.pdf#page=3">Duration table</a><a href="evidence/patience/README.md" data-source>Calculations ↗</a></div></div>
+</article>
+</section>
 <section id="evidence"><span class="kicker">About the research</span><h2>What was checked?</h2>
 <p>Each paper links to its proof files or worked examples. The reproduction guide identifies the precise mathematical claims checked in Lean and the calculations you can run locally.</p>
 <p><a href="https://x.com/kbitterpill">@kbitterpill</a> directed the research. GPT‑6.3 Astra, Claude and Gemini contributed across the program, including model development, proof writing, code and internal criticism. The anonymous preprints document paper-specific contributions. They have not undergone external peer review.</p>

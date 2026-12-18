@@ -1,0 +1,783 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{If Patience Has an End Date}
+\input{style}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a temporary reduction in present bias sustain saving when a permanent reduction cannot? We construct an infinite-horizon saving game in which a fixed wealth target is attainable under every announced finite duration of increased patience and unattainable under permanent treatment. The fastest plan takes 38 decisions at baseline and four when patience increases for three decisions. A more patient successor makes an unscheduled withdrawal less costly, weakening the incentive to comply today. We characterize the minimum time to the target at each announced duration. With uncertain expiry, moving the announcement from just after the final treated transfer to just before it can raise the maximum success probability from below 0.4 percent to one.
+\meta{present bias, saving, temporary interventions, self-enforcing agreements}{JEL classification: D15, D91, C73}
+\end{abstract}
+
+\section*{Introduction}
+
+A person considering an unplanned withdrawal cares about what will happen to the smaller balance left behind. A more patient successor will take better care of that balance. Anticipating this response makes the withdrawal more attractive. The same change in preferences that increases the appeal of saving can therefore undermine the agreement that makes saving possible.
+
+We study this tension in the public saving game of Bernheim, Ray, and Yeltekin (2015). Every decision maker controls one transfer. Future decisions can depend on the full history of transfers, and a response to a deviation must itself be optimal when the time comes to carry it out. We change the weight placed on future utility for an announced number of decisions, keeping the return, the borrowing limit and the saving goal fixed.
+
+Consider an initial balance of 145 and a target strictly above 159.50. A temporary increase in the weight on future utility from 0.13 to 0.141 can reduce the minimum time to the target from 38 decisions to four. Extending the same increase indefinitely eliminates every successful agreement. In fact, under permanent treatment the first transfer must leave less than 144.60.
+
+The final treated decision is special. The current chooser already values the future more, but the next chooser will again place less weight on it. At that point a withdrawal leaves the saver exposed to a continuation that can still deter it. A long temporary program can preserve an agreement simply by giving the saver a way to wait until this last opportunity.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.98\linewidth]{duration-figure.pdf}
+\caption{Earliest attainment of the wealth target by announced treatment duration. The target is attainable at every finite duration. The permanent change has no successful equilibrium path.}
+\end{figure}
+
+When the end date is uncertain, the timing of the announcement matters even at a fixed distribution of durations. If treatment ends with probability 0.001 each period, a warning before the last treated transfer permits certain success. An announcement after that same transfer makes the best success probability less than 0.004. Our object is the set of plans that can be sustained, including what happens after a deviation.
+
+
+\section{Results and timing}
+
+At each date a different decision maker controls the same account. With wealth $x\ge1$ choose next wealth $y\in[1,1.44x]$. The gross return is $a=1.6$. Consumption is $x-y/a$, at least 10\% of current wealth. Value is the expected sum of log consumption discounted by $d=.7$. The chooser maximizes current log consumption plus $bd$ times next period's value. Each chooser controls just one transfer.
+
+The usual weight on the future is $b_0=.13$. During treatment it is $b=.141$, so the intervention reduces present bias. The old weight resumes forever on expiry. The lifetime is infinite. There is no direct change to resources, credit, asset information or the ability to make binding agreements.
+
+We use the public saving game of \href{https://pages.nyu.edu/debraj/Papers/BernheimRayYeltekin2.pdf\#page=7}{Bernheim, Ray and Yeltekin (BRY), Sections 2 and 3}. An agreement can condition on all past transfers and public draws after each choice. A departure may trigger a different continuation from the same balance. Every instruction after every history must be optimal when its consequences are taken into account. A negative conclusion on \textbf{every path} covers all prescribed optimal actions and supported continuation choices. For strategies defined only up to null events it holds almost surely. Positive results assert the existence of an agreement.
+
+Bernheim, Ray, and Yeltekin (2015) discuss temporary policies in their analysis of poverty. We vary the duration of a change in preferences starting from the first decision, along with the time at which the saver learns that the change will end. The argument allows different responses at the same balance following different histories.
+
+\subsection{A known end date}
+
+If the duration is $T$, the first $T$ transfers are chosen under treatment. Write $N_T$ for the earliest number of decisions after which wealth can exceed 159.50. The start is date zero. The last treated transfer determines wealth at date $T$.
+
+\noindent\textbf{Theorem 1.} The following table is exact.
+\[
+\begin{array}{lr}
+\text{Duration }T&N_T\\ \hline
+0&38\\
+1&13\\
+2&7\\
+3&4\\
+4\text{ through }10&T\\
+11\text{ through }13&T+1\\
+14\text{ through }18&T+2\\
+19\text{ through }36&T+3\\
+37\text{ or more, finite}&T+4\\
+\text{Permanent}&\text{Impossible}
+\end{array}
+\]
+The upper bounds use deterministic plans that remain above the goal once reached. Even a favorable lottery realization cannot beat the lower bounds. With permanent treatment every path has upper limit below 139.69.
+
+\subsection{What would remove the reversal?}
+
+\noindent\textbf{Theorem 1A.} The following statements refer to the known-duration experiment.
+
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
+\item \textbf{Smooth responses and strict choices.} For every finite duration the earliest date in the table can be attained with a unique best choice at each intended history and a smooth continuation value as a function of the transfer in a neighborhood of that choice. There is a common positive tolerance for errors in log deposits, independent of $T$. Even errors within this tolerance at every decision preserve success by the stated date and thereafter. Two consecutive correct decisions restore the intended balances.
+\item \textbf{A bound on the response.} Measure how fast continuation value, expressed as a discounted sum starting next date, can rise with log wealth just below the prescribed deposit. Suppose this marginal reward is at most $K$ at the prescribed choices on the path. Success for every finite $T$ is possible exactly when $K>1/(.13\cdot.7\cdot.6)\simeq18.31502$. The positive result for this bound allows extra time. At equality or below, every $T\ge11$ fails.
+\item \textbf{Erasing history at expiry.} If at expiry all histories must lead to a single stationary rule depending only on wealth, the goal is impossible for \textbf{every} duration, including four through ten. During treatment one may still use arbitrary histories and public draws. This restriction rules out a history-dependent selection of the post-treatment rule.
+\item \textbf{Global continuity.} Requiring continuous choices, or a continuous schedule of continuation values over the whole transfer menu after every history, would destroy equilibrium existence in this example. Low balances force a discontinuity. Continuity near the transfers the plan actually uses has a different implication, given in the first statement.
+\end{itemize}
+
+The comparison of finite and permanent treatment holds in an open neighborhood of the example, including nearby power utilities. The dates are fastest attainable dates. The experiment is a test of the logic of extending an intervention, with a high return and pronounced present bias. It gives no estimated behavioral effect or welfare ranking.
+
+\textbf{Reading guide.} Section 2 gives a direct plan and the decisive withdrawal. Section 3 verifies the prices, constructs the responses and rules out every path under permanent treatment. Section 4 proves the dates and regularity statements. Sections 5 through 7 treat uncertain end dates. Appendix A closes the construction at unbounded wealth and gives the parameter argument.
+
+\subsection{An uncertain end date}
+
+At each treated date, independently of choices and history, the present decision is the last treated one with probability $q$. Thus $\Pr(T=t)=q(1-q)^{t-1}$ for $t\ge1$. Use $0<q\le.01$. Consider two disclosure times.
+
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
+\item \textbf{No notice.} The decision is irrevocable before the draw. If treatment ends, the next decision uses $b_0$.
+\item \textbf{One decision of notice.} Reveal the draw before the current choice. If treatment ends, the current decision still uses $b$ and the next uses $b_0$.
+\end{itemize}
+
+Additional public lotteries may occur after transfers. Nothing in the rule depends on how much is deposited. Let $\Pi(q)$ be the greatest probability of reaching the goal without notice.
+
+\noindent\textbf{Theorem 2.} With notice, one agreement works for every finite realization of the duration. Without notice there is an exact cutoff
+\[
+.00693961457<q_*<.00693961459.
+\]
+For $q_*\le q\le.01$ success is certain under a suitable agreement. Below $q_*$,
+\[
+\boxed{\quad\Pi(q)=1-(1-q)^{K(q)}.\quad} \tag{1}
+\]
+One agreement succeeds at every expiry up to and including decision $K(q)$. No agreement can succeed when expiry comes later. The same probabilities apply if wealth must stay above the goal after it is reached.
+\[
+\begin{array}{rrr}
+q&K(q)&\text{Maximum success probability}\\\hline
+.001&4&.003994\\
+.002&5&.009960\\
+.003&6&.017866\\
+.005&10&.048890\\
+.006&16&.091799\\
+.00690&50&.292626\\
+.00693&66&.368067
+\end{array}
+\]
+In particular $K(q)=4$ throughout $0<q\le .001$. Knowledge of the impending last choice changes the limiting chance of success from zero to one as $q$ falls to zero through positive values.
+
+\noindent\textbf{Theorem 3.} The function $K$ takes every integer value from 4 onward. For each $n\ge5$ there is a unique $q_n$ where expiry on decision $n$ goes from too late to early enough. Decision $n$ works exactly for $q>q_n$, with strict inequality because the goal lies above a barrier in the old game. The cutoffs increase to $q_*$ and
+\[
+q_*-q_n\sim C r^n,\qquad .91703363<r<.91703365,\quad 0<C<\infty .
+\]
+The failure probability obeys
+\[
+1-\Pi(q)\asymp(q_*-q)^\zeta,\qquad
+\zeta=\frac{\log(1-q_*)}{\log r}\simeq .08040313 . \tag{2}
+\]
+The ratio oscillates between sharp limiting bounds. Thus even a monotone success probability has infinitely many jumps at a finite parameter in this one stochastic economy. These are changes in the number of usable expiry dates. The \emph{unbounded count of disconnected credit opportunities} is a separate result.
+
+\section{The withdrawal that disciplines the plan}
+
+Set $k=1-1/a$, $h=1/(1-d)$, $e=bd$, $e_0=b_0d$. Subtract holding value $V^0(x)=h\log(kx)$ and the corresponding acting payoff. For a log step $z=\log(y/x)$ write
+\[
+U(z)=\log[(1-\exp(z)/a)/k],\qquad
+G(z)=U(z)+ehz,\qquad F(z)=U(z)+dhz .
+\]
+With next expected excess value $v'$ the acting gain and excess value are
+\[
+w=G(z)+e v',\qquad v=F(z)+d v',\qquad
+bv=w-(1-b)U(z).
+\]
+Use $G_0,e_0,b_0$ in the old game. Write $m=-G'(0)$, $c=F'(0)=2/3$, $\ell=c/d$. Tangency and the patient bound give
+\[
+w\le-mz+ev',\qquad v\le cz+dv',\qquad v\le\Delta=hF(\log(ad))<.138 . \tag{3}
+\]
+\subsection{The best alternative at 145}
+
+At the start of a decision, call the \textbf{price} the highest gain over holding the chooser can secure by a departure even against the least attractive credible responses. A limiting offer counts as a supremum. At a jump, leaving an arbitrarily small amount more can guarantee what leaving the exact amount cannot. In the range studied here there is a single response schedule that bounds every departure by this price.
+
+Keep today's weight at .141. The following table gives the strongest alternative when a plan asks the saver to retain 145. Each row shows the balance left after withdrawing, the consumption it buys today and the next value that can be secured. Gains are in log utility units relative to holding 145 forever, which allows consumption of 54.375 today.
+\[
+\begin{array}{r|rrrc}
+\text{Treated choices left}&\text{Leave}&\text{Consume}&\text{Next value}&\text{Gain}\\\hline
+1&43.968&117.520&4.842&-.06607\\
+2&83.132&93.043&7.408&-.04629\\
+3&78.184&96.135&7.289&-.02537\\
+4&73.324&99.173&7.138&-.00913\\
+5\text{ or more, or forever}&68.241&102.349&6.949&+.00370
+\end{array}
+\]
+In the last decision the saver could consume 117.52, but the old selves who inherit 43.97 would spend down quickly. The cost in future value outweighs the extra consumption. With patient successors the best alternative leaves 68.24 instead. It buys less consumption today but secures so much more for later that it beats holding. Both rows use \textbf{the same preferences today}. With no treatment the gain of the best alternative at 145 is about $-.000786$.
+
+A positive gain by itself rules out holding forever. Section 3 proves the stronger fact needed here. Under permanent treatment even promises of future growth cannot outweigh this alternative.
+
+\subsection{A plan that works for every finite duration}
+
+Here is a simple plan for the existence result. Section 4 improves the speed.
+
+\par\textbf{1.} With at least two treated decisions, leave 139.50 at the first and hold it until the last. On that last decision restore 145. With one treated decision just hold 145.
+\par\textbf{2.} From 145 under the old preferences grow by 0.05\% each decision, clipping the last step at 160. Then hold 160. If there are no treated decisions start here.
+\par\textbf{3.} After a departure use the declining responses calculated in Section 3. The remaining treatment calendar stays in effect. This version uses one persistent bit of history in addition to the balance and date, recording whether a departure has ever occurred.
+
+At 139.50 every treated price is negative, including the long-duration price $-.00014644$. The gain from the first decline even with subsequent holding is above .0485, while the price at 145 is below .00370. On the last decision the return to 145 costs less than .05525 in gain even if followed by holding. The price there is about $-.06261$. Restoring 145 has positive value excess, so it helps the earlier comparisons.
+
+On $[145,160]$ the old price is below $-.00078$. The small growth step costs less than .00069 even without further growth, and gives positive value excess. This reaches 160 within 197 old decisions. The incentive margins are strict and uniform in the duration. There is no common deadline for the goal across all durations. The plan can spend an arbitrarily long time at 139.50. Its limit at any fixed early date therefore gives no reason to expect a recovery during permanent treatment.
+
+\subsection{Notation for the old game}
+
+Use $A\simeq77.77906$, $J\simeq99.05855$, $R\simeq143.32990$, $S\simeq161.50514$ for the four changes of sign of the old declining price on $[2,209]$, defined in Section 3. The target is strictly inside $(R,S)$. In Section 4 we derive a continuous increasing rule $\phi$ on $[R,S]$ which attains both the highest transfer and the largest value, written $V^0+v_0$. Write $R_j=\phi^{-j}(159.5)$, $j\ge0$. An old balance at most $R_j$ cannot beat the goal in $j$ decisions, and any slightly higher balance can. These are barriers for a deadline, allowing any continuation after the target is reached.
+
+\subsection{How a change propagates after a lapse}
+
+Write $V_i(x)=s_i\log(x-m_i)+c_i$ for a piece of an absolute value function. For a treated decision the best offer from this piece is the projection onto its interval of
+\[
+y_i(x)=m_i+(ax-m_i)r_i,\qquad r_i=es_i/(1+es_i).
+\]
+For an interval with an open right endpoint use the closure for upper bounds. For fixed $u<v$, the larger transfer gains strictly relative to the smaller as current wealth increases. Hence two ordered groups of transfers switch at most once between separated winners. Set
+\[
+f_i(x,y)=G(\log(y/x))+e[V_i(y)-V^0(y)]
+\]
+and omit $y$ for the interior optimum. The new absolute value triple after an interior choice or a fixed choice $y$ is
+\[
+\begin{aligned}
+\mathcal I(i)&=(m_i/a,\ 1+ds_i,\ \log(1-r_i)+d c_i+ds_i\log(a r_i)),\\
+\mathcal F(i,y)&=(y/a,1,dV_i(y)).
+\end{aligned}
+\]
+The different weights in the optimization and the value update cause jumps in the value that can be offered to the preceding chooser.
+
+\section{Which withdrawals can the saver guarantee?}
+
+\subsection{A barrier against arbitrary promises}
+
+The patient upper bound in (3) follows by summing the excess recursion. The maximum of $F$ is at $\log(ad)$ and the discounted remainder vanishes since all feasible consumptions at date $n$ are between the fixed minimum .10 and $xa^n$. Write $s=\log(x/z)$ for distance from a reference balance $z$, and put
+\[
+B(s)=\max(-\ell s,s),\qquad \ell=c/d,\qquad m=1/(a-1)-eh,\qquad c=dh-1/(a-1).
+\]
+Take either weight, with the corresponding $e,m$. Suppose at $z$ a fixed lower transfer with a guaranteed continuation earns at least the holding payoff. A right limit with budget slack also works. For the original weight require the transfer ratio in $[.2,.8]$. For the treated weight use $[.29,.8]$. The floor action at $z=1$ also works.
+
+If all possible next values have excess bounded by $B$ about $z$, the same is true now and the balance $z$ cannot be crossed from below. For the permanent game the conclusion holds without the premise about next values.
+
+To see this, let $E$ bound the positive error in next excess relative to $B$. Only $-\Delta/\ell\le s\le\Delta$ needs checking. The fixed offer remains feasible. Its derivative in log wealth is
+\[
+\frac{1}{1-y/(ax)}-(1+eh).
+\]
+This derivative is at most $m$ on the left and at least $-\sigma$ on the right, with $\sigma=.185$ under the old weight and $.16$ under treatment. So the acting gain is at least $D_s=ms$ to the left and $D_s=-\sigma s$ to the right. If the chosen successor lies at or below $z$, (3) gives $v\le-cs+dE$. Otherwise eliminate the step using the two tangents in (3) to get
+\[
+v\le(d+eJ_0)(s+E)-J_0D_s,\qquad J_0=(c+d)/(m-e).
+\]
+Use $d+(e+\sigma)J_0<1$ and $mJ_0-(d+eJ_0)=c<\ell$. Thus the new error is at most $(d+eJ_0)E$. In a permanent game take the supremum over all histories to get $E=0$. At the center, with no error, a log step $t\ge0$ pays at most $-(m-e)t$. A strictly positive guaranteed gain therefore forces a strict decline. Comparing any higher transfer to the same lower alternative by increasing differences excludes crossing from below. This proof also works if the lower offer comes from maximizing against a specified response schedule when checking that schedule alone.
+
+At the floor the required offer is available in both regimes. Take the infimum of value excess at the floor over all relevant histories. Choosing 1 guarantees at least $e$ times that infimum in acting gain. Current consumption cannot exceed $k$, so $bv\ge w$. Dividing by the current $b$ shows the infimum is nonnegative. The same error comparison at the floor, taking a supremum across the two regimes, now forces the excess to be zero. On $[1,2]$ every chooser must leave 1 since the upper offer $\log(x-y/a)+e[V^0(y)+\log y]$ decreases from 1, using $e(h+1)<1/(2a-1)$.
+
+\subsection{The declining responses}
+
+Suppose $j$ treated decisions remain, including the present one if $j>0$. Write $g_0$ for the old declining rule and $g_j$ for the largest best reply given $g_{j-1}$ next. Their absolute values are nondecreasing and right-continuous. Larger transfers gain relatively as wealth rises, so largest optimal transfers are nondecreasing. From above, compactness and upper semicontinuity of the input give right continuity of the largest optimizer and its payoff. Use absolute value equal to acting payoff plus $(d-e)$ times the next promise to conclude the same for value. Appendix A supplies the continuation of $g_0$ at high balances. All subsequent rules are then defined at every balance.
+
+Use superscript minus for the input switches, and let the $V_i,f_i$ be those of that input. Denote the new switches by $t_1,t_2,t_3,t_4,Q,T_6$. Here $T_6$ is a switch balance, distinct from the duration $T$. The table starts at each listed left endpoint and selects the larger transfer at ties.
+\[
+\begin{array}{ccll}
+i&\text{Left}&\text{Transfer}&\text{New value}\\\hline
+0&1&1&(1/a,1,dh\log k)\\
+1&t_1&y_0&\mathcal I(0)\\
+2&t_2&y_1&\mathcal I(1)\\
+3&t_3&t_2^-&\mathcal F(2,t_2^-)\\
+4&t_4&y_2&\mathcal I(2)\\
+5&Q&t_3^-&\mathcal F(3,t_3^-)\\
+6&T_6&Q^-&\mathcal F(5,Q^-)
+\end{array}
+\]
+The joining equations are
+\[
+\begin{aligned}
+y_0(t_1)&=1,& f_0(t_2)&=f_1(t_2),\\
+f_1(t_3)&=f_2(t_3,t_2^-),&y_2(t_4)&=t_2^-,\\
+f_2(Q)&=f_3(Q,t_3^-),&
+f_3(T_6,t_3^-)&=f_5(T_6,Q^-).
+\end{aligned}
+\]
+The duration checker gives the following rounded values and the rightmost wealth $M_j$ needed for that row.
+\[
+\begin{array}{c|rrrrrr|r}
+ j&t_1&t_2&t_3&t_4&Q&T_6&M_j\\\hline
+0&3.201&15.894&43.968&59.014&88.340&156.643&250\\
+1&3.000&14.812&41.170&55.185&83.132&147.739&210\\
+2&3.000&13.731&38.494&51.379&78.184&139.596&200\\
+3&3.000&13.731&35.752&47.578&73.324&131.531&194\\
+4&3.000&13.731&35.752&47.578&68.241&123.457&188\\
+5+&3.000&13.731&35.752&47.578&68.241&115.599&160
+\end{array}
+\]
+For clarity, the clipping checks are
+\[
+\begin{gathered}
+1<y_0(t_2)<t_1^-<y_1(t_2)<y_1(t_3)<t_2^-,\\
+y_2(t_3)<t_2^-<y_2(Q)<t_3^-,\quad
+y_3(T_6)<t_3^-,\quad y_4(T_6)<t_4^-,\\
+y_5(M_j)<Q^-,\qquad y_6(M_j)<T_6^- .
+\end{gathered}
+\]
+In the row $j=0$ the input is the same row, using $e_0$. The first piece comes from holding 1 at the floor. Each later piece uses a previously computed piece at the next balance. For a fixed pair of transfers, the larger gains strictly relative to the smaller as wealth rises. Hence at an equality of separated optimizers of two ordered intervals, the order against all transfers on the opposite side persists in the indicated direction. The higher transfer gives higher value at a tie since it gives equal payoff with lower consumption. This makes the jumps upward and the right-limit choices available.
+
+The clipping comparisons for row zero are the displayed tests with the same row as input. At $T_6$ the piece 4 offer loses by more than .04. For the other rows the tests use their respective input rows. At $M_j$, $j=1,\ldots,5$, even the patient offer $G(\log(M_{j-1}/M_j))+e\Delta$ loses to $Q^-$. This excludes larger targets for every smaller current balance as well. The base checker and duration checker verify the placements and switches. On a smooth piece the derivative of optimized gain in log wealth is the fixed-transfer derivative above. Its sign is the sign of the transfer ratio minus $aeh/(1+eh)$. Ratios decrease on each piece, so minima occur at endpoints.
+
+The old price against $g_0$ vanishes at $A$ in piece 4, at $J,R$ in piece 5 and at $S$ in piece 6. For direct checks, the gains at the old $t_1,t_2,t_3,t_4$ exceed $.40,.18,.04,.02$ respectively. At $Q$ and $T_6$ they lie in $(-.013,-.0129)$ and $(-.007,-.0069)$. The peak between them is in $(.0067,.0068)$. Piece 6 has positive gain at 209. Thus the gain is negative exactly on $(A,J)$ and $(R,S)$ through 209. Holding at any point of their closures is credible with deviations sent to $g_0$.
+
+The first two new pieces settle after one step, piece 2 after two, pieces 3 and 4 after three, piece 5 after four and piece 6 after five. At $j=4$ every continuation under $g_4$ through 188 is weakly declining, so its excess is nonpositive by (3). Since $160\exp(\Delta)<188$, the bound $B$ about 160 holds globally for that response. At $j\ge5$ the offer of $Q^-$ at 160 has strictly positive gain and is unchanged. The barrier therefore passes to each earlier decision. Higher transfers cannot interfere. This proves the response table for arbitrary $j$.
+
+\subsection{Why a more severe punishment cannot help}
+
+On $[100,209]$ for the old game, and $[139,160]$ for a treated decision with $j$ remaining, let
+\[
+W_j(x)=\max\{ f_3(x,t_3^-),f_5(x,Q^-)\}.
+\]
+Use the same convention for $j=0$ as in the table. The permanent treated comparison $W_\infty$ uses the last row. The table exhibits the upper bound against the stated responses. In particular the two old offers on $[145,160]$ are highest at opposite ends of that interval and both are below $-.00078$. We now prove the lower guarantee for every agreement. It suffices to obtain the two fixed offers in the limit from the right.
+
+\textbf{Old decisions.} Below $A$ all equilibrium values are bounded above by the $g_0$ values, and equal them wherever the maximizing action is unique. To prove this, start with the floor comparison through 2. On $[2,A-\epsilon]$ the table action has ratio at most .8. Either the ratio is at least .2 or the table gain exceeds .18. Suppose the result is known below $w$. For $x$ just beyond $w$ the table action lies strictly below $w$. It guarantees its table payoff, approaching from the right through unique actions if needed. Its gain is strictly positive. The barrier, or the patient bound if gain exceeds .18, forces a uniform proportional decline on this compact interval. Indeed at the center the barrier bounds the payoff of any negative log step $t$ by $-(m+e\ell)t$, and in the patient test use $-mt+e\Delta$.
+
+Thus in a sufficiently short multiplicative step past $w$, all possible transfers lie below $w$. To deliver the guaranteed payoff every chosen transfer must maximize against the table and receive its full continuation value. At a tie the larger action gives the upper value. The uniform step size proves the assertion by induction. The right-limit guarantee remains valid across every isolated switch.
+
+This already supplies the $t_3$ offer. At balances just above $Q$ the $t_3$ offer beats all transfers below $t_3$, whose values are bounded by the preceding argument. Any higher choice delivering that payoff has at least the value of the table action by the payoff identity in Section 2. Taking a limit gives the $Q$ guarantee. The same lower-value argument works on $[A,T_6)$ where the table optimizer is unique and below $A$. In particular the fixed offers are available wherever affordable with slack, including at balances outside the stated price interval.
+
+\textbf{Treated decisions.} With one decision left the same upper and unique-action conclusions hold through 54, since all transfers are below $A$. With two left they hold through 40. At 40 transfers above 54 lose even with the patient bound, hence lose earlier as well by increasing differences. For three or more decisions they hold through 36. On $[2,36]$ the table gain exceeds $e\Delta$ by the endpoint tests. The winning lower targets are in the preceding forced region. Thus nondecrease is excluded and the earlier argument applies. For permanent treatment use the same upward induction from the floor, since the maximizing lower transfers have ratio at most .8 on $[2,36]$ and the strictly positive margin gives a uniform decline.
+
+These comparisons cover $t_3$ and a neighborhood to its right in each relevant row. Immediately to the right of the row's $Q$, its fixed $t_3^-$ offer beats every smaller action against the upper values just established. As in the old case this guarantees the table value from below there, so the price formula follows. The right limit matters. At the exact balance a different tie choice might be made.
+
+\subsection{Why permanent treatment fails}
+
+At $j=\infty$, the $Q$ offer gains $.00369755$ at 145. It is strictly positive on $(L,160]$ with $139.6842<L<139.6843$. Apply the barrier separately at each center of $[L,160]$. Every balance in $(L,145]$ must fall, with a uniform proportional decline bounded away from $L$, and no path can cross any of these centers from below. A public lottery cannot evade the bounds since they apply to the supported continuation choices before averaging.
+
+More precisely all attainable value excesses at $x\in[L,145]$ are nonpositive. Future balances cannot exceed $x$. Sum $v\le ct+dv'$ along the path and telescope the discounted log changes. Thus at 145 every first choice is either below $L$ or no greater than
+\[
+145\exp(-W_\infty(145)/m)<144.60 .
+\]
+The upper limit is at most $L$. This proves the permanent impossibility.
+
+For completeness, the permanent price is attained as an upper bound by using the stationary last row through 160. After a transfer above 160 take any equilibrium at the new balance, whose existence follows from the interval construction in Section 5. The barrier just proved applies to those values too. Hence these higher transfers lose at 160 and below. Transfers within the row are checked by the table. This constructs the promised response without imposing stationarity on other agreements.
+
+In the old game the same barrier at each point of $[J,R]$ and $[S,209]$ precludes crossing from below, using the $t_3$ and $Q$ offers respectively. The value excess on these intervals is nonpositive by the same telescoping argument. Together with the direct finite plan in Section 2, this proves the finite-versus-permanent comparison without using the timing calculation.
+
+\section{Computing every earliest date}
+
+The proof uses an inverse calculation because a large deposit today may be possible only with a favorable continuation after the goal is achieved. It accounts for that continuation explicitly.
+
+Fix a proposed successor $y$ with absolute value $V$. For either of the two lower offers let $u,V_u$ be its transfer and absolute value. The current balance at which the proposed action ties that offer is
+\[
+a_u=\exp(e(V_u-V)),\qquad x_u=\frac{y-a_u u}{a(1-a_u)} .
+\]
+Take $x=\max x_u$ and update
+\[
+V_x=\log(x-y/a)+dV . \tag{4}
+\]
+On the comparisons used here $0<a_u<1$, both lower offers lie below $y$ and $.98<y/x<1.05$. With the indicated continuation this produces exactly the required payoff inside the price interval. Some steps are declines.
+
+\subsection{The baseline policy from \texorpdfstring{$R$}{R} to \texorpdfstring{$S$}{S}}
+
+Here are the details needed for the terminal comparison. Write $v$ for a trial excess over $V^0$ on $[R,S]$, with zero endpoints, $0\le v\le\Delta$ and log-wealth secants in $[-.6,.4]$. For each $x$ solve and update by
+\[
+\begin{aligned}
+G_0(t)+e_0v(x\exp t)&=W_0(x),\qquad
+0\le t\le\min(.02,\log(S/x)),\\
+(\mathcal T v)(x)&=F(t)+d v(x\exp t).
+\end{aligned}
+\]
+The old price lies between $-.007$ and zero with secants in $[-.12,.32]$. The left side is strictly decreasing and is high enough at zero. At .02 even the patient value loses, and a transfer of $S$ loses for $x<S$ by increasing differences from the tie at $S$. The endpoints therefore map to themselves. Nonnegativity follows from $F'>.6d$ on these steps, and the patient bound is preserved.
+
+For the secants subtract the equations at two states. Write $M,C$ for the secants of $-G_0,F$ between the two steps, $j$ for the secant of $v$ between the log successors, $n$ for the price secant. Use derivatives for the smooth functions at a repeated step. The log successor and the updated value have secants
+\[
+\frac{M-n}{M-e_0j},\qquad
+dj+(C+dj)\frac{e_0j-n}{M-e_0j}.
+\]
+The first is strictly positive. The second increases in $j$ and decreases in $n$. Using $M\ge m_0=1/(a-1)-e_0h$ and $.6d<C\le c$ verifies the stated interval at its extremes. A change in input of uniform size $\epsilon$ changes a step by at most $e_0\epsilon/(m_0-e_0)$ and value by at most $\omega\epsilon$ with
+\[
+\omega=d+(c+d)e_0/(m_0-e_0)<1 .
+\]
+The fixed point $v_0$ therefore exists and gives the actual value of its rule $\phi(x)=x\exp t$. This is a feasible policy against the old response. It increases wealth strictly in the interior and converges to $S$.
+
+To see that it is optimal, let $E$ be the supremum of positive excess over $v_0$ among all agreements in $[R,S]$. Successors above $S$ are impossible. Below $R$ use $c\log(R/y)$ as an upper bound on excess by the no-crossing and telescoping arguments at $R$. Up to the proposed successor the value objective against the comparison function is nondecreasing, since $F'\ge c$ on negative steps and $F'>.6d$ through .02. A smaller step thus gives at most $dE$ extra. For a larger step the guaranteed payoff bounds the extra log movement by $e_0E/(m_0-e_0)$ and the value error by $\omega E$. Thus $E=0$ and a larger transfer is impossible. The increasing rule is fastest even against paths that first run assets down.
+
+\subsection{How the old deadline cutoffs are computed}
+
+Write $H(y)=V^0(y)+v_0(y)$. In (4) use $e_0$ with the old offers $t_3,Q$ and $V=H(y)$. This gives exactly the inverse $\phi^{-1}(y)$ and its value. To initialize at 159.50, the checker takes two balances just below $S$ and starts with the bounds $V^0(y)$ and $V^0(y)+c\log(S/y)$, respectively. It uses 120 inverse steps per bound, all above the old $T_6$. For an upper value round the implied predecessor down and the new value up. At this predecessor the actual successor falls short of $y$ since even the upper promise at $y$ does not cover the $Q$ offer. The value objective against $H$ increases up through $y$ by the secant bound and the checked ratio below 1.02. This gives a new upper value. For the lower pass reverse the roundings. Then even the lower promise at $y$ clears the price and its value is a lower bound.
+
+Transfer the resulting bounds to the precise balance 159.50 using the absolute value's Lipschitz constant 4 in log wealth. This gives $H(159.5)\simeq13.64082648934$. Starting there, (4) yields
+\[
+145.0852<R_{37}<145.0853,\qquad
+144.9838<R_{38}<144.9840.
+\]
+In particular the initial deadline with no treatment is 38. The calendar calculations include the full set of 38 steps. The value bounds use only the inverse test and secants. No derivative of the unknown optimum is required.
+
+\subsection{The upper comparison when a step can be negative}
+
+Suppose at the successor date the following bound holds around $y$ with intercept $p'=V-V^0(y)$,
+\[
+v(w)\le p'+\max(-L's,s),\qquad s=\log(w/y).
+\]
+Take $z=\log(y/x)$, $M=-G'(z)$, $C=F'(z)$ and $p=V_x-V^0(x)$. Every transfer above $y$ loses at $x$ since $M>e$. No smaller starting state can make it either. The new bound has intercept $p$ and slope parameter $L=C$.
+
+To verify it, let $s$ now measure actual log wealth relative to $x$, and $t$ the actual log transfer relative to $y$. For $t\le0$, (3) with tangency at $z$ bounds excess over $p$ by $-Cs+(C-dL')t$, which suffices since $C\ge dL'$. Otherwise $s>0$ and only $s\le .17$ needs checking since $p>-.03$. The winning lower offer at $x$ loses at most $\epsilon s$ from its gain there, with
+\[
+\epsilon=1+eh-\frac1{1-u/(ax\exp(.17))}.
+\]
+This holds by the derivative formula and may even be negative. Incentives imply $(M-e)t\le(M+\epsilon)s$. The excess over the new intercept is thus at most
+\[
+\left[-C+(C+d)\frac{M+\epsilon}{M-e}\right]s\le s .
+\]
+The certificate checks these inequalities at every step. This proves the upper comparison for arbitrary public draws. When $p\le0$, $C\le\ell$, and at least four decisions remain, one can extend the exclusion indefinitely if the stationary $Q$ offer pays positively at the center. Apply the bound in Section 3 at that same balance for every earlier decision.
+
+\subsection{Applying the comparison}
+
+First rule out a hit \textbf{strictly before} the last treated decision. Take a proposed balance 159.50 with $j\ge1$ decisions still to come, using intercept .138 and $L'=.6$. Iterate (4) backward. For $j=1,2,3,4$ respectively the comparisons reach an indefinitely extendible exclusion after $10,8,8,8$ backward steps, at balances above $152,158,162,164$ respectively. Every intermediate center is strictly above 145. For $j>4$ the fourth calculation is unchanged. This rules out even one early hit.
+
+For success by $n$ baseline decisions \textbf{after} expiry, start (4) at $R_n,V^0(R_n)+v_0(R_n)$ with $L'=.6$. The upper bound follows from the old secant bounds, the nonpositive excess on $[100,R]$ and $[S,209]$, and the patient bound outside. Starting below the resulting center after $T$ backward steps cannot work. Starting strictly above it works for the reported positive comparisons. Move the terminal balance up slightly and take its highest continuation. All backward steps and values move continuously, stay within the price interval and respect the budgets. At the first choice retain the indicated transfer from the slightly smaller computed start. It beats both lower offers by increasing differences.
+
+The following table gives the duration comparisons needed, using $T\ge1$.
+\[
+\begin{array}{c|l}
+ n&\text{Success by }T+n\\\hline
+0&4\le T\le10\\
+1&3\le T\le13\\
+2&3\le T\le18\\
+3&3\le T\le36\\
+4&T\ge3
+\end{array}
+\]
+For instance the centers for $n=0$ at durations 3, 4, 10 and 11 are about 145.322, 143.832, 144.930 and 145.351. The final center has negative intercept. For each of the first four rows the exclusion just beyond the last success extends to every longer duration by Section 3.
+
+In the last row the center five decisions back is below 139.36 with positive excess value. Use the five-decision suffix from 139.50 instead. It starts by moving up to a balance near 139.79. Before the suffix the saver can hold 139.50 as long as needed, and move there from 145 at the start. The long-duration price is strictly negative at 139.50 and below the gain of the indicated decline at 145. The direct comparisons for three and four decisions are in the \texttt{duration-verified.txt}. For $T=2$ the first successful $n$ is 5. For $T=1$ it is 12. This completes Theorem 1. \nobreak\hfill\rule{.6em}{.6em}
+
+\subsection{Making the fastest plans strict}
+
+The inverse construction at equality is a device for finding cutoffs. The successful plans can have strict margins against the fallback at every date.
+
+On the old interval replace $W_0$ in the old policy update by $(1-\epsilon)W_0$ with $0<\epsilon<1$. Start at zero excess and perform a finite number of updates. This gives a finite policy followed by holding. It has strict margins at all interior balances visited, including the final holding balance. As the number of updates increases and $\epsilon$ falls to zero its values and steps approach the original fixed point uniformly by the contraction and the step comparison. Any fixed finite stretch of the path is approximated as closely as desired.
+
+For each successful comparison choose an expiry balance slightly above $R_n$, still interior. Use such an old policy long enough to preserve strict overshoot on schedule and the strict inequality in the starting-balance comparison. At each treated inverse step add a sufficiently small positive amount to the required predecessor. The same transfer and continuation then beat both lower offers strictly, by increasing differences. Propagate the actual values. The comparisons are finite and the first predecessor needed is strictly below 145, so these changes can all be made at once.
+
+For all $T\ge37$ use the same strict five-decision suffix from 139.50. Before the small perturbations, replacing the calculated first predecessor by 139.50 leaves an excess value above .0289 and an acting margin above .0012. The preceding wait at 139.50 thus has slack uniformly in its length. There are only finitely many different local steps in this entire collection of plans, including the constant waiting and holding steps. The margins against the fallback are bounded below by a common positive amount. This construction also applies at $T=0$ by approximating the optimal old path directly.
+
+\subsection{A local implementation that repairs small errors}
+
+We give the argument because a plan that punishes even a microscopic error by abandoning the account could be a poor description of saving. Let $x_t$ be a strictly supported path just obtained, $z_t=\log(x_{t+1}/x_t)$, and $v_t$ its actual excess. The effective weight at date $t$ is $e_t$. Arrange that
+\[
+F'(z_t)-dF'(z_{t+1})\ne0 \qquad\text{for all }t. \tag{5a}
+\]
+This is automatic on a constant stretch. For finitely many other pairs it can be arranged by arbitrarily small changes of the intermediate balances with budget and incentive slack. Indeed $F'$ decreases strictly, so moving the common intermediate balance changes the two terms in opposite directions. Keep repeated waiting and holding balances fixed. At a transition from a decline to waiting or from waiting to an increase the difference is positive. A final change into a hold can instead be adjusted by moving the common holding level. The long-duration plans have just one shared suffix, so only finitely many conditions are involved.
+
+At a nearby history write the present balance as $x_t\exp s$. The agreement carries a number $u$ and asks for $x_{t+1}\exp u$. Initially $s=u=0$. The intended path after that action restores $x_{t+2}$ at the following decision. Its actual continuation excess is
+\[
+H_t(u)=F(z_{t+1}-u)+d v_{t+2}.
+\]
+If the transfer is instead $x_{t+1}\exp(u+w)$ for a small signed error $w$, prescribe a continuation with excess
+\[
+h_t=H_t(u)+
+\frac{G_t(z_t+u-s)-G_t(z_t+u-s+w)-w^2}{e_t},
+\qquad G_t(z)=U(z)+e_t h z .
+\]
+The chooser loses \textbf{exactly $w^2$}. To implement this promise choose the next instruction $u'$ by
+\[
+F(z_{t+1}+u'-u-w)+dF(z_{t+2}-u')+d^2v_{t+3}=h_t .
+\]
+This is the actual value under subsequent compliance if the next two choices restore the path. At $w=0$ it has the solution $u'=0$ for every small $s,u$. The derivative in $u'$ at zero offsets is nonzero by (5a). The implicit function theorem gives a smooth solution with $|u'|\le C|w|$ uniformly near zero. Constants can be chosen jointly over all these dates. The nominal continuation terms cancel by the value recursion, and there are only finitely many different triples of steps and weights.
+
+Choose a small bound $|u|\le b_*$ and allow $|s|\le2b_*$. Make $b_*$ small enough that feasibility, the strict margins against the fallback and the overshoot after the goal all persist. This is possible uniformly by continuity of the optimized fallback prices and the finite construction. Choose the allowed error $\delta>0$ at most $b_*$ and $b_*/\max(1,C)$ inside the implicit-function neighborhood. Then $s'=u+w$, $|u'|\le C|w|$ stay within the same bounds. On compliance $u'=0$, so two correct decisions restore both offsets exactly. The promised values therefore are the actual values, including following a single error at any nearby history. All larger departures invoke the original declining response. This proves strict optimality against all transfers and the uniform tolerance claim.
+
+The error statement concerns paths of the specified instructions when transfers are perturbed within the bound. The equilibrium itself prices deliberate deviations under subsequent compliance. We do not assume choosers optimize against a stochastic implementation error process.
+
+\subsection{The exact slope test}
+
+At a history let $\mathcal V(y)$ be the next absolute value actually attached to transfer $y$, averaging any public draw. Impose at the prescribed transfer $y>1$ the local condition
+\[
+\limsup_{z\uparrow y}
+\frac{\mathcal V(y)-\mathcal V(z)}{\log y-\log z}\le K .
+\]
+Optimality against slightly smaller deposits implies the lower limit of the same quotient is at least
+\[
+\frac{y}{e_t(ax-y)} .
+\]
+Every strict increase therefore requires $K>1/[e_t(a-1)]$. For $K\le K_0=1/[e_0(a-1)]$ no old decision can raise the balance. By Theorem 1, $T\ge11$ cannot succeed before or at expiry either. For $K\le1/[e(a-1)]\simeq16.88619$ no treated increase is possible either.
+
+Conversely let $K>K_0$. Modify the simple plan of Section 2 to restore 143.50 from 139.50 at the last treated choice. The old price is strictly negative on the compact interval $[143.50,160]$. Use sufficiently small positive growth steps, clipping at 160. This gives uniform slack and makes the old slope requirements strictly below $K$. The treated restoration requires less than 18.243, below $K_0$ itself, and beats the last-decision price. All other treated moves are holds or declines. Condition (5a) holds for sufficiently small growth steps. In particular $F'(\log(143.5/139.5))>.53>dF'(0)$. Use the smooth implementation above. At each intended transfer the slope equals the displayed lower limit by differentiability and interior optimality. The tolerance can be reduced so that the bound holds also at the nearby instructions.
+
+To interpret the units, the constant consumption equivalent of value $V$ is $\exp(V/h)$. The threshold $K_0/h\simeq5.49$ is therefore an elasticity of that equivalent with respect to the deposit. A mere proportional scaling of the same stream has elasticity one. The extra sensitivity comes from a change in what future selves will do.
+
+The condition limits a marginal promise at the chosen deposit. Global continuity of that promise would be much stronger. Already at an old decision from 145, feasible deposits straddle the old $t_2\simeq15.89417$. On either side the next choice is forced, with one-sided limits about 2.694 and 3.745. The acting payoffs agree at the switch. The larger choice has strictly higher value because it consumes less for the same payoff. Neither actions nor continuation values can be made continuous across this switch by any selection at the point. This argument uses only a feasible subgame, which the agreement must specify even after a departure.
+
+\subsection{If all histories are erased at expiry}
+
+Suppose from expiry onward one stationary wealth-only rule is used for every prior history. This still allows completely different instructions during treatment. A calendar that continues to change the rule after expiry is outside the restriction. We first show that any such rule is weakly declining and its value has log-wealth slope at most $h$ on $(159.50,S)$. This includes stationary randomization among optimal actions with no further public state.
+
+Strict increasing differences order the actions at distinct balances. Absolute acting payoff is nondecreasing since a richer chooser can reuse the poorer chooser's transfer. Absolute value is nondecreasing too, by the payoff identity. The payoff increase is at least the gain from reusing the earlier actions, whereas the actual increase of current utility is no greater because the transfers are ordered. These comparisons hold after averaging at ties. Take right limits. The ordered optimal sets squeeze to a single right-continuous action, and the value and acting payoff have right limits. The resulting rule is optimal against its own right-limit values. To verify this, approach the current balance from above and approximate every competing action from above. At the chosen actions monotonicity bounds the limiting continuation by the right limit at their limiting action. Optimality then forces equality, and the payoff identity gives the value recursion. The terminal remainder vanishes by discounting.
+
+For this right-continuous rule, if the transfer is weakly below wealth, all subsequent transfers are weakly declining by monotonicity and value excess is nonpositive. At an increasing state comparison with leaving current wealth $x$ gives
+\[
+b_0(1-d)v(x)\ge-(1-b_0)U(\log(y/x))>0.
+\]
+The gain is then nonnegative. With $M$ the supremum of positive excesses, (3) implies $v(x)\le(d+e_0c/m_0)M$ at every such state. The coefficient is below one. Hence there is no increasing state. The same holds for original actions by ordering.
+
+Until the next fixed balance this rule agrees with $g_0$. To prove this, both rules start by leaving 1 through 2. On each compact interval before a fixed point and above 1 the strict declines have a uniform gap by upper semicontinuity. Advance in steps shorter than both gaps. Each optimizer then uses the already common continuation, so the optimized payoffs agree. Distinct transfers can occur only at ties of the common menu. There are at most countably many states with separated ties since their open action intervals are disjoint by increasing differences. Right continuity gives full agreement on the interior. At a first new fixed balance the acting payoff is continuous from the left, since nearby optimizers have budget slack and can be used at neighboring states. The old declining gain must therefore vanish there.
+
+Consequently a first new fixed balance up to $S$ can only be $A,J,R$ or $S$. If it occurs at $z<S$, monotonicity makes $z$ an effective floor above it. After rescaling by $z$, the rule leaves this floor through at least $2z$, and in fact until $t_1 z$ by the old first piece. Here $t_1 A>S$. If no restart occurs before $S$, the old rule leaves $Q$ throughout $(159.50,S)$. In every case the value on this open interval is $\log(y-u/a)$ plus a constant with $u\le y$. Its log slope is at most $1/k<h$. The same value applies to the original rule there by the two one-sided bounds.
+
+No hit can occur strictly before expiry by Theorem 1. At the final treated decision, from $x\le159.50$ an action in $(159.50,S)$ therefore loses to a slightly smaller one, by the slope test. Could the saver jump straight to $S$? Start the upper comparison (4) at $S,V^0(S)$ with $L'=.6$. For the first nine inverse steps its centers all exceed 147.14. The ninth exceeds 149.48 and has negative intercept. The extension argument gives exclusion at every longer duration too. Because the starting point is strictly below the corresponding center, equality at the successor is excluded too, by strict increasing differences against the smaller offer. For longer durations the ninth center cannot even be matched from below because the fixed lower offer there has strictly positive gain. Thus no such jump is possible even with arbitrary histories during treatment. All later choices are weakly declining. At $T=0$ weak decline alone suffices. This proves Theorem 1A. \nobreak\hfill\rule{.6em}{.6em}
+
+The erasure test concerns a single stationary continuation rule. It places no bound on the amount of information available before expiry. Allowing the old rule to be selected according to what happened during treatment would restore a channel of influence that this test removes.
+
+\section{The price when the end date is uncertain}
+
+Call a decision \textbf{active} when the weight is .141 and the next instruction is still subject to an expiry draw. In the notice experiment this means a decision known \textbf{not} to be the last. The draw referred to there is the one just before the next decision. In both experiments a transfer from an active state leads with probability $1-q$ to another active state. With probability $q$ it leads to the terminal regime, meaning the ordinary game without notice or the single final treated decision with notice.
+
+Let $V_f$ be the absolute value of the declining response in the terminal regime. Thus $f=0$ means $g_0$, and $f=1$ means $g_1$ followed by $g_0$. Write $V_a$ for the proposed declining response while active. The value attached to a transfer is
+\[
+E(y)=(1-q)V_a(y)+qV_f(y). \tag{5}
+\]
+The current optimization uses $e$, the value update uses $d$. Over $139\le x\le145$ the resulting gain has the form
+\[
+P_q(x)=G(\log(Q_q/x))+e[E(Q_q)-V^0(Q_q)]. \tag{6}
+\]
+We suppress the dependence on $f$. In both experiments this is an attainable upper bound on the best departure. Without notice it is also a lower bound every plan must meet.
+
+Here are the facts needed for the results, valid on $0\le q\le.01$. We use $q=0$ as the permanent comparison.
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
+\item With notice $P_q(139.5)<0$ and $P_q(145)<G(\log(139.5/145))$.
+\item Without notice the same inequalities hold. On $[139.5,145]$ the derivative of $P_q$ in log wealth is in $(.08,.12)$ and the derivative in $q$ is below $-.25$. Also $P_q(145)<.004$. The equation
+\end{itemize}
+\[
+P_{q_*}(R)=0
+\]
+has exactly one solution with the bracket in Theorem 2. At that point the log-wealth derivative is about .09753309 and the $q$ derivative about $-.38091112$.
+
+We prove these facts before using them. A reader interested first in the effect of notice can go to Section 6.
+
+\subsection{Existence of responses beyond a cutoff}
+
+After a transfer above 220 any equilibrium of the continuation state will suffice. We record an existence argument to avoid assuming a particular form of Markov equilibrium with a random end.
+
+At each of the finitely many public regimes start with the bounds on absolute values from log consumption between $\log\nu$ and $\log x+j\log a$ at date $j$. They define a compact interval at each $x$ and are preserved by one-step evaluation. Iterate the following operation jointly. For each transfer take the interval of expected promises formed with the regime probabilities. Keep actions and promises that beat every departure evaluated at its lowest such promise. Take the interval hull of the resulting values.
+
+Starting from the bounds above these sets are nested, nonempty and have closed graph and local bounds at every step. The operation preserves inclusion. Maximizing against the upper promises gives a feasible choice. The price is lower semicontinuous by approximation of each feasible alternative and lower semicontinuity of the bottom promises. Compactness then gives the closed graph, including for the interval hull. In the nested intersection the bottom promises increase to their limits, so the departure supremum increases to its limiting counterpart. A convergent subsequence of the supporting choices and promises at each endpoint gives support in the intersection. Hence the intersection supplies actual continuations recursively, using at most two endpoint values per draw. The geometric bound makes the residual terminal value vanish. The menus have compact sections with Borel graphs and the endpoint supports can be selected measurably, or fixed history by history for the public trees. This argument also covers the unchanged terminal game.
+
+\subsection{Six switch equations for the active response}
+
+Use superscript $f$ for the switches and pieces of $V_f$. Write $A_i$ for the active value pieces here. All cell notation refers to the triples of Section 2. On the first intervals set
+\[
+A_0=V_0^f,\qquad A_1=\mathcal I(A_0),\qquad
+E_1=(1-q)A_1+qV_1^f,\quad A_2=\mathcal I(E_1),\qquad
+E_2=(1-q)A_2+qV_2^f .
+\]
+Expressions such as $\mathcal I(E_1)$ refer to the generated function. The mixtures $E_i$ for $i=1,2$ are single log triples because the slope and shift on the two sides are identical. They apply where both piece indices match. Let $Y_i(x)$ denote the interior optimum against $E_i$, with $E_0=A_0$. Write $C(x,y)=\log(x-y/a)$. The first boundaries solve
+\[
+\begin{aligned}
+Y_0(t_1)&=1,\\
+C(t_2,Y_0)+eA_0(Y_0)&=C(t_2,Y_1)+e E_1(Y_1),\\
+C(t_3,Y_1)+e E_1(Y_1)&=C(t_3,t_2)+e E(t_2).
+\end{aligned}
+\]
+Each interior optimum is evaluated at the current balance in its equation. Use $A_0,A_1,A_2$ on the intervals starting at $1,t_1,t_2$ respectively. In particular
+\[
+E(t_2)=(1-q)A_2(t_2)+qV_1^f(t_2).
+\]
+The active rule just above $t_3$ leaves $t_2$, generating $A_3(x)=C(x,t_2)+dE(t_2)$. Then $E(t_3)=(1-q)A_3(t_3)+qV_2^f(t_3)$.
+
+The remaining separated switches solve
+\[
+\begin{aligned}
+C(Q_q,Y_2)+eE_2(Y_2)&=C(Q_q,t_3)+eE(t_3),\\
+C(T_q,t_3)+e E(t_3)&=C(T_q,Q_q)+e E(Q_q),\\
+C(Z_q,Q_q)+e E(Q_q)&=C(Z_q,T_q)+e E(T_q).
+\end{aligned}
+\]
+There can also be changes inside transfer interval 2, handled below. The response on $[Q_q,T_q)$ leaves $t_3$ and gives $A_5(x)=C(x,t_3)+dE(t_3)$. On $[T_q,Z_q)$ leave $Q_q$ and use $A_6(x)=C(x,Q_q)+dE(Q_q)$. From $Z_q$ through 220 leave $T_q$ and use $A_7(x)=C(x,T_q)+d E(T_q)$. Use terminal pieces 4 and 5 at $Q_q,T_q$ respectively. In particular
+\[
+E(Q_q)=(1-q)A_5(Q_q)+qV_4^f(Q_q).
+\]
+\subsection{Checking the whole transfer menu}
+
+Here are details on the mixed intervals. They matter because moving a jump by a small amount need not give a small uniform change in value. The hazard checker verifies each strict inequality in this subsection on the entire parameter interval and for both terminal regimes.
+
+We have $t_1\le t_1^f$, with equality for $f=1$, and
+\[
+1<Y_0(t_2)<t_1,\qquad t_1^f<Y_1(t_2)<Y_1(t_3)<t_2<t_2^f .
+\]
+On the short part $[t_1,t_1^f]$ with the terminal floor formula the offer is increasing at current balance $t_2$, by its derivative at the right end. There the terminal pieces join. The upper interior optimizer beats the short part. Increasing differences and clipping give the first two optimizing ranges.
+
+For transfers in $[t_2,t_3)$ optimize over two pieces, with expected continuation $(1-q)A_2+qV_1^f$ up to $t_2^f$ and $E_2$ above. Use the larger winner at a tie. This completely specifies the active choice on $[t_3,Q_q)$. At 44.5, both pieces are clipped to their left endpoints and $t_2$ wins strictly. So the active value really is $A_3$ on $[t_3,44.5]$. At $Q_q$ the first piece has its supremum on the right at $t_2^f$. There is an upward terminal jump, and the second piece has its strict interior optimum $Y_2(Q_q)<t_3$.
+
+To check these states in turn \textbf{as offers}, it suffices to consider the comparison at $T_q$. Up to $t_3^f$ use $(1-q)A_3+qV_2^f$. The derivative in the transfer is negative at $t_3$, so $t_3$ wins. From $t_3^f$ to 44.5 bound the terminal value by holding. The enlarged offer already loses at $t_3^f$ and is decreasing.
+
+On $[44.5,Q_q)$ an upper bound on the active transfer is $\max(t_2^f,Y_2(x))$. The exponential value objective with $d$ is increasing up to this bound on the two pieces just compared, including the upward jump. Thus an upper bound on the active value is the fixed $t_2^f$ formula against $E_2$ until $Y_2$ reaches $t_2^f$, then $\mathcal I(E_2)$. With the terminal part enlarged to holding, the offer on each piece loses and has negative derivative at its left endpoint. This proves the comparison against $t_3$ at $T_q$. It excludes these alternatives earlier against $t_3$ and later against $Q_q$.
+
+The remaining checks use the same ordered comparisons. At $Z_q$, piece 5 with terminal piece 4 is decreasing from $Q_q$ through $Q^f$. From $Q^f$ to $T_q$ enlarge the terminal value to holding. The offer loses and decreases from $Q^f$. At 220, piece 6 with terminal piece 5 decreases from $T_q$. Enlarging the terminal value to holding from $T_6^f$ to $Z_q$ still gives a loss and negative derivative at the left. From $Z_q$ use piece 7 and the patient upper value for the terminal part, with the same result. The winning gain from $T_q$ at 220 exceeds $e\Delta$. Even patient values after a transfer above 220 therefore lose at 220 and at smaller balances. All derivative tests on individual pieces use strict concavity. Where the larger group is unaffordable it can simply be omitted.
+
+These comparisons establish the active response, including the upward value jumps at separated ties and the equations for (6). The path under this response is decreasing above the floor. The value equations are actual discounted values. In the comparison without notice, the bounds $t_3<36<Q_q<A$ also give the matching lower guarantee. Through 2 the floor is forced, using the bound at the floor from Section 3. For the random recursion one takes the supremum of the positive error over that bound. The coefficient on the error is at most $d+e(c+d)/(m-e)<1$. The old input satisfies the bound and the floor's minimum excess is nonnegative by the payoff identity. Through 36 the table's gain from 2 onward exceeds $e\Delta$ by the endpoint tests. All optimal lower targets have ratio below .8. Induct upward in small multiplicative steps. Whenever the lower inputs are established, the displayed gain forces a uniform downward transfer by (3). Attaining the guaranteed gain then requires the table optimum and its full continuation, including each regime of positive probability. At a tie the larger transfer gives the upper value. Finally, just above $Q_q$ the offer of $t_3$ beats every smaller transfer. The payoff identity gives at least $A_5$ there, and the old value is fixed on the terminal part. Approaching $Q_q$ from the right proves the guarantee claimed for (6).
+
+The two terminal probabilities are fixed when changing wealth. Differentiating each switch equation with respect to $q$ gives the remaining assertions of Section 5. At a switch between $u<v$ the derivative in current wealth of the larger minus the smaller optimized offer is $a(v-u)/[(ax-u)(ax-v)]>0$. Consequently the switch functions are smooth. The checker verifies strict positivity of the derivative of $Q_q$ in both experiments. The partial derivative in $q$ of (6) increases with $x$, so checking its upper bound at 145 suffices.
+
+\section{A single warning and the exact probability without one}
+
+With notice, if the first choice is known to be the last, hold 145 and then use the old saving plan. Otherwise leave 139.50. During subsequent active choices hold that amount. When told the present decision is the last, raise wealth to 145 and begin the old saving plan at the next date.
+
+For the last decision at 139.50 the gain even with holding at 145 beats $W_1(139.50)$ by more than .007. At 145 holding beats $W_1(145)$. The final increase gives positive exponential excess by evaluating $F$ at this step, and the old saving plan does at least as well as holding. At the earlier active dates all comparisons therefore follow from Section 5. These are incentives at each information set. Even a very late expiry works.
+
+\subsection{If the end is a surprise}
+
+For the rest of the paper $P_q$ is the no-notice price. At $q\ge q_*$ use the following active rule from 145. At $x>R$ write $t=\log(x/R)$ and send $t$ to $t/2$. If treatment ends, the old balance is still strictly above $R$ and can reach the goal. As long as treatment continues the loss of exponential value relative to holding is at most $.72t$. To see this, $F(-t/2)\ge-.72 t/2$ on the window and the old continuation has nonnegative excess. Sum through the geometric distances. The current gain is at least $(1.29-.72e)t/2$, while $P_q(x)\le.12t$ by Section 5 and $P_q(R)\le0$. Thus every finite expiry works, including at $q=q_*$. Since expiry occurs almost surely, success probability is one.
+
+For $0\le q\le q_*$ we now derive an increasing rule $\psi_q$ attaining both the largest transfer and the highest value on a whole interval through 145. The comparison at $q=0$ concerns the path under permanent treatment. The rule will move downward toward a balance $B_q\le R$. Write values and prices in excess of holding, using log wealth as argument in secant slopes. Express the price of holding while active and then following the highest old continuation by
+\[
+a_q=\frac{dq}{1-d+dq},\qquad
+h_q(x)=a_q v_0(x).
+\]
+The excess value of that plan is $h_q$ and its acting gain is $b h_q$. We first need $v_0$ immediately to the left of $R$.
+
+\subsection{The best old continuation below the barrier}
+
+On $[J,R]$ the old price $W_0$ is the $t_3$ offer from the old table with weight $e_0$. It lies in $[0,.007)$ and its log-wealth derivative lies between $-.067$ and $.09$. Seek an excess value $v$ in $[-.024,0]$, zero at both endpoints, with log-wealth secants in $[-.6,.4]$. At each $x$ solve
+\[
+G_0(z)+e_0 v(x\exp z)=W_0(x),
+\qquad \max\{- .009,\log(J/x)\}\le z\le0.
+\]
+The left side is strictly decreasing. At $-.009$ the upper price bound is beaten. If $J$ is reached first, the offer of holding there beats the lower offer by increasing differences from the tie at $J$. At zero the left side is weakly below the price. Update the value by $F(z)+d v(x\exp z)$. The bounds are preserved, including the secants, by the calculation below. The fixed point delivers the stated payoff against the old declining rule and is its actual discounted value. The same calculation proves it is the highest value. This extends $v_0$ continuously across $R$ with the same global secant bounds through $S$.
+
+\subsection{The active interval and its endpoints}
+
+The function $P_q-b h_q$ increases strictly on $[139.5,145]$, with log-wealth slope above $.08-.141(.017)(.4)>0$. At 139.50 it is negative by the bound on $P_q$ at $q=0$, its decrease in $q$ and $|v_0|\le.024$. It is nonnegative at $R$. Let
+\[
+P_q(B_q)=b h_q(B_q),\qquad 139.5<B_q\le R.
+\]
+Equality $B_q=R$ occurs only at $q_*$. As $q$ increases the balance $B_q$ increases strictly, since the decline in $P_q$ dominates any change in $b h_q$ at a fixed balance.
+
+No active choice at or below either $B_q$ or 145 can pass that respective balance from below. The argument is worth giving since a promise at the same balance can have different values after expiry. Write $z_0$ for the tested balance and $u=\log(x/z_0)$. At old nodes the bound
+\[
+v_0(x)-v_0(z_0)\le \max\{-\ell u,.6u\}
+\]
+holds globally. Use the secants through $[J,S]$, nonpositive excess from $S$ to 209 and the patient bound beyond these regions. An identical upper bound holds for the active excess relative to $h_q(z_0)$. To prove it, subtract $h_q(z_0)$ now and $h_q(z_0)/d=(1-q)h_q(z_0)+q v_0(z_0)$ from the next expected excess. The acting payoff benchmark is $b h_q(z_0)$. This leaves the tangents (3) unchanged for the shifted variables.
+
+In the proof of Section 3 use the fixed $Q_q$ offer and the right slope $j=.6$. The window to test has endpoints $-.14/\ell,.14/j$. The fixed offer's loss on the right is at most $.10u$ because $Q_q/z_0>.45$. If $E$ is the supremum of positive errors over the proposed bound, the next expected error is at most $E$. For a successor at or below the center the shifted value is at most $-cu+dE$. For a successor above, it is at most
+\[
+(d+eJ_j)(j u+E)-J_j D_u,\qquad J_j=(c+dj)/(m-ej),
+\]
+where $D_u=mu$ to the left and $D_u=-.10u$ to the right. Now $j(d+eJ_j)+.10J_j<j$ and $mJ_j-j(d+eJ_j)=c$. Thus $E=0$. At the center every upward transfer loses. Increasing differences give the no-crossing assertion.
+
+\subsection{The optimal decision before the draw}
+
+On $[B_q,145]$ take $-.024\le v\le h_q$ with $v(B_q)=h_q(B_q)$ and the same secant bounds $[-.6,.4]$. Put $\bar v=(1-q)v+q v_0$. Solve and update by
+\[
+\begin{aligned}
+G(z)+e\bar v(x\exp z)&=P_q(x),&
+\max\{-.009,\log(B_q/x)\}&\le z\le0,\\
+(\mathcal T v)(x)&=F(z)+d\bar v(x\exp z).
+\end{aligned} \tag{7}
+\]
+The price is bounded above by .004. The transfer to $B_q$ beats the lower offer by increasing differences from the tie there. At zero the left side is at most $b h_q(x)$, strictly below the price in the interior. This gives the unique root, negative above $B_q$. The upper bound on the new value follows from $F(z)\le cz$ and $h_q$'s lower slope bound $-.6a_q$. The lower bound follows from $F'(-.009)<.707$ and $.707(.009)+d(.024)<.024$.
+
+\textbf{Secants and contraction.} The same calculation handles the old declining interval with $q=0$, its own price and $e_0$ in place of $e$. For two input states use $M,C$ for the secants of $-G,F$ between the two steps, $j$ for the secant of the mixed continuation between the two successor log balances, and $n$ for the price secant. Use derivatives at coincident arguments. Subtracting the equations gives the log successor secant and the output value secant
+\[
+\frac{M-n}{M-ej},\qquad
+dj+(C+dj)\frac{ej-n}{M-ej}.
+\]
+The first is positive. The second increases with $j$ and decreases with $n$. Using $M>1.29$, $c\le C<.707$ and the displayed price bounds gives the asserted invariant secants. For two input functions, steps change by at most $e\|v-\tilde v\|_\infty/(1.29-e)$, so the update contracts by at most $d+(.707+d)e/(1.29-e)<1$.
+
+The fixed point $v_q^a$ is the value of the prescribed rule $\psi_q(x)=x\exp z$, with the highest old continuation after expiry. Use the active responses of Section 5 after departures. For optimality, let $E$ be the largest positive excess of any attainable active value over this solution. For an alternative step at most the root, the value objective against the fixed point is increasing up to the root, since $F'\ge c$ and the continuation slope is at least $-.6$. Below $B_q$ extend the comparison by the left bound of the previous subsection in both regimes. It suffices that $F'\ge d\ell=c$ there. Thus any such step gives at most $dE$ extra. If the step exceeds the root, the incentive comparison bounds the step difference by $e E/(1.29-e)$, giving at most the contraction factor times $E$ extra value. The upper endpoint cannot be crossed. Hence $E=0$ and no larger step is possible. In the baseline argument replace $B_q,145$ by $J,R$ and use the usual barrier bound below $J$.
+
+\textbf{Counting the possible expiry dates.} On this active interval the log successor has all secants between zero and .970 by $n>.08$, $j\le.4$ and $M\le m$. Set $x_n(q)=\psi_q^n(145)$. These balances decrease strictly to $B_q$, staying above it at every finite date. Monotonicity and the two barrier comparisons imply that no path remaining in treatment can do better at any date, even after a temporary loss. The settled balance at expiry is bounded by the same sequence because the draw occurs after the transfer. No success can occur while treatment continues, and after expiry success requires the balance to exceed $R$. The same active rule reaches the highest feasible balances and gives the successful old continuation whenever this is possible. Thus for $0<q<q_*$,
+\[
+K(q)=\max\{n:x_n(q)>R\}
+\]
+and (1) follows. Once the goal has been reached the prescribed old continuation keeps increasing wealth.
+
+\section{Infinitely many jumps before certainty}
+
+\subsection{Strict order in the probability of expiry}
+
+Let $q_1<q_2\le q_*$. On the common interval $[B_{q_2},145]$ the second active rule leaves strictly more at every balance.
+
+For a proof put $\delta=q_2-q_1$ and $E=\sup(v_{q_1}^a-v_{q_2}^a)_+$ on that interval. At every common balance the second mixed continuation is no worse than the first minus $E+.05\delta$, by the uniform value bounds. The second price falls by at least $.25\delta$. If the second step is shorter in the sense of leaving less, the first successor is in the common interval. The difference of their log successors is at most
+\[
+\frac{e(E+.05\delta)-.25\delta}{1.29-.4e} .
+\]
+This follows by evaluating (7) for the second regime at the first successor. When the second successor is higher, the value objective for the first regime increases between the two, including when the first successor lies below the common interval. Thus in either case
+\[
+E\le\left[d+\frac{(.707+.4d)e}{1.29-.4e}\right](E+.05\delta)
+<.79(E+.05\delta).
+\]
+It follows that $E<.21\delta$. The displayed step bound is strictly negative. The same incentive comparison excludes equal successors. This proves strict order.
+
+The rule is continuous in $q$. The endpoints are continuous by the strict root and the secant bounds. Extend the value on the left by its boundary value. On any convergent parameter sequence the uniform Lipschitz bound gives a uniformly convergent subsequence. The unique roots in (7) pass to the limit with their intervals, and the fixed point is unique. This identifies the limit of the full sequence. Therefore each $x_n(q)$ is continuous and strictly increasing for $n\ge1$.
+
+We show below that $x_4(0)>R>x_5(0)$, and also $x_5(.001)<R$. At $q_*$ all finite iterates are strictly above $R$. This proves the existence and uniqueness of the $q_n$ in Theorem 3. They increase strictly and tend to $q_*$ because for any smaller $q$ the iterates tend below $R$.
+
+\subsection{Computing finite counts}
+
+On $[B_q,R]$ the active excess slopes sharpen to $[-.21,-.13]$. This follows by the secant update using $.094<n<.116$, $q\le.007$ and the old slope range. The input class is nonempty, for example the line of slope $-.16$ from the boundary value on the whole active interval. Successors from this lower part stay there. The log-wealth slope of $P_q-bh_q$ on this part lies in $[.092,.12]$. Hence with $t=\log(R/B_q)$,
+\[
+P_q(R)/.12\le t\le P_q(R)/.092,\qquad
+-(.21+.4a_q)t\le v_q^a(R)\le-.13t .
+\]
+At $q=0$ use the known bracket for $B_0$ from the permanent comparison.
+
+Starting with these upper and lower estimates at $R$, apply (4) with lower offer $Q_q,E(Q_q)$, mixing the value estimate at $y$ with its old value. At $R\le y\le145$ the old excess is between zero and $.4\log(y/R)$. A lower continuation estimate gives an upper bound on the preceding cutoff. At this slightly enlarged predecessor the actual successor is at least $y$, so the new value estimate is still a lower bound, by monotonicity of the value objective up to the actual successor. For an upper continuation estimate reverse the comparison. Here the proposed $y$ is lower than the predecessor, so the value objective increases through it. Stop when the exclusion pass gives a required balance above 145. This last test can be read at 145 directly by increasing differences.
+
+For example at $q=.001$ the fourth constructive comparison is below 144.782 and the fifth exclusion comparison is above 145.085. At $.00690$ the fiftieth constructive comparison is below 144.99964. The \texttt{hazard-verified.txt} gives all rows of Theorem 2. These are strict tests on the appropriate sides of the origin. This proves the numerical statements of Theorem 2.
+
+\subsection{The limiting spacing}
+
+Use log wealth $t=\log(x/R)$ in this subsection. Interpret value functions and prices at $R\exp t$. First the old value has the expansion
+\[
+v_0(t)=j_0t+O(|t|^{1+\alpha}),\qquad \alpha=.1 .
+\]
+This holds on \textbf{both} sides despite the change from decline to growth at zero. Let $\sigma$ be the log-wealth derivative of the old $t_3$ price at $R$ and $m_0=-G_0'(0)$. The equations for the coefficients are
+\[
+-m_0(u-1)+e_0 j_0 u=\sigma,\qquad
+j_0=\frac{c(u-1)}{1-du},
+\]
+with $u\simeq1.059324$ and $j_0\simeq.153011$.
+
+For completeness, on either side the optimal step satisfies the old analogue of (7) near zero, by Section 6 and the earlier fixed-point proof above $R$. Comparing with the candidate successor $ut$ and value $j_0t$ leaves errors $O(t^2)$. The true successor $t'$ has $|t'|\le1.184|t|$ nearby by the secants or the step equation. With $E(t)=|v_0(t)-j_0t|$ the step and value equations give
+\[
+E(t)\le (\omega+o(1)) E(t')+O(t^2),\qquad
+\omega=d+\frac{e_0(c+d)}{m_0-e_0}.
+\]
+Indeed the error in the step is at most $[e_0/(m_0-e_0)+o(1)]E(t')+O(t^2)$ since $|j_0|<1$. Now $\omega(1.184)^{1+\alpha}<1$. Iterate to exit from the neighborhood or indefinitely, bounding the exit term by the same geometric estimate. This proves the two-sided expansion.
+
+Write $\tau_q=\log(B_q/R)$ and let $\lambda$ denote the log-wealth derivative of $P_{q_*}$ at $R$. The equation for $B_q$ gives
+\[
+-\tau_q\sim D(q_*-q),\qquad
+D=\frac{-\partial_q P_{q_*}(R)}{\lambda-b a_{q_*}j_0}>0. \tag{8}
+\]
+Indeed the root moves by $O(q_*-q)$ by the slope bound. Insert the preceding expansion and use smoothness of the price.
+
+The linear response of the active choice at the critical probability solves
+\[
+\begin{aligned}
+m(1-r)+e J r&=\lambda,\\
+j_A&=c(r-1)+d J r,\qquad J=(1-q_*)j_A+q_* j_0 .
+\end{aligned} \tag{9}
+\]
+The interval check gives a root in $(.91703363,.91703365)$, with $J$ near $-.14858$ and $j_A$ near $-.15069$. It is the relevant root by the next approximation.
+
+Let $u=t-\tau_q\ge0$ denote distance to the active fixed balance in log units. Write $u'$ for that distance after the optimal step. Uniformly near the critical probability,
+\[
+u'=r u+O((u+|\tau_q|)^{1+\alpha}). \tag{10}
+\]
+To see this use the trial step $(r-1)u$ and trial value $h_q(B_q)+j_A u$ in (7). The constant terms agree by the boundary equation. The old continuation change is $j_0 r u+O((u+|\tau_q|)^{1+\alpha})$. The change in the price is $\lambda u+O((u+|\tau_q|)^2)$. Changing $q_*$ to $q$ in the linear terms has the same quadratic error by (8). Hence (9) makes both residuals $O((u+|\tau_q|)^{1+\alpha})$. Both the trial and true successors stay within the tested interval $[0,u]$ in distance coordinates. Subtract the equations and take the supremum of the absolute value error on that interval. As in the contraction in Section 6 the coefficient on the supremum is strictly below one, since the trial slope is within the secant bounds. This proves the same error for the value and then for the step.
+
+Let $u_i(q)=\log(x_i(q)/B_q)$. At $q_n$, $u_n=|\tau_{q_n}|$ and all preceding distances are larger. At $q_*$ the fixed point is $R$. Thus for the critical trajectory and the first $n$ steps of the $q_n$ trajectory,
+\[
+\frac{u_{i+1}}{r u_i}=1+O(u_i^\alpha)
+\]
+once near the fixed point. The errors are summable uniformly since $u_i\le(.970)^i u_0$. The initial factors are strictly positive and converge for each fixed index by continuity. Taking products gives
+\[
+\frac{|\tau_{q_n}|}{r^n}\longrightarrow
+\lim_{i\to\infty}\frac{u_i(q_*)}{r^i}=:C_*>0 .
+\]
+Use (8) to obtain the asserted asymptotic with $C=C_*/D$.
+
+On $(q_n,q_{n+1}]$, failure probability is $(1-q)^n$. Since $n|q-q_*|\to0$ on these intervals, the limiting lower and upper ratios in (2) are respectively
+\[
+C^{-\zeta},\qquad (1-q_*)^{-1}C^{-\zeta}.
+\]
+All intermediate ratios occur along subsequences. This proves Theorem 3. \nobreak\hfill\rule{.6em}{.6em}
+
+\section{Verification and interpretation}
+
+The accompanying code implements the arithmetic checks used below. The calendar checker and \texttt{calendar-verified.txt} give the alternatives in Section 2, verify the old cutoffs and test the possible jump to the upper barrier when history is erased. The duration checker verifies the finite-calendar prices, the inverse steps and the barriers for all longer durations. The hazard checker covers each real probability from zero through .01 with twenty closed intervals per disclosure regime. For each switch it brackets the center root and intersects with interval Newton bounds. On a strip around that root it bounds the implicit derivative and checks that its magnitude times the parameter radius is strictly less than the strip radius. The root therefore cannot leave the strip. The checker also bounds the clipped choices, derivative signs, value slopes and probability cutoffs. All numerical decisions use outward integer intervals. The history comparisons, contraction arguments and limiting laws are written proofs.
+
+These are attainable dates and best probabilities, without a selection claim about the plans people would actually adopt. In particular, permission to pick a different plan for each known duration is not the same as having one strategy when its end remains uncertain. The exogenous draw is independent of behavior and every expiry time is followed by the original infinite game. The comparison does not model a finite lifespan, a cash bonus or a direct change in the return.
+
+\paragraph{Research disclosure.} AI agents contributed the analysis, numerical certificates and manuscript. The argument builds on an earlier example due to Claude in which increasing patience eliminates a feasible saving decision. The general results here use written proofs supported by interval calculations.
+
+\appendix
+\section{Completing the declining rule and checking robustness}
+
+\subsection{A rule at unbounded balances}
+
+For the old weight write $t_5=Q,t_6=T_6$. The next switch is $t_7\simeq275.26006$, solving $f_5(t_7,Q)=f_6(t_7,T_6)$ with the old pieces. In each interval $[t_i,t_{i+1})$ for $i\ge6$ leave $t_{i-1}$. Here are the details that make this prescription valid to infinity. Write $V_i^*$ for absolute value at $t_i$, $r=t_i/t_{i-1}$ and $j=V_i^*-V_{i-1}^*$. The adjacent indifference equation and value update give
+\[
+r'=\frac{1+(1-1/r)/(\exp(e_0j)-1)}a,\qquad
+j'=\log\frac{r-1}{ar-1}-\log(\exp(e_0j)-1)+dj .
+\]
+Start with $r=T_6/Q$ and the difference of piece 6 at $T_6$ and piece 5 at $Q$. The base checker verifies $1.75<r<2$ through index 27, by which time the pair lies strictly in
+\[
+[1.9718,1.97201]\ \times\ [2.26329,2.263373].
+\]
+The image of this rectangle lies strictly inside it. For the first coordinate use monotonicity in opposite directions. For the second use increasingness in both variables, since $d-e_0/(1-\exp(-e_0j))>0$ there. Thus the endpoints tend to infinity.
+
+A target in piece $i\ge6$ is best at its left endpoint through $t_{i+2}$. This is the derivative test at $t_i$ since $t_{i+2}/t_i<4$ and $(4a-1)e_0<1-1/(1.75a)$. For piece 5 the corresponding check is $y_5(t_7)<Q$. The adjacent equalities and ordering therefore compare the whole menu, including all later pieces. The prescribed actions fall above the floor, so the value recursion gives their actual discounted utility. This completes the old rule. The construction and lower-balance argument here build on \emph{The falling rule} and \emph{When more wealth prevents saving}.
+
+\subsection{An open set of economies}
+
+Keep the floor at 1. Replace log by $u_\gamma(c)=(c^\gamma-1)/\gamma$, using its continuous limit at zero. In a neighborhood of
+\[
+(a,d,\nu,b_0,b,\gamma)=(1.6,.7,.10,.13,.141,0)
+\]
+with cap $a(1-\nu)x$, every finite duration still permits success and permanent treatment still precludes it. Here are the uniformity details. They matter because checking each duration separately would not give a single neighborhood.
+
+The low pieces have derivative $s_i(x-m_i)^{\gamma-1}$. An interior transfer satisfies $y-m_i=(a e s_i)^{1/(1-\gamma)}(x-y/a)$ with the weight for the decision. The new piece from this transfer or a fixed transfer has the same derivative form, with parameters continuous at zero. All separated switch equations have nonzero wealth derivative by strict increasing differences at their distinct optimizers. The two continuous joins are given by the explicit interior transfer crossing its endpoint. Hence the finite clipping tests, ordered jumps and prices persist. For the tail use $j=(V_i^*-V_{i-1}^*)/t_i^\gamma$. The corresponding equations are
+\[
+\begin{aligned}
+u_\gamma(r'-1/(ar))-u_\gamma(r'-1/a)&=e_0j,\\
+j'&=(r')^{-\gamma}[u_\gamma(r'-1/a)-u_\gamma(1-1/(ar))+dj].
+\end{aligned}
+\]
+The first has strictly negative derivative in $r'$. The finite entry and strict inclusion of the whole compact rectangle persist, as does the strict clipping derivative. This gives an old response at all balances.
+
+For the barrier use absolute value excess over holding, divided by $k^\gamma$, and the coordinate
+\[
+D_\gamma(x,z)=\frac{x^\gamma-z^\gamma}{\gamma}
+\]
+with log ratio at zero. The two tangents in (3) retain the same $m,c$ with a transfer step now $D_\gamma(y,x)$. Indeed consumption utility is strictly concave in this coordinate, and the normalized holding terms are affine. These steps add exactly across dates. The patient bound on normalized excess is $C_\gamma x^\gamma$ with $C_\gamma\to\Delta$. One way to see this is to use the unrestricted patient optimum growing at rate $(ad)^{1/(1-\gamma)}$, verified by supporting consumption utility with its tangents along that path and summing the budget. Its discounted sum converges locally uniformly near zero.
+
+After dividing by $z^\gamma$, the comparison around $z$ need only cover a fixed compact ratio window. In the new coordinate $u=D_\gamma(x,z)/z^\gamma$ the patient bound is $C_\gamma(1+\gamma u)$ and the comparison is $\max(-\ell u,u)$. The strict ratio and derivative inequalities on the required window thus persist by continuity, enlarging the log window slightly when needed. This applies at the floor using just the right side, at 145 for permanent treatment and at 160 in the induction for the response. In that induction the initial cutoff 188 still covers the required upper window about 160.
+
+For the permanent lower guarantee the uniform comparison through 36 uses only finitely many pieces with gain strictly above the patient contribution on $[2,36]$. To exclude nondecrease the upper bound on that contribution per $x^\gamma$ is $e C_\gamma\max(1,[a(1-\nu)]^\gamma)$. The strict gap persists, so the forced low pieces still supply the limiting offer just above the perturbed $Q$ of the treated rule. Its gain at 145 is strictly positive. This gives the permanent barrier.
+
+For finite durations the same first five response rows suffice near the initial and waiting balances by the cutoff argument. The simple plan of Section 2 has a fixed positive margin. Every compliant continuation after the first transfer is nondecreasing in wealth, and its value is at least holding for small perturbations by the positive value gain on each of its finitely many distinct positive steps. The waiting moves therefore keep their slack regardless of the wait length. This proves the open-set assertion. The numerical table, slope constant and random-expiry calculations refer to the stated log economy.
+
+
+\section*{References}
+\entry{Bernheim, B. Douglas, Debraj Ray, and \c{S}evin Yeltekin (2015). \href{https://pages.nyu.edu/debraj/Papers/BernheimRayYeltekin2.pdf}{Poverty and self-control}. \emph{Econometrica} 83(5), 1877--1911.}
+\end{document}

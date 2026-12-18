@@ -1,0 +1,1163 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{The Price of Equal Gains}
+\input{style}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\eqr}{R_{\rm eq}}
+\newcommand{\xhref}[2]{\href{#1}{#2}}
+\newcommand{\art}[2]{\par\smallskip\noindent\hangindent=1.4em #1. #2\par}
+\newcommand{\proofend}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\pointlab}[1]{\par\smallskip\noindent\textbf{#1}}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\head}[1]{\subsubsection*{#1}}
+\newcommand{\fig}[2]{\begin{figure}[!htb]\centering\includegraphics[width=.97\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two agents divide finitely many divisible goods without transfers. Each privately knows an additive valuation normalized to one. We characterize the largest fraction of efficient total value that truthful mechanisms can guarantee uniformly over the number of goods. The sharp fraction is $2(\sqrt{2}-1)$, about 82.84 percent. A deterministic mechanism attains it, allocates every good and gives both agents equal gains relative to an equal split. Allowing unequal gains or disposal cannot improve the uniform guarantee. The proof bounds welfare at each total variation distance between reports. We also characterize the cost of equal gains when initial rights are unequal and the gains available on particular pairs of reports.
+\meta{fair division, strategy-proofness, allocation without transfers}{JEL classification: D47, D61, D82}
+\end{abstract}
+
+\section*{Introduction}
+
+Suppose two partners must divide access to a set of facilities. Each knows which facilities it values most. Allocating half of each facility to each partner requires no information but can waste half the potential value when the partners have different priorities. Can a rule that assigns every facility do uniformly better while giving neither partner a reason to misreport?
+
+Han, Su, Tang, and Zhang (2011, Question 2) pose this question for any number of goods. Freeman et al.\ (Corollary 2) show that the answer is negative for smooth rules under full allocation. We allow the allocation to change discontinuously when the two reports tie on a good. The resulting rule improves on equal division whenever the reports differ.
+
+Write $d$ for the total variation distance between the two normalized value vectors. An informed planner can attain total value $1+d$. Our rule gives each agent $(1+d^2)/2$. The resulting ratio $(1+d^2)/(1+d)$ is smallest at $d=\sqrt 2-1$. The main difficulty is to show that no other truthful rule can guarantee a larger ratio uniformly across all finite lists, even if it can leave goods unassigned.
+
+The guarantee depends on the scope of the comparison. With exactly two goods, the best full-allocation ratio is $5/6$. We also show how equal gains can become costly when the parties start with unequal rights or the designer prioritizes particular profiles.
+
+\fig{frontier}{Both examples have half a unit of available surplus. The same rule can increase the gain from $.25$ to $.275$ on the favorable agenda, while the best overall guarantee falls from $82.8427\%$ to $82.7417\%$. The top two bars depict the limit as the other person’s value of each nearly exclusive block tends to zero.}
+\section{The model and an optimal allocation}
+\subsection{What does agreement buy?}\label{g:1}
+Let $a,b$ be private nonnegative vectors of additive values on $m\ge2$ items. Each sums to one. Give the parties shares $x_i,y_i\ge0$, with $x_i+y_i\le1$. A full allocation has equality on every item. There are no payments or audits. The same shares can be probabilities under risk neutrality. For every pair of reports and every alternative report, require
+\begin{equation}
+ a\cdot x(a,b)\ge a\cdot x(a',b),\qquad
+ b\cdot y(a,b)\ge b\cdot y(a,b').                              \label{eq:ic}
+\end{equation}
+When the whole unit is assigned the second person minimizes the value it places on the first bundle. The first theorem does not need this restriction.
+
+Start with a fair coin giving one person everything. Write
+\[
+ U=a\cdot x-\tfrac12,\quad V=b\cdot y-\tfrac12,\quad
+ G=U+V,\quad d=\tfrac12\sum_i|a_i-b_i|.
+\]
+The actual total is $1+G$. The largest possible total, assigning each item to the higher valuation, is $\sum_i\max(a_i,b_i)=1+d$. Thus the distance $d$ is both total variation and the extra value available if all priorities were known.
+
+\statement{Theorem 1.} At every distance $d$ the strongest total gain a truthful rule can guarantee across all finite agenda sizes is $d^2$. One rule gives both participants $d^2/2$ on every profile. Even without any individual guarantee or symmetry requirement, the optimal uniform ratio to the maximum total is
+\[
+ \boxed{\displaystyle
+ \inf_{m\ge2}\ \sup_{\text{truthful rules on }m}\
+ \inf_{a,b}\frac{1+G(a,b)}{1+d(a,b)}
+        = 2(\sqrt2-1).}
+\]
+A different rule may be used at every size. The upper bound places no regularity requirement on those rules. In the fixed-distance comparison all deviations in the original domain remain possible. The distance restriction applies only to the performance test. Guarantees cannot increase with size, since an item can be split proportionally and the resulting shares averaged in those proportions.
+
+\head{An example}
+Give Monday and Friday values $(2/3,1/3)$ and $(1/3,2/3)$. Here $d=1/3$. The rule gives the first person two thirds of Monday and one third of Friday, earning each person $5/9$ of their own maximum. They collect one third of the additional surplus. If disagreement were only one tenth, even the best uniform guarantee would collect only a tenth of the additional surplus.
+
+
+\subsection{Truthful claims without transfers}\label{g:2}
+Let $w_i$ be one if $a_i>b_i$, zero if lower and half at equality. Set $c=(a+b)\cdot w/2$. Use
+\begin{equation}
+                 \boxed{x_i=\tfrac12+d(w_i-c).}              \label{eq:square}
+\end{equation}
+The greatest difference in the two valuations of any fractional bundle is $d=(a-b)\cdot w$. Thus $d/2\le c\le1-d/2$. With probability $d$ use the efficient division $w$. With unconditional probabilities $1/2-dc$ and $1/2-d(1-c)$ give everything to the first or second person respectively. These probabilities are nonnegative since $d(1-d/2)\le1/2$. The same allocation can be made directly in fractions.
+
+\pointlab{Incentives.} Against report $b$ let a misreport $a'$ give distance $r$ and winning bundle $w'$. The first person's true gain is
+\[
+ r\left[(a-b)\cdot w'-\tfrac r2\right]
+ \le rd-\tfrac12 r^2
+ =\tfrac12d^2-\tfrac12(r-d)^2 .
+\]
+Truth attains the bound. Swapping the two people complements the assignment, so the same argument applies to the second party. Any tie selection in $[0,1]$ also works. A misreport can tie if it preserves the distance and the maximizing bundle. We return to strict incentives below.
+
+\fig{surplus}{The fraction of the additional surplus captured is $d$. Counting the original lottery as well gives $(1+d^2)/(1+d)$, whose minimum occurs at $d=\sqrt2-1$.}
+
+\head{Where a veto enters}
+If each must spend $k$ to sign and refusal restores the coin, this rule gives agreement at $d\ge\sqrt{2k}$, taking acceptance at indifference. At a truthful pair both parties cover the cost or neither does. A lie cannot improve the gross payoff and a refusal guarantees half. Later unilateral recovery of selected concessions changes the incentive problem. The proof here concerns the terms agreed before any allocation lottery is drawn.
+
+
+\section{A sharp upper bound with disposal}
+\subsection{What an adversarial agenda must do}\label{g:3}
+The upper bound is the hard direction of Theorem~1. The designer might use unequal gains to buy a better total, discard goods when someone reports aggressively, or use a completely different rule when an item is split. The argument permits all three.
+
+\head{Why two items are misleading}
+With two items the best full rule guarantees $5/6$. Appendix A proves the exact ceiling. Cheung gives a two-item rule that beats even $5/6$ when disposal is allowed. With many items, the set of possible misreports also grows. A person who wants only one afternoon can claim priorities on every hour of the week.
+
+To force useful comparisons we will create a series of report pairs with three properties.
+
+\begin{enumerate}
+\item The second person's report is \emph{literally the same} at every pair. A first person facing a more divided agenda can imitate a first person at the preceding test.
+\item At each pair the first person's report is a copy of the second person's report with the labels exchanged in pairs. Averaging the rule over labels and people makes the two truthful payoffs equal there.
+\item The items come in groups with identical second valuations. On each group, a larger first valuation must receive a weakly larger share. Otherwise the first person would gain by switching two entries of its report.
+\end{enumerate}
+
+Averaging is harmless for a guarantee on all profiles at a fixed distance. We do not assume equal treatment in the mechanism being tested. Nor do we assume that subdividing an item preserves any of its original awards.
+
+\head{The economic force}
+Increase disagreement from $t$ to $t+h$ in small steps. The value of imitating an earlier claim will force the gain to grow by a multiplier approaching $1+2h/t$. Hence a bonus near the middle of the scale must be repeated farther out. Near complete disagreement the physical amount available caps the bill. The following argument establishes that comparison by finite inequalities, with no derivative of an allocation rule.
+
+
+\subsection{What an earlier award is worth}\label{g:4}
+Divide a unit interval into $2m$ bins of positive widths $w_i$ symmetric about the middle. Take
+\[
+ 1>f_1>\cdots>f_m>0,\qquad f_{2m+1-i}=-f_i .
+\]
+At test $0<t\le1$ the two value lists are $a_i(t)=w_i(1+t f_i)$ and $b_i(t)=w_i(1-t f_i)$. Their distance is $t\lambda$, with $\lambda=\sum_i w_i|f_i|$. Write
+\[
+ u_j=\sum_{i\le j}w_i,\quad F_j=\sum_{i\le j}w_i f_i,\qquad
+ S_j(t)=u_j-tF_j,\quad T_j(t)=u_j+tF_j .
+\]
+These sums start at zero. We have $F_{2m-j}=F_j\ge0$. Join the points $(S_j(t),T_j(t))$ by straight segments to form $P_t$. It gives the first person's value of a top portion of the list measured by the second person's share of value.
+
+For adjacent tests $v=t+h$ choose the mesh so that
+\begin{equation}
+    hF_j\le w_{j+1}(1-v f_{j+1}),\quad 1\le j<2m .
+    \label{eq:bin}
+\end{equation}
+Thus the old boundary $S_j(t)$ lies between $S_j(v)$ and $S_{j+1}(v)$. Using the slope of the new segment gives
+\begin{equation}
+     P_v(S_j(t))=T_j(t)+\frac{2hF_j}{1-v f_{j+1}} .
+    \label{eq:cut}
+\end{equation}
+The values at the two ends do not change. This is a computation about the reports only. Section~\ref{g:6} makes the horizontal positions refer to the same items.
+
+\head{The one-step test}
+Suppose a first-person award $X$ is constant on the old position bins, decreases weakly from $X_1$ to $X_{2m}$ and satisfies
+\[
+          0\le X_i\le1,\qquad X_i+X_{2m+1-i}\le1.
+\]
+Let $H_t(X)=\sum_i a_i(t)X_i-1/2$. Define $H_{v|t}(X)$ by replacing $a_i(t)$ with the increments of $P_v$ between those same old positions. The difference is what the new type gains from the old award.
+
+
+\subsection{Why missing shares cannot help}\label{g:5}
+\statement{Cutoff lemma.} With $0\le e<2$ suppose
+\[
+ \frac2{1+v f_m}\ge2-e,\qquad
+ \frac1{1-v f_{j+1}}+\frac1{1+v f_j}\ge2-e\quad (1\le j<m).
+\]
+Then for every eligible schedule $X$,
+\begin{equation}
+           H_{v|t}(X)\ge\Lambda H_t(X),\qquad
+            \Lambda=1+(2-e)h/t .                             \label{eq:layer}
+\end{equation}
+
+\pointlab{Proof.} Choose $r$ uniformly in $[1/2,1]$. Average the indicator of $X_i>r$ and that of $X_i>1-r$. Its expectation is exactly $X_i$. The two indicators are cutoffs with lengths $j\le l$ and $j+l\le2m$, by the reflected-share constraint. Disposal allows their sum to be strictly smaller.
+
+\fig{twocut}{At $r=.7$ the two cutoffs select three and five bins. The old schedule is the average of these layers over $r$.}
+
+For the cutoff of length $j$ put
+\[
+ C_j=P_v(S_j(t))-1/2-\Lambda[T_j(t)-1/2].
+\]
+For $j\le m$, $T_j(t)-1/2\le t F_j$ and the denominator in \eqref{eq:cut} is at most $1+v f_m$, so $C_j\ge0$. For $j\ge m$ the increment decreases and $T_j(t)$ increases, so $C_j$ is nonincreasing there. If $l>m$ the worst eligible choice is $l=2m-j$. For $0<j<m$ the sum $C_j+C_{2m-j}$ is
+\[
+  2hF_j\left[\frac1{1-vf_{j+1}}+\frac1{1+vf_j}-(2-e)\right]\ge0 .
+\]
+The end pair sums to zero. Thus every layer satisfies \eqref{eq:layer}. \hfill$\square$
+
+
+\subsection{One opponent for all comparisons}\label{g:6}
+For now use rational parameters. With $n+1$ tests create a separate axis for each pair of a test $t$ and positive bin $i\le m$. Along that axis let the ratio of successive item values be
+\[
+                  r_{t,i}=(1+t f_i)/(1-t f_i).
+\]
+Index levels by vectors $j\in\{0,\ldots,D-1\}^{m(n+1)}$. Write $N$ for the number of levels and $v_j=\prod_{t,i} r_{t,i}^{j_{t,i}}$. At level $j$ create $C/v_j$ items of second-person value $v_j/(C N)$ apiece. The integer $C$ clears the finitely many denominators of $1/v_j$ and $b_i(t)/v_j$. Each level has the same second-person mass $1/N$.
+
+\head{An exchange that holds one report fixed}
+Keep the same order of slots within each level. At test $t$ partition them into bins of relative sizes $b_i(t)$. Match every positive bin $i$ one to one with the reflected bin $2m+1-i$ at the next level in coordinate $(t,i)$. The counts agree since both the unit value and the reflected mass are multiplied by $r_{t,i}$. When a neighbor is absent, pair the affected slots to themselves.
+
+The first report puts on each slot the second person's value on its partner. The pairing is an involution. It follows that the first report sums to one, and the same operation that interchanges the two reports also interchanges the agents' awards after symmetrization. Their truthful utilities agree. Each intended ratio is exact except on $1/D$ of levels, where it is one. Thus the actual distance is $(1-1/D)t\lambda$.
+
+\head{Why the award schedule is nearly ordered}
+Within every level and bin the first shares are constant by anonymity. Let $X_i$ average them over levels. The second award is the first award at the partner. Matched bins are in bijection. On a self-paired slot neither can get more than half. Hence $X_i+X_{2m+1-i}\le1$ exactly.
+
+For $i<j$, except on at most $2/D$ of levels both ratios are as intended. Transposing two entries of the first report on such a level shows $X_i\ge X_j-2/D$ after averaging. Replace $X_j$ by $\widehat X_j=\min_{i\le j}X_i$. Each share falls by at most $2/D$. The new schedule satisfies the cutoff lemma.
+
+
+\subsection{The welfare ceiling}\label{g:7}
+Write $H(t)$ for the actual first utility minus half. The total gain at the test is $2H(t)$. At each test the actual first-person weights differ from the intended weights in absolute sum by $2t\lambda/D\le2/D$. Thus $H(t)\le H_t(\widehat X)+4/D$, including the correction to the schedule.
+
+Type $v=t+h$ can report type $t$ against the same opponent. Its gain from that award is at least $H_{v|t}(\widehat X)-2/D$. Indeed on each level the old award is constant on the old bins, whose positions line up across levels, and the correction only lowered the awards. Truthfulness and the cutoff lemma give
+\[
+             H(v)\ge\Lambda[H(t)-4/D]-2/D.
+\]
+Use $n$ equal steps from $t_0$ to one. Reversing the inequalities adds at most $12/D$ per step to the total-gain bound. The physical cap is $2H(1)\le\lambda$. Therefore
+\begin{equation}
+  2H(t_0)\le\lambda\left[\prod_{j=0}^{n-1}
+          \left(1+\frac{(2-e)h}{t_0+jh}\right)\right]^{-1}+12n/D .
+    \label{eq:finite}
+\end{equation}
+
+\head{Choosing the parameters}
+Fix a rational $0<d<1$ and rational $0<c<d$. Take $f_1=1-1/m$, $f_{j+1}=f_j/(1+2c f_j)$ for $j<m$, and $e=2f_m/(1+f_m)$. This satisfies the cutoff lemma when $c\le v\le1$, since $f_j-f_{j+1}=2c f_jf_{j+1}$. Give every positive bin except the first width $1/m^2$. The first completes the half and the rest are reflected. Then $e\to0$ and $\lambda\to1$.
+
+Take $n=m^3,\ D=n^2$ and $t_0=d/[(1-1/D)\lambda]$. Condition \eqref{eq:bin} holds for large $m$ since $F_j\le1/2$ and every receiving bin has width at least $1/m^2$ and second density at least $1-f_2$, bounded away from zero. At $e=0$ the product telescopes to $(1+h)/[t_0(t_0+h)]$. Its relative loss from using $e>0$ is bounded by $\sum_j e h/(t_0+jh)\to0$. Thus \eqref{eq:finite} tends to $d^2$. Some relabeling of the original rule does at least as poorly as the average.
+
+\head{The order of the tests}
+The second report is fixed over the entire sequence, including the initially chosen disagreement. We assign smaller and smaller values to individual items as the number of levels increases. We do not alter the rule's output by approximation. Every bound above applies to the actual shares the rule chose on the constructed list. Neither continuity of shares nor an upper bound on the amount discarded has entered the argument.
+
+
+\subsection{What the bound covers}\label{g:8}
+For an irrational $d$ choose a rational $t_0$ giving actual distance $d'>d$ with $n(d'-d)\to0$. Scale both lists by $d/d'$ and add one common item of value $1-d/d'$ at every test. Apply the mechanism \emph{after} this adjustment. All previous comparisons work on the old slots measured in units of their original mass. The extra slot can cost at most $(d'-d)/d$ in each incentive comparison and its contribution at the end vanishes. No continuity of the mechanism is needed. At zero and one the physical bound suffices.
+
+This proves Theorem 1, since $(1+d^2)/(1+d)$ has its minimum at $d=\sqrt2-1$. For a vanishing maximum gain from lying, restrict the rules on growing lists to any fixed finite number of labels by proportional splitting. A pointwise cluster in the compact product of feasible assignment sets satisfies exact truthfulness and inherits every limiting welfare guarantee, since each individual constraint involves finitely many profiles. A fixed improvement would therefore pass all the finite tests, which is impossible. \hfill$\square$
+
+\head{An explicit separation from five sixths}
+The source package checks \eqref{eq:finite} at $d=29/70$, with $m=13$ positive bins, $n=1000$, $D=10^9$ and $e=2/125$. Take $f_1=4999/5000$ and $f_{j+1}=(f_j-e)/(1+2d f_j)$. Each positive bin except the first has width $67/(100n)$. Rational arithmetic on all paired cutoffs gives a ratio ceiling below $.831931$. The multiplicities describe an enormous list. This establishes a finite separation but gives no practical transition size.
+
+\head{What was open?}
+\xhref{https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf\#page=3}{Han, Su, Tang and Zhang, Question 2} asks whether a full rule can beat one half for two agents across all item counts. Formula \eqref{eq:square} answers yes using ordinary deterministic fractions. The contrary conclusion under smoothness in \xhref{https://www.rupertfreeman.com/wagering-fair-division-journal-full.pdf\#page=16}{Freeman and coauthors, Corollary 2} requires twice continuous differentiability. When one item crosses a tie at a positive distance, even continuity can fail in \eqref{eq:square}. Assigning all goods does not compel smoothness. The upper bound here allows arbitrary disposal as well.
+
+\head{The remaining question}
+In the full problem we can ask considerably more. Suppose the principal wants a floor for each party, a higher total on certain configurations, or a particular division when one party's outside option is weak. What system of such promises can be honored at once? We turn next to that design question.
+
+
+\section{Representation under proportional subdivision}
+\subsection{When the same right has many names}\label{g:9}
+From now on assign every item in full. Return first to strictly positive reports. Say that the payoffs are \emph{invariant} if reordering the items or splitting one value column $(a_i,b_i)$ into proportional pieces leaves each person's utility unchanged. The award to any particular piece is unrestricted. All identical reports reduce to a single column, so they give the same baseline shares $p,1-p$. Subtract those shares when writing $U,V$.
+
+\head{An elementary rule}
+For $-2<z<2$, put $h_z(u)=1+z(u-1/2)$. Among all sets $S$ choose one attaining
+\begin{equation}
+ M_z=\max_S\frac{a(S)-b(S)}{h_z(b(S))},\qquad R_z=1+zM_z .
+ \label{eq:pole}
+\end{equation}
+Take every item with $a_i>R_z b_i$, none with the reverse strict inequality and any subset at a tie. Indeed subtracting $M_z$ times the denominator from each numerator gives a linear problem with maximum zero. Sorting by value ratio and checking prefixes suffices.
+
+Write $t=a(S), s=b(S)$. The elementary change in the first share is
+\[
+            X_i^z=\int_s^t\frac{\one_{\{i\in S\}}-u}{h_z(u)^2}\dd u.
+\]
+It changes the two people's utilities by
+\begin{align}
+ U_z &=\int_s^t \frac{t-u}{h_z(u)^2}\dd u
+       =\int_0^{M_z}\frac r{1+zr}\dd r,\label{eq:Uz}\\
+ V_z &=\int_s^t \frac{u-s}{h_z(u)^2}\dd u
+       =\int_0^{M_z}\frac r{(1+zr)^2}\dd r .\label{eq:Vz}
+\end{align}
+Both increase in the same comparison $M_z$. Truth maximizes the gain for a given resulting set. For example the first person's gain at a claimed endpoint $t'\ge s$ replaces the upper endpoint in the first integral by $t'$, leaving $t-u$ unchanged. If $t<s$ every such claim gives a nonpositive gain. Otherwise truth is best. The other party varies the lower endpoint with the upper one fixed. Neither can profit by changing the set. Ties do not affect either truthful utility.
+
+\pointlab{The central comparison.} If $z=0$ then $M_z=d$. Both integrals are $d^2/2$. A nonzero $z$ alters which bundle best expresses the disagreement. The next theorem shows why the choice among these comparisons must be made by the same rule across all agendas.
+
+
+\subsection{A single lottery}\label{g:10}
+\statement{Theorem 2.} A system of invariant utilities on all positive finite agendas is implementable by truthful full division if and only if it has the form
+\[
+   U=\int U_z\dd\mu(z),\qquad V=\int V_z\dd\mu(z)
+\]
+for a unique finite nonnegative measure $\mu$ on $(-2,2)$ satisfying
+\begin{equation}
+ \begin{aligned}
+ m(y)&=\int h_z(y)^{-2}\dd\mu(z),\\
+ C_+&=\int_0^1(1-y)m(y)\dd y\le1-p,\qquad
+ C_-=\int_0^1 y\,m(y)\dd y\le p .
+ \end{aligned}\label{eq:phys}
+\end{equation}
+The same weights apply to every disagreement, every number of items and every refinement. One implementation is $x_i=p+\int X_i^z\dd\mu(z)$. These shares are feasible by \eqref{eq:phys}, and truthful by the preceding argument. Proportional pieces do not change the maximum in \eqref{eq:pole}.
+
+\head{Turning the weights into probabilities}
+Write $D_z=\int_0^1 h_z(y)^{-2}\dd y=1/(1-z^2/4)$. Normalize an elementary rule to initial share $p_z=D_z^{-1}\int_0^1 y h_z(y)^{-2}\dd y$ for the first party. Use $p_z+X_i^z/D_z$ for its actual allocation. Choose this rule with measure $\dd\nu=D_z\dd\mu$. The remaining probabilities $p-C_-$ and $1-p-C_+$ give all items to the first or second party respectively. The lottery can be averaged before assignment.
+
+\head{Why necessity is useful}
+The theorem classifies the approved trades rather than merely giving another winner at the worst pair. Sections~\ref{g:11}--\ref{g:15} prove it without assuming that any original allocation is smooth. Sections~\ref{g:16}--\ref{g:18} then show why the same lottery bounds promises required on all presentations of a problem even when the mechanism itself \emph{can} depend on item names.
+
+At $z=0$ the elementary award is exactly the equal-gain rule. A weight away from zero permits unequal gains by comparing relative claims instead of just their absolute difference.
+
+
+\subsection{The curve of feasible bundles}\label{g:11}
+Order items by decreasing $a_i/b_i$. Plot cumulative $a$ against cumulative $b$, with linear interpolation within items. The resulting increasing concave polygon $T$ joins $(0,0)$ to $(1,1)$. Its height at $s$ is the most the first person can get in a fractional bundle the second values at $s$. Equal polygons differ only by reordering or splitting proportional columns. Thus payoffs can be written as functions of $T$.
+
+Use the union of two horizontal grids to compare polygons $T,Q$. The second report is fixed and only the first changes. The two own-report inequalities give $|U(T)-U(Q)|\le\int_0^1|T'-Q'|\dd s$. Using the vertical grid instead gives the analogous bound for $V$ with the two inverse maps. So both extend to smooth increasing concave curves with positive derivatives. Uniform convergence with slopes in a compact positive interval implies convergence of derivatives at points of differentiability of the limit by the two bounding secants. The same holds for the inverses.
+
+\head{A support from the actual allocations}
+Fix a smooth $T$ with $T'>0$ and $T''<0$ on the closed interval. Write $H(s)=T(s)-s$. There exists a nonnegative measure $\gamma$ of mass at most one on $[0,1]$ such that for every test curve $Q$,
+\begin{equation}
+\begin{aligned}
+ U(T)+V(T)&=\int H\dd\gamma,\\
+ U(Q)-U(T)&\ge\int[Q(s)-T(s)]\dd\gamma(s),\\
+ V(Q)-V(T)&\ge\int[s-Q^{-1}(T(s))]\dd\gamma(s).
+\end{aligned}\label{eq:supp}
+\end{equation}
+
+Approximate $T$ on a uniform horizontal grid. Permuting the first report does not change its truthful payoff against the uniform opponent. A transposition shows its shares $X_i$ are nonincreasing in slope order. Put mass $X_i-X_{i+1}$ at each interior grid point and take a weakly convergent subsequence. Summation by parts gives the first line of \eqref{eq:supp}. For the second change only the first report to the increments of $Q$. For the third, hold the first fixed and change the second report to increments of $Q^{-1}\circ T$. This traces $Q$ on a different grid. The second party receives the complement, so the same measure works. Taking limits proves the claim. The resulting support sets in \eqref{eq:supp} are compact with closed graph along smooth changes of profile.
+
+
+\subsection{Coordinates for the possible cuts}\label{g:12}
+For $-2<z<2$ define the following functions at a smooth test curve:
+\[
+ M=\max_s\frac{H(s)}{h_z(s)},\qquad R=1+zM,\qquad
+ \omega=\int_0^M\frac r{1+zr}\dd r .
+\]
+At the maximizing $s$, $M h_z$ is tangent to $H$. Hence
+\[
+        M=H+(1/2-s)H',\qquad z=H'/M,\qquad R=T'(s).
+\]
+The tangent evaluated at $1/2$ has positive height. Since $dz/ds=H''H/M^2$, the parameter falls from $2$ to $-2$ as $s$ goes from zero to one.
+
+Use $z=2\cos\theta$, $0\le\theta\le\pi$, so $s(\theta)$ is a smooth increasing diffeomorphism. At the endpoints $dz/ds$ has simple zeros, meaning that $2-z$ and $2+z$ respectively have quadratic zeros. The cosine removes exactly that endpoint behavior.
+
+\pointlab{The directions are unrestricted locally.} Regard $\omega$ as a smooth function of the angle. It determines $M$ pointwise since $\partial_M\omega=M/R>0$. Write dots for angular derivatives in the inverse formulas
+\[
+          s=1/2-\dot M/\dot R,\qquad H(s)=M+(s-1/2)(R-1).
+\]
+A small smooth perturbation in the $C^2$ norm preserves $M,R>0,\ \dot R<0$ and $\dot s>0$. The formula gives $s=0,1$ at the ends since $\dot z=0$ there. The recovered function satisfies $H'=R-1$ and $T''=\dot R/\dot s<0$. This gives the required test curves in every smooth direction.
+
+\head{The two parties see different prices}
+Let $A=1/R$ and $K=M^2/R$. Then $K$ is the sum of the two integrals in \eqref{eq:Uz}--\eqref{eq:Vz}. In particular $\partial_\omega K=1+A$. If $T$ moves with velocity $f(s)$ and $\omega$ with velocity $g(\theta)$, tangency gives $g=M f(s)/(R h_z(s))$. Multiply $\gamma$ by $R H/M^2$ and transfer it to the angle interval. Write $\alpha$ for that measure. Its mass is locally bounded and the multiplier vanishes at both endpoints.
+
+Equation \eqref{eq:supp} now gives $U+V=\alpha(K)$ and first-order supports $\alpha(g)$ and $\alpha(Ag)$, writing integration as evaluation. For the second, $Q^{-1}(T(s))$ moves with velocity $-f(s)/T'(s)$. This is the source of the extra factor $A$.
+
+
+\subsection{Identifying the prices}\label{g:13}
+At this stage a profile may have several supports. We first show that all its supports give the same prices. We then prove that those prices are independent of the profile as well.
+
+\head{Simultaneous maximization}
+For any smooth $g$ there is one supporting measure maximizing \emph{both} $\alpha(g)$ and $\alpha(Ag)$ among the compact set of possible measures at the current curve. Move by $\epsilon g$, select a support there, and pass to a subsequential limit as $\epsilon\downarrow0$. Apply \eqref{eq:supp} forward using any old support and in reverse using the new one. Each difference quotient is squeezed between the old linear expression and the limiting new one. Closedness puts the limit in the original set. The same subsequence works for both parties.
+
+Now all supports agree on $K$. If they agree on a smooth $F$, choose $g=AF-NF$ with $N>0$. A simultaneous maximizer must maximize $\alpha(AF)$ since $\alpha(F)$ is fixed. It must also maximize
+\[
+                     \alpha(A^2 F)-N\alpha(AF).
+\]
+The first term is bounded independently of $N$. Compare with a minimizer of $\alpha(AF)$ and let $N$ tend to infinity. All supports must agree on $AF$.
+
+Induction identifies every $\alpha(A^jK)$. The function $A$ is a smooth diffeomorphism onto its image, and $K$ is positive. Polynomial approximation thus gives agreement on every continuous test. There is one measure $\alpha_\omega$. By compactness and the closed graph it varies weakly continuously along smooth families. The same support bounds now prove the actual derivatives on every smooth family:
+\begin{equation}
+ dU[g]=\alpha_\omega(g),\quad
+ dV[g]=\alpha_\omega(Ag),\quad U+V=\alpha_\omega(K).
+ \label{eq:agg}
+\end{equation}
+
+\head{A first direction of constancy}
+For a scalar function $W(\theta,u)$ evaluated at $u=\omega(\theta)$ write $W'$ for the partial derivative in $u$. Consider the identity
+\begin{equation}
+             d[\alpha_\omega(W)][g]=\alpha_\omega(W'g).
+ \label{eq:property}
+\end{equation}
+It holds when $W=K$ by \eqref{eq:agg} and $K'=1+A$. This gives a way to prove constancy without assuming second derivatives of the prices.
+
+
+\subsection{Why one measure works everywhere}\label{g:14}
+\pointlab{Constancy along a flow.} Suppose \eqref{eq:property} holds for $W$. Solve the ordinary scalar flow $\dot\Phi_t=W(\theta,\Phi_t)$ at each angle with $\Phi_0=\omega$. Smooth dependence and compactness give a common time interval inside the chart. Its derivative in the initial profile direction $g$ is $J_tg$, with $J_0=1$ and $\dot J_t=W'(\Phi_t)J_t$. In particular $J_t>0$. Integrate \eqref{eq:agg} along the flow to obtain
+\[
+  U(\Phi_t)-U(\omega)=\int_0^t\alpha_{\Phi_r}(W(\Phi_r))\dd r .
+\]
+Differentiate in the initial profile direction, using \eqref{eq:property} on the right. The derivatives in this finite-parameter calculation are continuous, giving
+\[
+ \alpha_{\Phi_t}(J_tg)-\alpha_\omega(g)
+           =\int_0^t\alpha_{\Phi_r}(\dot J_r g)\dd r .
+\]
+This gives a derivative in $t$ for fixed $g$. Substituting a moving test $g_t=f/J_t$ and using the product rule cancels the integrand. The product rule follows by adding and subtracting the expression with test fixed and using weak continuity and local mass bounds. Thus $\alpha_{\Phi_t}(f)=\alpha_\omega(f)$.
+
+\pointlab{Generate every power.} Consider $[V(\Phi_t)-V(\omega)]/t$. It tends to $\alpha_\omega(AW)$. Its derivative in the initial direction $g$ is
+\[
+ \alpha_\omega\!\left(\frac{A(\Phi_t)J_t-A(\omega)}t\,g\right)
+               \ \longrightarrow\ \alpha_\omega((AW)'g).
+\]
+Both limits are locally uniform along any smooth path of initial profiles by smoothness of the flow and local boundedness of the measures. Integrating the derivative along the path and passing to the limit proves \eqref{eq:property} for $AW$. It follows for every $KP(A)$ with $P$ polynomial.
+
+\pointlab{Remove the moving test.} Along a compact smooth path $\omega_t$, for $F_t=K_tP_t(A_t)$ with smoothly varying coefficients we have
+\[
+           \frac{d}{dt}\alpha_{\omega_t}(F_t)
+                   =\alpha_{\omega_t}(\dot F_t).
+\]
+Given smooth $f$, define $P(t,A_t(\theta))=f(\theta)/K_t(\theta)$. It is smooth on its strip since each $A_t$ is a diffeomorphism. Continue by affine tangents beyond the moving endpoints for a $C^1$ extension to a rectangle. Approximate it and its first derivatives uniformly by polynomials, as justified next.
+
+
+\subsection{Recovering the finite rule}\label{g:15}
+For simultaneous approximation on a rescaled unit square, a partial derivative of a Bernstein polynomial is the Bernstein average of first forward differences multiplied by degree, with degree one lower in that coordinate. The scaled differences converge uniformly to the partial derivative. The averages converge uniformly by uniform continuity and the binomial variance bound.
+
+The resulting functions $F_t$ converge uniformly to $f$ and their time derivatives converge uniformly to zero. Integration gives constancy of $\alpha_{\omega_t}(f)$. All the smooth strictly curved profiles are joined by interpolating the underlying $T$ curves. Push the common measure to $z$ and call it $\mu$. It has no atoms at the endpoints.
+
+\head{Integrating the prices}
+Equation \eqref{eq:agg} now gives $U=\int U_z\dd\mu$ and $V=\int V_z\dd\mu$ up to additive constants. The constants vanish. Indeed, on $T_\lambda(s)=s+\lambda H(s)$ as $\lambda\downarrow0$ the maximizing locations are unchanged and $M$ is multiplied by $\lambda$. Both elementary gains vanish uniformly and the utilities converge to their common-report baselines.
+
+Approximate an increasing concave polygon with positive slopes by Bernstein polynomials with a vanishing addition of $s(1-s)$. Approximate slopes stay in a compact positive interval. For interior $z$ the maxima converge by uniform approximation. Since $H(s)$ is bounded by a common multiple of $\min(s,1-s)$ and $h_z(s)\ge2\min(s,1-s)$, the maxima are uniformly bounded. Also $R$ is bounded below by the slope bound. Bounded convergence returns the formulas to the finite polygon. A ratio of affine functions on one piece reaches its maximum at an endpoint, which is an actual bundle.
+
+Let binary reports $t$ and $s$ on the first item tend to one and zero respectively. Monotone convergence in \eqref{eq:Uz}--\eqref{eq:Vz} gives the physical constraints \eqref{eq:phys} since each utility is at most one. Finally on a binary pair with $t>s$ the first-person share difference is the own-report derivative
+\begin{equation}
+           Z(t,s)=\int_s^t m(y)\dd y=B(t)-B(s) .
+            \label{eq:B}
+\end{equation}
+The density $m$ identifies every moment $\int z^j\dd\mu=(-1)^jm^{(j)}(1/2)/(j+1)!$ by local power series expansion. Polynomial approximation on $[-2,2]$ gives uniqueness. This proves Theorem 2. \hfill$\square$
+
+
+\section{Implications for arbitrary mechanisms}
+\subsection{No invariance in the original rule}\label{g:16}
+\statement{Theorem 3.} At each positive profile specify any closed convex set of acceptable utility pairs, unchanged when names of items are permuted or columns split proportionally. A truthful full rule can meet all these restrictions on arbitrarily large lists if and only if one lottery in Theorem 2 can meet them simultaneously on every finite list.
+
+All implications concern utility pairs. A lower bound on the sum, unequal participation guarantees, or a promise to share some kinds of surplus in a specified ratio fit this result. A constraint on one particular item's ownership need not.
+
+\head{A stronger comparison for two people}
+The following lemma includes rules with missing shares. It keeps the two people distinct. A guarantee on arbitrarily large lists suffices for every smaller size. Split a column into positive proportional pieces to reach an available length, then average the awards to the pieces using the splitting weights.
+
+\pointlab{Lemma.} If the requirements can be met by truthful rules on all sufficiently large lists, a single family of rules can meet them on all positive profiles while satisfying
+\[
+ a^p\cdot x(p)\ge (K a^p)\cdot x(q)
+        \quad\text{whenever}\quad K b^p=b^q .                      \tag{T1}
+\]
+Here $K$ is any column-stochastic matrix from the list at $p$ to the list at $q$. For the other person the comparison uses $J a^p=a^q$ and $b^p\cdot y(p)\ge (Jb^p)\cdot y(q)$. Full assignment is preserved if imposed. No one in the original problem has the right to change the number of items. These are implications for the best guarantees.
+
+Why does (T1) imply Theorem 3? Set $a^q=Ka^p$ as well as $b^q=Kb^p$. Both optimized utilities can only fall when the two value lists undergo the same redistribution. A proportional split has a stochastic inverse obtained by merging. Thus both utilities are invariant under the split, and under reordering. Apply Theorem 2 when the procedures use all the goods. The converse follows by implementing that lottery everywhere.
+
+\head{What must be held fixed}
+A small change of the other report could induce a large jump in a person's award. For this reason we use an exact subdivision of every test and an exact match of the other report. Only the value assigned to the deviating bundle will be approximated.
+
+\subsection{A product of report pairs}\label{g:17}
+\pointlab{Proof.} Work with any finite set $\mathcal P$ of profiles. For each $p$ take $N$ coordinates with alphabet the items of $p$. A label in the large problem is a word in the product of all these coordinates. Average the given rule over all permutations of the labels. This preserves the promised utilities by convexity.
+
+For $v=(v_p)_{p\in\mathcal P}$ with integer entries between zero and $N$, let $R_v$ be the following product probability vector on words. In block $p$ the first $v_p$ coordinates have law $a^p$. All remaining coordinates have law $b^p$. For $p$ with $v_p<N$ test the two reports
+\[
+                             (R_{v+e_p},R_v).                      \tag{T2}
+\]
+Only coordinate $v_p+1$ of block $p$ changes law. Conditional on its symbol the rest of both lists has the same distribution. Thus (T2) splits each item in exactly the same proportions on both rows. Average the shares conditional on each symbol to get feasible awards $x_v(p),y_v(p)$ on the old items with exactly the same payoffs.
+
+\fig{word}{Each row is a product of the laws shown. Each test changes just one coordinate against the same opponent.}
+
+\pointlab{Changing one report.} Fix $v$ with every coordinate between $N/3$ and $2N/3$, rounding inward. The second report in (T2) is shared across all the first-person tests. Partition the words into classes with the same symbol counts separately for each block and each of its two laws. Within a class $R_v$ is constant. In the test of $p$ the first person's likelihood relative to the second is $L_i^p=a_i^p/b_i^p$, where $i$ is the distinguished symbol. Label symmetry makes the first person's award constant for each such symbol in the class. Denote the corresponding award in the test of $q$ by $z_j$.
+
+Within the class, distinguished symbols have the empirical marginals $\hat b^p,\hat b^q$ on their respective $b$-subblocks. Any coupling of them can be implemented by random permutations within the class. Divide each entry uniformly over all matching word pairs. Multiplying the resulting joint probabilities by the class size gives a doubly stochastic matrix. Apply the Birkhoff--von Neumann theorem. This works even for two copies of the same distinguished coordinate.
+
+\subsection{Matching the other report exactly}\label{g:18}
+The intended coupling is $C_{ij}=b_i^p K_{ji}$. Couple each of its marginals to the corresponding empirical marginal at minimum mismatch and use these two random changes on its two indices. The resulting $\hat C$ has total variation distance at most
+\[
+             \|\hat b^p-b^p\|_{\rm TV}+\|\hat b^q-b^q\|_{\rm TV}.
+\]
+For a block of $r$ independent samples on $m$ symbols the expected empirical distance is at most $\tfrac12\sqrt{m/r}$ by the binomial variances and Cauchy--Schwarz. Here $r\ge N/3$.
+
+Have the first person imitate the permuted first report of $q$ in (T2). The second report is unchanged by each of the within-class permutations. Truth bounds the true value of their average. In the class this value is
+\[
+                     \sum_{ij} \hat C_{ij} L_i^p z_j .
+\]
+Replace $\hat C$ by $C$ and then replace the column weights $(Ka^p)_j$ by $\hat b_j^q (K a^p)_j/b_j^q$. Each error is bounded by the corresponding total variation distance times a fixed finite bound on the ratio, up to a factor two for a signed estimate. A missing symbol may be assigned $z_j=0$. On averaging over classes the latter expression gives exactly $(Ka^p)\cdot x_v(q)$. This proves (T1) up to $O_{\mathcal P}(N^{-1/2})$ uniformly over the chosen $v$.
+
+\pointlab{The reverse side.} To compare second-person reports keep the first row $R_w$ fixed with $w=v+e_p$. The second reports have laws $R_{w-e_p}$ and $R_{w-e_q}$. Repeat the same proof in the $a$-coordinate subblocks with likelihood ratios $b_i^p/a_i^p$. Thus the new comparison uses the award $y_{v+e_p-e_q}(q)$. Average uniformly over the middle box of $v$'s. Changing the index by $e_p-e_q$ costs $O(1/N)$ in the average of a bounded quantity, since only boundary slices change.
+
+Taking a convergent subsequence gives the comparisons on the finite set. All promised utility pairs remain in their regions. Each constraint in the infinite problem concerns only finitely many profiles, so compactness of the product of the feasible allocation sets gives the full result. Identity matrices give ordinary truth. A one-item block can be padded by splitting it or by a common dummy coordinate with a fixed positive law on two symbols. $\square$
+
+The comparison in (T1) gives more than invariance. On any pair of reports, the first person can test a bundle offered on another list after matching the two lists by the \emph{second} person's values. The other person has the reverse option. Appendix F will use these two choices to bound what can be promised at one particular pair, even if goods can be left unassigned.
+
+\subsection{Which binary rules extend?}\label{g:19}
+A two-item schedule that can extend under invariance must satisfy
+\[
+      B(t)=\int\frac{t-1/2}{1+z(t-1/2)}\dd\mu(z),\qquad B(1/2)=0.
+\]
+This follows by integrating $m$ in \eqref{eq:phys}. It implies that the matrix of divided differences, with diagonal $B'(t_i)$ and off-diagonal
+\[
+                     \frac{B(t_i)-B(t_j)}{t_i-t_j},
+\]
+is positive semidefinite for any number of distinct interior points. Indeed it integrates the rank-one matrices with vectors $(1/h_z(t_i))_i$. Conversely for smooth $B$ these matrix tests at every size give the integral representation by the classical theorem of Löwner, after setting $x=2t-1$. Endpoint atoms are ruled out by \eqref{eq:phys}. Together with the physical bounds these tests suffice.
+
+\head{An example the pair tests miss}
+Take $p=1/2$ and $m(y)=(12/13)(1+(y-1/2)^2)$. This symmetric probability density gives a truthful binary rule by the signed endpoint integrals of Appendix A. Its reciprocal square root is concave since the sign of its second derivative is that of $2(y-1/2)^2-1$. Consequently the average density on every interval is at most the geometric mean of the endpoint densities. To see this, integrate the reciprocal square of the positive chord. The two-point matrix tests all pass.
+
+At $1/4,1/2,3/4$ the determinant is $-1/35152$. The entries are $(12/13)[1+(u_i^2+u_i u_j+u_j^2)/3]$ for $u_i=t_i-1/2$. Equivalently a representing measure would have a positive second moment but zero fourth moment. Thus no invariant extension is possible.
+
+\head{Why positive reports matter}
+Every displayed lottery gives a continuous payoff extension to boundary reports, by domination using \eqref{eq:phys}. Truth and invariance alone do not force continuity at zero. For example, start at a fixed split and award any item valued by only one person entirely to that person. This is truthful and invariant. It agrees with the fixed split on the positive domain but can jump at the boundary.
+
+
+\subsection{What the allocation identifies}\label{g:20}
+The representation determines more than the two utilities. At any positive profile all truthful awards come from the displayed lottery, allowing mixtures over maximizing sets at ties.
+
+To see this, observe first that for unequal reports the ratio $R_z$ increases continuously from $\min_i a_i/b_i$ to $\max_i a_i/b_i$. For each set with $t>s$ the ratio $h_z(t)/h_z(s)$ increases strictly. The optimum takes the minimum over those sets at negative $z$ and the maximum at positive $z$. The two limits follow by taking complements and then the original sets. Only finitely many parameters can tie.
+
+The truthful award is a supporting vector of own utility. For each elementary rule the directional derivative in a tangent direction $v$ is the maximum of $v\cdot X^z$ over the optimizing sets. This follows by differentiating the finite maximum of the endpoint integrals, taking each integral to be zero below the threshold $t=s$. Integration of directional derivatives is justified by the bound $D_z\|v\|_1$. Hence this support function describes the integral of the forced vectors plus convex hulls of the tied vectors at the finitely many exceptional atoms. Separation on the simplex tangent space gives precisely those choices up to a constant vector. Reported utility fixes the constant. At identical reports the derivative is zero and all shares equal $p$.
+
+\head{When every lie costs something}
+A positive mass on every open parameter interval makes truth strict against every different report. A lie tying the truthful utility would have to tie in almost every component of the lottery. Away from the finitely many ties, the same set must maximize the true comparison and have exactly the same endpoint. Thus the threshold functions agree on a dense set and hence everywhere. The common maximizing sets at intermediate thresholds identify each item ratio and the other report is fixed.
+
+Conversely a gap in the support permits a hidden change with four items. On $T(s)=s+\beta s(1-s)$ for $0<\beta<1$ choose three nearby interior points whose tangency parameters fall strictly inside the gap. Join them and the endpoints by segments. The middle vertex can win only between its two adjacent segment parameters, both inside the gap by continuity. Move just that vertex vertically by a sufficiently small amount. All cuts and their endpoint values outside the gap stay unchanged. One report can imitate the other at no cost. Thus strict incentives on all positive lists require full support.
+
+
+\section{Improving welfare on selected profiles}
+\subsection{Where the lottery wins and loses}\label{g:21}
+For interchangeable people the measure is symmetric in $z$ by uniqueness and reflection. Let $r=|z|/2$ and let $\nu$ now denote the distribution of $r$ in the normalized lottery. It has mass at most one. The remaining draws give all items to a party independently of the reports.
+
+\statement{Theorem 4.} At each distance $0<d<1$ the least and greatest possible total gains of this family, using infima and suprema over positive profiles, are
+\begin{equation}
+ \begin{aligned}
+ G_-(d)&=d^2\int Q_d(r)\dd\nu(r),& Q_d(r)&=\frac{1-r^2}{1-d^2r^2},\\
+ G_+(d)&=d^2\int P_d(r)\dd\nu(r),& P_d(r)&=\frac{1+r}{1+(2d-1)r}.
+ \end{aligned}                                              \label{eq:extreme}
+\end{equation}
+
+For any set with $t-s=d$, the elementary gain from that set after normalization is
+\[
+          \frac{d^2(1-r^2)}{h_z(t)h_z(s)}.
+\]
+The maximum is at least this amount. Pair the signs. The denominators are $(1\pm r(t+s-1))^2-r^2d^2$. Convexity of $1/(x^2-r^2d^2)$ on $x>rd$ shows that the average is minimized at $t+s=1$. A binary pair $t=(1+d)/2,\ s=(1-d)/2$ realizes this for every component.
+
+For positive $z$ the expression for a set with gap $u$ increases with $u$ and decreases with $s$. The best possible values are $u=d,\ s=0$, giving $d^2P_d(r)$. For negative $z$ interchange people and take the complementary set. Both bounds are approached simultaneously as $\tau\downarrow0$ at
+\begin{equation}
+ a=(d+\tau,1-d-2\tau,\tau),\quad b=(\tau,1-d-2\tau,d+\tau).
+ \label{eq:favorable}
+\end{equation}
+For positive $z$ choose the first block. For negative $z$ choose the first two. Bounded convergence completes the proof. \hfill$\square$
+
+The two gains are equal on \eqref{eq:favorable} itself. A willingness to depart from equality \emph{elsewhere} makes its higher surplus possible.
+
+\head{A consequence for arbitrary full rules}
+Even without symmetry of the two people, the adverse pair gives the displayed $G_-$ for any mixture, because on this pair the two signs have identical total. At any fixed $0<d<1$, reaching $d^2$ there requires unit probability at radius zero. Consequently every joint cluster from Section~\ref{g:16} of mechanisms approaching the optimal uniform ratio must give both people $1/2+d^2/2$ at \emph{every} fixed positive profile. Apply the test at $d=\sqrt2-1$. If the averaged utilities under those subdivisions failed to converge at any one profile, a subsequence staying away would have a conflicting cluster.
+
+
+\subsection{Protecting almost all of each gain}\label{g:22}
+Require $U,V\ge f d^2/2$ at every profile, with $0\le f\le1$. Ask for a limiting gain on \eqref{eq:favorable} guaranteed for both orientations and every relabeling and proportional subdivision, as $\tau\downarrow0$. For unrestricted full mechanisms first take the guarantee across presentations, then this limit inferior.
+
+Theorem 3 lets us symmetrize and work with a single lottery. Indeed a lower bound holding for all sufficiently small $\tau$ passes to one cluster at every fixed positive test. Replace any unresponsive draws by the rule at $z=0$, improving both weakly. Thus $\nu$ can be a probability measure.
+
+\head{A single moment is the price of the floor}
+The response density of this lottery is symmetric and convex, with minimum
+\[
+        m(1/2)=1-\E_\nu r^2 .
+\]
+At every profile the set achieving the distance is available to every elementary rule. Its two endpoint integrals with the combined density are at least $m(1/2)d^2/2$ each. On symmetric binary pairs as $d\downarrow0$ the ratio to $d^2/2$ tends to $m(1/2)$. Thus the floor is equivalent to $\E_\nu r^2\le1-f$.
+
+\statement{Theorem 5.} Write $r=\sqrt{1-f}$. For $d\ge1/3$, or for $d<1/3$ and $r\le r_0=d/(1-2d)$, the sharp favorable gain is
+\[
+                  d^2 P_d(r).
+\]
+Otherwise it is the chord in squared radius,
+\[
+ d^2\left[\frac{1-r^2}{1-r_0^2}P_d(r_0)
+            +\frac{r^2-r_0^2}{1-r_0^2}\frac1d\right].
+\]
+The endpoint one denotes a supremum as legal radii tend to one.
+
+\pointlab{Proof.} In $x=r^2$ the increasing function $P_d(\sqrt x)$ has derivative $(1-d)/[r(1+(2d-1)r)^2]$. The second derivative has the opposite sign to $1+3(2d-1)r$. For $d\ge1/3$ use Jensen's inequality. Otherwise the tangent at $r_0$ passes through $(1,1/d)$ and precedes the change from concavity to convexity. This gives the upper concave envelope. Use either the fixed radius or the displayed lottery. \hfill$\square$
+
+
+\subsection{The price in overall welfare}\label{g:23}
+Suppose the requirement is a total welfare ratio of at least $\alpha$ across all profiles. Define
+\[
+ W(x)=\min_{0\le D\le1}\frac{1+D^2(1-x)/(1-D^2x)}{1+D},\qquad
+ 0\le x<1,\quad W(1)=1/2 .
+\]
+This is the exact worst ratio at radius $\sqrt x$. It decreases continuously from $2(\sqrt2-1)$ to $1/2$. For $x<1$, with $g(D)=D^2(1-x)/(1-D^2x)$, the sign of the derivative is that of $(1+D)g'(D)-1-g(D)$. This is strictly increasing and changes sign. The limit at one follows by first testing fixed $D<1$ arbitrarily close to one.
+
+\statement{Theorem 6.} For $d\ge1/3$ the best limiting favorable gain under both a total ratio $\alpha\in[1/2,2(\sqrt2-1)]$ and an individual floor $f$ is
+\[
+              d^2 P_d\left(\sqrt{\min\{W^{-1}(\alpha),1-f\}}\right).
+\]
+Indeed $Q_D(\sqrt x)$ is concave and decreasing in $x$ for $D<1$. The adverse ratio in \eqref{eq:extreme} cannot exceed $W(\E_\nu r^2)$ by Jensen. Both requirements cap the same moment. The single radius attains both comparisons.
+
+\head{An exact price for an improvement on easier agendas}
+At $d=1/2$, $P_d(r)=1+r$. Promising an increase of $r$ times the equal-gain surplus on the favorable profiles leaves at most $W(r^2)$ as the uniform ratio. The upper bound is attained for $r<1$. In particular
+\[
+       W(0)-W(r^2)=(10-7\sqrt2)r^2+O(r^4).
+\]
+Differentiate at the unique interior minimizing $D=\sqrt2-1$, where the negative partial derivative in $x$ is $D^2(1-D)$. Positive curvature at this minimum gives a smooth minimizing distance near zero.
+
+With $r=.10$ the gain rises from $.25$ to $.275$. The worst guaranteed ratio falls to $82.7417\%$ and its critical distance moves to $.4164$. The rule still gives everyone at least $99\%$ of their original guaranteed improvement. The marginal price of the first extra unit of surplus in this comparison is zero.
+
+\pointlab{Domain of the price.} The guarantees cover both orientations and every proportional subdivision. A mechanism that treats one named, fixed presentation especially well need not obey this price on that single presentation.
+
+
+\section{Unequal initial rights}
+\subsection{When equal gains become costly}\label{g:24}
+Now the first person has probability $p\in(0,1/2]$ of getting everything if no agreement is signed. The second has $1-p$. Protect participation at every pair of types, so
+\[
+ U=a\cdot x-p\ge0,\qquad V=p-b\cdot x\ge0 .
+\]
+Initial rights are fixed. Equality means equal \emph{improvements} relative to those rights.
+
+\statement{Theorem 7.} The largest common gain both parties can be promised uniformly at distance $d$ is $p d^2$. If we ask only for the largest guaranteed total gain, the answer is
+\begin{equation}
+      g_*(d)=\max_{0\le z\le z_p}\frac{p d^2}{I(z)(1-zd)},\qquad
+      I(z)=\int_0^1\frac{x}{1-zx}\dd x,\qquad
+      (1-z_p)I(z_p)=p .                                     \label{eq:dist}
+\end{equation}
+For the ratio comparison, one fixed rule attains the minimum of $(1+g_*(d))/(1+d)$ over distances. This equals the best ratio under equal gains if and only if $p\ge9/32$.
+
+\head{How large a promise can both rely on?}
+If both have a floor $f$ at distance $r>0$, take a pair $a,b$ at distance $s>r$. The first can report $a'=b+(r/s)(a-b)$. The allocation $x'$ at that report satisfies $(a'-b)\cdot x'\ge2f$. The true gain from imitating it is at least $f+2f(s-r)/r$. The second person can do the same. Iterating at equal small steps as in Section~\ref{g:7}, a promise at $d$ forces at least $f/d^2$ at one. The second person's gain cannot exceed $p$. Mixing \eqref{eq:square} with weight $2p$ and giving the remaining draws to the second person reaches the bound.
+
+Even just protecting that floor for both parties gives the same welfare ceiling as equality. Give the first person value one for Monday and the second value $q$ for Friday. The second person's gain is convex in $q$ and $qV'(q)\ge U(q)+V(q)$ almost everywhere by truthfulness. Hence $(V/q)'\ge p$. Integrating to one and using $V(1)\le p$ forces $V(q)=p q^2$. Now the same inequality gives $U(q)\le p q^2$ in the interior. This gives the same ceiling even if we only require the floor. The best ratio under equal gains is
+\[
+ \eqr(p)=\frac{1+2p d_0^2}{1+d_0},\qquad
+             d_0=\min\{1,\sqrt{1+1/(2p)}-1\}.
+\]
+
+With a 10\% starting chance the second person already gets 90\% of its entire possible payoff. Insisting on equal gains caps each improvement at ten percentage points. At complete disagreement equality then limits the ratio to $1.2/2=.60$. The next rule uses the smaller party's remaining room to benefit.
+
+
+\subsection{The most valuable relative claim}\label{g:25}
+Here $z$ is rescaled from Section~\ref{g:9}. Choose $0<z\le z_p$. The function $M(z)=(1-z)I(z)$ decreases continuously from $1/2$ to zero by its integral formula, so $z_p$ is well defined. Choose a subset $S$ maximizing
+\begin{equation}
+           R=\frac{1-z+z\,a(S)}{1-z+z\,b(S)} .                \label{eq:R}
+\end{equation}
+At the optimum, include the positive terms of $a_i-R b_i$ and exclude negative ones. Thus sorting by the ratio of stakes and checking the prefixes suffices. The empty set ensures $R\ge1$. Write $t=a(S),\ s=b(S)$. Give the first person
+\[
+ x_i=\begin{cases}
+  p+\int_s^t(1-u)\mu_z(u)\dd u,&i\in S,\\
+  p-\int_s^t u\mu_z(u)\dd u,&i\notin S,
+ \end{cases}\qquad
+ \mu_z(u)=\frac{p}{I(z)(1-z+zu)^2}.
+\]
+The first moment of $\mu_z$ is $p$ and its mass is $p/M(z)\le1$. Both shares are feasible. At $z=0$ choose a set maximizing $t-s$ and use the same formula with $\mu_0=2p$.
+
+\pointlab{Incentives.} Holding the set fixed, the first person's gain at claimed upper limit $t'$ is $\int_s^{t'}(t-u)\mu_z(u)\dd u$. The second's at claimed lower limit $s'$ is $\int_{s'}^t(u-s)\mu_z(u)\dd u$. Truth maximizes both when $t\ge s$. If the set has $t<s$, the best permitted claim on this set gives zero. Crucially, both agree which set to take. For $z>0$ direct integration gives
+\[
+     U=\frac p{z^2 I(z)}(R-1-\log R),\qquad
+     V=\frac p{z^2 I(z)}(\log R+1/R-1).
+\]
+Both increase with $R\ge1$. Misstating the values to change the set therefore cannot pay. For $R>1$ the first person gains more, since the derivative of $R-1/R-2\log R$ is $(1-1/R)^2$.
+
+\pointlab{Guarantee.} A set with $t-s=d$ has $s\le1-d$. Thus $R\ge1/(1-zd)$, with equality at $a=(1,0)$ and $b=(1-d,d)$. Adding the two gains at that ratio gives
+\[
+                    g_z(d)=\frac{p d^2}{I(z)(1-zd)} .
+\]
+For $z=0$ this reduces to $2pd^2$. These are the lower bounds in \eqref{eq:dist}.
+
+This is the normalized elementary rule at parameter $2z/(2-z)$ from Section~\ref{g:9} used with probability $p/M(z)$. Give the rest to the second person. Thus it is one of the admissible lotteries. We next use Theorem 3 to optimize over all of them.
+
+
+\subsection{The best gain at each distance}\label{g:26}
+Theorem 3 applies with the two people kept distinct. Their guarantees at equal reports force the baseline to be $p,1-p$. So it suffices to test the densities in \eqref{eq:phys}. Any guarantee at distance $d$ is at most $d\inf_s\int_s^{s+d}m(y)\dd y$. First suppose $d\le2/3$. The density $m$ is convex as an integral of convex functions. Its average over the length-$d$ interval centered at $2/3$ is at most its mean under density $2y$ on $[0,1]$. Both distributions have mean $2/3$. The latter density exceeds the uniform interval density outside one middle interval and is smaller inside. Subtract the affine chord of $m$ across that middle interval. The remainder has the same sign as the density difference. The bound is therefore $2pd^2$.
+
+The center $2/3$ comes from the binding moment $\int y\,m(y)\dd y\le p$. Its normalized weight is $2y$. The widest interval centered at that mean fits exactly when its length is $2/3$. Once the desired distance is larger, the two endpoints no longer allow the same averaging argument.
+
+\head{Larger distances}
+It suffices to bound the integral on $[1-d,1]$. Every normalized reciprocal square of a positive affine function is $w_z(y)=(1-z)/(1-z+zy)^2$ for some $z<1$, now allowing negative $z$. It has mean $M(z)$. For $b\ge0$ consider
+\[
+ K_b=\max_{z<1}\frac{\int_{1-d}^1w_z(y)\dd y}
+                         {\int_0^1(y+b)w_z(y)\dd y}
+     =\max_{z<1}\frac{d}{(1-zd)[I(z)+b/(1-z)]}.
+\]
+Choose $z_*$ maximizing \eqref{eq:dist}. We can make $z_*$ the unique maximizer here. The derivative of the denominator is
+\[
+             \int_0^1\frac{x(x-d)}{(1-zx)^2}\dd x+
+                         \frac{(1-d)b}{(1-z)^2}.
+\]
+Its sign is that of a weighted mean of $x$ minus $d$, with density $x/(1-zx)^2$ and an atom $b/(1-z)^2$ at one. That mean strictly increases as $z$ rises, by the increasing ratio of weights. For $b=0$ the mean starts at $2/3$ when $z=0$ and tends to one as $z\uparrow1$. Use $b=0$ if the root is feasible. Otherwise set $z_*=z_p$ and choose $b>0$ making the derivative zero there.
+
+By definition each $w_z$ has tail mass at most $K_b$ times its mean plus $K_b b$. Every density in \eqref{eq:phys} is a subprobability mixture of the $w_z$. Integrating bounds its tail by $K_b(p+b)$. Equality holds for $(p/M(z_*))w_{z_*}$, since its mean integral is $p$ and it has mass one whenever $b>0$. It decreases, so the tail minimizes its interval mass. This proves \eqref{eq:dist}. At $d=1$ the physical cap is attained at $z_p$. At distances strictly below one, testing a binary pair with a zero endpoint in this upper bound means taking the limit of interior intervals of the same length.
+
+
+\subsection{Where the cost of equality starts}\label{g:27}
+\fig{the-bound}{The best guaranteed welfare and the cost of equal gains as the smaller initial share varies. The vertical line marks $9/32$.}
+
+\head{Choosing a single rule before the reports}
+Let $D(z)$ denote the preceding weighted mean for $b=0$. If $p\ge9/32$ the distance $d_0$ in Section~\ref{g:24} is at most $2/3$. At that distance no rule can beat equal gains. Otherwise solve
+\begin{equation}
+           d_*=D(z),\qquad
+           p=\frac{I(z)(1-zd_*)^2}{d_*[2+(1-z)d_*]}.          \label{eq:saddle}
+\end{equation}
+The second expression starts at $9/32$ and is always less than $M(z)$. By expanding, it suffices that $(1-d_*)^2<2(1-z)d_*^2$. In fact Cauchy--Schwarz gives the stronger $(1-d_*)^2\le(1-z)d_*^2$, using
+\[
+ \int_0^1\frac{(1-x)^2}{(1-zx)^2}\dd x=(1-z)\int_0^1\frac{x^2}{(1-zx)^2}\dd x
+\]
+by substituting $y=(1-x)/(1-zx)$. Thus a feasible solution exists by continuity as $M(z)\to0$. Its $z$ maximizes the guarantee at $d_*$, while $d_*$ uniquely minimizes $(1+g_z(d))/(1+d)$ by differentiation. Two such saddle points would have the same minimizing distance and hence the same $z$. The envelope strictly beats the equal rule at that rule's unique worst distance $d_0>2/3$. At every other distance even the equal rule beats its own minimum. This proves Theorem 7. \hfill$\square$
+
+
+\subsection{Giving the weaker side more}\label{g:28}
+At $p=.10$ the parameter in \eqref{eq:saddle} is about .747. Give the first person values $(.40,.40,.20)$ and the second $(.10,.35,.55)$. The first item alone gives a ratio near 1.68, compared with 1.44 for the first two together. Although the first person values both of those items more, it gets above its starting share only on the first. The award rises to about 21\% there and falls to about 7\% on the others. Both people gain.
+
+\begin{table}[!htb]\centering\caption{Welfare guarantees under unequal initial rights}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Initial chance & Equal gains & Best total & Worst distance\\
+\midrule
+50\%     & 82.84\% & 82.84\% & .4142\\
+28.125\% & 75.00\% & 75.00\% & .6667\\
+25\%     & 73.21\% & 73.29\% & .6869\\
+10\%     & 60.00\% & 63.41\% & .8065\\
+5\%      & 55.00\% & 58.86\% & .8657\\
+1\%      & 51.00\% & 53.46\% & .9430\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\small\noindent The middle columns give the guaranteed percentage of maximum total welfare. The final column gives the most demanding distance for the optimal rule.}
+
+\end{table}
+\head{What happens as the initial chance vanishes?}
+As $p\downarrow0$ put $\lambda=1-z$ and $L=\log(1/\lambda)$. Equation \eqref{eq:saddle} implies $z\to1$. Then $I(z)\sim L$ and
+$\int_0^1 x/(1-zx)^2\dd x=1/\lambda-I(z)$.
+Thus $1-zd_*\sim1-d_*\sim\lambda L$, and $p\sim\lambda^2L^3/2$. Consequently $L\sim\frac12\log(1/p)$ and $g_z(d_*)\sim(1-d_*)/2$. The comparison becomes
+\[
+ \eqr(p)=\tfrac12+p,\qquad
+ R(p)=\tfrac12+(1+o(1))\sqrt{p/\log(1/p)} .
+\]
+Both approach half, but the value of the weaker party's small initial right is of different orders in the two arrangements.
+
+The better ratio comes from relaxing the floor on the \emph{stronger} person's gain. At the worst pair in the 10\% example the first person's improvement is about .095 and the second's is .051. Equal gains give each about .065 there. The stronger party can still refuse to sign and keep its original entitlement.
+
+\pointlab{A bound without numerical optimization.} At $p=.10$ take $z=3/4$. The series for $\log 4$ gives $11/8<\log4<139/100$, so $M(z)>.10$ and $I(z)<8/7$. The quadratic
+\[
+             (1-.63(1+d))(1-3d/4)+7d^2/80
+\]
+has positive leading coefficient and negative discriminant. Thus even this particular truthful mechanism guarantees more than 63\%.
+
+
+\section{Alternative welfare criteria and regularity}
+\subsection{Other welfare criteria}\label{g:29}
+\head{The worse-off person and Nash welfare}
+Return to a fair coin. Suppose a social criterion on the two utilities is continuous, increasing, symmetric, homogeneous of degree one and weakly prefers equality at a fixed total. Normalize it to equal one at $(1,1)$. This includes the smaller of the two utilities and their geometric mean, the usual Nash welfare.
+
+For any profile its feasible maximum is at most $(1+d)/2$. The equal rule delivers $(1+d^2)/2$. In the finite tests of Section~\ref{g:6}, matching paired slots and splitting ties equally gives both people exactly $(1+d)/2$, attaining the maximum. Thus the upper bound on their total applies even with disposal. For each criterion the optimal uniform factor is $2(\sqrt2-1)$. For the unrooted product the ratio is its square. Appendix D separates this result from the guarantee for each individual.
+
+\head{Dividing chores}
+Let each person assign unit total \emph{cost} to a list of chores. Run the goods rule on the cost reports, then swap the two bundles. A person minimizes cost by maximizing the true cost of the pre-swap bundle that will go to the other party. This is a two-way correspondence for full mechanisms, used also by Li and coauthors.
+
+The total cost under the square rule is $1-d^2$, compared with optimum $1-d$. Thus it is at most twice optimum, with zero cost at disjoint supports. Conversely, a full truthful chore rule induces a goods rule by the same operation. At every fixed $d<1$ the hard agendas limit its guaranteed goods gain to $d^2$. Thus the worst cost factor is at least $(1-d^2)/(1-d)=1+d$. Taking $d$ to one proves that two is sharp.
+
+\head{A fixed heterogeneous resource}
+For normalized integrable densities over an interval, use the measurable set on which the first density exceeds the second. Equation \eqref{eq:square} is implemented by drawing that allocation or one of the two whole-resource assignments. The same proof works with integrals and truthfulness in expectation. Conversely restrict the reports to densities constant on each cell of a given finite partition. The expected length fractions give a truthful full rule on that many items. Thus even on a single interval the 82.84\% factor is sharp when arbitrary measurable pieces and expected incentives are allowed. This statement does not require or imply truthfulness for each realized draw.
+
+
+\subsection{Which restrictions matter?}\label{g:30}
+\head{Strict honesty and continuous awards}
+Let $v=a-b$. For an integer $k\ge1$ use the norm
+\[
+ N(v)=\left(2^{-m}\sum_{S\subseteq\{1,\ldots,m\}}
+       \left|\sum_{i\in S}v_i\right|^{2k}\right)^{1/(2k)} .
+\]
+It is strictly convex since the linear map into subset sums is injective. At $v\ne0$ take a derivative representative $w$. Its coordinate range is at most one because $|w_i-w_j|\le N(e_i-e_j)\le1$. Shift its minimum to zero. Replace $d,w$ in \eqref{eq:square} by $N(v),w$. At equality assign half.
+
+Now a reported difference $v'$ with norm $r$ gives at most $r N(v)-r^2/2$. Truth reaches the bound at $r=N(v)$. Equality with truth at positive distance requires the same supporting functional for both unit directions, so $v'=v$. At a true tie any distinct report incurs a strict loss.
+
+The derivative of $N^2/2$ is Lipschitz for each fixed $m,k$. Its derivative off zero is bounded on the sphere and homogeneous of degree zero. Integrate on line segments, splitting at zero if necessary. Centering preserves the Lipschitz property. Since $2^{-m/(2k)}d\le N(v)\le d$, choosing $k$ large relative to $m$ achieves any uniform factor below $2(\sqrt2-1)$. The rule need not have a linear derivative in the reports at agreement. This is where the smoothness condition of Freeman and coauthors matters.
+
+\head{Consent to a new division}
+After a possible false report, suppose the honest party may preserve the original signed award. Allow revised shares anywhere between the two proposed levels. For the square rule the honest party can insist on a gain at least $r^2/2$ when the reported distance is $r$. Any revised allocation has range at most $r$. The total gain at true distance $d$ can be at most $rd$, leaving the deviator at most $rd-r^2/2\le d^2/2$.
+
+If the other party can merely cancel the remainder after a concession is already withdrawn, this reasoning fails. The preserved entitlement must be the signed one. Replacing it by the original coin would remove the term that makes a lie costly.
+
+
+\appendix
+\section{Why two items stop at five sixths}\label{g:A}
+Here is the envelope argument for the two-item ceiling without any invariance assumption. Write $t,s$ for the values of item one, $Z(t,s)=x_1-x_2$ and $U,V$ for the gains. Both vanish on the diagonal by participation, or after symmetrization with a fair coin. Incentive compatibility makes $Z$ nondecreasing in $t$ and nonincreasing in $s$. It is therefore Lebesgue measurable. Each gain is Lipschitz in its own argument and has the corresponding share difference as a supporting slope. Hence on $0<s<t<1$
+\[
+ (t-s)Z=U+V=\int_s^t Z(y,s)\dd y+\int_s^t Z(t,y)\dd y .
+\]
+Take the mixed weak derivative. Since $U_t=Z$ and $V_s=-Z$ almost everywhere, the first derivative terms cancel and $(t-s)Z_{ts}=0$. Thus $Z=A(t)+D(s)$ almost everywhere. On any interior rectangle this follows by smoothing on smaller rectangles, obtaining zero rectangular increments and passing to Lebesgue points. The rectangles $(c,1)\times(0,c)$, for rational $c$, cover the triangle. Their finite intersections are nonempty, so the additive constants can be chosen consistently. Substitution in the integrals gives $\int_s^t(A+D)=0$ for almost every $s<t$, hence $A=-D$ almost everywhere. Taking the nondecreasing version $B=A$ and squeezing between continuity points gives $Z(t,s)=B(t)-B(s)$. Its total increase is at most one since $Z\le1$.
+
+\pointlab{Ceiling.} Take three continuity points tending to $0,1/2,1$. At least one adjacent difference of $B$ is at most half. Its interval length tends to half, so the ratio is at most $(1+1/4)/(1+1/2)=5/6$ in the limit.
+
+\pointlab{Attainment.} For a price version of Cheung's rule, give $B$ density $1/(6u^2)$ on $[1/5,1/2]$, its reflection on the other half, and zero elsewhere. Set $x_1=1/2+\int_s^t(1-u)\dd B(u)$ and $x_2=1/2-\int_s^t u\dd B(u)$ with signed integrals. Symmetry gives feasibility. Extending the upper report over $u$ adds $(t-u)\dd B(u)$ for true type $t$. The second person has the complementary calculation.
+
+The smallest mass of an interval of length $d$ occurs at an edge or the center, since density increases away from the middle inside the support. For $1/5\le d\le1/2$ the edge gives exactly the required $(5d-1)/(6d)$. Above half it grows at least as fast until it reaches one. Below one fifth the requirement is vacuous. For a centered interval inside the support, mass exceeds the target by $(3d-1)^2/[6d(1-d)]$. This proves attainment.
+
+
+\section{How much does the floor pin down?}\label{g:B}
+With a fair coin, merely requiring both gains to be at least $f=d^2/2$ everywhere forces both to equal $f$ at every profile, even with disposal. Here is the proof for measurable rules. The accompanying proof note also treats arbitrary selections on exceptional sets.
+
+Write $x,y$ for the awards with $x+y\le\one$. Induct on the number of items both value. The case of disjoint supports is immediate. When one person values only one item, the argument of Section~\ref{g:24} gives the result. Otherwise choose a common item $i$ and put $c=e_i$. Write the given types at an interior point of
+\[
+             A(t)=(1-t)c+tP,\qquad B(s)=(1-s)c+sQ ,
+\]
+with $P_i=Q_i=0$. Equality holds on the edges $t=1$ and $s=1$ by induction. View the gains as functions of $t,s$. Own-type convexity gives supporting slopes $z=(P-c)\cdot x,\ w=(Q-c)\cdot y$. Thus
+\[
+            tz+sw=U+V+1-c\cdot(x+y)\ \ge\ U+V.
+\]
+At differentiability points of the respective slices $z=U_t,w=V_s$. Integrating by parts in those directions gives
+\[
+ 2\iint (U+V)\le \int_0^1 U(1,s)\dd s+\int_0^1 V(t,1)\dd t
+                          =4\iint f .
+\]
+The integrals are over the unit square. The last equality follows by homogeneity of $f=\|t(P-c)-s(Q-c)\|_1^2/8$ of degree two. The assumed floors imply equality almost everywhere.
+
+\pointlab{Exceptional profiles.} For almost every $t$, equality $V(t,s)=f(t,s)$ holds for all $s$ by continuity in $s$. Fix any interior $s$. For almost every $t$ we therefore have both derivatives in the supporting argument, including $V_s=f_s$. The floor is differentiable except on finitely many rays. Subtracting $tf_t+sf_s=2f$ yields $t\partial_t(U-f)\ge U-f$ almost everywhere on this fixed row. Thus $(U-f)/t$ is nondecreasing and vanishes at one. This gives equality on every row. Interchanging roles gives equality for the other person.
+
+With full allocation a small transfer of the first type's value from $a_i>b_i$ to $a_j<b_j$ now implies $x_i-x_j\ge d$. The average of these gaps weighted by the normalized positive and negative differences is exactly $G/d=d$. All gaps equal $d$. Tied items must lie between those levels by the same incentive test. This recovers \eqref{eq:square} up to tie choices.
+
+
+\section{Prior results and verification}\label{g:C}
+The question is a worst-case comparison over normalized additive values. Theorem 1 allows disposal. The representation, the frontier pricing easier profiles, and the unequal-rights problem require full assignment.
+
+\head{Economic setting}
+\art{\xhref{https://users.cs.duke.edu/~conitzer/paymentfreeAAMAS10.pdf}{Guo and Conitzer}}{Introduce the prior-free, payment-free comparison for two agents and multiple items, including swap-dictatorial procedures.}
+\art{\xhref{https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf}{Han, Su, Tang and Zhang}}{Question 2 asks whether a truthful procedure can beat one half across item counts. Theorem 4 bounds swap-dictatorial rules.}
+\art{\xhref{https://aamas.csc.liv.ac.uk/Proceedings/aamas2013/docs/p1165.pdf}{Cole, Gkatzelis and Goel}}{Obtain a two-thirds welfare guarantee allowing partial allocation.}
+\art{\xhref{https://arxiv.org/abs/1604.05243}{Cheung}}{Sections 4 and 9 give the full two-item construction and the numerical ceiling. With disposal, section 5 beats $5/6$ on two items, reporting a numerical upper bound of $.8644$. Section 7 obtains $.67776$ across sizes.}
+\art{\xhref{https://www.rupertfreeman.com/wagering-fair-division-journal-full.pdf}{Freeman, Witkowski, Wortman Vaughan and Pennock}}{Theorem 6 and Corollary 2 derive the smooth full-allocation restriction through competitive scoring rules.}
+\art{\xhref{https://arxiv.org/abs/2505.01629}{Li and coauthors}}{Section 4 gives the goods-to-chores reduction and a smoothness-qualified negative result. The factor in Section~\ref{g:29} allows nonsmooth rules.}
+\art{\xhref{https://yiling.seas.harvard.edu/files/2025/01/justruth.aaai10.pdf}{Chen, Lai, Parkes and Procaccia}}{Study randomized truthfulness and fairness for cake cutting. Section~\ref{g:29} here evaluates expected utility before the draw.}
+
+\head{Mathematical precedents}
+\art{\xhref{https://arxiv.org/abs/quant-ph/0201041}{Van Dam and Hayden}}{Use the harmonic weights in an entanglement construction. An earlier argument used harmonic relabeling. Sections~\ref{g:16}--\ref{g:18} use repeated products instead.}
+\art{\xhref{https://www.columbia.edu/~cs2035/courses/ieor8100.F16/lec4.pdf}{Birkhoff--von Neumann theorem}}{The cited notes give the doubly stochastic representation used for the matching.}
+\art{\xhref{https://math.bme.hu/~petz/matrixPD.pdf\#page=173}{Löwner's representation}}{Theorems 4.5 and 4.38--4.39 give the classical operator-monotone recognition result used in Section~\ref{g:19}.}
+
+\head{Scope of verification}
+The package includes finite examples and Lean certificates for selected inequalities, including the cutoff comparison with disposal, the simultaneous support moments and both finite-lottery bounds. The regularity, limiting, representation and optimization arguments are written proofs. The exact sum optimum at each fixed intermediate size is left open. AI agents contributed to the mathematical arguments, computational checks and manuscript preparation.
+\section{What each person can count on}\label{g:D}
+The product-maximizing assignment gives a second comparison. Let $u_i^*$ be the utilities at its maximum. They are positive and unique by strict concavity in utilities of the log product. \xhref{https://arxiv.org/pdf/1212.1522\#page=22}{Cole, Gkatzelis and Goel, Section~\ref{g:6}} ask about both people's individual fractions of this benchmark and the geometric mean of those fractions. On Section~\ref{g:29} the latter has the same sharp $82.84\%$ guarantee as the sum, even allowing disposal.
+
+\statement{Proposition.} Over arbitrary finite lists the largest $\lambda$ for which a truthful \emph{full} rule can give both people $\lambda u_i^*$ or more at every pair is $5/8$. The square rule attains this and the other two guarantees simultaneously. Its right to half is free at the optimum. The individual ceiling here uses full assignment.
+
+\pointlab{Proof.} Each product-optimal utility is at least half, by the derivative of the log product toward giving everything to one buyer. Thus neither exceeds $\min(1,1/2+d)$. Formula \eqref{eq:square} gives at least the following fraction to each.
+\[
+                \frac{1+d^2}{\min(2,1+2d)}\ge\frac58 .
+\]
+Equality occurs at $d=1/2$ for the first person with values $(1,0)$ against $(1/2,1/2)$.
+
+Suppose a common factor is achievable. Its two utility constraints are closed, convex and preserved by splitting columns proportionally, which preserves the entire feasible utility set. Theorems 2 and 3 supply a single invariant rule on positive profiles. Average over people, so its binary density $m$ in \eqref{eq:phys} is symmetric about $1/2$. It is convex as a mixture of reciprocal squares of positive affine functions, hence nondecreasing on the right half. Its integral is at most one.
+
+For first-good values $1>t>s>1/2$, the product optimum gives the first party $t/(2s)$. Give it $1/(2s)$ of good one and none of good two. Prices $2s,2(1-s)$ verify optimality by the log derivative test. By \eqref{eq:Uz}, its truthful gain is at most
+\[
+   \int_s^t(t-y)m(y)\dd y\le\int_{1/2}^1(1-y)m(y)\dd y
+                 \le \tfrac14\int_{1/2}^1m(y)\dd y\le1/8 .
+\]
+The middle inequality averages oppositely ordered functions. Send $t\uparrow1$ and $s\downarrow1/2$ from the interior. The benchmark tends to one. \proofend
+
+\section{The same promise with two items}\label{g:E}
+Fix the list at exactly two goods and require full allocation. The largest individual factor relative to the product-optimal utilities is now the unique $c\in(1/2,1)$ with
+\[
+                 \boxed{\displaystyle
+                   c\left(1+\tfrac12\log\frac{c}{1-c}\right)=1,
+                   \qquad c=.70111342\ldots .}
+\]
+The left side is strictly increasing. The one-dimensional schedule in Appendix A gives a short proof which allows nonsmooth mechanisms.
+
+\head{A lower bound on the required price mass}
+Average over goods and people, preserving the common guarantee. The interval measure $\dd B$ from Appendix A is symmetric and has total mass at most one on $(0,1)$. Thus its restriction $\nu$ to $(1/2,1)$ has mass at most half. At continuity points $1>t>s>1/2$ the first person's gain is $\int_{(s,t)}(t-y)\dd\nu(y)$ by integrating its supporting slope. A target $\lambda>1/2$ requires, as $t\uparrow1$,
+\[
+     H(s):=\int_{(s,1)}(1-y)\dd\nu(y)
+          \ge\frac{\lambda}{2s}-\frac12 \qquad (1/2<s<\lambda).
+\]
+One-sided limits from above extend this bound to every such $s$ and to $1/2$. An atom at the midpoint does not help. If $\lambda=1$, first apply the argument to every smaller target.
+
+The measure $(1-y)\dd\nu$ must therefore have at least the upper tails of $\lambda\dd y/(2y^2)$ on $(1/2,\lambda)$. Integrate the increasing function $1/(1-y)$, using truncation if needed. We obtain
+\[
+       \frac12\ge\nu((1/2,1))\ge
+       \int_{1/2}^\lambda\frac{\lambda\dd y}{2y^2(1-y)}
+       =\frac{\lambda}2\left(\log\frac{\lambda}{1-\lambda}+2-\frac1\lambda\right).
+\]
+Consequently $\lambda\le c$. Equality forces precisely this density for $\dd B$ on the right half at $\lambda=c$, since any strict excess on a tail persists on a nonempty interval. Symmetry determines the other half.
+
+\subsection{Why the bound is attained}
+Use the signed-integral allocation from Appendix A, now with the price density
+\[
+    m_c(y)=
+   \begin{cases}
+       c/[2y^2(1-y)] & 1/2< y<c,\\
+       c/[2(1-y)^2y] & 1-c<y<1/2,\\
+       0 &\text{otherwise}.
+   \end{cases}
+\]
+It is symmetric of total mass one. This gives feasibility and truth by the same argument as in Appendix~\ref{g:A}. In particular each person always gets at least half.
+
+\fig{individual}{The red curve is the required gain at the pure first report. The earned gain matches it until the benchmark falls low enough for half to suffice. The other buying direction uses the reflected price schedule.}
+
+\head{The other comparisons}
+Consider $t\ge s$. For $s\ge1/2$, the first person's benchmark is $t/(2s)$ and the second's is $1/2$. For $s\ge c$ the original half suffices. For $1/2\le s<c$ the first person's gain at $t=1$ is exactly $c/(2s)-1/2$. As $t$ rises, its utility has slope $\int_s^t m_c(y)\dd y\le1/2$ while the required $ct/(2s)$ has slope at least half. Thus the endpoint is the hardest comparison.
+
+When $s\le1/2\le t$ the product optimum pays $t$ and $1-s$. Give the first person good one, the second good two, at unit prices. Lowering $s$ from $1/2$ can only increase the first person's gain, so its bound follows from the case just proved. Reflection handles the second, and the remaining profiles follow by exchanging goods or people. \proofend
+
+The guarantee is for each person at every profile. It does not require any restriction on the difference between the two gains. The ceiling under disposal for this individual objective is a separate question.
+
+\section{What can one pair secure?}\label{g:F}
+Fix strictly positive additive value lists $a,b$ with unit sums. Performance will be judged only on this ordered pair and all its positive proportional subdivisions and permutations. The rule may be chosen for this test and may change with the size of the list. Each rule must still be truthful on every profile, including deviations away from the test.
+
+For a set $S$ let $t=a(S)$ and $s=b(S)$. Put
+\[
+ \boxed{\displaystyle
+  \Gamma(a,b)=\max_{S:\ t\ge s}
+       [\sqrt{t(1-s)}-\sqrt{s(1-t)}]^2 .}                         \tag{F1}
+\]
+
+\statement{Proposition.} The best total value in this comparison is exactly $1+\Gamma(a,b)$. It is attained by assigning everything. The upper bound allows unrestricted disposal and no participation constraint. At a pair equivalent to its role reversal, the attaining rule can protect each person's original half and equalize the gains at the test.
+
+With values $((1+d)/2,(1-d)/2)$ and the other row reversed, (F1) equals $d^2$. Thus even with disposal one can force the uniform ceiling by subdividing a \emph{single} two-item disagreement into proportional pieces. Taking $d=\sqrt2-1$ proves the ceiling in Theorem 1 again. This proof explains what is lost when an analyst merges proportional items before asking about feasible mechanisms.
+
+\fig{arcs}{The two comparisons have the same total variation distance $.4$. Their robust gains in (F1) are $.16$ and $.20$. The dashed frontiers used to bound them have different angles.}
+
+\subsection{The two choices of a bundle}
+Apply the lemma of Section~\ref{g:16}. It is enough that the literal refinements of our test pair carry its promised restriction, since each pair in the product construction is refined exactly. Outside the test use the whole utility square as the acceptable region.
+
+Order the goods by decreasing $a_i/b_i$ and plot the cumulative first value $t$ against cumulative second value $s$, interpolating linearly. This gives an increasing concave polygon $T(s)$ between $(0,0)$ and $(1,1)$. It is the maximum value to the first person of a bundle worth $s$ to the second. In the opposite order the corresponding polygon is $\widehat T(q)=1-T^{-1}(1-q)$.
+
+Equation (T1) means the first person can use any award from any list after matching the opponent's shares of value. It must assign its own highest fractions to the largest $a_i/b_i$, because swapping equal amounts of second-person value otherwise pays. Equivalently an offer is a decreasing step function of horizontal position $s$ giving the fraction received there. Represent it by the distribution of its upper level sets. These sets are initial intervals, including the empty and full intervals. Thus if a random cut is $q$, the value of the offer at the current list is the mean of $T(q)$. It cannot exceed the truthful value by (T1). Indeed one can split the two partitions into their common refinement and match equal lengths. The second person's analogous offer uses the reversed order.
+
+Take as menus all the two people's respective offers in the family from the lemma. Each profile has jointly feasible maximizing offers. We will only need offers at polygons with strictly decreasing slopes. Equal ratios can always be merged. The maximizing offers at a polygon with one item per segment are constant on each segment, so their cuts are vertices.
+
+\head{A family of comparison curves}
+
+For $0<g<1$ define
+\[
+     P_g(s)=
+     \begin{cases}
+       0 & s=0,\\
+       \big(\sqrt{(1-g)s}+\sqrt{g(1-s)}\big)^2 &0<s<1-g,\\
+       1 &1-g\le s\le1 .
+     \end{cases}                                                    \tag{F2}
+\]
+The zero convention values an empty cut at zero. The right limit there is $g$. Writing $s=\sin^2 u,\ g=\sin^2 v$, the curved part is $\sin^2(u+v)$. In particular the graph on that open interval is preserved by $(s,t)\mapsto(1-t,1-s)$. It is strictly concave and increasing there. Its closure with the vertical and horizontal end pieces is a concave frontier.
+
+Let $B_1(g),B_2(g)$ be the suprema of the respective two offer values evaluated on $P_g$, and put $H(g)=B_1(g)+B_2(g)-1$. There is no invocation of the mechanism on an infinite list. All offers in these suprema are finite step functions.
+
+\subsection{A moving bound on the menus}
+\pointlab{Claim.} $H(g)\le g$.
+
+\pointlab{Proof.} For fixed $g$, choose two offers within $\epsilon$ of their respective suprema. Form a polygon with vertices on the curved part of (F2), the two endpoints $(0,0),(1,1)$, and all reflected vertices. Include the positive cut positions used by both offers that lie inside the curved part. Add a point sufficiently close to $1-g$ from below so cuts in the upper flat part have value within $\epsilon$ of one. This positive polygon is symmetric under reflection. Each of the two offers has value within $2\epsilon$ of the corresponding supremum on it. Use the actual two jointly feasible maximizing offers there. Evaluated back on $P_g$, they still come within $2\epsilon$ of each supremum, because the polygon lies below $P_g$.
+
+For a cut define the difference
+\[
+                 D_g(s)=g\,\partial_g P_g(s)-P_g(s)+1/2 .
+\]
+It equals $1/2$ at the empty cut, $-1/2$ on the upper flat part, and on the curved part it is
+\[
+      D_g(s)=\tfrac12-s-\sqrt{g/(1-g)}\sqrt{s(1-s)}
+             =\frac{\cos(2u+v)}{2\cos v}.
+\]
+Thus it decreases weakly over the interval. In particular
+\[
+                    D_g(s)+D_g(1-P_g(s))=0
+                        \quad(0<s<1-g).                            \tag{F3}
+\]
+
+Take a uniform number $r\in[0,1]$. Use the first offer's cutoff where its share exceeds $r$ and the second's cutoff where its share exceeds $1-r$. Each has the correct marginal law. The two sets are disjoint by physical capacity. If the first cutoff $s$ is on the curved part, the second cutoff $q$ must be at most $1-P_g(s)$. Indeed the first prefix has first-person value $P_g(s)$ at that polygon vertex, and the second cut is measured in first-person value from the opposite end. When one cut is empty or full, the same sign conclusion follows immediately. Thus each pair satisfies
+\[
+                             D_g(s)+D_g(q)\ge0 .                     \tag{F4}
+\]
+This inequality is exactly where unused shares are allowed.
+
+Each $P_g(s)$ as a function of $g$ has bounded derivative, locally uniformly in $s$. At the join to one this derivative is zero. The derivative is locally Lipschitz in $g$ uniformly in $s$, by (F2) on compact subintervals of $0<g<1$ and matching derivatives at the join. The suprema $B_i$ are locally Lipschitz. For the chosen two offers, write $\widetilde H$ for their summed values minus one evaluated on a moving $P$. Inequality (F4) gives $g\widetilde H'(g)\ge\widetilde H(g)$ even though their matched cuts need only be feasible at the original polygon. For $h>0$,
+\[
+           H(g+h)\ge(1+h/g)[H(g)-4\epsilon]-O_g(h^2),
+\]
+with the error independent of the offers. Let $\epsilon$ tend to zero. At every differentiability point $gH'(g)\ge H(g)$. Therefore $H(g)/g$ is nondecreasing. Since both offers pay at most one, $H(g)\le1$. Sending the comparison parameter up to one proves the claim. $\square$
+
+\subsection{Attaining the ceiling}
+If $t\ge s$, then $t\le P_g(s)$ for $s>0$ exactly when
+\[
+       \sin^2(\arcsin\sqrt t-\arcsin\sqrt s)
+                =(\sqrt{t(1-s)}-\sqrt{s(1-t)})^2\le g .
+\]
+This applies at every nontrivial vertex of $T$ with $g=\Gamma(a,b)$. By concavity it applies on the whole polygon. Reversal gives the same bound on $\widehat T$. Each maximizing payoff is therefore bounded by the corresponding $B_i(g)$. This proves the upper bound in the proposition when $g>0$. When $g=0$ the original valuations coincide and feasibility suffices.
+
+For $r>0$ use the density
+\[
+               m_r(y)=\frac{r}{[1+(r-1)y]^2},\qquad
+               p_r=\int_0^1 y\,m_r(y)\,dy.
+\]
+The density has total mass one. On the reported profile choose a set maximizing $(t-s)/[1+(r-1)s]$. Give person one the shares
+\[
+       p_r+\int_s^t(\mathbf1_{\{i\in S\}}-y)m_r(y)\,dy
+\]
+and person two the complement. This is the normalized ratio rule of Sections~\ref{g:9}--\ref{g:10}, with $z=2(r-1)/(r+1)$. The truthfulness and feasibility checks there apply for all reports. Its sum of gains is determined by the chosen endpoints.
+
+We obtain
+\[
+            \frac{r(t-s)^2}{[1+(r-1)s][1+(r-1)t]} .               \tag{F5}
+\]
+For each fixed $r$ this also increases in the statistic used to choose $S$. A fractional inclusion of a single item maximizes a linear fractional function at an endpoint unless the objective is constant. Thus proportional splits and merging do not affect the optimum. For a nontrivial set in (F1), the maximizing parameter in (F5) is
+\[
+                    r=\sqrt{\frac{(1-s)(1-t)}{st}} .
+\]
+Substitution gives exactly (F1). Fix this parameter for a set attaining (F1) on the objective pair, before any reports. No other set can improve the value beyond (F1) and the chosen set still attains it. This proves the proposition. At zero use equal shares. When the two valuations are equivalent after exchanging roles, one can mix this rule equally with its role reversal. The sum remains unchanged, each baseline is half, and the two payoffs coincide at the objective pair.
+
+
+
+\section{Protecting individuals with disposal}\label{g:G}
+The individual $5/8$ ceiling in Appendix D uses full assignment. What if a designer can let an unlimited quantity go unassigned? The next comparison improves on the ceiling of $3/4$ for two people in \xhref{https://arxiv.org/pdf/1212.1522\#page=11}{Cole, Gkatzelis and Goel, Theorem 3.6}.
+
+Let $\lambda$ be a guaranteed fraction of each individual's utility at a product optimum, at every profile and across all list lengths. Its utility region is convex and is unaffected by subdivision. Symmetrize over the two people as well as item names. The common family in (T1) can be symmetrized once more by averaging it with its role reversal. Thus both menus have the same upper value and
+\[
+             B_1(g)=B_2(g)\le(1+g)/2 .                             \tag{G1}
+\]
+Zero-value reports need not be used in this upper bound.
+
+At any concave frontier $T$, pool the top half of the second person's value into one good and the rest into another, splitting a column if necessary. This maps the reports to $(t,1-t)$ and $(1/2,1/2)$ with $t=T(1/2)$. At the product optimum the first person gets the first good, worth $t$ to it. Indeed the two goods can be priced at one each and the indicated bundles maximize value at a unit budget. The comparison (T1) now gives
+\[
+        a\cdot x\ge\lambda T(1/2),\qquad
+        b\cdot y\ge\lambda\widehat T(1/2).                         \tag{G2}
+\]
+In fact the product-optimal utility of the first person on the original list is no larger than $T(1/2)$, since the second must get at least half. The compression in (G2) is what forces a pointwise comparison with this stronger benchmark.
+
+At $t=.9$ and $s=.5$, equation (F1) gives $g=.2$. Thus $.9\lambda\le.6$ by (G1), or $\lambda\le2/3$. The two inequalities in (G2) and the feasibility of actual bundles give a stronger comparison.
+
+\head{Why the simple bound can be improved}
+The comparison curve prices each offer separately. Two offers may each be affordable at their respective comparison prices but demand more than the supply of an item when used together. A three-item case lets us combine both inequalities in (G2) and charge actual capacity only once.
+
+\subsection{Charging the same item only once}
+Use
+\[
+      a=(.5,.403,.097),\qquad b=(.103,.397,.5).
+\]
+The ratios are strictly decreasing in this order. Write the two awarded bundles $x,y$ in the same order, so $x$ decreases and $y$ increases. By (G2),
+\[
+              a\cdot x\ge.903\lambda,\qquad
+              b\cdot y\ge.897\lambda .
+\]
+For the first offer apply (G1) at $g=.2$. Its value on the comparison curve is
+\[
+    x_3+(x_1-x_2)P_{.2}(.103)+(x_2-x_3)P_{.2}(.5).
+\]
+Similarly use $g=.3$ for the second offer in reverse order, with cuts $.097,.5$. Rounding the cumulative values \pointlab{downward} gives
+\[
+ \begin{aligned}
+       c\cdot x&\le.6,\qquad c=(.50496,.39504,.1),\\
+       e\cdot y&\le.65,\qquad e=(.04175,.34821,.61004).
+ \end{aligned}
+\]
+In fact $P_{.2}(.103)\ge.50496,\ P_{.2}(.5)=.9,\ P_{.3}(.097)\ge.61004,\ P_{.3}(.5)\ge.95825$. Each follows by squaring nonnegative rational numbers.
+
+Price the first lower bound at 81 and the second at 16. Subtract the two upper tests with weights 78 and 13. On each good the remaining value is at most the largest of zero and the two coefficients, since $x_i+y_i\le1$. Hence
+\[
+ \begin{aligned}
+  (81\cdot .903+16\cdot .897)\lambda
+    &\le 78\cdot .6+13\cdot .65\\
+    &\quad+\sum_i\max(0,81a_i-78c_i,16b_i-13e_i)\\
+    &=78\cdot .6+13\cdot .65+
+                    \frac{111312+182988+6948}{100000}.
+ \end{aligned}
+\]
+This proves
+\[
+                \boxed{\displaystyle
+                \lambda\le\frac{1456562}{2187375}
+                        =.6658949654\ldots <.666 .}                \tag{G3}
+\]
+Thus a designer cannot simply give each buyer its favorite offer individually up to the ceiling (G1). Some of the same goods would be promised twice. The comparison occurs at three aggregate goods inside the common menu. The impossibility concerns guarantees across arbitrary list lengths. It need not apply on three goods alone.
+
+The constant with disposal is between $5/8$ and (G3). This is the individual question from \xhref{https://arxiv.org/pdf/1212.1522\#page=22}{Cole, Gkatzelis and Goel, Section~\ref{g:6}}. The script \textsf{check\_angles.py} gives exact computations for the certificate and example comparisons. The menu and limiting arguments are written proofs.
+\section{Equality on one comparison}\label{g:H}
+What if the designer has to protect a particular pair of reports, however finely the items are divided and whichever person has which report? Appendix F gave the maximum sum at an \emph{ordered} pair, allowing disposal. Here we require \pointlab{both orders and full assignment}. The rule must remain truthful on the entire domain. We study the sum, the geometric mean and the smaller utility at the same time.
+
+Strictly positive values suffice. A presentation permits permutations and arbitrary proportional subdivisions. The protected pair and all its presentations have the same attainable utility set. We use actual levels of welfare below. Dividing by the two respective complete-information maxima gives guarantee ratios.
+
+\pointlab{One equality can bind every other comparison.} Suppose the protected pair has two different relative values $a_j/b_j$. Pool the goods of each kind. Write $t>s$ for the two values of the first kind and $d=t-s$. Choose the names of the kinds and the people so that $t+s>1$, excluding the mirror case $t+s=1$. Call the person assigning $t$ to it the higher valuer.
+
+Require only that this higher valuer receive at least as much utility as the other, in both orders and on all presentations of this one pair. Then every simultaneous system of closed convex utility promises preserved by subdivision that can be met on positive profiles under this requirement can also be met by a single rule paying
+\[
+                         \frac{1+c d^2}{2}\quad\text{to each},\qquad
+                         0\le c\le1,                             \tag{H1}
+\]
+where $d$ now denotes each profile's distance. In particular the square rule weakly dominates all such attainable lower guarantees. The implication concerns promises across presentations. It does not identify each allocation of an original mechanism on a fixed list.
+
+\head{Why this comparison has such force}
+Sections~\ref{g:16}--\ref{g:18} give an invariant family meeting the same promises, with full assignment. Apply the single lottery of Section~\ref{g:10}. To analyze the one inequality, average over interchanging the two roles. This replaces each signed parameter $z$ by an equal lottery over its two signs at the same radius $r=|z|/2$. The normalized price density on the two kinds becomes
+\[
+           m_q(y)=\frac{(1-q)(1+q(2y-1)^2)}
+                              {(1-q(2y-1)^2)^2},\qquad q=r^2 .
+\]
+At any $0<q<1$ this density increases strictly with distance from $1/2$. The higher valuer gains $\int_s^t(t-y)m_q(y)\dd y$ and the other gains $\int_s^t(y-s)m_q(y)\dd y$. Reflecting about $(s+t)/2$ proves the first gain strictly smaller.
+
+\subsection{When can both people gain more?}
+The average inequality therefore excludes every interior positive radius, even in the original lottery. The remaining terms are the square rule and fixed awards of everything to one person. Both orders force the fixed terms to balance. This proves (H1) without requiring the other promises to be symmetric.
+
+\pointlab{Dropping the inequality.} Continue to protect both orders. Write
+\[
+       x=2t-1,\qquad y=2s-1,\qquad
+       A=x^2+xy+y^2,\qquad B=x^2+2xy+3y^2 .
+\]
+There are three possibilities, including at the boundaries.
+\begin{itemize}
+\item If $A\le1$, the square rule maximizes both the sum and the geometric mean on these presentations.
+\item If $A>1$ but $B\le2$, both objectives can improve strictly. Any improvement in the guaranteed sum requires cutting the higher valuer below the square rule somewhere. Protecting just that person's square-rule utility at the named pair in both orders already forces $c=1$ in (H1).
+\item If $B>2$, both people can strictly improve upon the square rule on this comparison, provided their gains can differ.
+\end{itemize}
+In both cases with $A>1$, maximizing the sum conflicts strictly with maximizing the geometric mean. The next two subsections solve the full tradeoff, including a floor for both people. They also prove the separate claims above.
+
+\fig{two-values}{When both value the first kind above half, the two boundaries separate the cost of equality from the cost of protecting a minimum. The dots mark $(t,s)=(.99,.60)$ and $(.95,.80)$. The remaining cases with $s\le1/2$ and $t+s>1$ all have $A\le1$.}
+
+\pointlab{What is being varied?} Each test may have arbitrarily many goods. Only the ratios between the two values of a good take two distinct levels. This differs from fixing the list at two goods, where the price density can be chosen much more freely.
+
+\subsection{The best one-parameter rule}
+For symmetric welfare objectives we may symmetrize the whole mechanism. Any remaining fixed awards are dominated by the square rule, so we need only probabilities over $q$. Write $u(q),v(q)$ for the two final utilities, with gains as in Appendix~\ref{g:H}. Put $S=u+v$ and $N=\sqrt{uv}$. Extend to $q=1$ by the fair split, valid since $0<s<t<1$. The efficient sum is $1+d$. The product benchmark is $t/(4s)$ if $s\ge1/2$ and $t(1-s)$ otherwise, by the two-good price calculation.
+
+For $p=2z-1$, the cumulative price at $z$ is $1/2+p(1-q)/(2(1-qp^2))$. Its negative derivative in $q$ is
+\[
+          D_q(z)=\frac{p(1-p^2)}{2(1-qp^2)^2}.
+\]
+Put $I_q=d^{-1}\int_s^t D_q(z)\dd z$. Integrating the gains by parts gives
+\[
+  u'=d(D_q(s)-I_q),\qquad v'=d(I_q-D_q(t)),\qquad
+  S'=d(D_q(s)-D_q(t)).                                           \tag{H2}
+\]
+When $s\le1/2$, $S$ strictly decreases. For $s>1/2$, $D_q(z)/D_q(s)$ increases strictly in $q$ at each $z\in(s,t]$. At zero the sign of $S'$ is that of $A-1$. At one $D_1(t)>D_1(s)$. Hence for $A\le1$ the sum is uniquely maximized at zero, which gives equal utilities and therefore maximizes $N$ too.
+
+For $A>1$ let $q_S$ be the unique root $D_q(s)=D_q(t)$ in $(0,1)$. It gives the best sum. On $[0,q_S]$ we have $v'>0$, and at $q_S$ we have $u'<0$. Indeed $D_q$ on the right half first rises then falls, as its derivative has the sign of $1+3(q-1)p^2-qp^4$. Its average strictly exceeds its smaller endpoint value. Direct differentiation gives
+\[
+                        u'(0)=d^2(B-2)/4 .
+\]
+As $u'/D_q(s)$ strictly decreases, the maximum of $u$ occurs at $q_U=0$ if $B\le2$, and otherwise at its unique stationary point $q_U<q_S$. For $B\le2$ only $q=0$ can preserve the higher valuer's guarantee. Reversing the averaging argument of Appendix~\ref{g:H} then forces the square rule. For $B>2$ a small increase from zero helps both. Notice $B>2$ implies $A>1$ since $x>|y|$.
+
+\subsection{The exact joint choice}
+For $A>1$, $N$ rises at zero and falls at $q_S$, since there $v>u$ and $u'=-v'<0$. There is a unique maximizer $q_N\in(q_U,q_S)$. It solves $vu'+uv'=0$.
+
+\pointlab{All three requirements.} Specify a minimum total $w$ and a utility floor $b$ for both. Cut the interval $[q_U,q_S]$ by
+\[
+                        S(q)\ge w,\qquad u(q)\ge b .
+\]
+The first cuts from the left, the second from the right. If nothing remains the demands are impossible. Otherwise choose the point of the remaining interval closest to $q_N$. Its value of $N$ is the best guaranteed geometric mean under the two requirements, even allowing mechanisms tailored to each list length.
+
+\head{Why averaging cannot do better}
+For $1/2\le\lambda\le1$ the derivative of $\lambda u+(1-\lambda)v$ divided by $dD_q(s)$ is
+\[
+     \lambda-(1-\lambda)\frac{D_q(t)}{D_q(s)}
+                   -(2\lambda-1)\frac{I_q}{D_q(s)} .
+\]
+It strictly decreases in $q$. Each weighted sum thus has a unique maximum and the selected point moves continuously from $q_S$ to $q_U$ as $\lambda$ increases. The motion is decreasing on the interior by (H2). Every stationary point of $N$ in $(q_U,q_S)$ maximizes the weighted sum with $\lambda=v/(u+v)$. This weight gives a tangent upper bound on the geometric mean, so the point maximizes $N$ even over mixtures, uniquely. This proves the claim about $q_N$.
+
+Equivalently the supporting sums are $(2\lambda-1)u+(1-\lambda)S$. They separate inconsistent floors, using an interior point between incompatible bounds or the endpoints for an impossible single demand. To the right of $q_N$ the tangent weight $v/(u+v)$ has risen while the supporting $\lambda$ has fallen. Among points with at least the chosen $S$, the supporting inequality therefore bounds the Nash tangent as well. To the left, the tangent weight has fallen. Among points with at least the chosen $u$, the same conclusion follows. Endpoint supports give uniqueness directly.
+
+\pointlab{A square-root cost.} With no further floor, giving up $\delta$ units of total at the maximum buys
+\[
+              |N'(q_S)|\sqrt{2\delta/|S''(q_S)|}
+                         +o(\sqrt\delta)
+\]
+of geometric mean. Indeed $S''(q_S)<0$ by strict positivity of the derivative of $D_q(t)/D_q(s)$ there. Apply Taylor's formula to (H2) and to $N$.
+
+\subsection{Two radii suffice in general}
+Return to any fixed pair of strictly positive reports. Continue to protect all presentations of both orders under full assignment. For $0\le r<1$ compute the symmetric average of the two normalized rules at $z=\pm2r$ in Sections~\ref{g:9}--\ref{g:10}. Let $u(r),v(r)$ now denote these final utilities as functions of $r$ itself. They extend continuously to the fair split at $r=1$ since every nontrivial cut has both endpoint values in the interior.
+
+\pointlab{An exact prescription.} To maximize the geometric mean under floors on the sum and the smaller payoff, take any two points of the curve $(u(r),v(r))$, and optimize on the chord between them. Take the best such result over the two radii. Each chord requires only an interval cut out by the linear floors and the maximization of a quadratic product on that interval. Infeasibility on every chord means infeasibility of the original guarantees.
+
+Indeed the attainable guarantees are the lower bounds supported by the convex hull of the curve. This follows from the two-order symmetrization and the common lottery theorem, replacing the fixed awards by the fair split. Any optimum of an increasing objective under the indicated floors can be taken on the upper boundary of this compact convex set. A supporting line there cuts out a point or a segment with extreme endpoints, each belonging to the curve. Mixtures here can be implemented by assigning the mean fractions deterministically.
+
+\head{Three relative values can require both radii}
+Consider the pair
+\[
+                 a=(11,1,12)/24,\qquad b=(1,15,8)/24.
+\]
+For each radius put $S=u+v$, $J=v-u$, $S_0=193/144$ and $M=S-S_0$. The square rule has $S=S_0,J=0$. Every other single radius gives a strictly lower geometric mean. Yet an equal mixture of $r=0$ and $r=5/8$ strictly improves both the sum and the geometric mean over the square rule.
+
+Order the columns by decreasing $a_i/b_i$. In units of $1/24$ the positive sign chooses the cut $(t,s)=(23,9)$ until $r=12/31$, then $(11,1)$. The negative sign, reflected by reversing roles and complementing the cut, always chooses $(15,1)$. These comparisons follow from the ratio maximization in Section~\ref{g:9} by comparing prefixes. On the first range
+\[
+        M=\frac{49r^2(407r^2-752)}
+                    {144(r^2-16)(121r^2-144)}\le0 .
+\]
+For $0<r<1$ we have $J>0$ throughout. The reflected cut has strictly larger comparison $M_z$ and the positive-sign imbalance $U_z-V_z$ increases with that comparison.
+
+\subsection{Where the mixture is necessary}
+On the second range, write $a_0=12-11r,\ b_0=12-r,\ c_0=12+3r$. The integrals give
+\[
+\begin{aligned}
+ S&=1+\frac{(1-r^2)(13r+444)}{3a_0b_0(r+4)},\\
+ J&=\frac{1-r^2}{8r^2}\left[\frac{4r}{a_0}+\frac{a_0}{b_0}
+            -\frac{a_0}{c_0}-2\log\frac{c_0}{b_0}\right].
+\end{aligned}
+\]
+Here $M$ has the opposite sign to $1163r^3+16412r^2-21792r+6912$. This polynomial is strictly convex on $[0,1]$, positive at $.595$ and $.650$ and negative at $.625$. Thus $M>0$ only inside that short interval. Throughout the interval
+\[
+ \begin{gathered}
+ M<.00035,\quad |M'|<.03,\quad M''<-.70,\\
+ .031<J<.036,\qquad .045<J'<.06,\qquad |J''|<.16 .
+ \end{gathered}
+\]
+Consequently $4uv=S^2-J^2<S_0^2$ for every $r>0$. But $M(5/8)>.00033$, so $(S_0+M(5/8)/2)^2-(J(5/8)/2)^2>S_0^2$. This proves the strict comparison. The script \textsf{check\_subdivision\_frontier.py} verifies the inequalities by rational interval arithmetic on 600 equal cells. It bounds the logarithm by ten terms of the series for $2\operatorname{arctanh}((c_0-b_0)/(c_0+b_0))$ and a geometric tail.
+
+\head{The frontier on the example}
+On $M>0$ the curve $M$ as a function of $J$ is strictly concave, by $M''J'-M'J''<0$. Let $r_a$ maximize $M/J$ there and write $k=M(r_a)/J(r_a)$. The ratio has a unique maximizer by strict concavity. The line $S\le S_0+kJ$ holds everywhere. On this line the product is maximized at
+\[
+              J_*=\frac{kS_0}{1-k^2}\in(0,J(r_a)),
+\]
+since $k<.012$. Thus both radii $0,r_a$ are necessary for the Nash optimum within the symmetric representation. Requiring a higher sum moves the choice along the line until $r_a$, then along the single-radius curve up to its unique sum maximum. Indeed the least gap at each higher total is given by this increasing boundary. Its remaining tangents have slopes between zero and $k$, dominate the origin in $(J,M)$ coordinates and bound all the other points. The product falls along that boundary past $J_*$. $\square$
+
+\section*{References}
+\entry{Chen, Yiling, John Kwang Lai, David C. Parkes, and Ariel D. Procaccia (2010). \href{https://yiling.seas.harvard.edu/files/2025/01/justruth.aaai10.pdf}{Truth, justice, and cake cutting}. \emph{Proceedings of the Twenty-Fourth AAAI Conference on Artificial Intelligence}.}
+\entry{Cheung, Yun Kuen (2017). \href{https://arxiv.org/abs/1604.05243}{Better strategyproof mechanisms without payments or prior: An analytic approach}. arXiv:1604.05243, version 2.}
+\entry{Cole, Richard, Vasilis Gkatzelis, and Gagan Goel (2013). \href{https://aamas.csc.liv.ac.uk/Proceedings/aamas2013/docs/p1165.pdf}{Positive results for mechanism design without money}. \emph{Proceedings of AAMAS}, extended abstract.}
+\entry{Cole, Richard, Vasilis Gkatzelis, and Gagan Goel (2014). \href{https://arxiv.org/abs/1212.1522}{Mechanism design for fair division}. arXiv:1212.1522.}
+\entry{Freeman, Rupert, Jens Witkowski, Jennifer Wortman Vaughan, and David M. Pennock. \href{https://www.rupertfreeman.com/wagering-fair-division-journal-full.pdf}{An equivalence between fair division and wagering mechanisms}. Full manuscript.}
+\entry{Guo, Mingyu, and Vincent Conitzer (2010). \href{https://users.cs.duke.edu/~conitzer/paymentfreeAAMAS10.pdf}{Strategy-proof allocation of multiple items between two agents without payments or priors}. \emph{Proceedings of AAMAS}, 881--888.}
+\entry{Han, Li, Chunzhi Su, Linpeng Tang, and Hongyang Zhang (2011). \href{https://www-cs.stanford.edu/people/hongyang/strategy_proof_allocation.pdf}{On strategy-proof allocation without payments or priors}. \emph{Internet and Network Economics}, WINE 2011.}
+\entry{Hiai, Fumio, and D\'enes Petz (2014). \href{https://doi.org/10.1007/978-3-319-04150-6}{\emph{Introduction to Matrix Analysis and Applications}}. Springer.}
+\entry{Li, Bo, Biaoshuai Tao, Fangxiao Wang, Xiaowei Wu, Mingwei Yang, and Shengwei Zhou (2025). \href{https://arxiv.org/abs/2505.01629}{When is truthfully allocating chores no harder than goods?} arXiv:2505.01629.}
+\entry{Stein, Clifford (2016). \href{https://www.columbia.edu/~cs2035/courses/ieor8100.F16/lec4.pdf}{Lecture 4, IEOR 8100: Scheduling algorithms}. Notes by Sandip Sinha, Columbia University.}
+\entry{van Dam, Wim, and Patrick Hayden (2002). \href{https://arxiv.org/abs/quant-ph/0201041}{Embezzling entangled quantum states}. arXiv:quant-ph/0201041.}
+\end{document}

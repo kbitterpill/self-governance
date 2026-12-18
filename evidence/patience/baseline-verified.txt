@@ -1,0 +1,17 @@
+t1                       (3.20054, 3.20056)
+t2                       (15.89416, 15.89418)
+t3                       (43.96822, 43.96824)
+t4                       (59.01443, 59.01445)
+t5                       (88.33976, 88.33978)
+t6                       (156.64285, 156.64287)
+t7                       (275.26005, 275.26007)
+cutoff 1                 (77.77906, 77.77907)
+cutoff 2                 (99.05855, 99.05856)
+cutoff 3                 (143.32989, 143.32991)
+cutoff 4                 (161.50514, 161.50515)
+fixed fallback factor    (1.2735889, 1.2735890)
+Tail box invariant. Tail coverage at most .042 per cell.
+cutoff 5                 (710.26924, 710.26926)
+binding balance          (173.74226, 173.74228)
+At 820, deterministic failure and 1 percent growth with a public draw.
+Five cyclic rules cover the tail. All enclosures passed.
